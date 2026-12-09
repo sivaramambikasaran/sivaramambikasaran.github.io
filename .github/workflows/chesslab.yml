@@ -1,0 +1,51 @@
+name: ChessLab verification
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/**', '.github/workflows/chesslab.yml']
+  pull_request:
+    paths: ['chesslab/**', '.github/workflows/chesslab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: chesslab/v02
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce exact tables and exercise corpus
+        run: |
+          node generate.cjs
+          git diff --exit-code -- table-P.js table-Q.js table-R.js positions.js positions.json solver-report.json
+      - name: Install independent chess library and browser tests
+        run: |
+          python -m pip install python-chess==1.999 playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Download independent Syzygy WDL tables
+        run: |
+          mkdir -p /tmp/chesslab-syzygy
+          for piece in KP KQ KR KB KN; do
+            curl --fail --location --retry 3 --max-time 90 "https://tablebase.lichess.ovh/tables/standard/3-4-5-wdl/${piece}vK.rtbw" -o "/tmp/chesslab-syzygy/${piece}vK.rtbw"
+          done
+      - name: Independent exhaustive tablebase, legality and PGN checks
+        run: python verify.py /tmp/chesslab-syzygy
+      - name: Browser integration and mobile QA
+        run: python test_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chesslab-verification
+          path: |
+            chesslab/v02/independent-report.json
+            chesslab/v02/mobile-qa.png
+            chesslab/v02/desktop-qa.png

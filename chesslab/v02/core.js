@@ -1,7 +1,7 @@
 /* Original ChessLab three-piece retrograde engine */
 function core(){
 const SIZE=393216,FULL=524288, alphabet="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_",x=s=>s%8,y=s=>s>>3,near=(a,b)=>Math.max(Math.abs(x(a)-x(b)),Math.abs(y(a)-y(b)))<=1,adj=Array.from({length:64},(_,a)=>Array.from({length:64},(_,b)=>b).filter(b=>a!==b&&near(a,b)));
-const attack=(s,b)=>{let dx=x(b)-x(s.p),dy=y(b)-y(s.p);if(s.kind==="P")return dy===1&&Math.abs(dx)===1;if(!dx&&!dy||!(dx===0||dy===0||(s.kind==="Q"&&Math.abs(dx)===Math.abs(dy))))return false;let d=Math.sign(dx)+8*Math.sign(dy);for(let c=s.p+d;c!==b;c+=d)if(c===s.w)return false;return true};
+const attack=(s,b)=>{let dx=x(b)-x(s.p),dy=y(b)-y(s.p);if(s.kind==="P")return dy===1&&Math.abs(dx)===1;if(s.kind==="N")return Math.abs(dx*dy)===2;if(s.kind==="B"&&Math.abs(dx)!==Math.abs(dy))return false;if(!dx&&!dy||!(dx===0||dy===0||(["Q","B"].includes(s.kind)&&Math.abs(dx)===Math.abs(dy))))return false;let d=Math.sign(dx)+8*Math.sign(dy);for(let c=s.p+d;c!==b;c+=d)if(c===s.w)return false;return true};
 const encode=s=>((((s.p-(s.kind==="P"?8:0))*64+s.w)*64+s.b)*2+s.t),decode=(i,kind)=>({t:i%2,b:(i>>1)%64,w:(i>>7)%64,p:(i>>13)+(kind==="P"?8:0),kind});
 const valid=s=>s.w!==s.p&&s.b!==s.p&&!near(s.w,s.b)&&!(s.t===0&&attack(s,s.b)),checked=s=>s.t===1&&attack(s,s.b),square=i=>"abcdefgh"[x(i)]+(y(i)+1);
 function legal(s){const {w,b,p,t,kind}=s,out=[];const add=(a,f,to,promo="")=>out.push({s:a,f,to,promo,uci:square(f)+square(to)+promo.toLowerCase()});
@@ -20,6 +20,6 @@ return {vals:v,stats:{kind,legal:nlegal,wins,draws,max}}}
 function score(s,tables){if(!s||["B","N"].includes(s.kind))return 1;let v=tables[s.kind][encode(s)];return typeof v==="string"?alphabet.indexOf(v):v}
 function optimal(s,tables){let win=score(s,tables)>1;return legal(s).filter(m=>(score(m.s,tables)>1)===win)}
 function best(s,tables){let ms=optimal(s,tables),distance=m=>m.s&&m.s.kind===s.kind?score(m.s,tables):0;return ms.sort((a,b)=>score(s,tables)>1?(s.t?distance(b)-distance(a):distance(a)-distance(b))||a.uci.localeCompare(b.uci):a.uci.localeCompare(b.uci))[0]||null}
-function san(s,m){let z=(m.f===s.p?s.kind==="P"?"":s.kind:"K")+(m.s===null?"x":"")+square(m.to)+(m.promo?"="+m.promo:"");if(m.s&&!["B","N"].includes(m.s.kind)&&checked(m.s))z+=legal(m.s).length?"+":"#";return z}
+function san(s,m){let z=(m.f===s.p?s.kind==="P"?"":s.kind:"K")+(m.s===null?"x":"")+square(m.to)+(m.promo?"="+m.promo:"");if(m.s&&checked(m.s))z+=["B","N"].includes(m.s.kind)||legal(m.s).length?"+":"#";return z}
 return {SIZE,FULL,alphabet,x,y,encode,decode,valid,checked,square,legal,fen,solve,score,optimal,best,san};}
 if(typeof module!=='undefined')module.exports=core;

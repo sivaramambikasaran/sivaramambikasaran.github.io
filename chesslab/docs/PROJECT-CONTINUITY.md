@@ -16,3 +16,6 @@ Read README.md, ROADMAP.md, VERIFICATION.md and PROJECT_STATUS.md. Reproduce wit
 
 ## Structure
 The HTML file is generated from src/template.html and positions.json. Do not hand-edit generated exercises without updating the reproducible pipeline. Keep code and content provenance explicit.
+
+## v0.2 beta workflow
+The new code resides in v02/. Run node generate.cjs from v02/ to regenerate the tables and positions. Run verify.py with independently downloaded Syzygy WDL tables, and test_browser.py with Playwright. CI .github/workflows/chesslab.yml is the independent release gate. Do not conflate its status with GitHub Pages deployment. Existing v0.1 is retained until the beta is validated. The root workflow file is the only authorised repository-wide change for ChessLab testing.

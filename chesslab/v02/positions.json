@@ -1056,7 +1056,7 @@
    },
    {
     "uci": "d7d8b",
-    "san": "d8=B"
+    "san": "d8=B+"
    }
   ],
   "terminal": "draw"
@@ -1668,7 +1668,7 @@
    },
    {
     "uci": "a7a8b",
-    "san": "a8=B"
+    "san": "a8=B+"
    }
   ],
   "terminal": "draw"
@@ -1859,7 +1859,7 @@
    },
    {
     "uci": "c7c8b",
-    "san": "c8=B"
+    "san": "c8=B+"
    }
   ],
   "terminal": "draw"
@@ -1926,7 +1926,7 @@
    },
    {
     "uci": "c7c8b",
-    "san": "c8=B"
+    "san": "c8=B+"
    }
   ],
   "terminal": "draw"
@@ -2432,7 +2432,7 @@
    },
    {
     "uci": "d7d8b",
-    "san": "d8=B"
+    "san": "d8=B+"
    }
   ],
   "terminal": "draw"
@@ -2622,7 +2622,7 @@
    },
    {
     "uci": "a7a8b",
-    "san": "a8=B"
+    "san": "a8=B+"
    }
   ],
   "terminal": "draw"
@@ -3834,7 +3834,7 @@
    },
    {
     "uci": "b7b8b",
-    "san": "b8=B"
+    "san": "b8=B+"
    }
   ],
   "terminal": "draw"
@@ -19661,7 +19661,7 @@
    },
    {
     "uci": "a7a8b",
-    "san": "a8=B"
+    "san": "a8=B+"
    }
   ],
   "terminal": "draw"
@@ -21330,7 +21330,7 @@
    },
    {
     "uci": "c7c8b",
-    "san": "c8=B"
+    "san": "c8=B+"
    }
   ],
   "terminal": "draw"
@@ -23022,7 +23022,7 @@
    },
    {
     "uci": "d7d8b",
-    "san": "d8=B"
+    "san": "d8=B+"
    }
   ],
   "terminal": "draw"

@@ -11,7 +11,7 @@ function save(){try{localStorage.setItem("chesslab-v2",JSON.stringify(store))}ca
 function due(a,now=Date.now()){return !store.reviews[a.id]||store.reviews[a.id].due<=now}
 function elapsed(c){return c?c.elapsed+(c.running?Math.max(0,Date.now()-c.started):0):0}
 function format(ms){let sec=Math.floor(ms/1000);return String(Math.floor(sec/3600)).padStart(2,"0")+":"+String(Math.floor(sec/60)%60).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
-function stats(){$("due").textContent=POSITIONS.filter(a=>due(a)).length;let c=store.cycle;$("progress").textContent=c?Object.keys(c.results).length+" / "+c.ids.length:"—";$("timer").textContent=format(elapsed(c));$("pause").textContent=c&&c.running?"Pause cycle":"Resume cycle";$("pause").disabled=!c||c.complete}
+function stats(){$("due").textContent=POSITIONS.filter(a=>due(a)).length;let c=store.cycle;$("progress").textContent=c?Object.keys(c.results).length+" / "+c.ids.length+" · "+(Object.keys(c.results).length?Math.round(100*Object.values(c.results).filter(Boolean).length/Object.keys(c.results).length)+"%":"—"):"—";$("timer").textContent=format(elapsed(c));$("pause").textContent=c&&c.running?"Pause cycle":"Resume cycle";$("pause").disabled=!c||c.complete}
 function note(t,bad=false){$("feedback").textContent=t;$("feedback").classList.toggle("bad",bad)}
 function review(success){if(recorded||!p)return;recorded=true;let old=store.reviews[p.id]||{streak:0};let streak=success?old.streak+1:0,days=success?[1,3,7,14,30,60,120][Math.min(streak-1,6)]:0;
 store.reviews[p.id]={streak,due:Date.now()+(success?days*DAY:10*60000),last:Date.now(),success};
@@ -36,7 +36,7 @@ let label=C.san(s,m);play(m);if(!ended){let reply=C.best(s,T);if(reply){let name
 function click(a){if(!s||ended||demo||pending.length||s.t!==p.t)return;let own=s.t?a===s.b:a===s.w||a===s.p;if(own){selected=selected===a?-1:a;render();return}let choices=C.legal(s).filter(m=>m.f===selected&&m.to===a);if(choices.length>1){pending=choices;$("promotions").hidden=false;return}if(choices.length===1)move(choices[0]);else note("Select a highlighted legal move.",true)}
 document.querySelectorAll("[data-promo]").forEach(b=>b.onclick=()=>{let m=pending.find(m=>m.promo===b.dataset.promo);pending=[];$("promotions").hidden=true;if(m)move(m)});$("cancelPromotion").onclick=()=>{pending=[];$("promotions").hidden=true};
 $("hint").onclick=()=>{if(!s||ended)return;assisted=true;let m=C.best(s,T);if(m)note("Consider moving the "+(m.f===s.p?(s.kind==="P"?"pawn":"promoted piece"):"king")+". Compare the outcome of alternatives.");showAlternatives()};
-$("solution").onclick=()=>{if(!p)return;reset();assisted=true;review(false);demo=true;note("Demonstration: advance through an optimal line to its conclusion.");showAlternatives();render()};
+$("solution").onclick=()=>{if(!p)return;let wasRecorded=recorded;reset();assisted=true;recorded=wasRecorded;if(!recorded)review(false);demo=true;note("Demonstration: advance through an optimal line to its conclusion.");showAlternatives();render()};
 $("step").onclick=()=>{if(!demo||ended)return;let m=C.best(s,T);if(m){let label=C.san(s,m);play(m);if(!ended)note("Demonstration: "+label)}};
 $("reset").onclick=()=>{let a=assisted,m=mistake,r=recorded;reset();assisted=a;mistake=m;recorded=r};
 $("flip").onclick=()=>{flipped=!flipped;render()};$("prev").onclick=()=>{if(idx>0){idx--;reset()}};$("next").onclick=()=>{if(!list.length)return;if(p&&!recorded&&(assisted||mistake))review(false);idx=(idx+1)%list.length;reset()};
