@@ -1,0 +1,29 @@
+{
+  "P": {
+    "kind": "P",
+    "legal": 331352,
+    "wins": 222564,
+    "draws": 108788,
+    "max": 38
+  },
+  "Q": {
+    "kind": "Q",
+    "legal": 368452,
+    "wins": 345404,
+    "draws": 23048,
+    "max": 20
+  },
+  "R": {
+    "kind": "R",
+    "legal": 399112,
+    "wins": 376868,
+    "draws": 22244,
+    "max": 32
+  },
+  "counts": {
+    "king": 50,
+    "pawn": 50,
+    "defence": 50,
+    "tempo": 50
+  }
+}
