@@ -28,3 +28,9 @@ table, th, td {
 
 </tbody>
 </table>
+
+## Independent software projects
+
+### [ChessLab](/chesslab/)
+
+An experimental chess education and training platform featuring independently generated, computationally verified endgame exercises, interactive practice and repetition cycles. Version 0.1 focuses on king-and-pawn versus king endgames. [Project source and roadmap](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/tree/master/chesslab).

@@ -1,0 +1,287 @@
+[Event "KPK-274918 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/3k4/1P6/3K4/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kc5 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Ke5 {Draw}) (1. b7 {Draw}) *
+
+[Event "KPK-85190 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/8/3k4/1K6/2P5/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kb5 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka3 {Draw}) (1. Kb3 {Draw}) (1. Ka4 {Draw}) (1. Ka5 {Draw}) (1. c4+ {Draw}) *
+
+[Event "KPK-2050 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/8/8/8/K7/P7/1k6 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kb3 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) *
+
+[Event "KPK-291042 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/1k6/3P4/1K6/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kc5 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Ka5 {Draw}) (1. d7 {Draw}) *
+
+[Event "KPK-292468 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "2k5/8/3PK3/8/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Ke7 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kf6 {Draw}) (1. Kf7 {Draw}) (1. d7+ {Draw}) *
+
+[Event "KPK-284146 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "1k6/8/2PK4/8/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kd7 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kc5 {Draw}) (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Ke6 {Draw}) (1. Ke7 {Draw}) (1. c7+ {Draw}) *
+
+[Event "KPK-210272 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/k7/2K5/1P6/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kc7 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kc5 {Draw}) (1. Kd5 {Draw}) (1. Kd6 {Draw}) (1. Kd7 {Draw}) (1. b6+ {Draw}) *
+
+[Event "KPK-160104 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/4k3/8/2K5/3P4/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kc6 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Kb5 {Draw}) (1. Kd5 {Draw}) (1. Kb6 {Draw}) (1. d5 {Draw}) *
+
+[Event "KPK-160340 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/2k5/4K3/3P4/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Ke6 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kf5 {Draw}) (1. Kf6 {Draw}) (1. d5+ {Draw}) *
+
+[Event "KPK-27990 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/3k4/8/2K5/8/3P4/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kd4 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kb3 {Draw}) (1. Kc3 {Draw}) (1. Kd3 {Draw}) (1. Kb4 {Draw}) (1. Kb5 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) *
+
+[Event "KPK-26936 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/8/8/4k3/2K5/3P4/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Kc4 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kb2 {Draw}) (1. Kc2 {Draw}) (1. Kb3 {Draw}) (1. Kb4 {Draw}) (1. d3+ {Draw}) (1. d4 {Draw}) *
+
+[Event "KPK-27204 | King manoeuvre"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/8/2k5/8/4K3/3P4/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. Ke4 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kd3 {Draw}) (1. Kf3 {Draw}) (1. Kf4 {Draw}) (1. d3 {Draw}) (1. d4+ {Draw}) *
+
+[Event "KPK-136372 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/1K6/8/P1k5/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. a5 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka5 {Draw}) (1. Ka6 {Draw}) (1. Kc6 {Draw}) (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kc7 {Draw}) *
+
+[Event "KPK-11214 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/8/7k/8/7K/1P6/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. b4 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kg3 {Draw}) (1. b3 {Draw}) *
+
+[Event "KPK-69796 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/8/1K6/8/P1k5/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. a4 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka4 {Draw}) (1. Ka5 {Draw}) (1. Kc5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Kc6 {Draw}) *
+
+[Event "KPK-269524 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "1K6/8/P1k5/8/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. a7 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kc8 {Draw}) *
+
+[Event "KPK-77790 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/7k/8/7K/1P6/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. b4 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kg4 {Draw}) *
+
+[Event "KPK-71910 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/1K1k4/8/8/8/P7/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. a4 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) *
+
+[Event "KPK-152558 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/7k/8/7K/2P5/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. c5 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) *
+
+[Event "KPK-70870 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/1K1k4/8/8/P7/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. a4 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka5 {Draw}) (1. Kb5 {Draw}) (1. Ka6 {Draw}) (1. Ka7 {Draw}) (1. Kb7 {Draw}) *
+
+[Event "KPK-144236 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/6k1/8/6K1/1P6/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. b5 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kf5 {Draw}) (1. Kh5 {Draw}) *
+
+[Event "KPK-137446 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/1K1k4/8/8/P7/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. a5 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) *
+
+[Event "KPK-202948 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/1K6/8/P1k5/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. a6 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Ka6 {Draw}) (1. Ka7 {Draw}) (1. Kc7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) (1. Kc8 {Draw}) *
+
+[Event "KPK-209458 | Pawn timing"]
+[Site "ChessLab prototype"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[SetUp "1"]
+[FEN "8/8/8/1P2K3/1k6/8/8/8 w - - 0 1"]
+
+{White to move and win. Find the unique move preserving the outcome.} 1. b6 {Correct. Exact KPK win/draw result, ignoring the fifty-move rule.} (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) *

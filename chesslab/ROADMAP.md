@@ -1,0 +1,34 @@
+# Project roadmap
+
+## Product thesis
+Play → Analyse → Identify → Learn → Practise → Repeat → Master. The core product connects independently developed conceptual curricula with positions from a player's own games. Exact chess verification and pedagogical quality are distinct requirements.
+
+## Architecture (proposed)
+1. Content lab: procedural generation, open-data mining, legality and provenance checks, engine/tablebase verification, annotation review, deduplication.
+2. Curriculum: concept IDs, prerequisite graph, original lessons, counterexamples, varied practice, mastery tests on unseen positions.
+3. Training: interactive chessboard, solution trees, hints, engine sparring, spaced repetition and timed Woodpecker cycles.
+4. Personal coach: opt-in Lichess/Chess.com imports, error extraction and concept hypotheses, confidence estimates, personalised exercise selection and game-transfer metrics.
+5. Storage/service: start static; later use Python API, PostgreSQL, background worker pool and a responsive web UI. Defer a graph database until the workload demonstrates a need.
+
+## Content contract
+Position ID and FEN, side and objective, all accepted moves, solution tree, outcome convention, verification method/version/configuration, provenance and licence, concept tags with evidence, prerequisite concepts, difficulty estimate and calibration data, hint and explanation, review status and date. Distinguish exact tablebase values from approximate engine scores. Do not label a position as teaching a particular concept without evidence or review. Preserve valid alternative solutions.
+
+## Release milestones
+| Version | Target | Acceptance gate |
+|---|---|---|
+| 0.1 | 48 original KPK decisions, static interface, repeat cycles, export | Exhaustive internal WDL consistency; browser smoke test |
+| 0.2 | 200 curated pawn endgames, full solution trees and sparring, original lessons | Independent Syzygy cross-check, concept-review and legal-PGN validation; progress and timing tests |
+| 0.3 | 500–1,000 endgames, rook and minor-piece modules | Multi-piece verification, multiple accepted solutions, expert review |
+| 0.4 | Import own games, extract mistakes and suggest curriculum topics | Import compliance, privacy, accuracy and recommendation evaluation |
+| 0.5 | Tactics and calculation, open-data mining, calibrated difficulty | Dataset provenance, engine settings, unseen test splits and expert review |
+| 1.0 | Adaptive academy, timed repetition, accounts, public launch | Security, deployment, data protection, accessibility, cross-browser testing, learning outcome pilot |
+
+## Initial research hypotheses
+- Concept-based counterexamples produce better transfer to unseen positions than repetition of fixed diagrams alone.
+- Combining own-game errors with independently generated concept-specific exercises improves subsequent performance on similar positions.
+- Difficulty can be calibrated with item-response models using first-attempt correctness and elapsed time, rather than equating engine depth with difficulty.
+
+Evaluate with held-out game and position families; avoid train/test leakage through mirror positions. Separate rating improvement from conceptual transfer and control for time spent practicing. Do not infer causation from observational data alone.
+
+## Content/IP policy
+No copying books' text, collections, ordering, annotations or curated exercise selections. Use original explanations and independently generated positions or sources with verified permissions. Record licences and source URLs for external inputs. Review third-party code licensing, data API terms, privacy, project name and AI-content ownership before public release. Working name ChessLab is unverified and provisional. No hosting or repository has yet been created.

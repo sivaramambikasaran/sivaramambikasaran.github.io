@@ -1,0 +1,9 @@
+# Verification record — v0.1
+
+C++17 exhaustive solver: PASS. Enumerated 393,216 indexed states; 331,352 met the local legality conditions. Of those 222,564 are White wins and 108,788 draws. All legal successor indices and Bellman win/draw consistency were checked exhaustively. Winning minimax distances were also checked against all successor distances. These checks use the same underlying move generator; they are not independent validation against an external reference. Fifty-move rule omitted.
+
+Content generation: PASS. 48 distinct board configurations, 12 in each selected theme (king manoeuvre, pawn timing, drawing defence, tempo sensitivity). Each has at least three legal moves and exactly one outcome-preserving move under the solver. Tempo group requires opposite-side-to-move validity and a changed WDL outcome. Other groups may also contain tempo-sensitive examples. Selection is deterministic and does not yet include expert difficulty calibration or conceptual labels such as opposition. No immediate promotion in any exercise.
+
+Browser integration: PASS in Chromium using Playwright and an in-memory HTML document. Exercised all 48 positions: incorrect attempt, correct attempt, feedback, legal alternative listing, next exercise and aggregate cycle accuracy/progress. Tested filter, board flip, hint, solution, cycle reset. No JS page exceptions. The sandbox blocked file and localhost navigation, so persistent local-storage behavior across reloads, normal-origin clipboard, mobile and other browsers were not verified. Reviewed desktop screenshot.
+
+PGN: exported 48 single-move games with starting FEN and alternative moves. Not validated with an independent PGN parser or live Lichess import. No claims of deployment, independent tablebase cross-validation, full engine sparring, or expert review.
