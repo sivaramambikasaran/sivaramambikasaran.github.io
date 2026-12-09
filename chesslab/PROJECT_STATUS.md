@@ -1,19 +1,14 @@
-# ChessLab project status — 9 December 2026
+# ChessLab v0.2 beta — 9 December 2026
 
-## Current release: v0.1 (experimental)
+The existing /chesslab/ trainer remains available; /chesslab/v02/ is the new beta.
 
-- 48 procedurally generated KPK exercises; 12 in each of four categories.
-- 331,352 states evaluated under the stated KPK rule model; internal exhaustive consistency checks passed.
-- Standalone static trainer, first-move feedback, hints, local progress and manual repetition cycles.
-- Source, deterministic generation pipeline, PGNs and browser smoke tests.
-- GitHub Pages deployment requested by adding the project to the existing personal website. Initial commit f7e796963d01e6c2815bed10fd0ffde8dc180232. Deployment must be verified separately.
+- 200 KPK positions; 50 each in king manoeuvres, pawn timing, drawing defence and tempo sensitivity; original 48 retained.
+- Exact internal retrograde tables for KPK, KQK and KRK; 331,352 + 368,452 + 399,112 valid states. Exhaustive Bellman/distance checks passed in the generation environment. KPK totals independently reproduced by existing C++ implementation, not yet by Syzygy.
+- 133 winning demonstration lines end in mate; 67 drawing lines end by capture, stalemate or threefold repetition. User can choose any outcome-preserving move after the initial critical move. Table distances: KPK to winning promotion/mate, KQK/KRK to mate.
+- Four original concept lessons plus promotion and study notes. Difficulty is heuristic: 100 foundation, 59 intermediate, 41 advanced. Geometry tags are not proof of a concept.
+- Local spaced review (1/3/7/14/30/60/120 days; missed items 10 min), fixed-set timed cycles with pause/resume and target 75% of prior completed cycle; no account or synchronisation.
+- Automated independent checks and browser QA: see CI workflow and current results. Independent expert/pedagogical review and actual user difficulty calibration remain pending.
+- Exact table values ignore fifty-move/repetition claims; trainer automatically claims at threefold/100 halfmoves for practice. KPK distance optimises promotion, not global distance to mate.
+- No content licence selected. All new content original; third-party tools used for verification only.
 
-## Outstanding release gates
-- Independent Syzygy validation, PGN legality/import checks and full endgame solution trees.
-- Conceptual explanations and graded lessons; expand to 200 verified pawn endgames.
-- Live browser testing, persistent storage testing, accessibility and mobile QA.
-- Automated CI and reproducible generation.
-- Game importing, adaptive training and server infrastructure are not implemented.
-- No software/content redistribution licence has been selected by the owner.
-
-Read README.md, ROADMAP.md, VERIFICATION.md and docs/PROJECT-CONTINUITY.md before continuing.
+Do not promote beta to stable until external tablebase, legal-line, browser and human review gates are satisfied.
