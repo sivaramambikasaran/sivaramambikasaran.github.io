@@ -61,4 +61,4 @@ if __name__=='__main__':
  with tempfile.TemporaryDirectory() as t:
   tmp=Path(t);exe=tmp/'kpk';subprocess.run(['g++','-std=c++17','-O3',str(ROOT/'src/kpk.cpp'),'-o',str(exe)],check=True);subprocess.run([str(exe),str(tmp)],check=True);generate(tmp)
  html=(ROOT/'src/template.html').read_text().replace('/*__POSITIONS__*/', (ROOT/'positions.json').read_text())
- (ROOT/'index.html').write_text(html)
+ (ROOT/'legacy.html').write_text(html)

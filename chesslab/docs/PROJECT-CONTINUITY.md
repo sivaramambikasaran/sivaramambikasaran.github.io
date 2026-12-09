@@ -19,3 +19,6 @@ The HTML file is generated from src/template.html and positions.json. Do not han
 
 ## v0.2 beta workflow
 The new code resides in v02/. Run node generate.cjs from v02/ to regenerate the tables and positions. Run verify.py with independently downloaded Syzygy WDL tables, and test_browser.py with Playwright. CI .github/workflows/chesslab.yml is the independent release gate. Do not conflate its status with GitHub Pages deployment. Existing v0.1 is retained until the beta is validated. The root workflow file is the only authorised repository-wide change for ChessLab testing.
+
+## Default training entry point
+/chesslab/ redirects to /chesslab/v02/ for full-variation practice. The v0.1 single-move prototype is preserved at legacy.html. Never regenerate v0.1 into the main entry point. Correct first moves do not complete exercises; only terminal play can count as a solve. Explicit skipping/revealing is not an unassisted solve.

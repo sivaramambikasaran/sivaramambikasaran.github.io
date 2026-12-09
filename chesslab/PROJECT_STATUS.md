@@ -1,9 +1,9 @@
 # ChessLab v0.2 beta — 9 December 2026
 
-The existing /chesslab/ trainer remains available; /chesslab/v02/ is the new beta.
+The main /chesslab/ URL now opens /chesslab/v02/, the full-variation beta. The old single-move prototype is archived at /chesslab/legacy.html.
 
 - 200 KPK positions; 50 each in king manoeuvres, pawn timing, drawing defence and tempo sensitivity; original 48 retained.
-- Exact internal retrograde tables for KPK, KQK and KRK; 331,352 + 368,452 + 399,112 valid states. Exhaustive Bellman/distance checks passed in the generation environment. KPK totals independently reproduced by existing C++ implementation, not yet by Syzygy.
+- Exact internal retrograde tables for KPK, KQK and KRK; 331,352 + 368,452 + 399,112 valid states. Exhaustive Bellman/distance checks passed in the generation environment. KPK totals independently reproduced by existing C++ implementation. Independent Syzygy WDL and validity verification passed for all three tables in run 48331879120, including exercise alternatives, SAN, full PVs and PGN parser checks.
 - 133 winning demonstration lines end in mate; 67 drawing lines end by capture, stalemate or threefold repetition. User can choose any outcome-preserving move after the initial critical move. Table distances: KPK to winning promotion/mate, KQK/KRK to mate.
 - Four original concept lessons plus promotion and study notes. Difficulty is heuristic: 100 foundation, 59 intermediate, 41 advanced. Geometry tags are not proof of a concept.
 - Local spaced review (1/3/7/14/30/60/120 days; missed items 10 min), fixed-set timed cycles with pause/resume and target 75% of prior completed cycle; no account or synchronisation.
@@ -15,3 +15,6 @@ Do not promote beta to stable until external tablebase, legal-line, browser and 
 
 ## Piece artwork update
 Both trainers now render classical Cburnett SVG pieces instead of platform-dependent Unicode glyphs. v0.2 includes all 12 local SVG assets and visual promotion choices; v0.1 embeds its three required assets to remain offline-capable. BSD 3-Clause attribution is retained. Added browser asset-load checks; deployment and visual review tracked in Actions.
+
+## Full-variation training update
+Every exercise requires playing the assigned side until checkmate or the drawing conclusion. The computer replies automatically, all WDL-preserving moves are accepted, and Next exercise remains disabled until the ending or demonstration is finished. Explicit Skip records a failed attempt. Move history is visible by default, with move numbers, turn status and count. The v0.1 generator now writes legacy.html to avoid overwriting the main entry point. The browser regression test covers the redirect and ensures a correct first move cannot register a solved exercise. New browser/Pages run results pending.

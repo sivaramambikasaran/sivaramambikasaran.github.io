@@ -1,14 +1,16 @@
 # ChessLab — original chess training platform
 
+**Current entry point:** `index.html` redirects to `v02/`, where all 200 exercises require full endgame play. The historical v0.1 prototype described below is now `legacy.html`; the v0.1 generator writes that file. Run a local HTTP server to use the current app.
+
 Working title, v0.1. A first vertical slice: independently generate endgame exercises, solve them exactly under an explicit rule model, and deliver interactive training with repetition cycles. No book or puzzle collection was transcribed.
 
 ## Run
-Open `index.html` in a modern browser. It is self-contained, requires no network, and saves cycle results in browser local storage where supported. Alternatively, from this directory run `python3 -m http.server 8000` and open `http://localhost:8000/`. This is a local demo, not a deployed service. If file-origin storage is unavailable, use the local server.
+Open `legacy.html` in a modern browser for the archived v0.1 trainer. It is self-contained, requires no network, and saves cycle results in browser local storage where supported. Alternatively, from this directory run `python3 -m http.server 8000` and open `http://localhost:8000/`. This is a local demo, not a deployed service. If file-origin storage is unavailable, use the local server.
 
 Select a piece and then a destination. An incorrect move leaves the initial board unchanged; the correct move ends the exercise. The solution button displays every legal alternative and its exact win/draw outcome. The hint identifies the moving piece, not a conceptual explanation. Cycle accuracy records the first attempt in the current cycle; hints and revealed solutions count as not solved unassisted. Cycle progress counts attempted positions, not mastery. A new cycle restarts progress without deleting old records. These cycles are manually initiated, not a full timed Woodpecker or spaced-repetition system.
 
 ## Contents
-- `index.html`: portable training application.
+- `legacy.html`: archived portable v0.1 training application.
 - `positions.json`: 48 generated positions, FEN, legal moves, exact outcome per move, theme, and winning distance to promotion/mate where applicable.
 - `training.pgn`: all 48 exercises; `training-1.pgn` and `training-2.pgn`: 24 positions each for smaller imports. PGNs contain a single critical move with alternatives, not complete endgame variations. Import into a private Lichess study as desired; interactive lesson configuration may require setting chapter mode manually. Actual Lichess import was not tested.
 - `src/kpk.cpp`: stand-alone retrograde solver, no third-party chess library or engine.
