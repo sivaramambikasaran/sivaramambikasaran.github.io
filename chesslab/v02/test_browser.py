@@ -12,6 +12,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page=browser.new_page(viewport={"width":1280,"height":900})
         errors=[];page.on("pageerror",lambda err:errors.append(str(err)))
         page.goto(url);assert page.locator(".sq").count()==64
+        assert page.locator("#board img.piece-art").count()==3
+        page.wait_for_function("Array.from(document.querySelectorAll('#board img.piece-art')).every(i=>i.complete && i.naturalWidth>0)")
+        assert page.locator("#board img.piece-art").first.get_attribute("alt")==""
         assert page.locator("#due").inner_text()=="200"
         # Play each position to its terminal state using the same table-optimal policy
         result=page.evaluate("""() => {let n=0; for(let i=0;i<POSITIONS.length;i++){idx=i;reset();for(let j=0;j<220&&!ended;j++){let m=C.best(s,T);if(!m)throw Error("no move");move(m)}if(!ended||outcome!==(p.t?'draw':'win'))throw Error(p.id+' wrong outcome');n++}return n}""")

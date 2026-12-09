@@ -12,3 +12,6 @@ The existing /chesslab/ trainer remains available; /chesslab/v02/ is the new bet
 - No content licence selected. All new content original; third-party tools used for verification only.
 
 Do not promote beta to stable until external tablebase, legal-line, browser and human review gates are satisfied.
+
+## Piece artwork update
+Both trainers now render classical Cburnett SVG pieces instead of platform-dependent Unicode glyphs. v0.2 includes all 12 local SVG assets and visual promotion choices; v0.1 embeds its three required assets to remain offline-capable. BSD 3-Clause attribution is retained. Added browser asset-load checks; deployment and visual review tracked in Actions.
