@@ -21,3 +21,6 @@ Every exercise requires playing the assigned side until checkmate or the drawing
 
 ## Always-White training
 All 200 active exercises begin with White to move and the learner plays White. The 67 original Black-to-move defensive positions are colour-swapped and rank-reflected; the internal canonical table indices and saved review IDs remain unchanged. Displayed FEN, SAN, coordinates, pieces and exported PGNs use the normalized position. White starts at the bottom by default; manual board flip remains available. Independent tests check the normalized PGNs and actual browser move mapping. Deployment and regression test results pending.
+
+## KPKP module (v0.3 development)
+Generate 200 independently sampled king-and-pawn versus king-and-pawn positions (40 each in five candidate classes: races, contact, blockade, king activity, tempo). All start White to move; require unique outcome-preserving first move and full demonstration. Generation uses independent local Syzygy WDL and DTZ via python-chess in GitHub Actions. No corpus is marked verified until the generation and validation complete. KPK remains intact.
