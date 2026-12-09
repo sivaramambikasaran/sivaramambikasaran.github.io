@@ -7,3 +7,8 @@ Content generation: PASS. 48 distinct board configurations, 12 in each selected 
 Browser integration: PASS in Chromium using Playwright and an in-memory HTML document. Exercised all 48 positions: incorrect attempt, correct attempt, feedback, legal alternative listing, next exercise and aggregate cycle accuracy/progress. Tested filter, board flip, hint, solution, cycle reset. No JS page exceptions. The sandbox blocked file and localhost navigation, so persistent local-storage behavior across reloads, normal-origin clipboard, mobile and other browsers were not verified. Reviewed desktop screenshot.
 
 PGN: exported 48 single-move games with starting FEN and alternative moves. Not validated with an independent PGN parser or live Lichess import. No claims of deployment, independent tablebase cross-validation, full engine sparring, or expert review.
+
+## v0.2 beta
+Internal exhaustive Bellman/minimax checks: PASS for KPK (331352 states; 222564 wins), KQK (368452; 345404 wins), KRK (399112; 376868 wins). Original C++ KPK aggregates reproduced. 200 positions and all 200 complete demonstration lines generated, 133 checkmates and 67 drawing outcomes. No external verification inferred from these internal checks.
+
+GitHub Actions run 48331591129 reproduced the committed tables and corpus byte for byte. Browser dependency installation failed because ubuntu-latest resolved to Ubuntu 26.04, unsupported by the pinned Playwright version. Independent Syzygy and browser tests were skipped in that run. Pin Ubuntu 24.04 and run the independent chess audit before installing browser dependencies. Pages deployment run 48331589040 succeeded. Expert pedagogical and accessibility review remain pending.
