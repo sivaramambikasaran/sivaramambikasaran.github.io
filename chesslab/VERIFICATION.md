@@ -15,3 +15,6 @@ GitHub Actions run 48331591129 reproduced the committed tables and corpus byte f
 
 ## Full-variation update
 Run 48331879120 passed all-state independent Syzygy and all exercise, SAN, demonstration and PGN parser checks. Browser run reached the move-history assertion after playing all 200 positions and testing review persistence; the history was inside a collapsed details element. The updated UI exposes move history by default and CI explicitly tests that a correct nonterminal opening move does not record completion, the main entry point redirects to full play, and Next unlocks only at a terminal ending. Rerun results pending.
+
+## KPKP generation
+GitHub Actions 48339197897 completed successfully with local Syzygy WDL/DTZ and python-chess. Generated 200 unique White-to-move positions, 123 wins / 77 draws, 4595 reference plies, all legal alternatives at each reference state and terminal demonstrations. Candidate classes are geometric/first-move/tempo criteria, not claims of specific named theoretical patterns. Independent published-file/JS/browser tests added, results pending. Live off-reference API, rule-50 boundary and pedagogical review remain separate QA gates.

@@ -25,3 +25,6 @@ The new code resides in v02/. Run node generate.cjs from v02/ to regenerate the 
 
 ## Always-White convention
 All active learner-facing exercises and PGN exports must start with White to move, including defensive exercises. For canonical Black-to-move KPK positions, exchange piece colours and reflect ranks (square XOR 56). Keep the canonical solver and stable exercise IDs unchanged. White is at the bottom by default. User-facing move notation, FEN, objective and board input must agree with this transformation. The legacy v0.1 archive is historical, not the active trainer.
+
+## KPKP module
+New module at chesslab/kpkp/ with deterministic python-chess/Syzygy generation, original conceptual lessons, browser rules and full-variation practice. Manifest and five theme JSON files contain the 200 published records. Full reference states cached; alternative branches use public Lichess tablebase lookup and fail closed if unavailable. Maintain the always-White convention, local SVG pieces, terminal-only completion, stable IDs, independent legality and PGN checks. Existing KPK remains at v02/. The module-specific workflow is .github/workflows/chesslab-kpkp.yml.

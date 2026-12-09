@@ -2,7 +2,7 @@ name: ChessLab KPKP generation
 on:
   push:
     branches: [master]
-    paths: ['chesslab/kpkp/generate.py', '.github/workflows/chesslab-kpkp.yml']
+    paths: ['chesslab/kpkp/**', '.github/workflows/chesslab-kpkp.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,10 +33,27 @@ jobs:
             done
           done
       - name: Generate and verify exact exercises
-        run: python chesslab/kpkp/generate.py /tmp/kpkp-syzygy --emit
+        run: |
+          python chesslab/kpkp/generate.py /tmp/kpkp-syzygy
+          git restore -- 'chesslab/kpkp/training*.pgn' || true
+      - name: Verify published data and PGNs
+        if: hashFiles('chesslab/kpkp/manifest.json') != ''
+        run: |
+          python chesslab/kpkp/verify.py /tmp/kpkp-syzygy
+          node chesslab/kpkp/test_rules.cjs
+      - name: Install browser test dependencies
+        if: hashFiles('chesslab/kpkp/manifest.json') != ''
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Browser integration
+        if: hashFiles('chesslab/kpkp/manifest.json') != ''
+        run: python chesslab/kpkp/test_browser.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: kpkp-corpus
           path: |
             chesslab/kpkp/positions.json
             chesslab/kpkp/training*.pgn
+            chesslab/kpkp/*-qa.png

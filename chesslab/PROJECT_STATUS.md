@@ -24,3 +24,6 @@ All 200 active exercises begin with White to move and the learner plays White. T
 
 ## KPKP module (v0.3 development)
 Generate 200 independently sampled king-and-pawn versus king-and-pawn positions (40 each in five candidate classes: races, contact, blockade, king activity, tempo). All start White to move; require unique outcome-preserving first move and full demonstration. Generation uses independent local Syzygy WDL and DTZ via python-chess in GitHub Actions. No corpus is marked verified until the generation and validation complete. KPK remains intact.
+
+### KPKP generation and publication
+Run 48339197897 succeeded: 200 original positions, 40 in each of five classes; 123 wins and 77 draws; 13 foundation, 151 intermediate and 36 advanced. 4595 reference half-moves, each with independently probed Syzygy outcomes for all legal alternatives. Corpus, full PGNs and browser trainer published under /chesslab/kpkp/; linked from KPK. The reference lines are playable offline once loaded. Alternative branches may need Lichess API availability. New separate independent corpus / JS rules / browser regression checks initiated; do not describe them as passed until verified. Existing always-White KPK verification run 48338275866 succeeded.

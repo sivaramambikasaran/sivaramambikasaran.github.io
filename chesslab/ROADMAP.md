@@ -18,7 +18,7 @@ Position ID and FEN, side and objective, all accepted moves, solution tree, outc
 |---|---|---|
 | 0.1 | 48 original KPK decisions, static interface, repeat cycles, export | Exhaustive internal WDL consistency; browser smoke test |
 | 0.2 | 200 curated pawn endgames, full solution trees and sparring, original lessons | Independent Syzygy cross-check, concept-review and legal-PGN validation; progress and timing tests |
-| 0.3 | 500–1,000 endgames, rook and minor-piece modules | Multi-piece verification, multiple accepted solutions, expert review |
+| 0.3 | Pawn endgames: KPKP (200), KPPK (100), larger pawn endings | Multi-piece verification, multiple accepted solutions, expert review |
 | 0.4 | Import own games, extract mistakes and suggest curriculum topics | Import compliance, privacy, accuracy and recommendation evaluation |
 | 0.5 | Tactics and calculation, open-data mining, calibrated difficulty | Dataset provenance, engine settings, unseen test splits and expert review |
 | 1.0 | Adaptive academy, timed repetition, accounts, public launch | Security, deployment, data protection, accessibility, cross-browser testing, learning outcome pilot |

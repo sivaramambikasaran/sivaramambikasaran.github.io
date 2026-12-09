@@ -1,0 +1,21 @@
+{
+  "count": 200,
+  "files": [
+    "data/races.json",
+    "data/contact.json",
+    "data/blockade.json",
+    "data/king.json",
+    "data/tempo.json"
+  ],
+  "sourceRun": 48339197897,
+  "objectives": {
+    "win": 123,
+    "draw": 77
+  },
+  "difficulty": {
+    "foundation": 13,
+    "intermediate": 151,
+    "advanced": 36
+  },
+  "referencePlies": 4595
+}

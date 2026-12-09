@@ -1,0 +1,300 @@
+[Event "KPKP-211cc7a6658b | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "1K6/8/8/4P3/6k1/5p2/8/8 w - - 0 1"]
+
+{White to move and draw. Play the full ending.} 1. e6 (1. Ka7 {White loses}) (1. Ka8 {White loses}) (1. Kb7 {White loses}) (1. Kc7 {White loses}) (1. Kc8 {White loses}) f2 2. e7 f1=Q 3. e8=Q Qa1 4. Kb7 Qa2 5. Kb6 Qa1 6. Kb5 Qa2 7. Kb4 Qa1 8. Kb3 Qa5 9. Kb2 Qa6 10. Kb1 Qa3 11. Kc2 Qa1 12. Kb3 Qa5 13. Kb2 Qa6 14. Kb1 Qa3 15. Kc2 Qa1 16. Kb3 {threefold repetition.} 1/2-1/2
+
+[Event "KPKP-0549e54a0b08 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/1P6/p7/8/8/2k4K/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. b7 (1. Kg1 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kh1 {Draw}) (1. Kh3 {Draw}) a4 2. b8=Q a3 3. Qa7 Kb2 4. Qb6+ Ka1 5. Qc5 Kb2 6. Qb4+ Ka2 7. Qc3 Kb1 8. Qxa3 Kc2 9. Qb4 Kc1 10. Qb3 Kd2 11. Qc4 Kd1 12. Kg3 Kd2 13. Kf2 Kd1 14. Ke3 Ke1 15. Qc1# {checkmate.} 1-0
+
+[Event "KPKP-ef97e83fbe57 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "1k6/8/8/8/p7/2K5/1P6/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. Kb4 (1. b3 {Draw}) (1. b4 {Draw}) (1. Kc2 {Draw}) (1. Kc4 {Draw}) (1. Kd2 {Draw}) (1. Kd3 {Draw}) (1. Kd4 {Draw}) a3 2. Kxa3 Ka7 3. Kb4 Ka6 4. Kc5 Ka5 5. b3 Ka6 6. b4 Kb7 7. Kb5 Ka7 8. Kc6 Ka6 9. b5+ Ka7 10. Kc7 Ka8 11. Kb6 Kb8 12. Ka6 Ka8 13. b6 Kb8 14. b7 Kc7 15. Ka7 Kc6 16. b8=Q Kd5 17. Qf4 Kc5 18. Ka6 Kd5 19. Kb5 Ke6 20. Kc6 Ke7 21. Qf5 Ke8 22. Kd6 Kd8 23. Qd7# {checkmate.} 1-0
+
+[Event "KPKP-19856234b95a | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/K7/8/1p6/2P5/8/3k4/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. cxb5 (1. c5 {Draw}) (1. Ka6 {White loses}) (1. Ka8 {White loses}) (1. Kb6 {White loses}) (1. Kb7 {White loses}) (1. Kb8 {White loses}) Kc1 2. b6 Kb1 3. b7 Ka1 4. b8=Q Ka2 5. Ka6 Ka1 6. Ka5 Ka2 7. Ka4 Ka1 8. Kb3 Kb1 9. Qb4 Ka1 10. Qe1# {checkmate.} 1-0
+
+[Event "KPKP-bb2bceeed025 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "3k4/4p3/K4P2/8/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. f7 (1. Kb5 {Draw}) (1. Kb6 {Draw}) (1. fxe7+ {Draw}) (1. Ka5 {White loses}) (1. Ka7 {White loses}) (1. Kb7 {White loses}) Kc7 2. f8=Q Kd6 3. Kb7 Kd7 4. Qc8+ Kd6 5. Qf5 e5 6. Ka6 Kd5 7. Kb5 Kd4 8. Qf3 e4 9. Qf4 Kd3 10. Kc5 e3 11. Kd5 Kd2 12. Kd4 Kc1 13. Kxe3 Kb1 14. Kd2 Ka2 15. Kc2 Ka3 16. Qd4 Ka2 17. Qa4# {checkmate.} 1-0
+
+[Event "KPKP-5ff6ae62a7f7 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/8/2p5/3P3K/8/3k4/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. dxc5 (1. d5 {Draw}) (1. Kg3 {White loses}) (1. Kg4 {White loses}) (1. Kg5 {White loses}) (1. Kh3 {White loses}) (1. Kh5 {White loses}) Kc1 2. c6 Kb1 3. c7 Ka1 4. c8=Q Kb1 5. Qa6 Kb2 6. Qa4 Kb1 7. Kg3 Kb2 8. Kf2 Kb1 9. Ke3 Kb2 10. Kd2 Kb1 11. Kc3 Kc1 12. Qa1# {checkmate.} 1-0
+
+[Event "KPKP-d85f46bd0696 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/6k1/8/4p3/4KP2/8/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. Kxe4 (1. Kd2 {Draw}) (1. Kd4 {Draw}) (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kf4 {Draw}) (1. fxe4 {Draw}) (1. f4 {Draw}) Kf6 2. Kf4 Ke6 3. Kg5 Kf7 4. Kf5 Ke7 5. Kg6 Kd6 6. f4 Kc5 7. f5 Kb4 8. f6 Ka3 9. f7 Ka2 10. f8=Q Kb2 11. Qb4+ Kc2 12. Kf5 Kd3 13. Kf4 Ke2 14. Qc3 Kd1 15. Qb2 Ke1 16. Ke3 Kd1 17. Qb1# {checkmate.} 1-0
+
+[Event "KPKP-ae253065e2aa | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "K7/8/8/7P/8/1k4p1/8/8 w - - 0 1"]
+
+{White to move and draw. Play the full ending.} 1. h6 (1. Ka7 {White loses}) (1. Kb7 {White loses}) (1. Kb8 {White loses}) Ka2 2. Kb7 Ka3 3. Ka6 Ka2 4. Ka5 Ka3 5. Ka6 Ka2 6. Ka5 Ka3 7. Ka6 {threefold repetition.} 1/2-1/2
+
+[Event "KPKP-c4f88c658492 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "4K3/8/2k5/6pP/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. h6 (1. Kd8 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kf8 {Draw}) Kb5 2. h7 Ka4 3. h8=Q Ka3 4. Qe5 g4 5. Qd4 g3 6. Qc3+ Ka2 7. Qxg3 Ka1 8. Qb8 Ka2 9. Kd7 Ka1 10. Kc6 Ka2 11. Kc5 Ka1 12. Kc4 Ka2 13. Kc3 Ka1 14. Qb2# {checkmate.} 1-0
+
+[Event "KPKP-468c0ac8b81e | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/7K/8/8/p7/1P6/7k/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. bxa4 (1. b4 {White loses}) (1. Kg6 {White loses}) (1. Kg7 {White loses}) (1. Kg8 {White loses}) (1. Kh6 {White loses}) (1. Kh8 {White loses}) Kg1 2. a5 Kf1 3. a6 Ke1 4. a7 Kd1 5. a8=Q Kc2 6. Qa3 Kb1 7. Kg6 Kc2 8. Kf5 Kb1 9. Qb4+ Ka1 10. Ke4 Ka2 11. Kd3 Ka1 12. Kc2 Ka2 13. Qa4# {checkmate.} 1-0
+
+[Event "KPKP-92325499d270 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/7k/8/3p4/8/4P3/1K6 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. Kc2 (1. Ka1 {Draw}) (1. Ka2 {Draw}) (1. Kb2 {Draw}) (1. Kc1 {Draw}) (1. e3 {Draw}) (1. e4 {Draw}) Kg5 2. Kd3 Kf4 3. Kxd4 Kf5 4. e3 Ke6 5. Ke4 Kd6 6. Kf5 Ke7 7. Ke5 Kd7 8. Kf6 Kc6 9. e4 Kb5 10. e5 Ka4 11. e6 Ka3 12. e7 Ka2 13. e8=Q Kb2 14. Qa4 Kc3 15. Ke5 Kd2 16. Ke4 Kc3 17. Ke3 Kb2 18. Kd2 Kb1 19. Kc3 Kc1 20. Qa1# {checkmate.} 1-0
+
+[Event "KPKP-6880bd740af3 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/8/8/K5p1/5P2/k7/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. fxg4 (1. Ka5 {White loses}) (1. Kb4 {White loses}) (1. Kb5 {White loses}) (1. f4 {White loses}) Ka1 2. g5 Ka2 3. g6 Ka1 4. g7 Ka2 5. g8=Q+ Kb1 6. Kb3 Kc1 7. Qd5 Kb1 8. Qd1# {checkmate.} 1-0
+
+[Event "KPKP-77c07aacee18 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/3k2p1/5P2/8/8/8/8/K7 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. fxg7 (1. f7 {White loses}) (1. Ka2 {White loses}) (1. Kb1 {White loses}) (1. Kb2 {White loses}) Kc6 2. g8=Q Kd6 3. Ka2 Ke5 4. Qg5+ Kd6 5. Ka3 Kc6 6. Kb4 Kb6 7. Qa5+ Kb7 8. Kb5 Kc8 9. Kc6 Kb8 10. Qa1 Kc8 11. Qa8# {checkmate.} 1-0
+
+[Event "KPKP-bc30f4c83876 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/6k1/8/8/1p6/2P5/4K3 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. cxb3 (1. c3 {White loses}) (1. c4 {White loses}) (1. Kd1 {White loses}) (1. Kd2 {White loses}) (1. Ke2 {White loses}) (1. Kf1 {White loses}) (1. Kf2 {White loses}) Kf5 2. Kd2 Ke4 3. Kc3 Kd5 4. Kb4 Kc6 5. Ka5 Kb7 6. Kb5 Ka7 7. Kc6 Ka6 8. b4 Ka7 9. b5 Kb8 10. Kb6 Ka8 11. Kc7 Ka7 12. b6+ Ka6 13. b7 Ka5 14. b8=Q Ka4 15. Qb2 Ka5 16. Qb3 Ka6 17. Qa4# {checkmate.} 1-0
+
+[Event "KPKP-fb4b5a696a07 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "8/2k5/8/8/8/6p1/3K3P/8 w - - 0 1"]
+
+{White to move and draw. Play the full ending.} 1. hxg3 (1. Kc1 {White loses}) (1. Kc2 {White loses}) (1. Kc3 {White loses}) (1. Kd1 {White loses}) (1. Kd3 {White loses}) (1. Ke1 {White loses}) (1. Ke2 {White loses}) (1. Ke3 {White loses}) (1. h3 {White loses}) (1. h4 {White loses}) Kd6 2. Kc1 Kc5 3. Kb1 Kb4 4. Ka1 Kb3 5. Kb1 Kb4 6. Ka1 Kb3 7. Kb1 Kb4 {threefold repetition.} 1/2-1/2
+
+[Event "KPKP-9123f04f48d9 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/6k1/3Pp3/8/8/8/4K3/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. d7 (1. Kd1 {Draw}) (1. Kd2 {Draw}) (1. Kd3 {Draw}) (1. Ke1 {Draw}) (1. Ke3 {Draw}) (1. Kf1 {Draw}) (1. Kf2 {Draw}) (1. Kf3 {Draw}) e5 2. d8=Q Kg6 3. Qd6+ Kf5 4. Ke3 e4 5. Qb4 Ke5 6. Qxe4+ Kd6 7. Kd4 Kc7 8. Kc5 Kd7 9. Qe1 Kc7 10. Qe7+ Kb8 11. Kb6 Ka8 12. Qa7# {checkmate.} 1-0
+
+[Event "KPKP-cf27fec73555 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "8/4k3/8/8/8/4p3/3P3K/8 w - - 0 1"]
+
+{White to move and draw. Play the full ending.} 1. dxe3 (1. d3 {White loses}) (1. d4 {White loses}) (1. Kg1 {White loses}) (1. Kg2 {White loses}) (1. Kg3 {White loses}) (1. Kh1 {White loses}) (1. Kh3 {White loses}) Kd6 2. e4 Kc5 3. e5 Kb5 4. e6 Kc6 5. e7 Kd7 6. e8=B+ {insufficient material.} 1/2-1/2
+
+[Event "KPKP-ad7e3fc57838 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "5k2/6p1/7P/8/6K1/8/8/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. h7 (1. Kf3 {Draw}) (1. Kf4 {Draw}) (1. Kf5 {Draw}) (1. Kg3 {Draw}) (1. Kg5 {Draw}) (1. Kh3 {Draw}) (1. Kh4 {Draw}) (1. Kh5 {Draw}) (1. hxg7+ {Draw}) Ke7 2. h8=Q Kf7 3. Kf5 g6+ 4. Kg5 Ke6 5. Kxg6 Kd5 6. Qc3 Kd6 7. Qc4 Kd7 8. Qc5 Kd8 9. Qa7 Kc8 10. Kf6 Kd8 11. Qb7 Ke8 12. Qc8# {checkmate.} 1-0
+
+[Event "KPKP-73fa11f7c972 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "1K6/8/5P2/8/6p1/8/8/2k5 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. f7 (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kb7 {Draw}) (1. Kc7 {Draw}) (1. Kc8 {Draw}) Kb1 2. f8=Q Ka1 3. Qb4 Ka2 4. Qxg4 Ka3 5. Ka7 Kb2 6. Ka6 Ka3 7. Ka5 Kb3 8. Qc8 Ka2 9. Ka4 Ka1 10. Ka3 Kb1 11. Kb3 Ka1 12. Qc1# {checkmate.} 1-0
+
+[Event "KPKP-7c109a2120d2 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "5K2/8/8/2pP4/8/8/8/7k w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. d6 (1. Ke7 {Draw}) (1. Ke8 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kg8 {Draw}) c4 2. d7 c3 3. d8=Q c2 4. Qc7 c1=B 5. Qxc1+ Kg2 6. Qe1 Kf3 7. Ke7 Kf4 8. Ke6 Kf3 9. Kf5 Kg2 10. Kf4 Kh2 11. Kf3 Kh3 12. Qg3# {checkmate.} 1-0
+
+[Event "KPKP-a7b2e0e25d84 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "6k1/8/2K4P/6p1/8/8/8/8 w - - 0 1"]
+
+{White to move and draw. Play the full ending.} 1. Kd5 (1. Kc5 {White loses}) (1. Kb5 {White loses}) (1. Kb6 {White loses}) (1. Kb7 {White loses}) (1. Kc7 {White loses}) (1. Kd6 {White loses}) (1. Kd7 {White loses}) (1. h7+ {White loses}) g4 2. Kd4 g3 3. Ke3 g2 4. Kf2 g1=B+ 5. Ke1 Ba7 6. Kd1 Bb6 7. Kc1 Ba5 8. Kb1 Bb4 9. Ka1 Ba3 10. Ka2 Bb2 11. Kb1 Ba1 12. Kxa1 Kf7 13. Ka2 Kf6 14. Ka1 Kf7 15. Ka2 Kf6 16. Ka1 Kf7 {threefold repetition.} 1/2-1/2
+
+[Event "KPKP-f0a9ba39afc5 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[SetUp "1"]
+[FEN "2K5/5p2/2k5/6P1/8/8/8/8 w - - 0 1"]
+
+{White to move and draw. Play the full ending.} 1. Kd8 (1. Kb8 {White loses}) (1. g6 {White loses}) Kd6 2. Kc8 Kc6 3. Kd8 Kd6 4. Kc8 Kc6 {threefold repetition.} 1/2-1/2
+
+[Event "KPKP-206577891034 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "K7/3k1p2/6P1/8/8/8/8/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. g7 (1. gxf7 {Draw}) (1. Ka7 {White loses}) (1. Kb7 {White loses}) (1. Kb8 {White loses}) Kc6 2. g8=Q f5 3. Qc8+ Kb5 4. Qxf5+ Kc4 5. Ka7 Kb3 6. Ka6 Kb2 7. Kb5 Kb3 8. Qb1+ Kc3 9. Qd1 Kb2 10. Kb4 Ka2 11. Kc3 Ka3 12. Qa1# {checkmate.} 1-0
+
+[Event "KPKP-8b4e13cd1f4a | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/8/1P3K2/8/2p5/4k3/8/8 w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. b7 (1. Ke5 {Draw}) (1. Ke6 {Draw}) (1. Ke7 {Draw}) (1. Kf5 {Draw}) (1. Kf7 {Draw}) (1. Kg5 {Draw}) (1. Kg6 {Draw}) (1. Kg7 {Draw}) c3 2. b8=Q c2 3. Qh2 Kd3 4. Qf4 Kc3 5. Qc1 Kb3 6. Ke5 Kc3 7. Kd5 Kb3 8. Kd4 Ka2 9. Qxc2+ Ka1 10. Qd2 Kb1 11. Kc3 Ka1 12. Qb2# {checkmate.} 1-0
+
+[Event "KPKP-7d116cef3d27 | contact"]
+[Site "ChessLab original"]
+[Date "????.??.??"]
+[Round "-"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[SetUp "1"]
+[FEN "8/1K6/8/1p6/2P5/8/8/7k w - - 0 1"]
+
+{White to move and win. Play the full ending.} 1. cxb5 (1. c5 {Draw}) (1. Ka6 {White loses}) (1. Ka7 {White loses}) (1. Ka8 {White loses}) (1. Kb6 {White loses}) (1. Kb8 {White loses}) (1. Kc6 {White loses}) (1. Kc7 {White loses}) (1. Kc8 {White loses}) Kg1 2. b6 Kf1 3. Ka6 Ke1 4. b7 Kd1 5. b8=Q Kd2 6. Qe5 Kc2 7. Ka5 Kb3 8. Qc5 Ka2 9. Ka4 Kb2 10. Qc4 Ka1 11. Kb3 Kb1 12. Qf1# {checkmate.} 1-0
+
