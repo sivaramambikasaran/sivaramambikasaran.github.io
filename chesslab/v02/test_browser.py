@@ -17,6 +17,15 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator("#board img.piece-art").first.get_attribute("alt")==""
         assert page.locator("#due").inner_text()=="200"
         assert page.locator("#next").is_disabled()
+        # Defensive lesson uses a white king, black pawn and actual White to move.
+        view=page.evaluate("""() => {idx=POSITIONS.findIndex(a=>a.t===1&&a.pv.length>=5);reset();let m=C.best(s,T);return {fen:displayFEN(s),from:C.square(displaySquare(m.f)),to:C.square(displaySquare(m.to)),san:displaySAN(C.san(s,m))}}""")
+        assert view["fen"].split()[1]=="w" and "p" in view["fen"].split()[0] and "P" not in view["fen"].split()[0]
+        page.locator("#board img[src='pieces/bP.svg']").wait_for()
+        page.locator("#board button[aria-label^='"+view["from"]+" ']").click()
+        page.locator("#board button[aria-label^='"+view["to"]+"']").click()
+        assert page.locator("#history").inner_text().startswith("1. "+view["san"])
+        assert page.locator("#fen").inner_text().split()[1]=="w"
+        assert page.locator("#next").is_disabled()
         # Correct first move in a multi-turn exercise must not record success.
         first=page.evaluate("""() => {idx=POSITIONS.findIndex(a=>a.pv.length>=5);reset();let id=p.id;let m=C.best(s,T);move(m);return {ended,recorded,playerMoves,history:history.length,reviewed:!!store.reviews[id]}}""")
         assert first=={"ended":False,"recorded":False,"playerMoves":1,"history":2,"reviewed":False},first
@@ -25,7 +34,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator("#history").inner_text()
         page.locator("#reset").click()
         # Play each position to its terminal state using the same table-optimal policy
-        result=page.evaluate("""() => {let n=0; for(let i=0;i<POSITIONS.length;i++){idx=i;reset();for(let j=0;j<220&&!ended;j++){let m=C.best(s,T);if(!m)throw Error("no move");move(m)}if(!ended||outcome!==(p.t?'draw':'win'))throw Error(p.id+' wrong outcome');n++}return n}""")
+        result=page.evaluate("""() => {let n=0; for(let i=0;i<POSITIONS.length;i++){idx=i;reset();if(displayFEN(s).split(" ")[1]!=="w")throw Error("not White to move");if(document.querySelector(".sq").getAttribute("aria-label").split(" ")[0]!=="a8")throw Error("wrong orientation");for(let j=0;j<220&&!ended;j++){let m=C.best(s,T);if(!m)throw Error("no move");move(m)}if(!ended||outcome!==(p.t?'draw':'win'))throw Error(p.id+' wrong outcome');n++}return n}""")
         assert result==200
         assert page.locator("#next").is_enabled()
         assert "Exercise complete!" in page.locator("#feedback").inner_text()
@@ -36,6 +45,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert "0 / 50" in page.locator("#progress").inner_text()
         page.locator("#pause").click();assert page.locator("#pause").inner_text()=="Resume cycle"
         page.locator("#pause").click();assert page.locator("#pause").inner_text()=="Pause cycle"
+        page.evaluate("idx=list.findIndex(a=>a.pv.length>=5);reset()")
         page.locator("#solution").click();assert page.locator("#step").is_visible()
         page.locator("#step").click();assert page.locator("#history").inner_text()
         assert page.locator("#next").is_disabled()

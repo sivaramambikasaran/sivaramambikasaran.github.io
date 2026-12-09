@@ -61,11 +61,29 @@ def main():
             count=0
             while (game:=chess.pgn.read_game(f)) is not None:
                 assert not game.errors,game.errors
-                p=positions[count];assert game.board().fen()==p["fen"]
-                assert [m.uci() for m in game.mainline_moves()]==[m["uci"] for m in p["pv"]],p["id"]
-                assert {node.move.uci() for node in game.variations}=={m["uci"] for m in p["moves"]}
+                p=positions[count];board=chess.Board(p["fen"])
+                if p["t"]:board=board.mirror()
+                assert game.board().fen()==board.fen() and board.turn==chess.WHITE
+                def uci(s):
+                    m=chess.Move.from_uci(s)
+                    return chess.Move(chess.square_mirror(m.from_square),chess.square_mirror(m.to_square),promotion=m.promotion).uci() if p["t"] else s
+                assert [m.uci() for m in game.mainline_moves()]==[uci(m["uci"]) for m in p["pv"]],p["id"]
+                assert {node.move.uci() for node in game.variations}=={uci(m["uci"]) for m in p["moves"]}
+                for m in game.mainline_moves():
+                    assert m in board.legal_moves
+                    board.push(m)
+                assert board.is_checkmate() if not p["t"] else (board.is_stalemate() or board.is_insufficient_material() or board.is_repetition(3))
                 count+=1
             assert count==200
+        for n in range(1,9):
+            with (ROOT/f"training-{n}.pgn").open() as f:
+                for p in positions[(n-1)*25:n*25]:
+                    game=chess.pgn.read_game(f)
+                    assert game and not game.errors and game.board().turn==chess.WHITE
+                    board=chess.Board(p["fen"])
+                    if p["t"]:board=board.mirror()
+                    assert game.board().fen()==board.fen()
+                assert chess.pgn.read_game(f) is None
     report["positions"]=200
     report["table_sha256"]={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(tbdir.glob("*.rtbw"))}
     (ROOT/"independent-report.json").write_text(json.dumps(report,indent=2)+"\n")

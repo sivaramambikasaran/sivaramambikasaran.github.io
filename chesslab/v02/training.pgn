@@ -6,9 +6,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/1k6/8/K7/1P6/8 b - - 0 1"]
+[FEN "8/1p6/k7/8/1K6/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ka5 {Only move preserving the starting objective.} (1... Kc4 {White wins}) (1... Kc5 {White wins}) (1... Ka6 {White wins}) (1... Kb6 {White wins}) (1... Kc6 {White wins}) 2. Ka2 Ka4 3. Ka1 Ka5 4. Ka2 Ka4 5. Ka1 Ka5 6. Ka2 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ka4 {Only move preserving the objective.} (1. Kc5 {Black wins}) (1. Kc4 {Black wins}) (1. Ka3 {Black wins}) (1. Kb3 {Black wins}) (1. Kc3 {Black wins}) Ka7 2. Ka5 Ka8 3. Ka4 Ka7 4. Ka5 Ka8 5. Ka4 Ka7 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-10451 | defence | advanced"]
 [Site "ChessLab original"]
@@ -18,9 +18,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/1k6/8/8/1K6/1P6/8 b - - 0 1"]
+[FEN "8/1p6/1k6/8/8/1K6/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb5 {Only move preserving the starting objective.} (1... Ka5 {White wins}) (1... Kc5 {White wins}) (1... Ka6 {White wins}) (1... Kc6 {White wins}) (1... Ka7 {White wins}) (1... Kb7 {White wins}) (1... Kc7 {White wins}) 2. Ka2 Ka4 3. Ka1 Ka5 4. Ka2 Ka4 5. Ka1 Ka5 6. Ka2 Ka4 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb4 {Only move preserving the objective.} (1. Ka4 {Black wins}) (1. Kc4 {Black wins}) (1. Ka3 {Black wins}) (1. Kc3 {Black wins}) (1. Ka2 {Black wins}) (1. Kb2 {Black wins}) (1. Kc2 {Black wins}) Ka7 2. Ka5 Ka8 3. Ka4 Ka7 4. Ka5 Ka8 5. Ka4 Ka7 6. Ka5 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-12579 | defence | foundation"]
 [Site "ChessLab original"]
@@ -30,9 +30,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/2K5/8/1k6/1P6/8 b - - 0 1"]
+[FEN "8/1p6/1K6/8/2k5/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb2 {Only move preserving the starting objective.} (1... Ka2 {White wins}) (1... Kc2 {White wins}) (1... Ka4 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb7 {Only move preserving the objective.} (1. Ka7 {Black wins}) (1. Kc7 {Black wins}) (1. Ka5 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-141625 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -42,9 +42,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/1P2k3/2K5/8/8 b - - 0 1"]
+[FEN "8/8/2k5/1p2K3/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kd5 {Only move preserving the starting objective.} (1... Ke3 {White wins}) (1... Kf3 {White wins}) (1... Kf4 {White wins}) (1... Ke5 {White wins}) (1... Kf5 {White wins}) 2. b5 Kc5 3. b6 Kxb6 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the objective.} (1. Ke6 {Black wins}) (1. Kf6 {Black wins}) (1. Kf5 {Black wins}) (1. Ke4 {Black wins}) (1. Kf4 {Black wins}) b4 2. Kc4 b3 3. Kxb3 {draw.} 1/2-1/2
 
 [Event "KPK-14255 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -54,9 +54,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/7K/8/8/7k/1P6/8 b - - 0 1"]
+[FEN "8/1p6/7K/8/8/7k/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kg4 {Only move preserving the starting objective.} (1... Kg2 {White wins}) (1... Kh2 {White wins}) (1... Kg3 {White wins}) (1... Kh4 {White wins}) 2. b3 Kf3 3. b4 Ke4 4. b5 Kd5 5. b6 Kc6 6. b7 Kxb7 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kg5 {Only move preserving the objective.} (1. Kg7 {Black wins}) (1. Kh7 {Black wins}) (1. Kg6 {Black wins}) (1. Kh5 {Black wins}) b6 2. Kf6 b5 3. Ke5 b4 4. Kd4 b3 5. Kc3 b2 6. Kxb2 {draw.} 1/2-1/2
 
 [Event "KPK-143777 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -66,9 +66,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/3K4/1P6/k7/8/8 b - - 0 1"]
+[FEN "8/8/K7/1p6/3k4/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb4 {Only move preserving the starting objective.} (1... Ka2 {White wins}) (1... Kb2 {White wins}) (1... Kb3 {White wins}) (1... Ka4 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb5 {Only move preserving the objective.} (1. Ka7 {Black wins}) (1. Kb7 {Black wins}) (1. Kb6 {Black wins}) (1. Ka5 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-145463 | defence | advanced"]
 [Site "ChessLab original"]
@@ -78,9 +78,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/K7/8/8/1P1k4/8/8/8 b - - 0 1"]
+[FEN "8/8/8/1p1K4/8/8/k7/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc4 {Only move preserving the starting objective.} (1... Kc3 {White wins}) (1... Kd3 {White wins}) (1... Ke3 {White wins}) (1... Ke4 {White wins}) (1... Kd5 {White wins}) (1... Ke5 {White wins}) 2. Ka6 Kxb4 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc5 {Only move preserving the objective.} (1. Kc6 {Black wins}) (1. Kd6 {Black wins}) (1. Ke6 {Black wins}) (1. Ke5 {Black wins}) (1. Kd4 {Black wins}) (1. Ke4 {Black wins}) Ka3 2. Kxb5 {draw.} 1/2-1/2
 
 [Event "KPK-145607 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -90,9 +90,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/1K6/8/3k4/1P6/8/8/8 b - - 0 1"]
+[FEN "8/8/8/1p6/3K4/8/1k6/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc4 {Only move preserving the starting objective.} (1... Kd4 {White wins}) (1... Ke4 {White wins}) (1... Ke5 {White wins}) (1... Kd6 {White wins}) (1... Ke6 {White wins}) 2. b5 Kxb5 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc5 {Only move preserving the objective.} (1. Kd5 {Black wins}) (1. Ke5 {Black wins}) (1. Ke4 {Black wins}) (1. Kd3 {Black wins}) (1. Ke3 {Black wins}) b4 2. Kxb4 {draw.} 1/2-1/2
 
 [Event "KPK-150775 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -102,9 +102,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "3k4/8/8/8/1KP5/8/8/8 b - - 0 1"]
+[FEN "8/8/8/1kp5/8/8/8/3K4 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc8 {Only move preserving the starting objective.} (1... Kc7 {White wins}) (1... Kd7 {White wins}) (1... Ke7 {White wins}) (1... Ke8 {White wins}) 2. Ka3 Kb7 3. Ka2 Ka6 4. Ka1 Ka5 5. Ka2 Ka4 6. Ka1 Ka5 7. Ka2 Ka4 8. Ka1 Ka5 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc1 {Only move preserving the objective.} (1. Kc2 {Black wins}) (1. Kd2 {Black wins}) (1. Ke2 {Black wins}) (1. Ke1 {Black wins}) Ka6 2. Kb2 Ka7 3. Ka3 Ka8 4. Ka4 Ka7 5. Ka5 Ka8 6. Ka4 Ka7 7. Ka5 Ka8 8. Ka4 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-154185 | defence | foundation"]
 [Site "ChessLab original"]
@@ -114,9 +114,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/4K3/8/4k3/2P5/8/8/8 b - - 0 1"]
+[FEN "8/8/8/2p5/4K3/8/4k3/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kd4 {Only move preserving the starting objective.} (1... Ke4 {White wins}) (1... Kf4 {White wins}) (1... Kf5 {White wins}) 2. c5 Kxc5 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kd5 {Only move preserving the objective.} (1. Ke5 {Black wins}) (1. Kf5 {Black wins}) (1. Kf4 {Black wins}) c4 2. Kxc4 {draw.} 1/2-1/2
 
 [Event "KPK-15619 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -126,9 +126,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "2K5/8/8/8/8/8/1P6/1k6 b - - 0 1"]
+[FEN "1K6/1p6/8/8/8/8/8/2k5 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb2 {Only move preserving the starting objective.} (1... Ka1 {White wins}) (1... Kc1 {White wins}) (1... Ka2 {White wins}) (1... Kc2 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb7 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Kc8 {Black wins}) (1. Ka7 {Black wins}) (1. Kc7 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-157739 | defence | advanced"]
 [Site "ChessLab original"]
@@ -138,9 +138,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/3P4/K4k2/8/8 b - - 0 1"]
+[FEN "8/8/k4K2/3p4/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ke4 {Only move preserving the starting objective.} (1... Ke2 {White wins}) (1... Kf2 {White wins}) (1... Kg2 {White wins}) (1... Ke3 {White wins}) (1... Kg3 {White wins}) (1... Kf4 {White wins}) (1... Kg4 {White wins}) 2. Ka2 Kxd4 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the objective.} (1. Ke7 {Black wins}) (1. Kf7 {Black wins}) (1. Kg7 {Black wins}) (1. Ke6 {Black wins}) (1. Kg6 {Black wins}) (1. Kf5 {Black wins}) (1. Kg5 {Black wins}) Ka7 2. Kxd5 {draw.} 1/2-1/2
 
 [Event "KPK-158801 | defence | foundation"]
 [Site "ChessLab original"]
@@ -150,9 +150,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/k7/8/K2P4/8/8/8 b - - 0 1"]
+[FEN "8/8/8/k2p4/8/K7/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb6 {Only move preserving the starting objective.} (1... Ka7 {White wins}) (1... Kb7 {White wins}) 2. Ka3 Ka5 3. Ka2 Ka4 4. Ka1 Ka5 5. Ka2 Ka4 6. Ka1 Ka5 7. Ka2 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Ka2 {Black wins}) (1. Kb2 {Black wins}) Ka6 2. Ka4 Ka7 3. Ka5 Ka8 4. Ka4 Ka7 5. Ka5 Ka8 6. Ka4 Ka7 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-160501 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -162,9 +162,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "2k5/8/8/5K2/3P4/8/8/8 b - - 0 1"]
+[FEN "8/8/8/3p4/5k2/8/8/2K5 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kd7 {Only move preserving the starting objective.} (1... Kb7 {White wins}) (1... Kc7 {White wins}) (1... Kb8 {White wins}) (1... Kd8 {White wins}) 2. d5 Kd6 3. Ke4 Kc7 4. d6+ Kc6 5. d7 Kc7 6. d8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kd2 {Only move preserving the objective.} (1. Kb2 {Black wins}) (1. Kc2 {Black wins}) (1. Kb1 {Black wins}) (1. Kd1 {Black wins}) d4 2. Kd3 Ke5 3. Kc2 d3+ 4. Kc3 d2 5. Kc2 d1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-160999 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -174,9 +174,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/3k4/1K6/8/3P4/8/8/8 b - - 0 1"]
+[FEN "8/8/8/3p4/8/1k6/3K4/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kd6 {Only move preserving the starting objective.} (1... Ke6 {White wins}) (1... Ke7 {White wins}) (1... Kc8 {White wins}) (1... Kd8 {White wins}) (1... Ke8 {White wins}) 2. Ka5 Kc6 3. Ka4 Kb6 4. Ka3 Ka5 5. Ka2 Ka4 6. Ka1 Ka5 7. Ka2 Ka4 8. Ka1 Ka5 9. Ka2 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kd3 {Only move preserving the objective.} (1. Ke3 {Black wins}) (1. Ke2 {Black wins}) (1. Kc1 {Black wins}) (1. Kd1 {Black wins}) (1. Ke1 {Black wins}) Ka4 2. Kc3 Ka5 3. Kb3 Ka6 4. Ka4 Ka7 5. Ka5 Ka8 6. Ka4 Ka7 7. Ka5 Ka8 8. Ka4 Ka7 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-161595 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -186,9 +186,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/6K1/8/3P1k2/8/8/8 b - - 0 1"]
+[FEN "8/8/8/3p1K2/8/6k1/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ke4 {Only move preserving the starting objective.} (1... Ke3 {White wins}) (1... Kf3 {White wins}) (1... Kg3 {White wins}) (1... Kg4 {White wins}) 2. d5 Kxd5 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the objective.} (1. Ke6 {Black wins}) (1. Kf6 {Black wins}) (1. Kg6 {Black wins}) (1. Kg5 {Black wins}) d4 2. Kxd4 {draw.} 1/2-1/2
 
 [Event "KPK-162475 | defence | advanced"]
 [Site "ChessLab original"]
@@ -198,9 +198,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/5K2/8/8/3P4/5k2/8/8 b - - 0 1"]
+[FEN "8/8/5K2/3p4/8/8/5k2/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ke4 {Only move preserving the starting objective.} (1... Ke2 {White wins}) (1... Kf2 {White wins}) (1... Kg2 {White wins}) (1... Ke3 {White wins}) (1... Kg3 {White wins}) (1... Kf4 {White wins}) (1... Kg4 {White wins}) 2. d5 Kxd5 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the objective.} (1. Ke7 {Black wins}) (1. Kf7 {Black wins}) (1. Kg7 {Black wins}) (1. Ke6 {Black wins}) (1. Kg6 {Black wins}) (1. Kf5 {Black wins}) (1. Kg5 {Black wins}) d4 2. Kxd4 {draw.} 1/2-1/2
 
 [Event "KPK-163063 | defence | foundation"]
 [Site "ChessLab original"]
@@ -210,9 +210,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "1K1k4/8/8/8/3P4/8/8/8 b - - 0 1"]
+[FEN "8/8/8/3p4/8/8/8/1k1K4 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kd7 {Only move preserving the starting objective.} (1... Ke7 {White wins}) (1... Ke8 {White wins}) 2. Ka7 Kc6 3. Ka6 Kc7 4. Ka5 Kc6 5. Ka4 Kb6 6. Ka3 Ka5 7. Ka2 Ka4 8. Ka1 Ka5 9. Ka2 Ka4 10. Ka1 Ka5 11. Ka2 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kd2 {Only move preserving the objective.} (1. Ke2 {Black wins}) (1. Ke1 {Black wins}) Ka2 2. Kc3 Ka3 3. Kc2 Ka4 4. Kc3 Ka5 5. Kb3 Ka6 6. Ka4 Ka7 7. Ka5 Ka8 8. Ka4 Ka7 9. Ka5 Ka8 10. Ka4 Ka7 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-19279 | defence | foundation"]
 [Site "ChessLab original"]
@@ -222,9 +222,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/7k/8/6K1/2P5/8 b - - 0 1"]
+[FEN "8/2p5/6k1/8/7K/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kg5 {Only move preserving the starting objective.} (1... Kg6 {White wins}) (1... Kh6 {White wins}) 2. c3 Kf5 3. c4 Ke4 4. c5 Kd5 5. c6 Kxc6 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kg4 {Only move preserving the objective.} (1. Kg3 {Black wins}) (1. Kh3 {Black wins}) c6 2. Kf4 c5 3. Ke5 c4 4. Kd4 c3 5. Kxc3 {draw.} 1/2-1/2
 
 [Event "KPK-19423 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -234,9 +234,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/7k/8/8/7K/2P5/8 b - - 0 1"]
+[FEN "8/2p5/7k/8/8/7K/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kh5 {Only move preserving the starting objective.} (1... Kg5 {White wins}) (1... Kg6 {White wins}) (1... Kg7 {White wins}) (1... Kh7 {White wins}) 2. c3 Kg5 3. c4 Kf4 4. c5 Ke5 5. c6 Kd6 6. c7 Kxc7 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kh4 {Only move preserving the objective.} (1. Kg4 {Black wins}) (1. Kg3 {Black wins}) (1. Kg2 {Black wins}) (1. Kh2 {Black wins}) c6 2. Kg4 c5 3. Kf5 c4 4. Ke4 c3 5. Kd3 c2 6. Kxc2 {draw.} 1/2-1/2
 
 [Event "KPK-198329 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -246,9 +246,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/P7/4k3/8/5K2/8 b - - 0 1"]
+[FEN "8/5k2/8/4K3/p7/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kd5 {Only move preserving the starting objective.} (1... Kd3 {White wins}) (1... Kd4 {White wins}) (1... Kf4 {White wins}) (1... Ke5 {White wins}) (1... Kf5 {White wins}) 2. a6 Kc6 3. a7 Kb7 4. a8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the objective.} (1. Kd6 {Black wins}) (1. Kd5 {Black wins}) (1. Kf5 {Black wins}) (1. Ke4 {Black wins}) (1. Kf4 {Black wins}) a3 2. Kc3 a2 3. Kb2 a1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-211427 | defence | foundation"]
 [Site "ChessLab original"]
@@ -258,9 +258,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/1k1K4/8/1P6/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/1p6/8/1K1k4/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb6 {Only move preserving the starting objective.} (1... Ka7 {White wins}) (1... Ka8 {White wins}) (1... Kb8 {White wins}) 2. Kc8 Ka5 3. b6 Kxb6 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Ka2 {Black wins}) (1. Ka1 {Black wins}) (1. Kb1 {Black wins}) Kc1 2. Ka4 b3 3. Kxb3 {draw.} 1/2-1/2
 
 [Event "KPK-21253 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -270,9 +270,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/6K1/8/8/2P5/2k5 b - - 0 1"]
+[FEN "2K5/2p5/8/8/6k1/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxc2 {Only move preserving the starting objective.} (1... Kb1 {White wins}) (1... Kd1 {White wins}) (1... Kb2 {White wins}) (1... Kd2 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxc7 {Only move preserving the objective.} (1. Kb8 {Black wins}) (1. Kd8 {Black wins}) (1. Kb7 {Black wins}) (1. Kd7 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-217555 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -282,9 +282,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/1k6/2PK4/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/2pk4/1K6/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc7 {Only move preserving the starting objective.} (1... Ka5 {White wins}) (1... Kb5 {White wins}) (1... Ka6 {White wins}) (1... Ka7 {White wins}) (1... Kb7 {White wins}) 2. c6 Kc8 3. c7 Kb7 4. c8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc2 {Only move preserving the objective.} (1. Ka4 {Black wins}) (1. Kb4 {Black wins}) (1. Ka3 {Black wins}) (1. Ka2 {Black wins}) (1. Kb2 {Black wins}) c3 2. Kc1 c2 3. Kb2 c1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-220865 | defence | foundation"]
 [Site "ChessLab original"]
@@ -294,9 +294,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "5K2/8/8/k1P5/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/K1p5/8/8/5k2 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb5 {Only move preserving the starting objective.} (1... Ka4 {White wins}) (1... Kb4 {White wins}) (1... Ka6 {White wins}) 2. c6 Kb6 3. c7 Kb7 4. c8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb4 {Only move preserving the objective.} (1. Ka5 {Black wins}) (1. Kb5 {Black wins}) (1. Ka3 {Black wins}) c3 2. Kb3 c2 3. Kb2 c1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-22151 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -306,9 +306,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/5K2/8/8/8/2P5/3k4 b - - 0 1"]
+[FEN "3K4/2p5/8/8/8/5k2/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxc2 {Only move preserving the starting objective.} (1... Kc1 {White wins}) (1... Ke1 {White wins}) (1... Kd2 {White wins}) (1... Ke2 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxc7 {Only move preserving the objective.} (1. Kc8 {Black wins}) (1. Ke8 {Black wins}) (1. Kd7 {Black wins}) (1. Ke7 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-23837 | defence | advanced"]
 [Site "ChessLab original"]
@@ -318,9 +318,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "2K5/8/8/8/8/8/2P3k1/8 b - - 0 1"]
+[FEN "8/2p3K1/8/8/8/8/8/2k5 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kf3 {Only move preserving the starting objective.} (1... Kf1 {White wins}) (1... Kg1 {White wins}) (1... Kh1 {White wins}) (1... Kf2 {White wins}) (1... Kh2 {White wins}) (1... Kg3 {White wins}) (1... Kh3 {White wins}) 2. c3 Ke3 3. c4 Kd4 4. c5 Kxc5 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf6 {Only move preserving the objective.} (1. Kf8 {Black wins}) (1. Kg8 {Black wins}) (1. Kh8 {Black wins}) (1. Kf7 {Black wins}) (1. Kh7 {Black wins}) (1. Kg6 {Black wins}) (1. Kh6 {Black wins}) c6 2. Ke6 c5 3. Kd5 c4 4. Kxc4 {draw.} 1/2-1/2
 
 [Event "KPK-25811 | defence | advanced"]
 [Site "ChessLab original"]
@@ -330,9 +330,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/1k6/8/8/8/1K1P4/8 b - - 0 1"]
+[FEN "8/1k1p4/8/8/8/1K6/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc6 {Only move preserving the starting objective.} (1... Ka5 {White wins}) (1... Kb5 {White wins}) (1... Kc5 {White wins}) (1... Ka6 {White wins}) (1... Ka7 {White wins}) (1... Kb7 {White wins}) (1... Kc7 {White wins}) 2. Ka1 Kb5 3. Ka2 Ka4 4. Ka1 Ka3 5. Kb1 Kb3 6. Ka1 Ka3 7. Kb1 Kb3 8. Ka1 Ka3 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the objective.} (1. Ka4 {Black wins}) (1. Kb4 {Black wins}) (1. Kc4 {Black wins}) (1. Ka3 {Black wins}) (1. Ka2 {Black wins}) (1. Kb2 {Black wins}) (1. Kc2 {Black wins}) Ka8 2. Kb4 Ka7 3. Ka5 Ka8 4. Ka6 Kb8 5. Kb6 Ka8 6. Ka6 Kb8 7. Kb6 Ka8 8. Ka6 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-25955 | defence | advanced"]
 [Site "ChessLab original"]
@@ -342,9 +342,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/1k6/8/8/8/8/2KP4/8 b - - 0 1"]
+[FEN "8/2kp4/8/8/8/8/1K6/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc6 {Only move preserving the starting objective.} (1... Ka6 {White wins}) (1... Kb6 {White wins}) (1... Ka7 {White wins}) (1... Kc7 {White wins}) (1... Ka8 {White wins}) (1... Kb8 {White wins}) (1... Kc8 {White wins}) 2. Kb1 Kb5 3. Ka1 Ka4 4. Ka2 Kb4 5. Ka1 Ka3 6. Kb1 Kb3 7. Ka1 Ka3 8. Kb1 Kb3 9. Ka1 Ka3 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the objective.} (1. Ka3 {Black wins}) (1. Kb3 {Black wins}) (1. Ka2 {Black wins}) (1. Kc2 {Black wins}) (1. Ka1 {Black wins}) (1. Kb1 {Black wins}) (1. Kc1 {Black wins}) Kb8 2. Kb4 Ka8 3. Ka5 Ka7 4. Kb5 Ka8 5. Ka6 Kb8 6. Kb6 Ka8 7. Ka6 Kb8 8. Kb6 Ka8 9. Ka6 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-26199 | defence | advanced"]
 [Site "ChessLab original"]
@@ -354,9 +354,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/3k4/8/8/8/3PK3/8 b - - 0 1"]
+[FEN "8/3pk3/8/8/8/3K4/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ke6 {Only move preserving the starting objective.} (1... Kc5 {White wins}) (1... Kd5 {White wins}) (1... Ke5 {White wins}) (1... Kc6 {White wins}) (1... Kc7 {White wins}) (1... Kd7 {White wins}) (1... Ke7 {White wins}) 2. d3 Kd5 3. d4 Kc4 4. d5 Kb5 5. d6 Kb6 6. d7 Kc7 7. d8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke3 {Only move preserving the objective.} (1. Kc4 {Black wins}) (1. Kd4 {Black wins}) (1. Ke4 {Black wins}) (1. Kc3 {Black wins}) (1. Kc2 {Black wins}) (1. Kd2 {Black wins}) (1. Ke2 {Black wins}) d6 2. Kd4 d5 3. Kc5 d4 4. Kb4 d3 5. Kb3 d2 6. Kc2 d1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-268405 | defence | foundation"]
 [Site "ChessLab original"]
@@ -366,9 +366,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "2k5/K7/P7/8/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/8/p7/k7/2K5 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc7 {Only move preserving the starting objective.} (1... Kd7 {White wins}) (1... Kd8 {White wins}) 2. Ka8 Kb6 3. a7 Kc7 {stalemate.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc2 {Only move preserving the objective.} (1. Kd2 {Black wins}) (1. Kd1 {Black wins}) Ka1 2. Kb3 a2 3. Kc2 {stalemate.} 1/2-1/2
 
 [Event "KPK-268741 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -378,9 +378,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/3K4/P7/2k5/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/2K5/p7/3k4/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb6 {Only move preserving the starting objective.} (1... Kb4 {White wins}) (1... Kc4 {White wins}) (1... Kd4 {White wins}) (1... Kb5 {White wins}) (1... Kd5 {White wins}) 2. a7 Kxa7 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Kb5 {Black wins}) (1. Kc5 {Black wins}) (1. Kd5 {Black wins}) (1. Kb4 {Black wins}) (1. Kd4 {Black wins}) a2 2. Kxa2 {draw.} 1/2-1/2
 
 [Event "KPK-269783 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -390,9 +390,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "3K4/8/P2k4/8/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/8/p2K4/8/3k4 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc6 {Only move preserving the starting objective.} (1... Kc5 {White wins}) (1... Kd5 {White wins}) (1... Ke5 {White wins}) (1... Ke6 {White wins}) 2. a7 Kb7 3. a8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the objective.} (1. Kc4 {Black wins}) (1. Kd4 {Black wins}) (1. Ke4 {Black wins}) (1. Ke3 {Black wins}) a2 2. Kb2 a1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-275809 | defence | foundation"]
 [Site "ChessLab original"]
@@ -402,9 +402,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/k7/1PK5/8/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/8/1pk5/K7/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ka8 {Only move preserving the starting objective.} (1... Ka6 {White wins}) (1... Kb8 {White wins}) 2. b7+ Kb8 3. Kb5 Ka7 4. Ka4 Kxb7 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ka1 {Only move preserving the objective.} (1. Ka3 {Black wins}) (1. Kb1 {Black wins}) b2+ 2. Kb1 Kb4 3. Ka2 Ka5 4. Kxb2 {draw.} 1/2-1/2
 
 [Event "KPK-277569 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -414,9 +414,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "K7/8/1P6/k7/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/K7/1p6/8/k7 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb6 {Only move preserving the starting objective.} (1... Ka4 {White wins}) (1... Kb4 {White wins}) (1... Kb5 {White wins}) (1... Ka6 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb3 {Only move preserving the objective.} (1. Ka5 {Black wins}) (1. Kb5 {Black wins}) (1. Kb4 {Black wins}) (1. Ka3 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-277713 | defence | foundation"]
 [Site "ChessLab original"]
@@ -426,9 +426,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "1K6/8/kP6/8/8/8/8/8 b - - 0 1"]
+[FEN "8/8/8/8/8/Kp6/8/1k6 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb6 {Only move preserving the starting objective.} (1... Ka5 {White wins}) (1... Kb5 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb3 {Only move preserving the objective.} (1. Ka4 {Black wins}) (1. Kb4 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-27785 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -438,9 +438,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/1K6/8/3P4/4k3 b - - 0 1"]
+[FEN "4K3/3p4/8/1k6/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxd2 {Only move preserving the starting objective.} (1... Kd1 {White wins}) (1... Kf1 {White wins}) (1... Ke2 {White wins}) (1... Kf2 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxd7 {Only move preserving the objective.} (1. Kd8 {Black wins}) (1. Kf8 {Black wins}) (1. Ke7 {Black wins}) (1. Kf7 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-27929 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -450,9 +450,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/2K5/8/3Pk3/8 b - - 0 1"]
+[FEN "8/3pK3/8/2k5/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxd2 {Only move preserving the starting objective.} (1... Kd1 {White wins}) (1... Ke1 {White wins}) (1... Kf1 {White wins}) (1... Kf2 {White wins}) (1... Kf3 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxd7 {Only move preserving the objective.} (1. Kd8 {Black wins}) (1. Ke8 {Black wins}) (1. Kf8 {Black wins}) (1. Kf7 {Black wins}) (1. Kf6 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-280907 | defence | advanced"]
 [Site "ChessLab original"]
@@ -462,9 +462,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/2P5/5k2/8/2K5/8/8 b - - 0 1"]
+[FEN "8/8/2k5/8/5K2/2p5/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ke6 {Only move preserving the starting objective.} (1... Ke4 {White wins}) (1... Kf4 {White wins}) (1... Kg4 {White wins}) (1... Ke5 {White wins}) (1... Kg5 {White wins}) (1... Kf6 {White wins}) (1... Kg6 {White wins}) 2. Kb2 Kd6 3. Ka1 Kxc6 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke3 {Only move preserving the objective.} (1. Ke5 {Black wins}) (1. Kf5 {Black wins}) (1. Kg5 {Black wins}) (1. Ke4 {Black wins}) (1. Kg4 {Black wins}) (1. Kf3 {Black wins}) (1. Kg3 {Black wins}) Kb7 2. Kd3 Ka8 3. Kxc3 {draw.} 1/2-1/2
 
 [Event "KPK-31123 | defence | advanced"]
 [Site "ChessLab original"]
@@ -474,9 +474,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/3K4/8/8/8/8/1k1P4/8 b - - 0 1"]
+[FEN "8/1K1p4/8/8/8/8/3k4/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb3 {Only move preserving the starting objective.} (1... Ka1 {White wins}) (1... Kb1 {White wins}) (1... Kc1 {White wins}) (1... Ka2 {White wins}) (1... Kc2 {White wins}) (1... Ka3 {White wins}) 2. d3 Kb4 3. d4 Kc4 4. d5 Kxd5 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb6 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Kb8 {Black wins}) (1. Kc8 {Black wins}) (1. Ka7 {Black wins}) (1. Kc7 {Black wins}) (1. Ka6 {Black wins}) d6 2. Kb5 d5 3. Kc5 d4 4. Kxd4 {draw.} 1/2-1/2
 
 [Event "KPK-6359 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -486,9 +486,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/1K6/3k4/8/8/8/P7/8 b - - 0 1"]
+[FEN "8/p7/8/8/8/3K4/1k6/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc5 {Only move preserving the starting objective.} (1... Kd5 {White wins}) (1... Ke5 {White wins}) (1... Ke6 {White wins}) (1... Kd7 {White wins}) (1... Ke7 {White wins}) 2. a3 Kb5 3. a4+ Kxa4 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc4 {Only move preserving the objective.} (1. Kd4 {Black wins}) (1. Ke4 {Black wins}) (1. Ke3 {Black wins}) (1. Kd2 {Black wins}) (1. Ke2 {Black wins}) a6 2. Kb4 a5+ 3. Kxa5 {draw.} 1/2-1/2
 
 [Event "KPK-76621 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -498,9 +498,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/6k1/8/1P4K1/8/8 b - - 0 1"]
+[FEN "8/8/1p4k1/8/6K1/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kf5 {Only move preserving the starting objective.} (1... Kh5 {White wins}) (1... Kf6 {White wins}) (1... Kg6 {White wins}) (1... Kh6 {White wins}) 2. b4 Ke4 3. b5 Kd5 4. b6 Kc6 5. b7 Kxb7 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf4 {Only move preserving the objective.} (1. Kh4 {Black wins}) (1. Kf3 {Black wins}) (1. Kg3 {Black wins}) (1. Kh3 {Black wins}) b5 2. Ke5 b4 3. Kd4 b3 4. Kc3 b2 5. Kxb2 {draw.} 1/2-1/2
 
 [Event "KPK-77203 | defence | advanced"]
 [Site "ChessLab original"]
@@ -510,9 +510,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/3K4/1P6/1k6/8 b - - 0 1"]
+[FEN "8/1K6/1p6/3k4/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb3 {Only move preserving the starting objective.} (1... Ka1 {White wins}) (1... Kb1 {White wins}) (1... Kc1 {White wins}) (1... Ka2 {White wins}) (1... Kc2 {White wins}) (1... Ka3 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb6 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Kb8 {Black wins}) (1. Kc8 {Black wins}) (1. Ka7 {Black wins}) (1. Kc7 {Black wins}) (1. Ka6 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-78101 | defence | advanced"]
 [Site "ChessLab original"]
@@ -522,9 +522,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/2K5/8/1P6/2k5/8 b - - 0 1"]
+[FEN "8/2K5/1p6/8/2k5/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb3 {Only move preserving the starting objective.} (1... Kb1 {White wins}) (1... Kc1 {White wins}) (1... Kd1 {White wins}) (1... Kb2 {White wins}) (1... Kd2 {White wins}) (1... Kc3 {White wins}) (1... Kd3 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb6 {Only move preserving the objective.} (1. Kb8 {Black wins}) (1. Kc8 {Black wins}) (1. Kd8 {Black wins}) (1. Kb7 {Black wins}) (1. Kd7 {Black wins}) (1. Kc6 {Black wins}) (1. Kd6 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-79143 | defence | advanced"]
 [Site "ChessLab original"]
@@ -534,9 +534,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/2K5/8/8/1P1k4/8/8 b - - 0 1"]
+[FEN "8/8/1p1K4/8/8/2k5/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc3 {Only move preserving the starting objective.} (1... Kc2 {White wins}) (1... Kd2 {White wins}) (1... Ke2 {White wins}) (1... Ke3 {White wins}) (1... Kd4 {White wins}) (1... Ke4 {White wins}) 2. b4 Kxb4 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Kc7 {Black wins}) (1. Kd7 {Black wins}) (1. Ke7 {Black wins}) (1. Ke6 {Black wins}) (1. Kd5 {Black wins}) (1. Ke5 {Black wins}) b5 2. Kxb5 {draw.} 1/2-1/2
 
 [Event "KPK-80541 | defence | advanced"]
 [Site "ChessLab original"]
@@ -546,9 +546,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/5K2/8/8/8/1P6/6k1/8 b - - 0 1"]
+[FEN "8/6K1/1p6/8/8/8/5k2/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kf3 {Only move preserving the starting objective.} (1... Kf1 {White wins}) (1... Kg1 {White wins}) (1... Kh1 {White wins}) (1... Kf2 {White wins}) (1... Kh2 {White wins}) (1... Kg3 {White wins}) (1... Kh3 {White wins}) 2. b4 Ke4 3. b5 Kd5 4. b6 Kc6 5. b7 Kxb7 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf6 {Only move preserving the objective.} (1. Kf8 {Black wins}) (1. Kg8 {Black wins}) (1. Kh8 {Black wins}) (1. Kf7 {Black wins}) (1. Kh7 {Black wins}) (1. Kg6 {Black wins}) (1. Kh6 {Black wins}) b5 2. Ke5 b4 3. Kd4 b3 4. Kc3 b2 5. Kxb2 {draw.} 1/2-1/2
 
 [Event "KPK-81395 | defence | foundation"]
 [Site "ChessLab original"]
@@ -558,9 +558,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "1k1K4/8/8/8/8/1P6/8/8 b - - 0 1"]
+[FEN "8/8/1p6/8/8/8/8/1K1k4 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb7 {Only move preserving the starting objective.} (1... Ka7 {White wins}) (1... Ka8 {White wins}) 2. b4 Ka6 3. b5+ Ka5 4. b6 Kxb6 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb2 {Only move preserving the objective.} (1. Ka2 {Black wins}) (1. Ka1 {Black wins}) b5 2. Ka3 b4+ 3. Ka4 b3 4. Kxb3 {draw.} 1/2-1/2
 
 [Event "KPK-90267 | defence | advanced"]
 [Site "ChessLab original"]
@@ -570,9 +570,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/8/3P4/5k2/1K6 b - - 0 1"]
+[FEN "1k6/5K2/3p4/8/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ke3 {Only move preserving the starting objective.} (1... Ke1 {White wins}) (1... Kf1 {White wins}) (1... Kg1 {White wins}) (1... Ke2 {White wins}) (1... Kg2 {White wins}) (1... Kf3 {White wins}) (1... Kg3 {White wins}) 2. Ka1 Kxd3 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke6 {Only move preserving the objective.} (1. Ke8 {Black wins}) (1. Kf8 {Black wins}) (1. Kg8 {Black wins}) (1. Ke7 {Black wins}) (1. Kg7 {Black wins}) (1. Kf6 {Black wins}) (1. Kg6 {Black wins}) Ka8 2. Kxd6 {draw.} 1/2-1/2
 
 [Event "KPK-9087 | defence | foundation"]
 [Site "ChessLab original"]
@@ -582,9 +582,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "7k/8/8/8/8/8/1P6/6K1 b - - 0 1"]
+[FEN "6k1/1p6/8/8/8/8/8/7K w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kg7 {Only move preserving the starting objective.} (1... Kh7 {White wins}) (1... Kg8 {White wins}) 2. b3 Kf6 3. b4 Ke5 4. b5 Kd5 5. b6 Kc6 6. b7 Kxb7 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kg2 {Only move preserving the objective.} (1. Kh2 {Black wins}) (1. Kg1 {Black wins}) b6 2. Kf3 b5 3. Ke4 b4 4. Kd4 b3 5. Kc3 b2 6. Kxb2 {draw.} 1/2-1/2
 
 [Event "KPK-9697 | defence | intermediate"]
 [Site "ChessLab original"]
@@ -594,9 +594,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/k7/8/8/8/8/1P1K4/8 b - - 0 1"]
+[FEN "8/1p1k4/8/8/8/8/K7/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb6 {Only move preserving the starting objective.} (1... Ka6 {White wins}) (1... Kb7 {White wins}) (1... Ka8 {White wins}) (1... Kb8 {White wins}) 2. b3 Ka5 3. b4+ Ka4 4. b5 Ka5 5. b6 Ka6 6. b7 Ka7 7. b8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Ka3 {Black wins}) (1. Kb2 {Black wins}) (1. Ka1 {Black wins}) (1. Kb1 {Black wins}) b6 2. Ka4 b5+ 3. Ka5 b4 4. Ka4 b3 5. Ka3 b2 6. Ka2 b1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-14776 | king | intermediate"]
 [Site "ChessLab original"]
@@ -608,7 +608,7 @@
 [SetUp "1"]
 [FEN "8/3K4/8/8/4k3/8/1P6/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the starting objective.} (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. Kc7 {Draw}) (1. Ke7 {Draw}) (1. Kc8 {Draw}) (1. Kd8 {Draw}) (1. Ke8 {Draw}) (1. b3 {Draw}) (1. b4 {Draw}) Kd3 2. b4 Kc2 3. b5 Kb1 4. b6 Ka1 5. b7 Ka2 6. b8=Q Ka1 7. Kc5 Ka2 8. Kc4 Ka1 9. Kc3 Ka2 10. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. Kc7 {Draw}) (1. Ke7 {Draw}) (1. Kc8 {Draw}) (1. Kd8 {Draw}) (1. Ke8 {Draw}) (1. b3 {Draw}) (1. b4 {Draw}) Kd3 2. b4 Kc2 3. b5 Kb1 4. b6 Ka1 5. b7 Ka2 6. b8=Q Ka1 7. Kc5 Ka2 8. Kc4 Ka1 9. Kc3 Ka2 10. Qb2# {checkmate.} 1-0
 
 [Event "KPK-149212 | king | intermediate"]
 [Site "ChessLab original"]
@@ -620,7 +620,7 @@
 [SetUp "1"]
 [FEN "8/8/6k1/8/2P5/8/5K2/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke3 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. c5 {Draw}) Kf5 2. Kd4 Ke6 3. Kc5 Kd7 4. Kb6 Kc8 5. Kc6 Kb8 6. Kd7 Ka7 7. c5 Ka6 8. c6 Ka5 9. c7 Ka4 10. c8=Q Kb3 11. Qc1 Ka2 12. Qd1 Kb2 13. Kc6 Ka2 14. Kc5 Kb2 15. Kb4 Ka2 16. Kc3 Ka3 17. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke3 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. c5 {Draw}) Kf5 2. Kd4 Ke6 3. Kc5 Kd7 4. Kb6 Kc8 5. Kc6 Kb8 6. Kd7 Ka7 7. c5 Ka6 8. c6 Ka5 9. c7 Ka4 10. c8=Q Kb3 11. Qc1 Ka2 12. Qd1 Kb2 13. Kc6 Ka2 14. Kc5 Kb2 15. Kb4 Ka2 16. Kc3 Ka3 17. Qa1# {checkmate.} 1-0
 
 [Event "KPK-154168 | king | foundation"]
 [Site "ChessLab original"]
@@ -632,7 +632,7 @@
 [SetUp "1"]
 [FEN "8/4K3/8/8/2P1k3/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd6 {Only move preserving the starting objective.} (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. Kd7 {Draw}) (1. Kf7 {Draw}) (1. Kd8 {Draw}) (1. Ke8 {Draw}) (1. Kf8 {Draw}) (1. c5 {Draw}) Kd3 2. c5 Kc2 3. c6 Kb1 4. c7 Ka1 5. c8=Q Kb1 6. Qc3 Ka2 7. Qb4 Ka1 8. Kc5 Ka2 9. Kc4 Ka1 10. Kb3 Kb1 11. Qe1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd6 {Only move preserving the objective.} (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. Kd7 {Draw}) (1. Kf7 {Draw}) (1. Kd8 {Draw}) (1. Ke8 {Draw}) (1. Kf8 {Draw}) (1. c5 {Draw}) Kd3 2. c5 Kc2 3. c6 Kb1 4. c7 Ka1 5. c8=Q Kb1 6. Qc3 Ka2 7. Qb4 Ka1 8. Kc5 Ka2 9. Kc4 Ka1 10. Kb3 Kb1 11. Qe1# {checkmate.} 1-0
 
 [Event "KPK-159336 | king | intermediate"]
 [Site "ChessLab original"]
@@ -644,7 +644,7 @@
 [SetUp "1"]
 [FEN "8/4k3/8/8/3PK3/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the starting objective.} (1. Kd3 {Draw}) (1. Ke3 {Draw}) (1. Kf3 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. d5 {Draw}) Kd7 2. Kd5 Kc7 3. Ke6 Kb6 4. d5 Ka5 5. d6 Kb6 6. d7 Kc7 7. Ke7 Kb6 8. d8=Q+ Kc5 9. Qd2 Kb5 10. Qc3 Ka4 11. Qb2 Ka5 12. Kd6 Ka4 13. Kc5 Ka5 14. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the objective.} (1. Kd3 {Draw}) (1. Ke3 {Draw}) (1. Kf3 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. d5 {Draw}) Kd7 2. Kd5 Kc7 3. Ke6 Kb6 4. d5 Ka5 5. d6 Kb6 6. d7 Kc7 7. Ke7 Kb6 8. d8=Q+ Kc5 9. Qd2 Kb5 10. Qc3 Ka4 11. Qb2 Ka5 12. Kd6 Ka4 13. Kc5 Ka5 14. Qa1# {checkmate.} 1-0
 
 [Event "KPK-160104 | king | intermediate"]
 [Site "ChessLab original"]
@@ -656,7 +656,7 @@
 [SetUp "1"]
 [FEN "8/4k3/8/2K5/3P4/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the starting objective.} (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Kb5 {Draw}) (1. Kd5 {Draw}) (1. Kb6 {Draw}) (1. d5 {Draw}) Kd8 2. d5 Kc8 3. d6 Kd8 4. d7 Ke7 5. Kc7 Ke6 6. d8=Q Kf5 7. Qd3+ Ke5 8. Kd7 Kf4 9. Ke6 Kg4 10. Qe3 Kh5 11. Qg3 Kh6 12. Kf6 Kh5 13. Qg5# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Kb5 {Draw}) (1. Kd5 {Draw}) (1. Kb6 {Draw}) (1. d5 {Draw}) Kd8 2. d5 Kc8 3. d6 Kd8 4. d7 Ke7 5. Kc7 Ke6 6. d8=Q Kf5 7. Qd3+ Ke5 8. Kd7 Kf4 9. Ke6 Kg4 10. Qe3 Kh5 11. Qg3 Kh6 12. Kf6 Kh5 13. Qg5# {checkmate.} 1-0
 
 [Event "KPK-160340 | king | intermediate"]
 [Site "ChessLab original"]
@@ -668,7 +668,7 @@
 [SetUp "1"]
 [FEN "8/8/2k5/4K3/3P4/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke6 {Only move preserving the starting objective.} (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kf5 {Draw}) (1. Kf6 {Draw}) (1. d5+ {Draw}) Kc7 2. d5 Kd8 3. Kd6 Kc8 4. Ke7 Kb7 5. d6 Ka6 6. d7 Ka5 7. d8=Q+ Kb4 8. Qd2+ Kb3 9. Kd6 Ka3 10. Kc5 Kb3 11. Kb5 Ka3 12. Kc4 Ka4 13. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke6 {Only move preserving the objective.} (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kf5 {Draw}) (1. Kf6 {Draw}) (1. d5+ {Draw}) Kc7 2. d5 Kd8 3. Kd6 Kc8 4. Ke7 Kb7 5. d6 Ka6 6. d7 Ka5 7. d8=Q+ Kb4 8. Qd2+ Kb3 9. Kd6 Ka3 10. Kc5 Kb3 11. Kb5 Ka3 12. Kc4 Ka4 13. Qa2# {checkmate.} 1-0
 
 [Event "KPK-17072 | king | advanced"]
 [Site "ChessLab original"]
@@ -680,7 +680,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/k7/8/2P5/5K2 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke2 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kb4 2. Kd3 Kc5 3. Kc3 Kb5 4. Kd4 Kc6 5. Kc4 Kb6 6. Kd5 Kc7 7. Kc5 Kb7 8. Kd6 Ka6 9. c4 Kb7 10. c5 Kc8 11. Kc6 Kb8 12. Kd7 Ka7 13. c6 Ka6 14. c7 Ka5 15. c8=Q Kb4 16. Qc1 Kb3 17. Qd2 Ka3 18. Kc6 Kb3 19. Kb5 Ka3 20. Kc4 Ka4 21. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke2 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kb4 2. Kd3 Kc5 3. Kc3 Kb5 4. Kd4 Kc6 5. Kc4 Kb6 6. Kd5 Kc7 7. Kc5 Kb7 8. Kd6 Ka6 9. c4 Kb7 10. c5 Kc8 11. Kc6 Kb8 12. Kd7 Ka7 13. c6 Ka6 14. c7 Ka5 15. c8=Q Kb4 16. Qc1 Kb3 17. Qd2 Ka3 18. Kc6 Kb3 19. Kb5 Ka3 20. Kc4 Ka4 21. Qa2# {checkmate.} 1-0
 
 [Event "KPK-17860 | king | advanced"]
 [Site "ChessLab original"]
@@ -692,7 +692,7 @@
 [SetUp "1"]
 [FEN "8/8/8/2k5/8/8/2PK4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the starting objective.} (1. Kc1 {Draw}) (1. Kd1 {Draw}) (1. Ke1 {Draw}) (1. Ke2 {Draw}) (1. Kd3 {Draw}) (1. Ke3 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kb5 2. Kd4 Kc6 3. Kc4 Kb6 4. Kd5 Kc7 5. Kc5 Kb7 6. Kd6 Ka6 7. c4 Kb7 8. c5 Kc8 9. Kc6 Kb8 10. Kd7 Ka7 11. c6 Ka6 12. c7 Ka5 13. c8=Q Kb4 14. Qc1 Kb3 15. Qd2 Ka3 16. Kc6 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the objective.} (1. Kc1 {Draw}) (1. Kd1 {Draw}) (1. Ke1 {Draw}) (1. Ke2 {Draw}) (1. Kd3 {Draw}) (1. Ke3 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kb5 2. Kd4 Kc6 3. Kc4 Kb6 4. Kd5 Kc7 5. Kc5 Kb7 6. Kd6 Ka6 7. c4 Kb7 8. c5 Kc8 9. Kc6 Kb8 10. Kd7 Ka7 11. c6 Ka6 12. c7 Ka5 13. c8=Q Kb4 14. Qc1 Kb3 15. Qd2 Ka3 16. Kc6 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
 
 [Event "KPK-17970 | king | advanced"]
 [Site "ChessLab original"]
@@ -704,7 +704,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/1k6/8/2P1K3/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd3 {Only move preserving the starting objective.} (1. Kd1 {Draw}) (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kd2 {Draw}) (1. Kf2 {Draw}) (1. Ke3 {Draw}) (1. Kf3 {Draw}) (1. c3+ {Draw}) (1. c4 {Draw}) Kc5 2. Kc3 Kb5 3. Kd4 Kc6 4. Kc4 Kb6 5. Kd5 Kc7 6. Kc5 Kb7 7. Kd6 Ka6 8. c4 Kb7 9. c5 Kc8 10. Kc6 Kb8 11. Kd7 Ka7 12. c6 Ka6 13. c7 Ka5 14. c8=Q Kb4 15. Qc1 Kb3 16. Qd2 Ka3 17. Kc6 Kb3 18. Kb5 Ka3 19. Kc4 Ka4 20. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd3 {Only move preserving the objective.} (1. Kd1 {Draw}) (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kd2 {Draw}) (1. Kf2 {Draw}) (1. Ke3 {Draw}) (1. Kf3 {Draw}) (1. c3+ {Draw}) (1. c4 {Draw}) Kc5 2. Kc3 Kb5 3. Kd4 Kc6 4. Kc4 Kb6 5. Kd5 Kc7 6. Kc5 Kb7 7. Kd6 Ka6 8. c4 Kb7 9. c5 Kc8 10. Kc6 Kb8 11. Kd7 Ka7 12. c6 Ka6 13. c7 Ka5 14. c8=Q Kb4 15. Qc1 Kb3 16. Qd2 Ka3 17. Kc6 Kb3 18. Kb5 Ka3 19. Kc4 Ka4 20. Qa2# {checkmate.} 1-0
 
 [Event "KPK-18148 | king | advanced"]
 [Site "ChessLab original"]
@@ -716,7 +716,7 @@
 [SetUp "1"]
 [FEN "8/2k5/8/8/8/8/2P2K2/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke3 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kc6 2. Kd4 Kd6 3. c3 Kc6 4. Kc4 Kb6 5. Kd5 Kc7 6. Kc5 Kb7 7. Kd6 Ka6 8. c4 Kb7 9. c5 Kc8 10. Kc6 Kb8 11. Kd7 Ka7 12. c6 Ka6 13. c7 Ka5 14. c8=Q Kb4 15. Qc1 Kb3 16. Qd2 Ka3 17. Kc6 Kb3 18. Kb5 Ka3 19. Kc4 Ka4 20. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke3 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kc6 2. Kd4 Kd6 3. c3 Kc6 4. Kc4 Kb6 5. Kd5 Kc7 6. Kc5 Kb7 7. Kd6 Ka6 8. c4 Kb7 9. c5 Kc8 10. Kc6 Kb8 11. Kd7 Ka7 12. c6 Ka6 13. c7 Ka5 14. c8=Q Kb4 15. Qc1 Kb3 16. Qd2 Ka3 17. Kc6 Kb3 18. Kb5 Ka3 19. Kc4 Ka4 20. Qa2# {checkmate.} 1-0
 
 [Event "KPK-204230 | king | foundation"]
 [Site "ChessLab original"]
@@ -728,7 +728,7 @@
 [SetUp "1"]
 [FEN "3K4/8/8/P2k4/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc7 {Only move preserving the starting objective.} (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kc8 {Draw}) (1. Ke8 {Draw}) (1. a6 {Draw}) Kc4 2. a6 Kb3 3. a7 Ka2 4. a8=Q+ Kb2 5. Qa4 Kb1 6. Kc6 Kb2 7. Qd1 Ka2 8. Kc5 Kb2 9. Kb4 Ka2 10. Kc3 Ka3 11. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc7 {Only move preserving the objective.} (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kc8 {Draw}) (1. Ke8 {Draw}) (1. a6 {Draw}) Kc4 2. a6 Kb3 3. a7 Ka2 4. a8=Q+ Kb2 5. Qa4 Kb1 6. Kc6 Kb2 7. Qd1 Ka2 8. Kc5 Kb2 9. Kb4 Ka2 10. Kc3 Ka3 11. Qa1# {checkmate.} 1-0
 
 [Event "KPK-20444 | king | advanced"]
 [Site "ChessLab original"]
@@ -740,7 +740,7 @@
 [SetUp "1"]
 [FEN "8/8/6k1/8/7K/8/2P5/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kg4 {Only move preserving the starting objective.} (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kf6 2. Kf4 Ke6 3. Ke4 Kd6 4. Kd4 Kc6 5. Kc4 Kb6 6. Kd5 Kc7 7. Kc5 Kb7 8. Kd6 Ka6 9. c4 Kb7 10. c5 Kc8 11. Kc6 Kb8 12. Kd7 Ka7 13. c6 Ka6 14. c7 Ka5 15. c8=Q Kb4 16. Qc1 Kb3 17. Qd2 Ka3 18. Kc6 Kb3 19. Kb5 Ka3 20. Kc4 Ka4 21. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kg4 {Only move preserving the objective.} (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kf6 2. Kf4 Ke6 3. Ke4 Kd6 4. Kd4 Kc6 5. Kc4 Kb6 6. Kd5 Kc7 7. Kc5 Kb7 8. Kd6 Ka6 9. c4 Kb7 10. c5 Kc8 11. Kc6 Kb8 12. Kd7 Ka7 13. c6 Ka6 14. c7 Ka5 15. c8=Q Kb4 16. Qc1 Kb3 17. Qd2 Ka3 18. Kc6 Kb3 19. Kb5 Ka3 20. Kc4 Ka4 21. Qa2# {checkmate.} 1-0
 
 [Event "KPK-2050 | king | intermediate"]
 [Site "ChessLab original"]
@@ -752,7 +752,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/K7/P7/1k6 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the starting objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) Ka1 2. a4 Kb1 3. a5 Ka1 4. a6 Kb1 5. a7 Ka1 6. a8=Q+ Kb1 7. Qh1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) Ka1 2. a4 Kb1 3. a5 Ka1 4. a6 Kb1 5. a7 Ka1 6. a8=Q+ Kb1 7. Qh1# {checkmate.} 1-0
 
 [Event "KPK-210272 | king | intermediate"]
 [Site "ChessLab original"]
@@ -764,7 +764,7 @@
 [SetUp "1"]
 [FEN "8/k7/2K5/1P6/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc7 {Only move preserving the starting objective.} (1. Kc5 {Draw}) (1. Kd5 {Draw}) (1. Kd6 {Draw}) (1. Kd7 {Draw}) (1. b6+ {Draw}) Ka8 2. Kb6 Kb8 3. Ka6 Ka8 4. b6 Kb8 5. b7 Kc7 6. Ka7 Kc6 7. b8=Q Kd5 8. Qf4 Kc5 9. Ka6 Kd5 10. Kb5 Ke6 11. Kc6 Ke7 12. Qf5 Ke8 13. Kd6 Kd8 14. Qd7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc7 {Only move preserving the objective.} (1. Kc5 {Draw}) (1. Kd5 {Draw}) (1. Kd6 {Draw}) (1. Kd7 {Draw}) (1. b6+ {Draw}) Ka8 2. Kb6 Kb8 3. Ka6 Ka8 4. b6 Kb8 5. b7 Kc7 6. Ka7 Kc6 7. b8=Q Kd5 8. Qf4 Kc5 9. Ka6 Kd5 10. Kb5 Ke6 11. Kc6 Ke7 12. Qf5 Ke8 13. Kd6 Kd8 14. Qd7# {checkmate.} 1-0
 
 [Event "KPK-215498 | king | intermediate"]
 [Site "ChessLab original"]
@@ -776,7 +776,7 @@
 [SetUp "1"]
 [FEN "8/8/8/2P2k2/8/3K4/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc4 {Only move preserving the starting objective.} (1. Kc2 {Draw}) (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. Kc3 {Draw}) (1. Ke3 {Draw}) (1. Kd4 {Draw}) (1. c6 {Draw}) Ke6 2. Kb5 Kd7 3. Kb6 Kc8 4. Kc6 Kb8 5. Kd7 Ka7 6. c6 Ka6 7. c7 Ka5 8. c8=Q Kb4 9. Qc1 Kb3 10. Qd2 Ka3 11. Kc6 Kb3 12. Kb5 Ka3 13. Kc4 Ka4 14. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc4 {Only move preserving the objective.} (1. Kc2 {Draw}) (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. Kc3 {Draw}) (1. Ke3 {Draw}) (1. Kd4 {Draw}) (1. c6 {Draw}) Ke6 2. Kb5 Kd7 3. Kb6 Kc8 4. Kc6 Kb8 5. Kd7 Ka7 6. c6 Ka6 7. c7 Ka5 8. c8=Q Kb4 9. Qc1 Kb3 10. Qd2 Ka3 11. Kc6 Kb3 12. Kb5 Ka3 13. Kc4 Ka4 14. Qa2# {checkmate.} 1-0
 
 [Event "KPK-225512 | king | intermediate"]
 [Site "ChessLab original"]
@@ -788,7 +788,7 @@
 [SetUp "1"]
 [FEN "8/4k3/8/1K1P4/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the starting objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Ka5 {Draw}) (1. Kc5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. d6+ {Draw}) Kd8 2. Kd6 Kc8 3. Ke7 Kb7 4. d6 Ka6 5. d7 Ka5 6. d8=Q+ Kb4 7. Qd2+ Kb3 8. Kd6 Ka3 9. Kc5 Kb3 10. Kb5 Ka3 11. Kc4 Ka4 12. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Ka5 {Draw}) (1. Kc5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. d6+ {Draw}) Kd8 2. Kd6 Kc8 3. Ke7 Kb7 4. d6 Ka6 5. d7 Ka5 6. d8=Q+ Kb4 7. Qd2+ Kb3 8. Kd6 Ka3 9. Kc5 Kb3 10. Kb5 Ka3 11. Kc4 Ka4 12. Qa2# {checkmate.} 1-0
 
 [Event "KPK-226300 | king | intermediate"]
 [Site "ChessLab original"]
@@ -800,7 +800,7 @@
 [SetUp "1"]
 [FEN "6k1/8/8/3P3K/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kg6 {Only move preserving the starting objective.} (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) (1. Kh6 {Draw}) (1. d6 {Draw}) Kf8 2. Kf6 Ke8 3. Ke6 Kd8 4. Kd6 Kc8 5. Ke7 Kb7 6. d6 Ka6 7. d7 Ka5 8. d8=Q+ Kb4 9. Qd2+ Kb3 10. Kd6 Ka3 11. Kc5 Kb3 12. Kb5 Ka3 13. Kc4 Ka4 14. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kg6 {Only move preserving the objective.} (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) (1. Kh6 {Draw}) (1. d6 {Draw}) Kf8 2. Kf6 Ke8 3. Ke6 Kd8 4. Kd6 Kc8 5. Ke7 Kb7 6. d6 Ka6 7. d7 Ka5 8. d8=Q+ Kb4 9. Qd2+ Kb3 10. Kd6 Ka3 11. Kc5 Kb3 12. Kb5 Ka3 13. Kc4 Ka4 14. Qa2# {checkmate.} 1-0
 
 [Event "KPK-22994 | king | intermediate"]
 [Site "ChessLab original"]
@@ -812,7 +812,7 @@
 [SetUp "1"]
 [FEN "8/3K4/1k6/8/8/8/2P5/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd6 {Only move preserving the starting objective.} (1. Ke6 {Draw}) (1. Ke7 {Draw}) (1. Kc8 {Draw}) (1. Kd8 {Draw}) (1. Ke8 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kb5 2. Kd5 Kb6 3. c4 Kc7 4. Kc5 Kd7 5. Kb6 Kc8 6. Kc6 Kb8 7. Kd7 Ka7 8. c5 Ka6 9. c6 Ka5 10. c7 Ka4 11. c8=Q Kb3 12. Qc1 Ka2 13. Qd1 Kb2 14. Kc6 Ka2 15. Kc5 Kb2 16. Kb4 Ka2 17. Kc3 Ka3 18. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd6 {Only move preserving the objective.} (1. Ke6 {Draw}) (1. Ke7 {Draw}) (1. Kc8 {Draw}) (1. Kd8 {Draw}) (1. Ke8 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Kb5 2. Kd5 Kb6 3. c4 Kc7 4. Kc5 Kd7 5. Kb6 Kc8 6. Kc6 Kb8 7. Kd7 Ka7 8. c5 Ka6 9. c6 Ka5 10. c7 Ka4 11. c8=Q Kb3 12. Qc1 Ka2 13. Qd1 Kb2 14. Kc6 Ka2 15. Kc5 Kb2 16. Kb4 Ka2 17. Kc3 Ka3 18. Qa1# {checkmate.} 1-0
 
 [Event "KPK-25324 | king | advanced"]
 [Site "ChessLab original"]
@@ -824,7 +824,7 @@
 [SetUp "1"]
 [FEN "8/6k1/8/8/8/8/3P4/5K2 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke2 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kf6 2. Kd3 Ke5 3. Kc4 Kd6 4. Kd4 Kc6 5. Ke5 Kd7 6. d3 Kc6 7. d4 Kd7 8. Kd5 Kc7 9. Ke6 Kb6 10. d5 Ka5 11. d6 Kb6 12. d7 Kc7 13. Ke7 Kb6 14. d8=Q+ Kc5 15. Qd2 Kb5 16. Qc3 Ka4 17. Qb2 Ka5 18. Kd6 Ka4 19. Kc5 Ka5 20. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke2 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kf6 2. Kd3 Ke5 3. Kc4 Kd6 4. Kd4 Kc6 5. Ke5 Kd7 6. d3 Kc6 7. d4 Kd7 8. Kd5 Kc7 9. Ke6 Kb6 10. d5 Ka5 11. d6 Kb6 12. d7 Kc7 13. Ke7 Kb6 14. d8=Q+ Kc5 15. Qd2 Kb5 16. Qc3 Ka4 17. Qb2 Ka5 18. Kd6 Ka4 19. Kc5 Ka5 20. Qa1# {checkmate.} 1-0
 
 [Event "KPK-26936 | king | intermediate"]
 [Site "ChessLab original"]
@@ -836,7 +836,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/4k3/2K5/3P4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc4 {Only move preserving the starting objective.} (1. Kb2 {Draw}) (1. Kc2 {Draw}) (1. Kb3 {Draw}) (1. Kb4 {Draw}) (1. d3+ {Draw}) (1. d4 {Draw}) Ke5 2. Kc5 Ke6 3. d4 Kd7 4. Kd5 Kc7 5. Ke6 Kb6 6. d5 Ka5 7. d6 Kb6 8. d7 Kc7 9. Ke7 Kb6 10. d8=Q+ Kc5 11. Qd2 Kb5 12. Qc3 Ka4 13. Qb2 Ka5 14. Kd6 Ka4 15. Kc5 Ka5 16. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc4 {Only move preserving the objective.} (1. Kb2 {Draw}) (1. Kc2 {Draw}) (1. Kb3 {Draw}) (1. Kb4 {Draw}) (1. d3+ {Draw}) (1. d4 {Draw}) Ke5 2. Kc5 Ke6 3. d4 Kd7 4. Kd5 Kc7 5. Ke6 Kb6 6. d5 Ka5 7. d6 Kb6 8. d7 Kc7 9. Ke7 Kb6 10. d8=Q+ Kc5 11. Qd2 Kb5 12. Qc3 Ka4 13. Qb2 Ka5 14. Kd6 Ka4 15. Kc5 Ka5 16. Qa1# {checkmate.} 1-0
 
 [Event "KPK-27204 | king | advanced"]
 [Site "ChessLab original"]
@@ -848,7 +848,7 @@
 [SetUp "1"]
 [FEN "8/8/8/2k5/8/4K3/3P4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke4 {Only move preserving the starting objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kd3 {Draw}) (1. Kf3 {Draw}) (1. Kf4 {Draw}) (1. d3 {Draw}) (1. d4+ {Draw}) Kd6 2. Kd4 Kc6 3. Ke5 Kd7 4. d3 Kc6 5. d4 Kd7 6. Kd5 Kc7 7. Ke6 Kb6 8. d5 Ka5 9. d6 Kb6 10. d7 Kc7 11. Ke7 Kb6 12. d8=Q+ Kc5 13. Qd2 Kb5 14. Qc3 Ka4 15. Qb2 Ka5 16. Kd6 Ka4 17. Kc5 Ka5 18. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke4 {Only move preserving the objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kd3 {Draw}) (1. Kf3 {Draw}) (1. Kf4 {Draw}) (1. d3 {Draw}) (1. d4+ {Draw}) Kd6 2. Kd4 Kc6 3. Ke5 Kd7 4. d3 Kc6 5. d4 Kd7 6. Kd5 Kc7 7. Ke6 Kb6 8. d5 Ka5 9. d6 Kb6 10. d7 Kc7 11. Ke7 Kb6 12. d8=Q+ Kc5 13. Qd2 Kb5 14. Qc3 Ka4 15. Qb2 Ka5 16. Kd6 Ka4 17. Kc5 Ka5 18. Qa1# {checkmate.} 1-0
 
 [Event "KPK-274896 | king | foundation"]
 [Site "ChessLab original"]
@@ -860,7 +860,7 @@
 [SetUp "1"]
 [FEN "8/8/kP6/3K4/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the starting objective.} (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kc5 {Draw}) (1. Ke5 {Draw}) (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. b7 {Draw}) Ka5 2. b7 Ka4 3. b8=Q Ka3 4. Qb1 Ka4 5. Qb2 Ka5 6. Qa3# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kc5 {Draw}) (1. Ke5 {Draw}) (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. b7 {Draw}) Ka5 2. b7 Ka4 3. b8=Q Ka3 4. Qb1 Ka4 5. Qb2 Ka5 6. Qa3# {checkmate.} 1-0
 
 [Event "KPK-274918 | king | intermediate"]
 [Site "ChessLab original"]
@@ -872,7 +872,7 @@
 [SetUp "1"]
 [FEN "8/3k4/1P6/3K4/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc5 {Only move preserving the starting objective.} (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Ke5 {Draw}) (1. b7 {Draw}) Kd8 2. Kb5 Kc8 3. Ka6 Kb8 4. b7 Kc7 5. Ka7 Kc6 6. b8=Q Kd5 7. Qf4 Kc5 8. Ka6 Kd5 9. Kb5 Ke6 10. Kc6 Ke7 11. Qf5 Ke8 12. Kd6 Kd8 13. Qd7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc5 {Only move preserving the objective.} (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Ke5 {Draw}) (1. b7 {Draw}) Kd8 2. Kb5 Kc8 3. Ka6 Kb8 4. b7 Kc7 5. Ka7 Kc6 6. b8=Q Kd5 7. Qf4 Kc5 8. Ka6 Kd5 9. Kb5 Ke6 10. Kc6 Ke7 11. Qf5 Ke8 12. Kd6 Kd8 13. Qd7# {checkmate.} 1-0
 
 [Event "KPK-27990 | king | intermediate"]
 [Site "ChessLab original"]
@@ -884,7 +884,7 @@
 [SetUp "1"]
 [FEN "8/8/3k4/8/2K5/8/3P4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the starting objective.} (1. Kb3 {Draw}) (1. Kc3 {Draw}) (1. Kd3 {Draw}) (1. Kb4 {Draw}) (1. Kb5 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kc6 2. Ke5 Kd7 3. d3 Kc6 4. d4 Kd7 5. Kd5 Kc7 6. Ke6 Kb6 7. d5 Ka5 8. d6 Kb6 9. d7 Kc7 10. Ke7 Kb6 11. d8=Q+ Kc5 12. Qd2 Kb5 13. Qc3 Ka4 14. Qb2 Ka5 15. Kd6 Ka4 16. Kc5 Ka5 17. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the objective.} (1. Kb3 {Draw}) (1. Kc3 {Draw}) (1. Kd3 {Draw}) (1. Kb4 {Draw}) (1. Kb5 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kc6 2. Ke5 Kd7 3. d3 Kc6 4. d4 Kd7 5. Kd5 Kc7 6. Ke6 Kb6 7. d5 Ka5 8. d6 Kb6 9. d7 Kc7 10. Ke7 Kb6 11. d8=Q+ Kc5 12. Qd2 Kb5 13. Qc3 Ka4 14. Qb2 Ka5 15. Kd6 Ka4 16. Kc5 Ka5 17. Qa1# {checkmate.} 1-0
 
 [Event "KPK-282072 | king | foundation"]
 [Site "ChessLab original"]
@@ -896,7 +896,7 @@
 [SetUp "1"]
 [FEN "8/8/2P1k3/8/3K4/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc5 {Only move preserving the starting objective.} (1. Kc3 {Draw}) (1. Kd3 {Draw}) (1. Ke3 {Draw}) (1. Kc4 {Draw}) (1. Ke4 {Draw}) (1. c7 {Draw}) Ke7 2. Kb6 Kd6 3. Kb7 Kc5 4. c7 Kb4 5. c8=Q Kb3 6. Ka6 Ka3 7. Ka5 Kb3 8. Kb5 Ka2 9. Ka4 Ka1 10. Ka3 Kb1 11. Kb3 Ka1 12. Qc1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc5 {Only move preserving the objective.} (1. Kc3 {Draw}) (1. Kd3 {Draw}) (1. Ke3 {Draw}) (1. Kc4 {Draw}) (1. Ke4 {Draw}) (1. c7 {Draw}) Ke7 2. Kb6 Kd6 3. Kb7 Kc5 4. c7 Kb4 5. c8=Q Kb3 6. Ka6 Ka3 7. Ka5 Kb3 8. Kb5 Ka2 9. Ka4 Ka1 10. Ka3 Kb1 11. Kb3 Ka1 12. Qc1# {checkmate.} 1-0
 
 [Event "KPK-282360 | king | intermediate"]
 [Site "ChessLab original"]
@@ -908,7 +908,7 @@
 [SetUp "1"]
 [FEN "4k3/8/2P5/8/5K2/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the starting objective.} (1. Ke3 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. Ke4 {Draw}) (1. Kg4 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. c7 {Draw}) Ke7 2. Kd5 Ke8 3. Kc5 Kd8 4. Kb6 Kc8 5. c7 Kd7 6. Kb7 Kd6 7. c8=Q Ke5 8. Qg4 Kd5 9. Kb6 Ke5 10. Kc5 Kf6 11. Kd6 Kf7 12. Qg5 Kf8 13. Ke6 Ke8 14. Qe7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the objective.} (1. Ke3 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. Ke4 {Draw}) (1. Kg4 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. c7 {Draw}) Ke7 2. Kd5 Ke8 3. Kc5 Kd8 4. Kb6 Kc8 5. c7 Kd7 6. Kb7 Kd6 7. c8=Q Ke5 8. Qg4 Kd5 9. Kb6 Ke5 10. Kc5 Kf6 11. Kd6 Kf7 12. Qg5 Kf8 13. Ke6 Ke8 14. Qe7# {checkmate.} 1-0
 
 [Event "KPK-284146 | king | foundation"]
 [Site "ChessLab original"]
@@ -920,7 +920,7 @@
 [SetUp "1"]
 [FEN "1k6/8/2PK4/8/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd7 {Only move preserving the starting objective.} (1. Kc5 {Draw}) (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Ke6 {Draw}) (1. Ke7 {Draw}) (1. c7+ {Draw}) Ka7 2. c7 Ka6 3. c8=Q+ Kb5 4. Qc2 Kb4 5. Kc6 Ka3 6. Qb1 Ka4 7. Qb2 Ka5 8. Qa3# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd7 {Only move preserving the objective.} (1. Kc5 {Draw}) (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Ke6 {Draw}) (1. Ke7 {Draw}) (1. c7+ {Draw}) Ka7 2. c7 Ka6 3. c8=Q+ Kb5 4. Qc2 Kb4 5. Kc6 Ka3 6. Qb1 Ka4 7. Qb2 Ka5 8. Qa3# {checkmate.} 1-0
 
 [Event "KPK-291042 | king | intermediate"]
 [Site "ChessLab original"]
@@ -932,7 +932,7 @@
 [SetUp "1"]
 [FEN "8/1k6/3P4/1K6/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc5 {Only move preserving the starting objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Ka5 {Draw}) (1. d7 {Draw}) Kb8 2. Kb6 Kc8 3. Kc6 Kd8 4. d7 Ke7 5. Kc7 Ke6 6. d8=Q Kf5 7. Qd3+ Ke5 8. Kd7 Kf4 9. Ke6 Kg4 10. Qe3 Kh5 11. Qg3 Kh6 12. Kf6 Kh5 13. Qg5# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc5 {Only move preserving the objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Ka5 {Draw}) (1. d7 {Draw}) Kb8 2. Kb6 Kc8 3. Kc6 Kd8 4. d7 Ke7 5. Kc7 Ke6 6. d8=Q Kf5 7. Qd3+ Ke5 8. Kd7 Kf4 9. Ke6 Kg4 10. Qe3 Kh5 11. Qg3 Kh6 12. Kf6 Kh5 13. Qg5# {checkmate.} 1-0
 
 [Event "KPK-291188 | king | foundation"]
 [Site "ChessLab original"]
@@ -944,7 +944,7 @@
 [SetUp "1"]
 [FEN "2k5/8/3P4/2K5/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the starting objective.} (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Kb5 {Draw}) (1. Kd5 {Draw}) (1. Kb6 {Draw}) (1. d7+ {Draw}) Kd8 2. d7 Ke7 3. Kc7 Ke6 4. d8=Q Kf5 5. Qd3+ Ke5 6. Kd7 Kf4 7. Ke6 Kg4 8. Qe3 Kh5 9. Qg3 Kh6 10. Kf6 Kh5 11. Qg5# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Kb4 {Draw}) (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Kb5 {Draw}) (1. Kd5 {Draw}) (1. Kb6 {Draw}) (1. d7+ {Draw}) Kd8 2. d7 Ke7 3. Kc7 Ke6 4. d8=Q Kf5 5. Qd3+ Ke5 6. Kd7 Kf4 7. Ke6 Kg4 8. Qe3 Kh5 9. Qg3 Kh6 10. Kf6 Kh5 11. Qg5# {checkmate.} 1-0
 
 [Event "KPK-292468 | king | foundation"]
 [Site "ChessLab original"]
@@ -956,7 +956,7 @@
 [SetUp "1"]
 [FEN "2k5/8/3PK3/8/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke7 {Only move preserving the starting objective.} (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kf6 {Draw}) (1. Kf7 {Draw}) (1. d7+ {Draw}) Kb7 2. d7 Ka6 3. d8=Q Kb5 4. Qd4 Ka5 5. Qb2 Ka4 6. Kd6 Ka5 7. Kc5 Ka4 8. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke7 {Only move preserving the objective.} (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kf6 {Draw}) (1. Kf7 {Draw}) (1. d7+ {Draw}) Kb7 2. d7 Ka6 3. d8=Q Kb5 4. Qd4 Ka5 5. Qb2 Ka4 6. Kd6 Ka5 7. Kc5 Ka4 8. Qa2# {checkmate.} 1-0
 
 [Event "KPK-30568 | king | advanced"]
 [Site "ChessLab original"]
@@ -968,7 +968,7 @@
 [SetUp "1"]
 [FEN "8/4k3/6K1/8/8/8/3P4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the starting objective.} (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. Kh6 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kd6 2. Ke4 Ke6 3. d3 Kd6 4. Kd4 Kc6 5. Ke5 Kd7 6. Kd5 Kc7 7. Ke6 Kb6 8. d4 Kc7 9. d5 Kd8 10. Kd6 Kc8 11. Ke7 Kb7 12. d6 Ka6 13. d7 Ka5 14. d8=Q+ Kb4 15. Qd2+ Kb3 16. Kd6 Ka3 17. Kc5 Kb3 18. Kb5 Ka3 19. Kc4 Ka4 20. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the objective.} (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. Kh6 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kd6 2. Ke4 Ke6 3. d3 Kd6 4. Kd4 Kc6 5. Ke5 Kd7 6. Kd5 Kc7 7. Ke6 Kb6 8. d4 Kc7 9. d5 Kd8 10. Kd6 Kc8 11. Ke7 Kb7 12. d6 Ka6 13. d7 Ka5 14. d8=Q+ Kb4 15. Qd2+ Kb3 16. Kd6 Ka3 17. Kc5 Kb3 18. Kb5 Ka3 19. Kc4 Ka4 20. Qa2# {checkmate.} 1-0
 
 [Event "KPK-30636 | king | intermediate"]
 [Site "ChessLab original"]
@@ -980,7 +980,7 @@
 [SetUp "1"]
 [FEN "8/8/7K/8/8/6k1/3P4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kg5 {Only move preserving the starting objective.} (1. Kh5 {Draw}) (1. Kg6 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kf3 2. Kf5 Ke2 3. d4 Kd1 4. d5 Kc1 5. d6 Kb1 6. d7 Ka1 7. d8=Q Kb2 8. Qd3 Ka1 9. Qb5 Ka2 10. Ke4 Ka1 11. Kd3 Ka2 12. Kc2 Ka1 13. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kg5 {Only move preserving the objective.} (1. Kh5 {Draw}) (1. Kg6 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kf3 2. Kf5 Ke2 3. d4 Kd1 4. d5 Kc1 5. d6 Kb1 6. d7 Ka1 7. d8=Q Kb2 8. Qd3 Ka1 9. Qb5 Ka2 10. Ke4 Ka1 11. Kd3 Ka2 12. Kc2 Ka1 13. Qa4# {checkmate.} 1-0
 
 [Event "KPK-32610 | king | intermediate"]
 [Site "ChessLab original"]
@@ -992,7 +992,7 @@
 [SetUp "1"]
 [FEN "6K1/1k6/8/8/8/8/3P4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf7 {Only move preserving the starting objective.} (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kf8 {Draw}) (1. Kh8 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kc6 2. Ke6 Kc5 3. Ke5 Kb5 4. d4 Kc6 5. Ke6 Kc7 6. d5 Kd8 7. Kd6 Kc8 8. Ke7 Kb7 9. d6 Ka6 10. d7 Ka5 11. d8=Q+ Kb4 12. Qd2+ Kb3 13. Kd6 Ka3 14. Kc5 Kb3 15. Kb5 Ka3 16. Kc4 Ka4 17. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf7 {Only move preserving the objective.} (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kf8 {Draw}) (1. Kh8 {Draw}) (1. d3 {Draw}) (1. d4 {Draw}) Kc6 2. Ke6 Kc5 3. Ke5 Kb5 4. d4 Kc6 5. Ke6 Kc7 6. d5 Kd8 7. Kd6 Kc8 8. Ke7 Kb7 9. d6 Ka6 10. d7 Ka5 11. d8=Q+ Kb4 12. Qd2+ Kb3 13. Kd6 Ka3 14. Kc5 Kb3 15. Kb5 Ka3 16. Kc4 Ka4 17. Qa2# {checkmate.} 1-0
 
 [Event "KPK-4584 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1004,7 +1004,7 @@
 [SetUp "1"]
 [FEN "8/4k3/8/3K4/8/8/P7/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the starting objective.} (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kc5 {Draw}) (1. Ke5 {Draw}) (1. a3 {Draw}) (1. a4 {Draw}) Kd8 2. Kb7 Kd7 3. a4 Kd6 4. a5 Kc5 5. a6 Kb4 6. a7 Ka3 7. a8=Q+ Kb2 8. Qa4 Kb1 9. Kc6 Kb2 10. Qd1 Ka2 11. Kc5 Kb2 12. Kb4 Ka2 13. Kc3 Ka3 14. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Kc4 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kc5 {Draw}) (1. Ke5 {Draw}) (1. a3 {Draw}) (1. a4 {Draw}) Kd8 2. Kb7 Kd7 3. a4 Kd6 4. a5 Kc5 5. a6 Kb4 6. a7 Ka3 7. a8=Q+ Kb2 8. Qa4 Kb1 9. Kc6 Kb2 10. Qd1 Ka2 11. Kc5 Kb2 12. Kb4 Ka2 13. Kc3 Ka3 14. Qa1# {checkmate.} 1-0
 
 [Event "KPK-4906 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1016,7 +1016,7 @@
 [SetUp "1"]
 [FEN "8/8/8/6K1/8/5k2/P7/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the starting objective.} (1. Kh4 {Draw}) (1. Kh5 {Draw}) (1. Kf6 {Draw}) (1. Kg6 {Draw}) (1. Kh6 {Draw}) (1. a3 {Draw}) (1. a4 {Draw}) Ke3 2. Ke5 Kd3 3. Kd5 Kc3 4. Kc5 Kb2 5. a4 Ka1 6. a5 Ka2 7. a6 Ka1 8. a7 Ka2 9. a8=Q+ Kb3 10. Qa1 Kc2 11. Kd4 Kb3 12. Qb1+ Ka3 13. Kc3 Ka4 14. Qb4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the objective.} (1. Kh4 {Draw}) (1. Kh5 {Draw}) (1. Kf6 {Draw}) (1. Kg6 {Draw}) (1. Kh6 {Draw}) (1. a3 {Draw}) (1. a4 {Draw}) Ke3 2. Ke5 Kd3 3. Kd5 Kc3 4. Kc5 Kb2 5. a4 Ka1 6. a5 Ka2 7. a6 Ka1 8. a7 Ka2 9. a8=Q+ Kb3 10. Qa1 Kc2 11. Kd4 Kb3 12. Qb1+ Ka3 13. Kc3 Ka4 14. Qb4# {checkmate.} 1-0
 
 [Event "KPK-66600 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1028,7 +1028,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/P3k3/K7/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the starting objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kb2 {Draw}) (1. a4 {Draw}) Kd3 2. a4 Kd4 3. Kb4 Kd5 4. Kb5 Kd6 5. Kb6 Kd7 6. Kb7 Kd6 7. a5 Kc5 8. a6 Kb4 9. a7 Ka3 10. a8=Q+ Kb2 11. Qa4 Kb1 12. Kc6 Kb2 13. Qd1 Ka2 14. Kc5 Kb2 15. Kb4 Ka2 16. Kc3 Ka3 17. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kb2 {Draw}) (1. a4 {Draw}) Kd3 2. a4 Kd4 3. Kb4 Kd5 4. Kb5 Kd6 5. Kb6 Kd7 6. Kb7 Kd6 7. a5 Kc5 8. a6 Kb4 9. a7 Ka3 10. a8=Q+ Kb2 11. Qa4 Kb1 12. Kc6 Kb2 13. Qd1 Ka2 14. Kc5 Kb2 15. Kb4 Ka2 16. Kc3 Ka3 17. Qa1# {checkmate.} 1-0
 
 [Event "KPK-69718 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1040,7 +1040,7 @@
 [SetUp "1"]
 [FEN "8/8/3k4/K7/8/P7/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb6 {Only move preserving the starting objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kb5 {Draw}) (1. Ka6 {Draw}) (1. a4 {Draw}) Kd7 2. Kb7 Kd6 3. a4 Kc5 4. a5 Kb4 5. a6 Ka3 6. a7 Ka2 7. a8=Q+ Kb1 8. Ka6 Kb2 9. Kb5 Kb3 10. Qa4+ Kb2 11. Kb4 Kc1 12. Kc3 Kb1 13. Qa5 Kc1 14. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb6 {Only move preserving the objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kb5 {Draw}) (1. Ka6 {Draw}) (1. a4 {Draw}) Kd7 2. Kb7 Kd6 3. a4 Kc5 4. a5 Kb4 5. a6 Ka3 6. a7 Ka2 7. a8=Q+ Kb1 8. Ka6 Kb2 9. Kb5 Kb3 10. Qa4+ Kb2 11. Kb4 Kc1 12. Kc3 Kb1 13. Qa5 Kc1 14. Qa1# {checkmate.} 1-0
 
 [Event "KPK-76504 | king | advanced"]
 [Site "ChessLab original"]
@@ -1052,7 +1052,7 @@
 [SetUp "1"]
 [FEN "8/8/4k3/8/8/1P3K2/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke4 {Only move preserving the starting objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. b4 {Draw}) Kd6 2. Kd4 Kc6 3. Kc4 Kb6 4. Kb4 Ka6 5. Kc5 Kb7 6. Kb5 Ka7 7. Kc6 Ka8 8. b4 Kb8 9. Kb6 Ka8 10. b5 Kb8 11. Ka6 Ka8 12. b6 Kb8 13. b7 Kc7 14. Ka7 Kc6 15. b8=Q Kd5 16. Qf4 Kc5 17. Ka6 Kd5 18. Kb5 Ke6 19. Kc6 Ke7 20. Qf5 Ke8 21. Kd6 Kd8 22. Qd7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke4 {Only move preserving the objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. b4 {Draw}) Kd6 2. Kd4 Kc6 3. Kc4 Kb6 4. Kb4 Ka6 5. Kc5 Kb7 6. Kb5 Ka7 7. Kc6 Ka8 8. b4 Kb8 9. Kb6 Ka8 10. b5 Kb8 11. Ka6 Ka8 12. b6 Kb8 13. b7 Kc7 14. Ka7 Kc6 15. b8=Q Kd5 16. Qf4 Kc5 17. Ka6 Kd5 18. Kb5 Ke6 19. Kc6 Ke7 20. Qf5 Ke8 21. Kd6 Kd8 22. Qd7# {checkmate.} 1-0
 
 [Event "KPK-80198 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1064,7 +1064,7 @@
 [SetUp "1"]
 [FEN "8/2K5/8/3k4/8/1P6/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb6 {Only move preserving the starting objective.} (1. Kb7 {Draw}) (1. Kd7 {Draw}) (1. Kb8 {Draw}) (1. Kc8 {Draw}) (1. Kd8 {Draw}) (1. b4 {Draw}) Kd4 2. b4 Kc4 3. b5 Kb4 4. Ka6 Kc5 5. b6 Kc6 6. Ka7 Kb5 7. b7 Ka4 8. b8=Q Ka3 9. Qb1 Ka4 10. Kb6 Ka3 11. Kc5 Ka4 12. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb6 {Only move preserving the objective.} (1. Kb7 {Draw}) (1. Kd7 {Draw}) (1. Kb8 {Draw}) (1. Kc8 {Draw}) (1. Kd8 {Draw}) (1. b4 {Draw}) Kd4 2. b4 Kc4 3. b5 Kb4 4. Ka6 Kc5 5. b6 Kc6 6. Ka7 Kb5 7. b7 Ka4 8. b8=Q Ka3 9. Qb1 Ka4 10. Kb6 Ka3 11. Kc5 Ka4 12. Qa2# {checkmate.} 1-0
 
 [Event "KPK-82426 | king | advanced"]
 [Site "ChessLab original"]
@@ -1076,7 +1076,7 @@
 [SetUp "1"]
 [FEN "5k2/8/8/8/8/2P5/8/3K4 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc2 {Only move preserving the starting objective.} (1. Kc1 {Draw}) (1. Ke1 {Draw}) (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. c4 {Draw}) Ke7 2. Kb3 Kd6 3. Kb4 Kc6 4. Kc4 Kb6 5. Kd5 Kc7 6. Kc5 Kb7 7. Kd6 Ka6 8. c4 Kb7 9. c5 Kc8 10. Kc6 Kb8 11. Kd7 Ka7 12. c6 Ka6 13. c7 Ka5 14. c8=Q Kb4 15. Qc1 Kb3 16. Qd2 Ka3 17. Kc6 Kb3 18. Kb5 Ka3 19. Kc4 Ka4 20. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc2 {Only move preserving the objective.} (1. Kc1 {Draw}) (1. Ke1 {Draw}) (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. c4 {Draw}) Ke7 2. Kb3 Kd6 3. Kb4 Kc6 4. Kc4 Kb6 5. Kd5 Kc7 6. Kc5 Kb7 7. Kd6 Ka6 8. c4 Kb7 9. c5 Kc8 10. Kc6 Kb8 11. Kd7 Ka7 12. c6 Ka6 13. c7 Ka5 14. c8=Q Kb4 15. Qc1 Kb3 16. Qd2 Ka3 17. Kc6 Kb3 18. Kb5 Ka3 19. Kc4 Ka4 20. Qa2# {checkmate.} 1-0
 
 [Event "KPK-82604 | king | advanced"]
 [Site "ChessLab original"]
@@ -1088,7 +1088,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/2P3k1/8/5K2 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke2 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. c4 {Draw}) Kf4 2. Kd3 Ke5 3. Kc4 Kd6 4. Kb5 Kc7 5. Kc5 Kb7 6. Kd6 Ka6 7. c4 Kb7 8. c5 Kc8 9. Kc6 Kb8 10. Kd7 Ka7 11. c6 Ka6 12. c7 Ka5 13. c8=Q Kb4 14. Qc1 Kb3 15. Qd2 Ka3 16. Kc6 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke2 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. c4 {Draw}) Kf4 2. Kd3 Ke5 3. Kc4 Kd6 4. Kb5 Kc7 5. Kc5 Kb7 6. Kd6 Ka6 7. c4 Kb7 8. c5 Kc8 9. Kc6 Kb8 10. Kd7 Ka7 11. c6 Ka6 12. c7 Ka5 13. c8=Q Kb4 14. Qc1 Kb3 15. Qd2 Ka3 16. Kc6 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
 
 [Event "KPK-83248 | king | advanced"]
 [Site "ChessLab original"]
@@ -1100,7 +1100,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/k7/2P5/2K5/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd3 {Only move preserving the starting objective.} (1. Kb1 {Draw}) (1. Kc1 {Draw}) (1. Kd1 {Draw}) (1. Kb2 {Draw}) (1. Kd2 {Draw}) (1. c4 {Draw}) Kb5 2. Kd4 Kc6 3. Kc4 Kb6 4. Kd5 Kc7 5. Kc5 Kb7 6. Kd6 Ka6 7. c4 Kb7 8. c5 Kc8 9. Kc6 Kb8 10. Kd7 Ka7 11. c6 Ka6 12. c7 Ka5 13. c8=Q Kb4 14. Qc1 Kb3 15. Qd2 Ka3 16. Kc6 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd3 {Only move preserving the objective.} (1. Kb1 {Draw}) (1. Kc1 {Draw}) (1. Kd1 {Draw}) (1. Kb2 {Draw}) (1. Kd2 {Draw}) (1. c4 {Draw}) Kb5 2. Kd4 Kc6 3. Kc4 Kb6 4. Kd5 Kc7 5. Kc5 Kb7 6. Kd6 Ka6 7. c4 Kb7 8. c5 Kc8 9. Kc6 Kb8 10. Kd7 Ka7 11. c6 Ka6 12. c7 Ka5 13. c8=Q Kb4 14. Qc1 Kb3 15. Qd2 Ka3 16. Kc6 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
 
 [Event "KPK-84434 | king | advanced"]
 [Site "ChessLab original"]
@@ -1112,7 +1112,7 @@
 [SetUp "1"]
 [FEN "8/8/1k6/8/8/2PK4/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the starting objective.} (1. Kc2 {Draw}) (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. Ke3 {Draw}) (1. Kc4 {Draw}) (1. Ke4 {Draw}) (1. c4 {Draw}) Kc6 2. Kc4 Kb6 3. Kd5 Kc7 4. Kc5 Kb7 5. Kd6 Ka6 6. c4 Kb7 7. c5 Kc8 8. Kc6 Kb8 9. Kd7 Ka7 10. c6 Ka6 11. c7 Ka5 12. c8=Q Kb4 13. Qc1 Kb3 14. Qd2 Ka3 15. Kc6 Kb3 16. Kb5 Ka3 17. Kc4 Ka4 18. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the objective.} (1. Kc2 {Draw}) (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. Ke3 {Draw}) (1. Kc4 {Draw}) (1. Ke4 {Draw}) (1. c4 {Draw}) Kc6 2. Kc4 Kb6 3. Kd5 Kc7 4. Kc5 Kb7 5. Kd6 Ka6 6. c4 Kb7 7. c5 Kc8 8. Kc6 Kb8 9. Kd7 Ka7 10. c6 Ka6 11. c7 Ka5 12. c8=Q Kb4 13. Qc1 Kb3 14. Qd2 Ka3 15. Kc6 Kb3 16. Kb5 Ka3 17. Kc4 Ka4 18. Qa2# {checkmate.} 1-0
 
 [Event "KPK-84578 | king | advanced"]
 [Site "ChessLab original"]
@@ -1124,7 +1124,7 @@
 [SetUp "1"]
 [FEN "8/1k6/8/8/8/2P1K3/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the starting objective.} (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kd3 {Draw}) (1. Kf3 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. c4 {Draw}) Kc6 2. Kc4 Kb6 3. Kd5 Kc7 4. Kc5 Kb7 5. Kd6 Ka6 6. c4 Kb7 7. c5 Kc8 8. Kc6 Kb8 9. Kd7 Ka7 10. c6 Ka6 11. c7 Ka5 12. c8=Q Kb4 13. Qc1 Kb3 14. Qd2 Ka3 15. Kc6 Kb3 16. Kb5 Ka3 17. Kc4 Ka4 18. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the objective.} (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kd3 {Draw}) (1. Kf3 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. c4 {Draw}) Kc6 2. Kc4 Kb6 3. Kd5 Kc7 4. Kc5 Kb7 5. Kd6 Ka6 6. c4 Kb7 7. c5 Kc8 8. Kc6 Kb8 9. Kd7 Ka7 10. c6 Ka6 11. c7 Ka5 12. c8=Q Kb4 13. Qc1 Kb3 14. Qd2 Ka3 15. Kc6 Kb3 16. Kb5 Ka3 17. Kc4 Ka4 18. Qa2# {checkmate.} 1-0
 
 [Event "KPK-84722 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1136,7 +1136,7 @@
 [SetUp "1"]
 [FEN "1k6/8/8/8/8/2P2K2/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke4 {Only move preserving the starting objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. c4 {Draw}) Ka7 2. c4 Kb6 3. Kd5 Kc7 4. Kc5 Kd7 5. Kb6 Kc8 6. Kc6 Kb8 7. Kd7 Ka7 8. c5 Ka6 9. c6 Ka5 10. c7 Ka4 11. c8=Q Kb3 12. Qc1 Ka2 13. Qd1 Kb2 14. Kc6 Ka2 15. Kc5 Kb2 16. Kb4 Ka2 17. Kc3 Ka3 18. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke4 {Only move preserving the objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. c4 {Draw}) Ka7 2. c4 Kb6 3. Kd5 Kc7 4. Kc5 Kd7 5. Kb6 Kc8 6. Kc6 Kb8 7. Kd7 Ka7 8. c5 Ka6 9. c6 Ka5 10. c7 Ka4 11. c8=Q Kb3 12. Qc1 Ka2 13. Qd1 Kb2 14. Kc6 Ka2 15. Kc5 Kb2 16. Kb4 Ka2 17. Kc3 Ka3 18. Qa1# {checkmate.} 1-0
 
 [Event "KPK-85190 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1148,7 +1148,7 @@
 [SetUp "1"]
 [FEN "8/8/8/3k4/1K6/2P5/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb5 {Only move preserving the starting objective.} (1. Ka3 {Draw}) (1. Kb3 {Draw}) (1. Ka4 {Draw}) (1. Ka5 {Draw}) (1. c4+ {Draw}) Kd6 2. c4 Kc7 3. Kc5 Kd7 4. Kb6 Kc8 5. Kc6 Kb8 6. Kd7 Ka7 7. c5 Ka6 8. c6 Ka5 9. c7 Ka4 10. c8=Q Kb3 11. Qc1 Ka2 12. Qd1 Kb2 13. Kc6 Ka2 14. Kc5 Kb2 15. Kb4 Ka2 16. Kc3 Ka3 17. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kb5 {Only move preserving the objective.} (1. Ka3 {Draw}) (1. Kb3 {Draw}) (1. Ka4 {Draw}) (1. Ka5 {Draw}) (1. c4+ {Draw}) Kd6 2. c4 Kc7 3. Kc5 Kd7 4. Kb6 Kc8 5. Kc6 Kb8 6. Kd7 Ka7 7. c5 Ka6 8. c6 Ka5 9. c7 Ka4 10. c8=Q Kb3 11. Qc1 Ka2 12. Qd1 Kb2 13. Kc6 Ka2 14. Kc5 Kb2 15. Kb4 Ka2 16. Kc3 Ka3 17. Qa1# {checkmate.} 1-0
 
 [Event "KPK-91610 | king | advanced"]
 [Site "ChessLab original"]
@@ -1160,7 +1160,7 @@
 [SetUp "1"]
 [FEN "8/8/5k2/8/8/3P4/3K4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the starting objective.} (1. Kc1 {Draw}) (1. Kd1 {Draw}) (1. Ke1 {Draw}) (1. Kc2 {Draw}) (1. Ke2 {Draw}) (1. Ke3 {Draw}) (1. d4 {Draw}) Ke5 2. Kc4 Kd6 3. Kd4 Kc6 4. Ke5 Kd7 5. Kd5 Kc7 6. Ke6 Kb6 7. d4 Kc7 8. d5 Kd8 9. Kd6 Kc8 10. Ke7 Kb7 11. d6 Ka6 12. d7 Ka5 13. d8=Q+ Kb4 14. Qd2+ Kb3 15. Kd6 Ka3 16. Kc5 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the objective.} (1. Kc1 {Draw}) (1. Kd1 {Draw}) (1. Ke1 {Draw}) (1. Kc2 {Draw}) (1. Ke2 {Draw}) (1. Ke3 {Draw}) (1. d4 {Draw}) Ke5 2. Kc4 Kd6 3. Kd4 Kc6 4. Ke5 Kd7 5. Kd5 Kc7 6. Ke6 Kb6 7. d4 Kc7 8. d5 Kd8 9. Kd6 Kc8 10. Ke7 Kb7 11. d6 Ka6 12. d7 Ka5 13. d8=Q+ Kb4 14. Qd2+ Kb3 15. Kd6 Ka3 16. Kc5 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
 
 [Event "KPK-95812 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1172,7 +1172,7 @@
 [SetUp "1"]
 [FEN "8/8/4K3/2k5/8/3P4/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the starting objective.} (1. Kf5 {Draw}) (1. Kf6 {Draw}) (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. d4+ {Draw}) Kb5 2. d4 Kc6 3. Ke6 Kc7 4. d5 Kd8 5. Kd6 Kc8 6. Ke7 Kb7 7. d6 Ka6 8. d7 Ka5 9. d8=Q+ Kb4 10. Qd2+ Kb3 11. Kd6 Ka3 12. Kc5 Kb3 13. Kb5 Ka3 14. Kc4 Ka4 15. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the objective.} (1. Kf5 {Draw}) (1. Kf6 {Draw}) (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. d4+ {Draw}) Kb5 2. d4 Kc6 3. Ke6 Kc7 4. d5 Kd8 5. Kd6 Kc8 6. Ke7 Kb7 7. d6 Ka6 8. d7 Ka5 9. d8=Q+ Kb4 10. Qd2+ Kb3 11. Kd6 Ka3 12. Kc5 Kb3 13. Kb5 Ka3 14. Kc4 Ka4 15. Qa2# {checkmate.} 1-0
 
 [Event "KPK-98142 | king | intermediate"]
 [Site "ChessLab original"]
@@ -1184,7 +1184,7 @@
 [SetUp "1"]
 [FEN "6K1/8/7k/8/8/3P4/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf7 {Only move preserving the starting objective.} (1. Kf8 {Draw}) (1. Kh8 {Draw}) (1. d4 {Draw}) Kg5 2. Ke6 Kg6 3. d4 Kg7 4. Ke7 Kg6 5. d5 Kf5 6. d6 Ke4 7. d7 Kd3 8. d8=Q+ Kc2 9. Qd4 Kb1 10. Qd2 Ka1 11. Kd6 Kb1 12. Kc5 Ka1 13. Kb4 Kb1 14. Ka3 Ka1 15. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf7 {Only move preserving the objective.} (1. Kf8 {Draw}) (1. Kh8 {Draw}) (1. d4 {Draw}) Kg5 2. Ke6 Kg6 3. d4 Kg7 4. Ke7 Kg6 5. d5 Kf5 6. d6 Ke4 7. d7 Kd3 8. d8=Q+ Kc2 9. Qd4 Kb1 10. Qd2 Ka1 11. Kd6 Kb1 12. Kc5 Ka1 13. Kb4 Kb1 14. Ka3 Ka1 15. Qa2# {checkmate.} 1-0
 
 [Event "KPK-9930 | king | advanced"]
 [Site "ChessLab original"]
@@ -1196,7 +1196,7 @@
 [SetUp "1"]
 [FEN "8/8/8/5k2/8/8/1P3K2/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf3 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. b3 {Draw}) (1. b4 {Draw}) Ke5 2. Ke3 Kd5 3. Kd3 Kc5 4. Kc3 Kb5 5. Kb3 Ka5 6. Kc4 Kb6 7. Kb4 Ka6 8. Kc5 Kb7 9. Kb5 Ka7 10. Kc6 Ka8 11. b4 Kb8 12. Kb6 Ka8 13. b5 Kb8 14. Ka6 Ka8 15. b6 Kb8 16. b7 Kc7 17. Ka7 Kc6 18. b8=Q Kd5 19. Qf4 Kc5 20. Ka6 Kd5 21. Kb5 Ke6 22. Kc6 Ke7 23. Qf5 Ke8 24. Kd6 Kd8 25. Qd7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf3 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. b3 {Draw}) (1. b4 {Draw}) Ke5 2. Ke3 Kd5 3. Kd3 Kc5 4. Kc3 Kb5 5. Kb3 Ka5 6. Kc4 Kb6 7. Kb4 Ka6 8. Kc5 Kb7 9. Kb5 Ka7 10. Kc6 Ka8 11. b4 Kb8 12. Kb6 Ka8 13. b5 Kb8 14. Ka6 Ka8 15. b6 Kb8 16. b7 Kc7 17. Ka7 Kc6 18. b8=Q Kd5 19. Qf4 Kc5 20. Ka6 Kd5 21. Kb5 Ke6 22. Kc6 Ke7 23. Qf5 Ke8 24. Kd6 Kd8 25. Qd7# {checkmate.} 1-0
 
 [Event "KPK-11214 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1208,7 +1208,7 @@
 [SetUp "1"]
 [FEN "8/8/8/7k/8/7K/1P6/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kg3 {Draw}) (1. b3 {Draw}) Kg5 2. b5 Kf4 3. b6 Ke3 4. b7 Kd2 5. b8=Q Kc3 6. Qb5 Kc2 7. Qb4 Kc1 8. Qb3 Kd2 9. Qc4 Kd1 10. Kg3 Kd2 11. Kf2 Kd1 12. Ke3 Ke1 13. Qc1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kg3 {Draw}) (1. b3 {Draw}) Kg5 2. b5 Kf4 3. b6 Ke3 4. b7 Kd2 5. b8=Q Kc3 6. Qb5 Kc2 7. Qb4 Kc1 8. Qb3 Kd2 9. Qc4 Kd1 10. Kg3 Kd2 11. Kf2 Kd1 12. Ke3 Ke1 13. Qc1# {checkmate.} 1-0
 
 [Event "KPK-12048 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1220,7 +1220,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/6K1/8/kP6/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kf4 {Draw}) (1. Kh4 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. b3 {Draw}) Ka1 2. b5 Ka2 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka1 6. Kf3 Ka2 7. Ke2 Ka1 8. Kd1 Ka2 9. Kc2 Ka1 10. Qa7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kf4 {Draw}) (1. Kh4 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. b3 {Draw}) Ka1 2. b5 Ka2 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka1 6. Kf3 Ka2 7. Ke2 Ka1 8. Kd1 Ka2 9. Kc2 Ka1 10. Qa7# {checkmate.} 1-0
 
 [Event "KPK-131234 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1232,7 +1232,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/P7/1k6/8/1K6 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the starting objective.} (1. Ka1 {Draw}) (1. Kc1 {Draw}) Ka3 2. a6 Ka4 3. a7 Ka3 4. a8=Q+ Kb3 5. Qc6 Kb4 6. Kc2 Ka5 7. Qb7 Ka4 8. Qb6 Ka3 9. Qa5# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the objective.} (1. Ka1 {Draw}) (1. Kc1 {Draw}) Ka3 2. a6 Ka4 3. a7 Ka3 4. a8=Q+ Kb3 5. Qc6 Kb4 6. Kc2 Ka5 7. Qb7 Ka4 8. Qb6 Ka3 9. Qa5# {checkmate.} 1-0
 
 [Event "KPK-136372 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1244,7 +1244,7 @@
 [SetUp "1"]
 [FEN "8/8/1K6/8/P1k5/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the starting objective.} (1. Ka5 {Draw}) (1. Ka6 {Draw}) (1. Kc6 {Draw}) (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kc7 {Draw}) Kb3 2. a6 Ka2 3. a7 Ka1 4. a8=Q+ Kb2 5. Qc6 Ka1 6. Ka5 Ka2 7. Ka4 Kb2 8. Qc4 Ka1 9. Kb3 Kb1 10. Qf1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the objective.} (1. Ka5 {Draw}) (1. Ka6 {Draw}) (1. Kc6 {Draw}) (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kc7 {Draw}) Kb3 2. a6 Ka2 3. a7 Ka1 4. a8=Q+ Kb2 5. Qc6 Ka1 6. Ka5 Ka2 7. Ka4 Kb2 8. Qc4 Ka1 9. Kb3 Kb1 10. Qf1# {checkmate.} 1-0
 
 [Event "KPK-136868 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1256,7 +1256,7 @@
 [SetUp "1"]
 [FEN "8/8/5K2/8/P7/2k5/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the starting objective.} (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Ke6 {Draw}) (1. Kg6 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) Kb2 2. a6 Ka1 3. a7 Ka2 4. a8=Q+ Kb2 5. Qa4 Kc3 6. Ke5 Kd2 7. Ke4 Kc3 8. Ke3 Kb2 9. Kd2 Kb1 10. Kc3 Kc1 11. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the objective.} (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Ke6 {Draw}) (1. Kg6 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) Kb2 2. a6 Ka1 3. a7 Ka2 4. a8=Q+ Kb2 5. Qa4 Kc3 6. Ke5 Kd2 7. Ke4 Kc3 8. Ke3 Kb2 9. Kd2 Kb1 10. Kc3 Kc1 11. Qa1# {checkmate.} 1-0
 
 [Event "KPK-137446 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1268,7 +1268,7 @@
 [SetUp "1"]
 [FEN "8/1K1k4/8/8/P7/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the starting objective.} (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) Kd6 2. a6 Kc5 3. a7 Kb4 4. a8=Q Kb3 5. Qd8 Ka2 6. Ka6 Ka1 7. Kb5 Ka2 8. Ka4 Kb1 9. Kb3 Kc1 10. Qd4 Kb1 11. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the objective.} (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) Kd6 2. a6 Kc5 3. a7 Kb4 4. a8=Q Kb3 5. Qd8 Ka2 6. Ka6 Ka1 7. Kb5 Ka2 8. Ka4 Kb1 9. Kb3 Kc1 10. Qd4 Kb1 11. Qb2# {checkmate.} 1-0
 
 [Event "KPK-140960 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1280,7 +1280,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/1P6/k7/5K2/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) Ka2 2. b6 Ka1 3. b7 Ka2 4. b8=Q Ka1 5. Ke1 Ka2 6. Kd2 Ka1 7. Kc1 Ka2 8. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) Ka2 2. b6 Ka1 3. b7 Ka2 4. b8=Q Ka1 5. Ke1 Ka2 6. Kd2 Ka1 7. Kc1 Ka2 8. Qb2# {checkmate.} 1-0
 
 [Event "KPK-144236 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1292,7 +1292,7 @@
 [SetUp "1"]
 [FEN "8/6k1/8/6K1/1P6/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the starting objective.} (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kf5 {Draw}) (1. Kh5 {Draw}) Kf7 2. b6 Ke6 3. b7 Kd5 4. b8=Q Kc4 5. Qa7 Kb3 6. Qc5 Ka2 7. Qb4 Ka1 8. Kf4 Ka2 9. Ke3 Ka1 10. Kd2 Ka2 11. Kc1 Ka1 12. Qa3# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the objective.} (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kf5 {Draw}) (1. Kh5 {Draw}) Kf7 2. b6 Ke6 3. b7 Kd5 4. b8=Q Kc4 5. Qa7 Kb3 6. Qc5 Ka2 7. Qb4 Ka1 8. Kf4 Ka2 9. Ke3 Ka1 10. Kd2 Ka2 11. Kc1 Ka1 12. Qa3# {checkmate.} 1-0
 
 [Event "KPK-146594 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1304,7 +1304,7 @@
 [SetUp "1"]
 [FEN "1K6/8/8/8/1P6/1k6/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the starting objective.} (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kc7 {Draw}) (1. Ka8 {Draw}) (1. Kc8 {Draw}) Ka2 2. b6 Ka1 3. b7 Ka2 4. Ka7 Ka1 5. b8=Q Ka2 6. Ka6 Ka1 7. Ka5 Ka2 8. Ka4 Ka1 9. Kb3 Kb1 10. Qb4 Ka1 11. Qe1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the objective.} (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kc7 {Draw}) (1. Ka8 {Draw}) (1. Kc8 {Draw}) Ka2 2. b6 Ka1 3. b7 Ka2 4. Ka7 Ka1 5. b8=Q Ka2 6. Ka6 Ka1 7. Ka5 Ka2 8. Ka4 Ka1 9. Kb3 Kb1 10. Qb4 Ka1 11. Qe1# {checkmate.} 1-0
 
 [Event "KPK-148390 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1316,7 +1316,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/2P5/3k4/8/7K w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c5 {Only move preserving the starting objective.} (1. Kg1 {Draw}) (1. Kg2 {Draw}) (1. Kh2 {Draw}) Kc2 2. c6 Kb1 3. c7 Ka1 4. c8=Q Kb1 5. Qa6 Kb2 6. Qa4 Kb1 7. Kg1 Kb2 8. Kf2 Kb1 9. Ke3 Kb2 10. Kd2 Kb1 11. Kc3 Kc1 12. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c5 {Only move preserving the objective.} (1. Kg1 {Draw}) (1. Kg2 {Draw}) (1. Kh2 {Draw}) Kc2 2. c6 Kb1 3. c7 Ka1 4. c8=Q Kb1 5. Qa6 Kb2 6. Qa4 Kb1 7. Kg1 Kb2 8. Kf2 Kb1 9. Ke3 Kb2 10. Kd2 Kb1 11. Kc3 Kc1 12. Qa1# {checkmate.} 1-0
 
 [Event "KPK-152228 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1328,7 +1328,7 @@
 [SetUp "1"]
 [FEN "8/8/8/5K2/2P5/2k5/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c5 {Only move preserving the starting objective.} (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Ke5 {Draw}) (1. Kg5 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. Kg6 {Draw}) Kb2 2. c6 Ka1 3. c7 Ka2 4. c8=Q Kb2 5. Qc4 Ka1 6. Qb4 Ka2 7. Ke4 Ka1 8. Kd3 Ka2 9. Kc2 Ka1 10. Qa3# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c5 {Only move preserving the objective.} (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Ke5 {Draw}) (1. Kg5 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. Kg6 {Draw}) Kb2 2. c6 Ka1 3. c7 Ka2 4. c8=Q Kb2 5. Qc4 Ka1 6. Qb4 Ka2 7. Ke4 Ka1 8. Kd3 Ka2 9. Kc2 Ka1 10. Qa3# {checkmate.} 1-0
 
 [Event "KPK-152558 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1340,7 +1340,7 @@
 [SetUp "1"]
 [FEN "8/7k/8/7K/2P5/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c5 {Only move preserving the starting objective.} (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) Kg7 2. c6 Kf6 3. c7 Ke5 4. c8=Q Kd4 5. Qc1 Kd5 6. Qc3 Kd6 7. Qc4 Kd7 8. Qc5 Kd8 9. Kg5 Kd7 10. Kf6 Kd8 11. Ke6 Ke8 12. Qc8# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c5 {Only move preserving the objective.} (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) Kg7 2. c6 Kf6 3. c7 Ke5 4. c8=Q Kd4 5. Qc1 Kd5 6. Qc3 Kd6 7. Qc4 Kd7 8. Qc5 Kd8 9. Kg5 Kd7 10. Kf6 Kd8 11. Ke6 Ke8 12. Qc8# {checkmate.} 1-0
 
 [Event "KPK-158760 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1352,7 +1352,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/K2P4/4k3/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d5 {Only move preserving the starting objective.} (1. Ka3 {Draw}) (1. Kb3 {Draw}) (1. Kb4 {Draw}) (1. Ka5 {Draw}) (1. Kb5 {Draw}) Kd2 2. d6 Kc1 3. d7 Kb1 4. d8=Q Kc2 5. Kb4 Kb1 6. Kb3 Kc1 7. Qd4 Kb1 8. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d5 {Only move preserving the objective.} (1. Ka3 {Draw}) (1. Kb3 {Draw}) (1. Kb4 {Draw}) (1. Ka5 {Draw}) (1. Kb5 {Draw}) Kd2 2. d6 Kc1 3. d7 Kb1 4. d8=Q Kc2 5. Kb4 Kb1 6. Kb3 Kc1 7. Qd4 Kb1 8. Qb2# {checkmate.} 1-0
 
 [Event "KPK-162852 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1364,7 +1364,7 @@
 [SetUp "1"]
 [FEN "K7/8/8/8/3P4/2k5/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d5 {Only move preserving the starting objective.} (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kb8 {Draw}) Kb2 2. d6 Ka1 3. d7 Ka2 4. d8=Q Ka1 5. Ka7 Ka2 6. Ka6 Ka1 7. Kb5 Ka2 8. Ka4 Kb1 9. Kb3 Kc1 10. Qd4 Kb1 11. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d5 {Only move preserving the objective.} (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kb8 {Draw}) Kb2 2. d6 Ka1 3. d7 Ka2 4. d8=Q Ka1 5. Ka7 Ka2 6. Ka6 Ka1 7. Kb5 Ka2 8. Ka4 Kb1 9. Kb3 Kc1 10. Qd4 Kb1 11. Qb2# {checkmate.} 1-0
 
 [Event "KPK-199350 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1376,7 +1376,7 @@
 [SetUp "1"]
 [FEN "8/8/8/P7/3k4/5K2/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the starting objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) Kc3 2. a7 Kb2 3. a8=Q Kb1 4. Qa3 Kc2 5. Qb4 Kc1 6. Qb3 Kd2 7. Qc4 Kd1 8. Ke3 Ke1 9. Qc1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) Kc3 2. a7 Kb2 3. a8=Q Kb1 4. Qa3 Kc2 5. Qb4 Kc1 6. Qb3 Kd2 7. Qc4 Kd1 8. Ke3 Ke1 9. Qc1# {checkmate.} 1-0
 
 [Event "KPK-202544 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1388,7 +1388,7 @@
 [SetUp "1"]
 [FEN "8/8/6K1/P7/k7/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the starting objective.} (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. Kf6 {Draw}) (1. Kh6 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) Ka3 2. a7 Ka2 3. a8=Q+ Kb2 4. Qa4 Kb1 5. Kf5 Kb2 6. Qb4+ Ka1 7. Ke4 Ka2 8. Kd3 Ka1 9. Kc2 Ka2 10. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the objective.} (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. Kf6 {Draw}) (1. Kh6 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) Ka3 2. a7 Ka2 3. a8=Q+ Kb2 4. Qa4 Kb1 5. Kf5 Kb2 6. Qb4+ Ka1 7. Ke4 Ka2 8. Kd3 Ka1 9. Kc2 Ka2 10. Qa4# {checkmate.} 1-0
 
 [Event "KPK-202948 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1400,7 +1400,7 @@
 [SetUp "1"]
 [FEN "8/1K6/8/P1k5/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the starting objective.} (1. Ka6 {Draw}) (1. Ka7 {Draw}) (1. Kc7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) (1. Kc8 {Draw}) Kb4 2. a7 Ka3 3. a8=Q+ Kb2 4. Qa4 Kb1 5. Kc6 Kb2 6. Qd1 Ka2 7. Kc5 Kb2 8. Kb4 Ka2 9. Kc3 Ka3 10. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the objective.} (1. Ka6 {Draw}) (1. Ka7 {Draw}) (1. Kc7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) (1. Kc8 {Draw}) Kb4 2. a7 Ka3 3. a8=Q+ Kb2 4. Qa4 Kb1 5. Kc6 Kb2 6. Qd1 Ka2 7. Kc5 Kb2 8. Kb4 Ka2 9. Kc3 Ka3 10. Qa1# {checkmate.} 1-0
 
 [Event "KPK-203442 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1412,7 +1412,7 @@
 [SetUp "1"]
 [FEN "8/5K2/8/P7/1k6/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the starting objective.} (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. Kg6 {Draw}) (1. Ke7 {Draw}) (1. Kg7 {Draw}) (1. Ke8 {Draw}) (1. Kf8 {Draw}) (1. Kg8 {Draw}) Ka3 2. a7 Ka2 3. a8=Q+ Kb2 4. Qf3 Ka1 5. Qb7 Ka2 6. Ke6 Ka1 7. Kd5 Ka2 8. Kc4 Ka1 9. Kb3 Kb1 10. Qh1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the objective.} (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. Kg6 {Draw}) (1. Ke7 {Draw}) (1. Kg7 {Draw}) (1. Ke8 {Draw}) (1. Kf8 {Draw}) (1. Kg8 {Draw}) Ka3 2. a7 Ka2 3. a8=Q+ Kb2 4. Qf3 Ka1 5. Qb7 Ka2 6. Ke6 Ka1 7. Kd5 Ka2 8. Kc4 Ka1 9. Kb3 Kb1 10. Qh1# {checkmate.} 1-0
 
 [Event "KPK-209458 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1424,7 +1424,7 @@
 [SetUp "1"]
 [FEN "8/8/8/1P2K3/1k6/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b6 {Only move preserving the starting objective.} (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) Ka3 2. b7 Ka2 3. b8=Q Ka1 4. Kd4 Ka2 5. Kc3 Ka1 6. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b6 {Only move preserving the objective.} (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) Ka3 2. b7 Ka2 3. b8=Q Ka1 4. Kd4 Ka2 5. Kc3 Ka1 6. Qb2# {checkmate.} 1-0
 
 [Event "KPK-210906 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1436,7 +1436,7 @@
 [SetUp "1"]
 [FEN "8/8/5k1K/1P6/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b6 {Only move preserving the starting objective.} (1. Kh5 {Draw}) (1. Kh7 {Draw}) Ke5 2. b7 Kd4 3. b8=Q Kc5 4. Qa7+ Kb4 5. Qd4+ Ka3 6. Qb6 Ka2 7. Kg5 Ka1 8. Kf4 Ka2 9. Ke3 Ka1 10. Kd2 Ka2 11. Kc2 Ka1 12. Qa5# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b6 {Only move preserving the objective.} (1. Kh5 {Draw}) (1. Kh7 {Draw}) Ke5 2. b7 Kd4 3. b8=Q Kc5 4. Qa7+ Kb4 5. Qd4+ Ka3 6. Qb6 Ka2 7. Kg5 Ka1 8. Kf4 Ka2 9. Ke3 Ka1 10. Kd2 Ka2 11. Kc2 Ka1 12. Qa5# {checkmate.} 1-0
 
 [Event "KPK-214066 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1448,7 +1448,7 @@
 [SetUp "1"]
 [FEN "8/8/8/2P5/1k6/8/K7/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the starting objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kb2 {Draw}) Ka4 2. c7 Ka5 3. c8=Q Kb5 4. Ka3 Ka5 5. Qb8 Ka6 6. Ka2 Ka5 7. Kb3 Ka6 8. Kc4 Ka5 9. Qa7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kb2 {Draw}) Ka4 2. c7 Ka5 3. c8=Q Kb5 4. Ka3 Ka5 5. Qb8 Ka6 6. Ka2 Ka5 7. Kb3 Ka6 8. Kc4 Ka5 9. Qa7# {checkmate.} 1-0
 
 [Event "KPK-214710 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1460,7 +1460,7 @@
 [SetUp "1"]
 [FEN "8/8/8/2P5/3k4/8/5K2/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) Kc3 2. c7 Kb2 3. c8=Q Kb3 4. Qc5 Ka2 5. Qb4 Ka1 6. Ke1 Ka2 7. Kd1 Ka1 8. Kc1 Ka2 9. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kg2 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) Kc3 2. c7 Kb2 3. c8=Q Kb3 4. Qc5 Ka2 5. Qb4 Ka1 6. Ke1 Ka2 7. Kd1 Ka1 8. Kc1 Ka2 9. Qa4# {checkmate.} 1-0
 
 [Event "KPK-217904 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1472,7 +1472,7 @@
 [SetUp "1"]
 [FEN "8/8/8/2P3K1/k7/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the starting objective.} (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kf5 {Draw}) (1. Kh5 {Draw}) (1. Kf6 {Draw}) (1. Kg6 {Draw}) (1. Kh6 {Draw}) Ka3 2. c7 Ka2 3. c8=Q Kb1 4. Qb7+ Kc1 5. Qb3 Kd2 6. Kf4 Kc1 7. Qa2 Kd1 8. Qb2 Ke1 9. Ke3 Kd1 10. Qb1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the objective.} (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kf5 {Draw}) (1. Kh5 {Draw}) (1. Kf6 {Draw}) (1. Kg6 {Draw}) (1. Kh6 {Draw}) Ka3 2. c7 Ka2 3. c8=Q Kb1 4. Qb7+ Kc1 5. Qb3 Kd2 6. Kf4 Kc1 7. Qa2 Kd1 8. Qb2 Ke1 9. Ke3 Kd1 10. Qb1# {checkmate.} 1-0
 
 [Event "KPK-218802 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1484,7 +1484,7 @@
 [SetUp "1"]
 [FEN "8/8/5K2/2P5/1k6/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the starting objective.} (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Ke6 {Draw}) (1. Kg6 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) Ka3 2. c7 Ka2 3. c8=Q Kb1 4. Qc3 Ka2 5. Qb4 Ka1 6. Ke5 Ka2 7. Kd4 Ka1 8. Kc3 Ka2 9. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the objective.} (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Ke6 {Draw}) (1. Kg6 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) Ka3 2. c7 Ka2 3. c8=Q Kb1 4. Qc3 Ka2 5. Qb4 Ka1 6. Ke5 Ka2 7. Kd4 Ka1 8. Kc3 Ka2 9. Qb2# {checkmate.} 1-0
 
 [Event "KPK-221242 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1496,7 +1496,7 @@
 [SetUp "1"]
 [FEN "8/8/8/3P4/5k2/8/8/K7 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d6 {Only move preserving the starting objective.} (1. Kb1 {Draw}) (1. Ka2 {Draw}) (1. Kb2 {Draw}) Ke3 2. d7 Kd2 3. d8=Q+ Ke1 4. Qd4 Ke2 5. Qf4 Ke1 6. Kb1 Kd1 7. Qe4 Kd2 8. Kb2 Kd1 9. Kc3 Kc1 10. Qc2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d6 {Only move preserving the objective.} (1. Kb1 {Draw}) (1. Ka2 {Draw}) (1. Kb2 {Draw}) Ke3 2. d7 Kd2 3. d8=Q+ Ke1 4. Qd4 Ke2 5. Qf4 Ke1 6. Kb1 Kd1 7. Qe4 Kd2 8. Kb2 Kd1 9. Kc3 Kc1 10. Qc2# {checkmate.} 1-0
 
 [Event "KPK-225334 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1508,7 +1508,7 @@
 [SetUp "1"]
 [FEN "8/8/8/K2P4/3k4/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d6 {Only move preserving the starting objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kb5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) Kc3 2. d7 Kb2 3. d8=Q Kb3 4. Kb5 Ka2 5. Ka4 Kb1 6. Kb3 Kc1 7. Qd4 Kb1 8. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d6 {Only move preserving the objective.} (1. Ka4 {Draw}) (1. Kb4 {Draw}) (1. Kb5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) Kc3 2. d7 Kb2 3. d8=Q Kb3 4. Kb5 Ka2 5. Ka4 Kb1 6. Kb3 Kc1 7. Qd4 Kb1 8. Qb2# {checkmate.} 1-0
 
 [Event "KPK-24214 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1520,7 +1520,7 @@
 [SetUp "1"]
 [FEN "5K2/8/8/8/8/8/2Pk4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c4 {Only move preserving the starting objective.} (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Ke8 {Draw}) (1. Kg8 {Draw}) (1. c3 {Draw}) Kc1 2. c5 Kb1 3. c6 Ka1 4. c7 Ka2 5. c8=Q Kb1 6. Qc3 Ka2 7. Qb4 Ka1 8. Ke7 Ka2 9. Kd6 Ka1 10. Kc5 Ka2 11. Kc4 Ka1 12. Kb3 Kb1 13. Qe1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c4 {Only move preserving the objective.} (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Ke8 {Draw}) (1. Kg8 {Draw}) (1. c3 {Draw}) Kc1 2. c5 Kb1 3. c6 Ka1 4. c7 Ka2 5. c8=Q Kb1 6. Qc3 Ka2 7. Qb4 Ka1 8. Ke7 Ka2 9. Kd6 Ka1 10. Kc5 Ka2 11. Kc4 Ka1 12. Kb3 Kb1 13. Qe1# {checkmate.} 1-0
 
 [Event "KPK-265026 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1532,7 +1532,7 @@
 [SetUp "1"]
 [FEN "8/8/P7/1k6/8/6K1/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a7 {Only move preserving the starting objective.} (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kf3 {Draw}) (1. Kh3 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) Ka4 2. a8=Q+ Kb3 3. Qc6 Ka2 4. Qb5 Ka1 5. Kf2 Ka2 6. Ke1 Ka1 7. Kd1 Ka2 8. Kc2 Ka1 9. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a7 {Only move preserving the objective.} (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kf3 {Draw}) (1. Kh3 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) Ka4 2. a8=Q+ Kb3 3. Qc6 Ka2 4. Qb5 Ka1 5. Kf2 Ka2 6. Ke1 Ka1 7. Kd1 Ka2 8. Kc2 Ka1 9. Qa4# {checkmate.} 1-0
 
 [Event "KPK-269524 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1544,7 +1544,7 @@
 [SetUp "1"]
 [FEN "1K6/8/P1k5/8/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a7 {Only move preserving the starting objective.} (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kc8 {Draw}) Kb5 2. a8=Q Kc4 3. Qf3 Kd4 4. Kb7 Kc4 5. Kc6 Kd4 6. Qe2 Kc3 7. Kc5 Kb3 8. Qd2 Ka3 9. Kc4 Ka4 10. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a7 {Only move preserving the objective.} (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kc8 {Draw}) Kb5 2. a8=Q Kc4 3. Qf3 Kd4 4. Kb7 Kc4 5. Kc6 Kd4 6. Qe2 Kc3 7. Kc5 Kb3 8. Qd2 Ka3 9. Kc4 Ka4 10. Qa2# {checkmate.} 1-0
 
 [Event "KPK-271558 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1556,7 +1556,7 @@
 [SetUp "1"]
 [FEN "8/8/1P6/3k4/8/8/1K6/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b7 {Only move preserving the starting objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kc1 {Draw}) (1. Ka2 {Draw}) (1. Kc2 {Draw}) (1. Ka3 {Draw}) (1. Kb3 {Draw}) (1. Kc3 {Draw}) Kc4 2. b8=Q Kd5 3. Kb3 Kd4 4. Qe8 Kd5 5. Kc3 Kd6 6. Kc4 Kc7 7. Kc5 Kb7 8. Qd7+ Ka6 9. Qe7 Ka5 10. Qa7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b7 {Only move preserving the objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kc1 {Draw}) (1. Ka2 {Draw}) (1. Kc2 {Draw}) (1. Ka3 {Draw}) (1. Kb3 {Draw}) (1. Kc3 {Draw}) Kc4 2. b8=Q Kd5 3. Kb3 Kd4 4. Qe8 Kd5 5. Kc3 Kd6 6. Kc4 Kc7 7. Kc5 Kb7 8. Qd7+ Ka6 9. Qe7 Ka5 10. Qa7# {checkmate.} 1-0
 
 [Event "KPK-277336 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1568,7 +1568,7 @@
 [SetUp "1"]
 [FEN "8/6K1/1P2k3/8/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b7 {Only move preserving the starting objective.} (1. Kg6 {Draw}) (1. Kh6 {Draw}) (1. Kh7 {Draw}) (1. Kf8 {Draw}) (1. Kg8 {Draw}) (1. Kh8 {Draw}) Kd5 2. b8=Q Kc4 3. Qg3 Kb4 4. Kf6 Kb5 5. Qc3 Ka4 6. Qb2 Ka5 7. Ke5 Ka4 8. Kd4 Ka5 9. Kc5 Ka4 10. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b7 {Only move preserving the objective.} (1. Kg6 {Draw}) (1. Kh6 {Draw}) (1. Kh7 {Draw}) (1. Kf8 {Draw}) (1. Kg8 {Draw}) (1. Kh8 {Draw}) Kd5 2. b8=Q Kc4 3. Qg3 Kb4 4. Kf6 Kb5 5. Qc3 Ka4 6. Qb2 Ka5 7. Ke5 Ka4 8. Kd4 Ka5 9. Kc5 Ka4 10. Qa2# {checkmate.} 1-0
 
 [Event "KPK-277480 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1580,7 +1580,7 @@
 [SetUp "1"]
 [FEN "8/4k2K/1P6/8/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b7 {Only move preserving the starting objective.} (1. Kg6 {Draw}) (1. Kh6 {Draw}) (1. Kg7 {Draw}) (1. Kg8 {Draw}) (1. Kh8 {Draw}) Kd6 2. b8=Q+ Kc5 3. Qa7+ Kb4 4. Qd4+ Ka3 5. Qb6 Ka2 6. Kg6 Ka1 7. Kf5 Ka2 8. Ke4 Ka1 9. Kd3 Ka2 10. Kc2 Ka1 11. Qa5# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b7 {Only move preserving the objective.} (1. Kg6 {Draw}) (1. Kh6 {Draw}) (1. Kg7 {Draw}) (1. Kg8 {Draw}) (1. Kh8 {Draw}) Kd6 2. b8=Q+ Kc5 3. Qa7+ Kb4 4. Qd4+ Ka3 5. Qb6 Ka2 6. Kg6 Ka1 7. Kf5 Ka2 8. Ke4 Ka1 9. Kd3 Ka2 10. Kc2 Ka1 11. Qa5# {checkmate.} 1-0
 
 [Event "KPK-280386 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1592,7 +1592,7 @@
 [SetUp "1"]
 [FEN "8/8/2P5/1k6/8/8/6K1/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c7 {Only move preserving the starting objective.} (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kf2 {Draw}) (1. Kh2 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) Ka4 2. c8=Q Kb3 3. Qc5 Ka2 4. Qb4 Ka1 5. Kf1 Ka2 6. Ke1 Ka1 7. Kd1 Ka2 8. Kc1 Ka1 9. Qa3# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c7 {Only move preserving the objective.} (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kf2 {Draw}) (1. Kh2 {Draw}) (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) Ka4 2. c8=Q Kb3 3. Qc5 Ka2 4. Qb4 Ka1 5. Kf1 Ka2 6. Ke1 Ka1 7. Kd1 Ka2 8. Kc1 Ka1 9. Qa3# {checkmate.} 1-0
 
 [Event "KPK-281284 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1604,7 +1604,7 @@
 [SetUp "1"]
 [FEN "8/8/2P5/2k5/8/5K2/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c7 {Only move preserving the starting objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) Kb4 2. c8=Q Kb3 3. Qc5 Ka2 4. Qb4 Ka1 5. Ke2 Ka2 6. Kd1 Ka1 7. Kc1 Ka2 8. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c7 {Only move preserving the objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) Kb4 2. c8=Q Kb3 3. Qc5 Ka2 4. Qb4 Ka1 5. Ke2 Ka2 6. Kd1 Ka1 7. Kc1 Ka2 8. Qa4# {checkmate.} 1-0
 
 [Event "KPK-286918 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1616,7 +1616,7 @@
 [SetUp "1"]
 [FEN "8/8/3P4/3k4/8/8/8/1K6 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d7 {Only move preserving the starting objective.} (1. Ka1 {Draw}) (1. Kc1 {Draw}) (1. Ka2 {Draw}) (1. Kb2 {Draw}) (1. Kc2 {Draw}) Kc4 2. d8=Q Kc5 3. Qd7 Kb4 4. Kb2 Ka5 5. Qb7 Ka4 6. Kc2 Ka5 7. Kc3 Ka4 8. Qa6# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d7 {Only move preserving the objective.} (1. Ka1 {Draw}) (1. Kc1 {Draw}) (1. Ka2 {Draw}) (1. Kb2 {Draw}) (1. Kc2 {Draw}) Kc4 2. d8=Q Kc5 3. Qd7 Kb4 4. Kb2 Ka5 5. Qb7 Ka4 6. Kc2 Ka5 7. Kc3 Ka4 8. Qa6# {checkmate.} 1-0
 
 [Event "KPK-288748 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1628,7 +1628,7 @@
 [SetUp "1"]
 [FEN "8/6k1/3P4/8/8/8/7K/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d7 {Only move preserving the starting objective.} (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) Kf6 2. d8=Q+ Ke6 3. Kg2 Ke5 4. Kf3 Ke6 5. Ke4 Kf7 6. Kf5 Kg7 7. Qc7+ Kf8 8. Kf6 Ke8 9. Qc8# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d7 {Only move preserving the objective.} (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) Kf6 2. d8=Q+ Ke6 3. Kg2 Ke5 4. Kf3 Ke6 5. Ke4 Kf7 6. Kf5 Kg7 7. Qc7+ Kf8 8. Kf6 Ke8 9. Qc8# {checkmate.} 1-0
 
 [Event "KPK-348 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1640,7 +1640,7 @@
 [SetUp "1"]
 [FEN "8/8/6k1/8/8/8/P7/2K5 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Kb1 {Draw}) (1. Kd1 {Draw}) (1. Kb2 {Draw}) (1. Kc2 {Draw}) (1. Kd2 {Draw}) (1. a3 {Draw}) Kf5 2. a5 Ke4 3. a6 Kd3 4. a7 Kc3 5. a8=Q Kd4 6. Qa5 Ke4 7. Qg5 Kd4 8. Kb2 Kc4 9. Qe5 Kd3 10. Kb3 Kd2 11. Qe4 Kd1 12. Kc3 Kc1 13. Qc2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Kb1 {Draw}) (1. Kd1 {Draw}) (1. Kb2 {Draw}) (1. Kc2 {Draw}) (1. Kd2 {Draw}) (1. a3 {Draw}) Kf5 2. a5 Ke4 3. a6 Kd3 4. a7 Kc3 5. a8=Q Kd4 6. Qa5 Ke4 7. Qg5 Kd4 8. Kb2 Kc4 9. Qe5 Kd3 10. Kb3 Kd2 11. Qe4 Kd1 12. Kc3 Kc1 13. Qc2# {checkmate.} 1-0
 
 [Event "KPK-492 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1652,7 +1652,7 @@
 [SetUp "1"]
 [FEN "8/6k1/8/8/8/8/P7/3K4 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Kc1 {Draw}) (1. Ke1 {Draw}) (1. Kc2 {Draw}) (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. a3 {Draw}) Kf6 2. a5 Ke5 3. a6 Kd4 4. a7 Kc3 5. a8=Q Kd4 6. Qa5 Ke4 7. Qc5 Kf3 8. Qd4 Kg2 9. Kd2 Kf1 10. Ke3 Kg1 11. Qb2 Kh1 12. Kf2 Kh2 13. Qh8# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Kc1 {Draw}) (1. Ke1 {Draw}) (1. Kc2 {Draw}) (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. a3 {Draw}) Kf6 2. a5 Ke5 3. a6 Kd4 4. a7 Kc3 5. a8=Q Kd4 6. Qa5 Ke4 7. Qc5 Kf3 8. Qd4 Kg2 9. Kd2 Kf1 10. Ke3 Kg1 11. Qb2 Kh1 12. Kf2 Kh2 13. Qh8# {checkmate.} 1-0
 
 [Event "KPK-67388 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1664,7 +1664,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/6k1/P7/6K1/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kf2 {Draw}) (1. Kh2 {Draw}) Kf4 2. a5 Ke3 3. a6 Kd2 4. a7 Kc1 5. a8=Q Kb2 6. Qa4 Kb1 7. Qa3 Kc2 8. Qb4 Kc1 9. Kf3 Kc2 10. Ke2 Kc1 11. Kd3 Kd1 12. Qb1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kf2 {Draw}) (1. Kh2 {Draw}) Kf4 2. a5 Ke3 3. a6 Kd2 4. a7 Kc1 5. a8=Q Kb2 6. Qa4 Kb1 7. Qa3 Kc2 8. Qb4 Kc1 9. Kf3 Kc2 10. Ke2 Kc1 11. Kd3 Kd1 12. Qb1# {checkmate.} 1-0
 
 [Event "KPK-67532 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1676,7 +1676,7 @@
 [SetUp "1"]
 [FEN "8/8/8/6k1/8/P7/7K/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) Kf4 2. a5 Ke3 3. a6 Kd2 4. a7 Kc1 5. a8=Q Kb1 6. Qg2 Ka1 7. Kg1 Kb1 8. Kf1 Ka1 9. Ke1 Kb1 10. Kd1 Ka1 11. Kc2 Ka2 12. Qa8# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) Kf4 2. a5 Ke3 3. a6 Kd2 4. a7 Kc1 5. a8=Q Kb1 6. Qg2 Ka1 7. Kg1 Kb1 8. Kf1 Ka1 9. Ke1 Kb1 10. Kd1 Ka1 11. Kc2 Ka2 12. Qa8# {checkmate.} 1-0
 
 [Event "KPK-69796 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1688,7 +1688,7 @@
 [SetUp "1"]
 [FEN "8/8/8/1K6/8/P1k5/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Ka4 {Draw}) (1. Ka5 {Draw}) (1. Kc5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Kc6 {Draw}) Kb2 2. a5 Ka1 3. a6 Ka2 4. a7 Ka1 5. a8=Q+ Kb1 6. Qg2 Ka1 7. Ka4 Kb1 8. Kb3 Ka1 9. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Ka4 {Draw}) (1. Ka5 {Draw}) (1. Kc5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Kc6 {Draw}) Kb2 2. a5 Ka1 3. a6 Ka2 4. a7 Ka1 5. a8=Q+ Kb1 6. Qg2 Ka1 7. Ka4 Kb1 8. Kb3 Ka1 9. Qa2# {checkmate.} 1-0
 
 [Event "KPK-70870 | pawn | intermediate"]
 [Site "ChessLab original"]
@@ -1700,7 +1700,7 @@
 [SetUp "1"]
 [FEN "8/8/1K1k4/8/8/P7/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Ka5 {Draw}) (1. Kb5 {Draw}) (1. Ka6 {Draw}) (1. Ka7 {Draw}) (1. Kb7 {Draw}) Kd7 2. Kb7 Kd6 3. a5 Kc5 4. a6 Kb4 5. a7 Ka3 6. a8=Q+ Kb2 7. Qa4 Kb1 8. Kc6 Kb2 9. Qd1 Ka2 10. Kc5 Kb2 11. Kb4 Ka2 12. Kc3 Ka3 13. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Ka5 {Draw}) (1. Kb5 {Draw}) (1. Ka6 {Draw}) (1. Ka7 {Draw}) (1. Kb7 {Draw}) Kd7 2. Kb7 Kd6 3. a5 Kc5 4. a6 Kb4 5. a7 Ka3 6. a8=Q+ Kb2 7. Qa4 Kb1 8. Kc6 Kb2 9. Qd1 Ka2 10. Kc5 Kb2 11. Kb4 Ka2 12. Kc3 Ka3 13. Qa1# {checkmate.} 1-0
 
 [Event "KPK-71910 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1712,7 +1712,7 @@
 [SetUp "1"]
 [FEN "8/1K1k4/8/8/8/P7/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) Kd6 2. a5 Kc5 3. a6 Kb4 4. a7 Ka3 5. a8=Q+ Kb2 6. Qa4 Kb1 7. Kc6 Kb2 8. Qd1 Ka2 9. Kc5 Kb2 10. Kb4 Ka2 11. Kc3 Ka3 12. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Ka7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) Kd6 2. a5 Kc5 3. a6 Kb4 4. a7 Ka3 5. a8=Q+ Kb2 6. Qa4 Kb1 7. Kc6 Kb2 8. Qd1 Ka2 9. Kc5 Kb2 10. Kb4 Ka2 11. Kc3 Ka3 12. Qa1# {checkmate.} 1-0
 
 [Event "KPK-74386 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1724,7 +1724,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/1P6/1k6/5K2 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) Ka1 2. b5 Ka2 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka3 6. Qb5 Ka2 7. Ke1 Ka1 8. Kd1 Ka2 9. Kc2 Ka1 10. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) Ka1 2. b5 Ka2 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka3 6. Qb5 Ka2 7. Ke1 Ka1 8. Kd1 Ka2 9. Kc2 Ka1 10. Qa4# {checkmate.} 1-0
 
 [Event "KPK-75284 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1736,7 +1736,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/1P6/2k1K3/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kf2 {Draw}) (1. Ke3 {Draw}) (1. Kf3 {Draw}) Kb1 2. b5 Ka1 3. b6 Ka2 4. b7 Ka1 5. b8=Q Ka2 6. Kd2 Ka1 7. Kc1 Ka2 8. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kf1 {Draw}) (1. Kf2 {Draw}) (1. Ke3 {Draw}) (1. Kf3 {Draw}) Kb1 2. b5 Ka1 3. b6 Ka2 4. b7 Ka1 5. b8=Q Ka2 6. Kd2 Ka1 7. Kc1 Ka2 8. Qb2# {checkmate.} 1-0
 
 [Event "KPK-77790 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1748,7 +1748,7 @@
 [SetUp "1"]
 [FEN "8/8/7k/8/7K/1P6/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kg4 {Draw}) Kg6 2. b5 Kf5 3. b6 Ke4 4. b7 Kd3 5. b8=Q Kc3 6. Qb5 Kc2 7. Qb4 Kc1 8. Qb3 Kd2 9. Qc4 Kd1 10. Kg3 Kd2 11. Kf2 Kd1 12. Ke3 Ke1 13. Qc1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kg4 {Draw}) Kg6 2. b5 Kf5 3. b6 Ke4 4. b7 Kd3 5. b8=Q Kc3 6. Qb5 Kc2 7. Qb4 Kc1 8. Qb3 Kd2 9. Qc4 Kd1 10. Kg3 Kd2 11. Kf2 Kd1 12. Ke3 Ke1 13. Qc1# {checkmate.} 1-0
 
 [Event "KPK-80918 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1760,7 +1760,7 @@
 [SetUp "1"]
 [FEN "K7/8/8/8/8/1P6/3k4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kb8 {Draw}) Kc1 2. b5 Kb1 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka1 6. Ka7 Ka2 7. Ka6 Ka1 8. Ka5 Ka2 9. Ka4 Ka1 10. Kb3 Kb1 11. Qb4 Ka1 12. Qe1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Ka7 {Draw}) (1. Kb7 {Draw}) (1. Kb8 {Draw}) Kc1 2. b5 Kb1 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka1 6. Ka7 Ka2 7. Ka6 Ka1 8. Ka5 Ka2 9. Ka4 Ka1 10. Kb3 Kb1 11. Qb4 Ka1 12. Qe1# {checkmate.} 1-0
 
 [Event "KPK-8854 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1772,7 +1772,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/8/1P1k4/5K2 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Kg1 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. b3 {Draw}) Kc1 2. b5 Kb1 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka3 6. Qb5 Ka2 7. Ke1 Ka1 8. Kd1 Ka2 9. Kc2 Ka1 10. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Kg1 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. b3 {Draw}) Kc1 2. b5 Kb1 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka3 6. Qb5 Ka2 7. Ke1 Ka1 8. Kd1 Ka2 9. Kc2 Ka1 10. Qa4# {checkmate.} 1-0
 
 [Event "KPK-96278 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1784,7 +1784,7 @@
 [SetUp "1"]
 [FEN "8/K7/8/8/8/3P4/3k4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d4 {Only move preserving the starting objective.} (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Kb7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) Kc1 2. d5 Kb1 3. d6 Ka1 4. d7 Ka2 5. d8=Q Ka1 6. Ka6 Ka2 7. Kb5 Ka1 8. Ka4 Ka2 9. Qb6 Ka1 10. Kb3 Kb1 11. Qg1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d4 {Only move preserving the objective.} (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Kb7 {Draw}) (1. Ka8 {Draw}) (1. Kb8 {Draw}) Kc1 2. d5 Kb1 3. d6 Ka1 4. d7 Ka2 5. d8=Q Ka1 6. Ka6 Ka2 7. Kb5 Ka1 8. Ka4 Ka2 9. Qb6 Ka1 10. Kb3 Kb1 11. Qg1# {checkmate.} 1-0
 
 [Event "KPK-97176 | pawn | foundation"]
 [Site "ChessLab original"]
@@ -1796,7 +1796,7 @@
 [SetUp "1"]
 [FEN "8/7K/8/8/8/3P4/4k3/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d4 {Only move preserving the starting objective.} (1. Kg6 {Draw}) (1. Kh6 {Draw}) (1. Kg7 {Draw}) (1. Kg8 {Draw}) (1. Kh8 {Draw}) Kd1 2. d5 Kc1 3. d6 Kb1 4. d7 Ka1 5. d8=Q Kb2 6. Qd3 Ka1 7. Qb5 Ka2 8. Kg6 Ka1 9. Kf5 Ka2 10. Ke4 Ka1 11. Kd3 Ka2 12. Kc2 Ka1 13. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d4 {Only move preserving the objective.} (1. Kg6 {Draw}) (1. Kh6 {Draw}) (1. Kg7 {Draw}) (1. Kg8 {Draw}) (1. Kh8 {Draw}) Kd1 2. d5 Kc1 3. d6 Kb1 4. d7 Ka1 5. d8=Q Kb2 6. Qd3 Ka1 7. Qb5 Ka2 8. Kg6 Ka1 9. Kf5 Ka2 10. Ke4 Ka1 11. Kd3 Ka2 12. Kc2 Ka1 13. Qa4# {checkmate.} 1-0
 
 [Event "KPK-10883 | tempo | intermediate"]
 [Site "ChessLab original"]
@@ -1806,9 +1806,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/8/5K2/1P6/1k6 b - - 0 1"]
+[FEN "1K6/1p6/5k2/8/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb2 {Only move preserving the starting objective.} (1... Ka1 {White wins}) (1... Kc1 {White wins}) (1... Ka2 {White wins}) (1... Kc2 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb7 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Kc8 {Black wins}) (1. Ka7 {Black wins}) (1. Kc7 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-131755 | tempo | intermediate"]
 [Site "ChessLab original"]
@@ -1818,9 +1818,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/P7/5k2/8/5K2 b - - 0 1"]
+[FEN "5k2/8/5K2/p7/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ke4 {Only move preserving the starting objective.} (1... Ke3 {White wins}) (1... Kg3 {White wins}) (1... Kf4 {White wins}) (1... Kg4 {White wins}) 2. a5 Kd5 3. a6 Kc6 4. a7 Kb7 5. a8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke5 {Only move preserving the objective.} (1. Ke6 {Black wins}) (1. Kg6 {Black wins}) (1. Kf5 {Black wins}) (1. Kg5 {Black wins}) a4 2. Kd4 a3 3. Kc3 a2 4. Kb2 a1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-132132 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -1832,7 +1832,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/P7/2k5/K7/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the starting objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Ka3 {Draw}) Kb4 2. a6 Ka4 3. a7 Ka5 4. a8=Q+ Kb6 5. Ka3 Kb5 6. Kb3 Kb6 7. Kc4 Kc7 8. Kd5 Kb6 9. Qb8+ Ka5 10. Kc5 Ka4 11. Qb4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Ka3 {Draw}) Kb4 2. a6 Ka4 3. a7 Ka5 4. a8=Q+ Kb6 5. Ka3 Kb5 6. Kb3 Kb6 7. Kc4 Kc7 8. Kd5 Kb6 9. Qb8+ Ka5 10. Kc5 Ka4 11. Qb4# {checkmate.} 1-0
 
 [Event "KPK-133962 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -1844,7 +1844,7 @@
 [SetUp "1"]
 [FEN "8/8/8/5k2/P7/6K1/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the starting objective.} (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kf3 {Draw}) (1. Kh3 {Draw}) (1. Kh4 {Draw}) Ke4 2. a6 Kd3 3. a7 Kc2 4. a8=Q Kb2 5. Qa4 Kb1 6. Qa3 Kc2 7. Qb4 Kc1 8. Kf3 Kc2 9. Ke2 Kc1 10. Kd3 Kd1 11. Qb1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the objective.} (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kf3 {Draw}) (1. Kh3 {Draw}) (1. Kh4 {Draw}) Ke4 2. a6 Kd3 3. a7 Kc2 4. a8=Q Kb2 5. Qa4 Kb1 6. Qa3 Kc2 7. Qb4 Kc1 8. Kf3 Kc2 9. Ke2 Kc1 10. Kd3 Kd1 11. Qb1# {checkmate.} 1-0
 
 [Event "KPK-134106 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -1856,7 +1856,7 @@
 [SetUp "1"]
 [FEN "8/8/5k2/8/P7/7K/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the starting objective.} (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kg3 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) Ke5 2. a6 Kd4 3. a7 Kc3 4. a8=Q Kb3 5. Qa5 Kb2 6. Qa4 Kb1 7. Kg2 Kb2 8. Kf2 Kb1 9. Ke3 Kb2 10. Kd2 Kb1 11. Kc3 Kc1 12. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a5 {Only move preserving the objective.} (1. Kg2 {Draw}) (1. Kh2 {Draw}) (1. Kg3 {Draw}) (1. Kg4 {Draw}) (1. Kh4 {Draw}) Ke5 2. a6 Kd4 3. a7 Kc3 4. a8=Q Kb3 5. Qa5 Kb2 6. Qa4 Kb1 7. Kg2 Kb2 8. Kf2 Kb1 9. Ke3 Kb2 10. Kd2 Kb1 11. Kc3 Kc1 12. Qa1# {checkmate.} 1-0
 
 [Event "KPK-13844 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -1868,7 +1868,7 @@
 [SetUp "1"]
 [FEN "8/8/4K3/8/8/8/1Pk5/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Kf6 {Draw}) (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. b3 {Draw}) Kb1 2. b5 Ka1 3. b6 Ka2 4. b7 Ka1 5. b8=Q Ka2 6. Kd5 Ka1 7. Kc4 Ka2 8. Kc3 Ka1 9. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Kf6 {Draw}) (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. b3 {Draw}) Kb1 2. b5 Ka1 3. b6 Ka2 4. b7 Ka1 5. b8=Q Ka2 6. Kd5 Ka1 7. Kc4 Ka2 8. Kc3 Ka1 9. Qb2# {checkmate.} 1-0
 
 [Event "KPK-141858 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -1880,7 +1880,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/1P6/1k2K3/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the starting objective.} (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kd3 {Draw}) (1. Kf3 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) Ka2 2. b6 Ka1 3. b7 Ka2 4. b8=Q Ka1 5. Kd2 Ka2 6. Kc2 Ka1 7. Qa7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the objective.} (1. Kd2 {Draw}) (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kd3 {Draw}) (1. Kf3 {Draw}) (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) Ka2 2. b6 Ka1 3. b7 Ka2 4. b8=Q Ka1 5. Kd2 Ka2 6. Kc2 Ka1 7. Qa7# {checkmate.} 1-0
 
 [Event "KPK-144298 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -1892,7 +1892,7 @@
 [SetUp "1"]
 [FEN "8/8/8/7K/1P6/5k2/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the starting objective.} (1. Kh4 {Draw}) (1. Kg5 {Draw}) (1. Kg6 {Draw}) (1. Kh6 {Draw}) Ke2 2. b6 Kd1 3. b7 Kc1 4. b8=Q Kc2 5. Qb4 Kc1 6. Kg4 Kc2 7. Kf3 Kc1 8. Qb3 Kd2 9. Qc4 Kd1 10. Ke3 Ke1 11. Qc1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b5 {Only move preserving the objective.} (1. Kh4 {Draw}) (1. Kg5 {Draw}) (1. Kg6 {Draw}) (1. Kh6 {Draw}) Ke2 2. b6 Kd1 3. b7 Kc1 4. b8=Q Kc2 5. Qb4 Kc1 6. Kg4 Kc2 7. Kf3 Kc1 8. Qb3 Kd2 9. Qc4 Kd1 10. Ke3 Ke1 11. Qc1# {checkmate.} 1-0
 
 [Event "KPK-144675 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -1902,9 +1902,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/2K5/8/1P6/1k6/8/8 b - - 0 1"]
+[FEN "8/8/1K6/1p6/8/2k5/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxb4 {Only move preserving the starting objective.} (1... Ka2 {White wins}) (1... Kb2 {White wins}) (1... Kc2 {White wins}) (1... Ka3 {White wins}) (1... Kc3 {White wins}) (1... Ka4 {White wins}) (1... Kc4 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb5 {Only move preserving the objective.} (1. Ka7 {Black wins}) (1. Kb7 {Black wins}) (1. Kc7 {Black wins}) (1. Ka6 {Black wins}) (1. Kc6 {Black wins}) (1. Ka5 {Black wins}) (1. Kc5 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-146649 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -1914,9 +1914,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "1K6/8/4k3/8/1P6/8/8/8 b - - 0 1"]
+[FEN "8/8/8/1p6/8/4K3/8/1k6 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kd5 {Only move preserving the starting objective.} (1... Ke5 {White wins}) (1... Kf5 {White wins}) (1... Kd6 {White wins}) (1... Kf6 {White wins}) (1... Kd7 {White wins}) (1... Ke7 {White wins}) (1... Kf7 {White wins}) 2. b5 Kc5 3. b6 Kxb6 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kd4 {Only move preserving the objective.} (1. Ke4 {Black wins}) (1. Kf4 {Black wins}) (1. Kd3 {Black wins}) (1. Kf3 {Black wins}) (1. Kd2 {Black wins}) (1. Ke2 {Black wins}) (1. Kf2 {Black wins}) b4 2. Kc4 b3 3. Kxb3 {draw.} 1/2-1/2
 
 [Event "KPK-148013 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -1926,9 +1926,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/2P5/6k1/8/4K3 b - - 0 1"]
+[FEN "4k3/8/6K1/2p5/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kf4 {Only move preserving the starting objective.} (1... Kg2 {White wins}) (1... Kh2 {White wins}) (1... Kf3 {White wins}) (1... Kh3 {White wins}) (1... Kg4 {White wins}) (1... Kh4 {White wins}) 2. c5 Ke5 3. c6 Kd6 4. c7 Kxc7 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the objective.} (1. Kg7 {Black wins}) (1. Kh7 {Black wins}) (1. Kf6 {Black wins}) (1. Kh6 {Black wins}) (1. Kg5 {Black wins}) (1. Kh5 {Black wins}) c4 2. Ke4 c3 3. Kd3 c2 4. Kxc2 {draw.} 1/2-1/2
 
 [Event "KPK-152182 | tempo | intermediate"]
 [Site "ChessLab original"]
@@ -1940,7 +1940,7 @@
 [SetUp "1"]
 [FEN "3k4/8/8/4K3/2P5/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd6 {Only move preserving the starting objective.} (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. c5 {Draw}) Kc8 2. c5 Kb7 3. c6+ Ka6 4. c7 Kb7 5. Kd7 Ka6 6. c8=Q+ Kb5 7. Qc2 Kb4 8. Kc6 Ka3 9. Qb1 Ka4 10. Qb2 Ka5 11. Qa3# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd6 {Only move preserving the objective.} (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. c5 {Draw}) Kc8 2. c5 Kb7 3. c6+ Ka6 4. c7 Kb7 5. Kd7 Ka6 6. c8=Q+ Kb5 7. Qc2 Kb4 8. Kc6 Ka3 9. Qb1 Ka4 10. Qb2 Ka5 11. Qa3# {checkmate.} 1-0
 
 [Event "KPK-16284 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -1952,7 +1952,7 @@
 [SetUp "1"]
 [FEN "7K/8/8/8/8/8/1P4k1/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kg8 {Draw}) (1. b3 {Draw}) Kf1 2. b5 Ke1 3. b6 Kd1 4. b7 Kc1 5. b8=Q Kc2 6. Qb4 Kc1 7. Qc3+ Kb1 8. Qd2 Ka1 9. Kg7 Kb1 10. Kf6 Ka1 11. Ke5 Kb1 12. Kd4 Ka1 13. Kc3 Kb1 14. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kg8 {Draw}) (1. b3 {Draw}) Kf1 2. b5 Ke1 3. b6 Kd1 4. b7 Kc1 5. b8=Q Kc2 6. Qb4 Kc1 7. Qc3+ Kb1 8. Qd2 Ka1 9. Kg7 Kb1 10. Kf6 Ka1 11. Ke5 Kb1 12. Kd4 Ka1 13. Kc3 Kb1 14. Qb2# {checkmate.} 1-0
 
 [Event "KPK-163373 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -1962,9 +1962,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "4K3/8/8/8/3P4/6k1/8/8 b - - 0 1"]
+[FEN "8/8/6K1/3p4/8/8/8/4k3 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kf4 {Only move preserving the starting objective.} (1... Kf2 {White wins}) (1... Kg2 {White wins}) (1... Kh2 {White wins}) (1... Kf3 {White wins}) (1... Kh3 {White wins}) (1... Kg4 {White wins}) (1... Kh4 {White wins}) 2. d5 Ke5 3. d6 Kxd6 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the objective.} (1. Kf7 {Black wins}) (1. Kg7 {Black wins}) (1. Kh7 {Black wins}) (1. Kf6 {Black wins}) (1. Kh6 {Black wins}) (1. Kg5 {Black wins}) (1. Kh5 {Black wins}) d4 2. Ke4 d3 3. Kxd3 {draw.} 1/2-1/2
 
 [Event "KPK-163750 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -1976,7 +1976,7 @@
 [SetUp "1"]
 [FEN "7K/8/8/8/3P4/3k4/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d5 {Only move preserving the starting objective.} (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kg8 {Draw}) Kc2 2. d6 Kb1 3. d7 Ka1 4. d8=Q Kb2 5. Qd3 Ka1 6. Qb5 Ka2 7. Kg7 Ka1 8. Kf6 Ka2 9. Ke5 Ka1 10. Kd4 Ka2 11. Kc3 Ka1 12. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d5 {Only move preserving the objective.} (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kg8 {Draw}) Kc2 2. d6 Kb1 3. d7 Ka1 4. d8=Q Kb2 5. Qd3 Ka1 6. Qb5 Ka2 7. Kg7 Ka1 8. Kf6 Ka2 9. Ke5 Ka1 10. Kd4 Ka2 11. Kc3 Ka1 12. Qb2# {checkmate.} 1-0
 
 [Event "KPK-17881 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -1986,9 +1986,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/4k3/8/8/8/2PK4/8 b - - 0 1"]
+[FEN "8/2pk4/8/8/8/4K3/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kd6 {Only move preserving the starting objective.} (1... Kd5 {White wins}) (1... Ke5 {White wins}) (1... Kf5 {White wins}) (1... Kf6 {White wins}) (1... Kd7 {White wins}) (1... Ke7 {White wins}) (1... Kf7 {White wins}) 2. c3 Kc5 3. c4 Kb4 4. c5 Ka5 5. c6 Ka6 6. c7 Kb7 7. c8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kd3 {Only move preserving the objective.} (1. Kd4 {Black wins}) (1. Ke4 {Black wins}) (1. Kf4 {Black wins}) (1. Kf3 {Black wins}) (1. Kd2 {Black wins}) (1. Ke2 {Black wins}) (1. Kf2 {Black wins}) c6 2. Kc4 c5 3. Kb5 c4 4. Ka4 c3 5. Ka3 c2 6. Kb2 c1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-197808 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2000,7 +2000,7 @@
 [SetUp "1"]
 [FEN "8/8/8/P7/k7/8/1K6/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the starting objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kc1 {Draw}) (1. Ka2 {Draw}) (1. Kc2 {Draw}) (1. Kc3 {Draw}) Ka5 2. a7 Ka4 3. a8=Q+ Kb5 4. Qc8 Kb4 5. Qc6 Ka5 6. Kc2 Kb4 7. Qd5 Ka4 8. Kc3 Ka3 9. Qa5# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kc1 {Draw}) (1. Ka2 {Draw}) (1. Kc2 {Draw}) (1. Kc3 {Draw}) Ka5 2. a7 Ka4 3. a8=Q+ Kb5 4. Qc8 Kb4 5. Qc6 Ka5 6. Kc2 Kb4 7. Qd5 Ka4 8. Kc3 Ka3 9. Qa5# {checkmate.} 1-0
 
 [Event "KPK-200536 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2012,7 +2012,7 @@
 [SetUp "1"]
 [FEN "8/8/4k3/P7/6K1/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the starting objective.} (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kf4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) (1. Kh5 {Draw}) Kd5 2. a7 Kc4 3. a8=Q Kb3 4. Qc6 Ka2 5. Qb5 Ka1 6. Kf3 Ka2 7. Ke2 Ka1 8. Kd1 Ka2 9. Kc2 Ka1 10. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the objective.} (1. Kf3 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kf4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) (1. Kh5 {Draw}) Kd5 2. a7 Kc4 3. a8=Q Kb3 4. Qc6 Ka2 5. Qb5 Ka1 6. Kf3 Ka2 7. Ke2 Ka1 8. Kd1 Ka2 9. Kc2 Ka1 10. Qa4# {checkmate.} 1-0
 
 [Event "KPK-204340 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2024,7 +2024,7 @@
 [SetUp "1"]
 [FEN "4K3/8/8/P7/2k5/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the starting objective.} (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kd8 {Draw}) (1. Kf8 {Draw}) Kb3 2. a7 Ka2 3. a8=Q+ Kb2 4. Qc6 Ka1 5. Qb5 Ka2 6. Kd7 Ka1 7. Kc6 Ka2 8. Kc5 Ka1 9. Kc4 Ka2 10. Kc3 Ka1 11. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a6 {Only move preserving the objective.} (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kd8 {Draw}) (1. Kf8 {Draw}) Kb3 2. a7 Ka2 3. a8=Q+ Kb2 4. Qc6 Ka1 5. Qb5 Ka2 6. Kd7 Ka1 7. Kc6 Ka2 8. Kc5 Ka1 9. Kc4 Ka2 10. Kc3 Ka1 11. Qb2# {checkmate.} 1-0
 
 [Event "KPK-205878 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2036,7 +2036,7 @@
 [SetUp "1"]
 [FEN "8/8/8/1P6/3k4/8/K7/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b6 {Only move preserving the starting objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kb2 {Draw}) (1. Ka3 {Draw}) (1. Kb3 {Draw}) Kc3 2. b7 Kb4 3. b8=Q+ Kc5 4. Qd8 Kc6 5. Ka3 Kb5 6. Kb3 Ka6 7. Qb8 Ka5 8. Kc3 Ka6 9. Kc4 Ka5 10. Qa7# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b6 {Only move preserving the objective.} (1. Ka1 {Draw}) (1. Kb1 {Draw}) (1. Kb2 {Draw}) (1. Ka3 {Draw}) (1. Kb3 {Draw}) Kc3 2. b7 Kb4 3. b8=Q+ Kc5 4. Qd8 Kc6 5. Ka3 Kb5 6. Kb3 Ka6 7. Qb8 Ka5 8. Kc3 Ka6 9. Kc4 Ka5 10. Qa7# {checkmate.} 1-0
 
 [Event "KPK-21075 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -2046,9 +2046,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/1k6/4K3/8/8/2P5/8 b - - 0 1"]
+[FEN "8/2p5/8/8/4k3/1K6/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc5 {Only move preserving the starting objective.} (1... Ka5 {White wins}) (1... Kb5 {White wins}) (1... Ka6 {White wins}) (1... Kc6 {White wins}) (1... Ka7 {White wins}) (1... Kb7 {White wins}) (1... Kc7 {White wins}) 2. c3 Kc4 3. Kd6 Kb3 4. c4 Kxc4 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc4 {Only move preserving the objective.} (1. Ka4 {Black wins}) (1. Kb4 {Black wins}) (1. Ka3 {Black wins}) (1. Kc3 {Black wins}) (1. Ka2 {Black wins}) (1. Kb2 {Black wins}) (1. Kc2 {Black wins}) c6 2. Kc5 Kd3 3. Kb6 c5 4. Kxc5 {draw.} 1/2-1/2
 
 [Event "KPK-210872 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2060,7 +2060,7 @@
 [SetUp "1"]
 [FEN "8/8/7K/1P6/4k3/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b6 {Only move preserving the starting objective.} (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. Kg6 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) Kd3 2. b7 Kc2 3. b8=Q Kc3 4. Qb5 Kc2 5. Qb4 Kc1 6. Kg5 Kc2 7. Kf4 Kc1 8. Ke3 Kc2 9. Ke2 Kc1 10. Kd3 Kd1 11. Qb1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b6 {Only move preserving the objective.} (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. Kg6 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) Kd3 2. b7 Kc2 3. b8=Q Kc3 4. Qb5 Kc2 5. Qb4 Kc1 6. Kg5 Kc2 7. Kf4 Kc1 8. Ke3 Kc2 9. Ke2 Kc1 10. Kd3 Kd1 11. Qb1# {checkmate.} 1-0
 
 [Event "KPK-217141 | tempo | intermediate"]
 [Site "ChessLab original"]
@@ -2070,9 +2070,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/K1P5/2k5/8/8/8 b - - 0 1"]
+[FEN "8/8/8/2K5/k1p5/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kxc5 {Only move preserving the starting objective.} (1... Kb3 {White wins}) (1... Kc3 {White wins}) (1... Kd3 {White wins}) (1... Kd4 {White wins}) (1... Kd5 {White wins}) {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxc4 {Only move preserving the objective.} (1. Kb6 {Black wins}) (1. Kc6 {Black wins}) (1. Kd6 {Black wins}) (1. Kd5 {Black wins}) (1. Kd4 {Black wins}) {draw.} 1/2-1/2
 
 [Event "KPK-218804 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2084,7 +2084,7 @@
 [SetUp "1"]
 [FEN "8/8/5K2/2P5/2k5/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the starting objective.} (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Ke6 {Draw}) (1. Kg6 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) Kb3 2. c7 Ka2 3. c8=Q Kb1 4. Qc3 Ka2 5. Qb4 Ka1 6. Ke5 Ka2 7. Kd4 Ka1 8. Kc3 Ka2 9. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c6 {Only move preserving the objective.} (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kg5 {Draw}) (1. Ke6 {Draw}) (1. Kg6 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) Kb3 2. c7 Ka2 3. c8=Q Kb1 4. Qc3 Ka2 5. Qb4 Ka1 6. Ke5 Ka2 7. Kd4 Ka1 8. Kc3 Ka2 9. Qb2# {checkmate.} 1-0
 
 [Event "KPK-223038 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2096,7 +2096,7 @@
 [SetUp "1"]
 [FEN "8/8/8/3P4/7k/8/6K1/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d6 {Only move preserving the starting objective.} (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kf2 {Draw}) (1. Kh2 {Draw}) (1. Kf3 {Draw}) Kg4 2. d7 Kf4 3. d8=Q Ke4 4. Qd6 Ke3 5. Qb4 Kd3 6. Kf2 Kc2 7. Ke2 Kc1 8. Kd3 Kd1 9. Qb1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d6 {Only move preserving the objective.} (1. Kf1 {Draw}) (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kf2 {Draw}) (1. Kh2 {Draw}) (1. Kf3 {Draw}) Kg4 2. d7 Kf4 3. d8=Q Ke4 4. Qd6 Ke3 5. Qb4 Kd3 6. Kf2 Kc2 7. Ke2 Kc1 8. Kd3 Kd1 9. Qb1# {checkmate.} 1-0
 
 [Event "KPK-22314 | tempo | intermediate"]
 [Site "ChessLab original"]
@@ -2108,7 +2108,7 @@
 [SetUp "1"]
 [FEN "8/8/6K1/8/8/5k2/2P5/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the starting objective.} (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. Kf6 {Draw}) (1. Kh6 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Ke3 2. Ke5 Kd2 3. c4 Kc1 4. c5 Kb1 5. c6 Ka1 6. c7 Ka2 7. c8=Q Kb1 8. Qb7+ Kc1 9. Qg2 Kb1 10. Kd4 Ka1 11. Kc3 Kb1 12. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the objective.} (1. Kg5 {Draw}) (1. Kh5 {Draw}) (1. Kf6 {Draw}) (1. Kh6 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. c3 {Draw}) (1. c4 {Draw}) Ke3 2. Ke5 Kd2 3. c4 Kc1 4. c5 Kb1 5. c6 Ka1 6. c7 Ka2 7. c8=Q Kb1 8. Qb7+ Kc1 9. Qg2 Kb1 10. Kd4 Ka1 11. Kc3 Kb1 12. Qb2# {checkmate.} 1-0
 
 [Event "KPK-226232 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2120,7 +2120,7 @@
 [SetUp "1"]
 [FEN "8/8/8/3P3K/4k3/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d6 {Only move preserving the starting objective.} (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) (1. Kg6 {Draw}) (1. Kh6 {Draw}) Kd3 2. d7 Kc2 3. d8=Q Kb2 4. Qd3 Ka1 5. Qa3+ Kb1 6. Kg4 Kc2 7. Qb4 Kc1 8. Kf3 Kc2 9. Ke2 Kc1 10. Kd3 Kd1 11. Qb1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d6 {Only move preserving the objective.} (1. Kg4 {Draw}) (1. Kh4 {Draw}) (1. Kg5 {Draw}) (1. Kg6 {Draw}) (1. Kh6 {Draw}) Kd3 2. d7 Kc2 3. d8=Q Kb2 4. Qd3 Ka1 5. Qa3+ Kb1 6. Kg4 Kc2 7. Qb4 Kc1 8. Kf3 Kc2 9. Ke2 Kc1 10. Kd3 Kd1 11. Qb1# {checkmate.} 1-0
 
 [Event "KPK-23825 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2130,9 +2130,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "2K5/8/8/8/8/8/k1P5/8 b - - 0 1"]
+[FEN "8/K1p5/8/8/8/8/8/2k5 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Ka3 {Only move preserving the starting objective.} (1... Ka1 {White wins}) (1... Kb1 {White wins}) (1... Kb2 {White wins}) 2. c3 Ka4 3. c4 Ka5 4. c5 Kb5 5. c6 Kxc6 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ka6 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Kb8 {Black wins}) (1. Kb7 {Black wins}) c6 2. Ka5 c5 3. Ka4 c4 4. Kb4 c3 5. Kxc3 {draw.} 1/2-1/2
 
 [Event "KPK-24466 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2144,7 +2144,7 @@
 [SetUp "1"]
 [FEN "7K/8/8/8/8/8/1kP5/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c4 {Only move preserving the starting objective.} (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kg8 {Draw}) (1. c3 {Draw}) Ka1 2. c5 Ka2 3. c6 Ka1 4. c7 Ka2 5. c8=Q Kb1 6. Qc3 Ka2 7. Qb4 Ka1 8. Kg7 Ka2 9. Kf6 Ka1 10. Ke5 Ka2 11. Kd4 Ka1 12. Kc3 Ka2 13. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c4 {Only move preserving the objective.} (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kg8 {Draw}) (1. c3 {Draw}) Ka1 2. c5 Ka2 3. c6 Ka1 4. c7 Ka2 5. c8=Q Kb1 6. Qc3 Ka2 7. Qb4 Ka1 8. Kg7 Ka2 9. Kf6 Ka1 10. Ke5 Ka2 11. Kd4 Ka1 12. Kc3 Ka2 13. Qb2# {checkmate.} 1-0
 
 [Event "KPK-25489 | tempo | intermediate"]
 [Site "ChessLab original"]
@@ -2154,9 +2154,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/8/8/k2P4/7K b - - 0 1"]
+[FEN "7k/K2p4/8/8/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb3 {Only move preserving the starting objective.} (1... Ka1 {White wins}) (1... Kb1 {White wins}) (1... Kb2 {White wins}) (1... Ka3 {White wins}) 2. d3 Kb4 3. d4 Ka4 4. d5 Ka5 5. d6 Kb6 6. d7 Kc7 7. d8=B+ {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb6 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Kb8 {Black wins}) (1. Kb7 {Black wins}) (1. Ka6 {Black wins}) d6 2. Kb5 d5 3. Ka5 d4 4. Ka4 d3 5. Kb3 d2 6. Kc2 d1=B+ {draw.} 1/2-1/2
 
 [Event "KPK-264934 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2168,7 +2168,7 @@
 [SetUp "1"]
 [FEN "8/3k4/P7/8/8/5K2/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a7 {Only move preserving the starting objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) Kc6 2. a8=Q+ Kb5 3. Qc8 Kb4 4. Qc6 Ka3 5. Qb5 Ka2 6. Ke2 Ka1 7. Kd1 Ka2 8. Kc2 Ka1 9. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a7 {Only move preserving the objective.} (1. Ke2 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. Ke3 {Draw}) (1. Kg3 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kg4 {Draw}) Kc6 2. a8=Q+ Kb5 3. Qc8 Kb4 4. Qc6 Ka3 5. Qb5 Ka2 6. Ke2 Ka1 7. Kd1 Ka2 8. Kc2 Ka1 9. Qa4# {checkmate.} 1-0
 
 [Event "KPK-270016 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2180,7 +2180,7 @@
 [SetUp "1"]
 [FEN "5K2/8/P7/k7/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a7 {Only move preserving the starting objective.} (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Ke8 {Draw}) (1. Kg8 {Draw}) Ka4 2. a8=Q+ Kb3 3. Qd5+ Ka3 4. Qb5 Ka2 5. Ke7 Ka1 6. Kd6 Ka2 7. Kc5 Ka1 8. Kc4 Ka2 9. Kc3 Ka1 10. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a7 {Only move preserving the objective.} (1. Ke7 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Ke8 {Draw}) (1. Kg8 {Draw}) Ka4 2. a8=Q+ Kb3 3. Qd5+ Ka3 4. Qb5 Ka2 5. Ke7 Ka1 6. Kd6 Ka2 7. Kc5 Ka1 8. Kc4 Ka2 9. Kc3 Ka1 10. Qb2# {checkmate.} 1-0
 
 [Event "KPK-288714 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2192,7 +2192,7 @@
 [SetUp "1"]
 [FEN "8/8/3P4/5k2/8/8/7K/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d7 {Only move preserving the starting objective.} (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) Ke4 2. d8=Q Ke3 3. Qd5 Ke2 4. Qd4 Ke1 5. Qb2 Kd1 6. Kg3 Ke1 7. Qc2 Kf1 8. Qd1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d7 {Only move preserving the objective.} (1. Kg1 {Draw}) (1. Kh1 {Draw}) (1. Kg2 {Draw}) (1. Kg3 {Draw}) (1. Kh3 {Draw}) Ke4 2. d8=Q Ke3 3. Qd5 Ke2 4. Qd4 Ke1 5. Qb2 Kd1 6. Kg3 Ke1 7. Qc2 Kf1 8. Qd1# {checkmate.} 1-0
 
 [Event "KPK-290130 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2204,7 +2204,7 @@
 [SetUp "1"]
 [FEN "8/8/1k1P4/8/2K5/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd5 {Only move preserving the starting objective.} (1. Kb3 {Draw}) (1. Kc3 {Draw}) (1. Kd3 {Draw}) (1. Kb4 {Draw}) (1. Kd4 {Draw}) (1. d7 {Draw}) Kb7 2. Ke6 Kb6 3. d7 Kc7 4. Ke7 Kb6 5. d8=Q+ Kc5 6. Qd2 Kb5 7. Qc3 Ka4 8. Qb2 Ka5 9. Kd6 Ka4 10. Kc5 Ka5 11. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Kd5 {Only move preserving the objective.} (1. Kb3 {Draw}) (1. Kc3 {Draw}) (1. Kd3 {Draw}) (1. Kb4 {Draw}) (1. Kd4 {Draw}) (1. d7 {Draw}) Kb7 2. Ke6 Kb6 3. d7 Kc7 4. Ke7 Kb6 5. d8=Q+ Kc5 6. Qd2 Kb5 7. Qc3 Ka4 8. Qb2 Ka5 9. Kd6 Ka4 10. Kc5 Ka5 11. Qa1# {checkmate.} 1-0
 
 [Event "KPK-291908 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2216,7 +2216,7 @@
 [SetUp "1"]
 [FEN "8/8/K2P4/2k5/8/8/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d7 {Only move preserving the starting objective.} (1. Ka5 {Draw}) (1. Ka7 {Draw}) (1. Kb7 {Draw}) Kb4 2. d8=Q Kc4 3. Kb6 Kb3 4. Kb5 Ka2 5. Ka4 Kb1 6. Kb3 Kc1 7. Qd4 Kb1 8. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d7 {Only move preserving the objective.} (1. Ka5 {Draw}) (1. Ka7 {Draw}) (1. Kb7 {Draw}) Kb4 2. d8=Q Kc4 3. Kb6 Kb3 4. Kb5 Ka2 5. Ka4 Kb1 6. Kb3 Kc1 7. Qd4 Kb1 8. Qb2# {checkmate.} 1-0
 
 [Event "KPK-29204 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2228,7 +2228,7 @@
 [SetUp "1"]
 [FEN "8/8/8/4K3/8/8/2kP4/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d4 {Only move preserving the starting objective.} (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. d3 {Draw}) Kb1 2. d5 Ka1 3. d6 Ka2 4. d7 Ka1 5. d8=Q Kb2 6. Qd2+ Ka3 7. Kd4 Ka4 8. Qb2 Ka5 9. Kc5 Ka4 10. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d4 {Only move preserving the objective.} (1. Kd4 {Draw}) (1. Ke4 {Draw}) (1. Kf4 {Draw}) (1. Kd5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Ke6 {Draw}) (1. Kf6 {Draw}) (1. d3 {Draw}) Kb1 2. d5 Ka1 3. d6 Ka2 4. d7 Ka1 5. d8=Q Kb2 6. Qd2+ Ka3 7. Kd4 Ka4 8. Qb2 Ka5 9. Kc5 Ka4 10. Qa2# {checkmate.} 1-0
 
 [Event "KPK-5948 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2240,7 +2240,7 @@
 [SetUp "1"]
 [FEN "8/8/6K1/8/6k1/8/P7/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Kf6 {Draw}) (1. Kh6 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. a3 {Draw}) Kf3 2. a5 Ke2 3. a6 Kd1 4. a7 Kc1 5. a8=Q Kb2 6. Qa4 Kb1 7. Kf5 Kb2 8. Qb4+ Ka1 9. Ke4 Ka2 10. Kd3 Ka1 11. Kc2 Ka2 12. Qa4# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Kf6 {Draw}) (1. Kh6 {Draw}) (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. a3 {Draw}) Kf3 2. a5 Ke2 3. a6 Kd1 4. a7 Kc1 5. a8=Q Kb2 6. Qa4 Kb1 7. Kf5 Kb2 8. Qb4+ Ka1 9. Ke4 Ka2 10. Kd3 Ka1 11. Kc2 Ka2 12. Qa4# {checkmate.} 1-0
 
 [Event "KPK-65900 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2252,7 +2252,7 @@
 [SetUp "1"]
 [FEN "8/6k1/8/8/8/P7/8/2K5 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Kb1 {Draw}) (1. Kd1 {Draw}) (1. Kb2 {Draw}) (1. Kc2 {Draw}) (1. Kd2 {Draw}) Kf6 2. a5 Ke5 3. a6 Kd4 4. a7 Kc3 5. a8=Q Kd4 6. Qa5 Ke4 7. Qg5 Kd4 8. Kb2 Kc4 9. Qe5 Kd3 10. Kb3 Kd2 11. Qe4 Kd1 12. Kc3 Kc1 13. Qc2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Kb1 {Draw}) (1. Kd1 {Draw}) (1. Kb2 {Draw}) (1. Kc2 {Draw}) (1. Kd2 {Draw}) Kf6 2. a5 Ke5 3. a6 Kd4 4. a7 Kc3 5. a8=Q Kd4 6. Qa5 Ke4 7. Qg5 Kd4 8. Kb2 Kc4 9. Qe5 Kd3 10. Kb3 Kd2 11. Qe4 Kd1 12. Kc3 Kc1 13. Qc2# {checkmate.} 1-0
 
 [Event "KPK-66456 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2264,7 +2264,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/8/P7/4k3/7K w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Kg1 {Draw}) (1. Kg2 {Draw}) (1. Kh2 {Draw}) Kd1 2. a5 Kc1 3. a6 Kb1 4. a7 Ka1 5. a8=Q+ Kb1 6. Qg2 Ka1 7. Kg1 Kb1 8. Kf1 Ka1 9. Ke1 Kb1 10. Kd1 Ka1 11. Kc2 Ka2 12. Qa8# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Kg1 {Draw}) (1. Kg2 {Draw}) (1. Kh2 {Draw}) Kd1 2. a5 Kc1 3. a6 Kb1 4. a7 Ka1 5. a8=Q+ Kb1 6. Qg2 Ka1 7. Kg1 Kb1 8. Kf1 Ka1 9. Ke1 Kb1 10. Kd1 Ka1 11. Kc2 Ka2 12. Qa8# {checkmate.} 1-0
 
 [Event "KPK-69794 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2276,7 +2276,7 @@
 [SetUp "1"]
 [FEN "8/8/8/1K6/8/Pk6/8/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the starting objective.} (1. Ka5 {Draw}) (1. Kc5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Kc6 {Draw}) Ka2 2. a5 Ka1 3. a6 Ka2 4. a7 Ka1 5. a8=Q+ Kb1 6. Qg2 Ka1 7. Ka4 Kb1 8. Kb3 Ka1 9. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. a4 {Only move preserving the objective.} (1. Ka5 {Draw}) (1. Kc5 {Draw}) (1. Ka6 {Draw}) (1. Kb6 {Draw}) (1. Kc6 {Draw}) Ka2 2. a5 Ka1 3. a6 Ka2 4. a7 Ka1 5. a8=Q+ Kb1 6. Qg2 Ka1 7. Ka4 Kb1 8. Kb3 Ka1 9. Qa2# {checkmate.} 1-0
 
 [Event "KPK-77025 | tempo | intermediate"]
 [Site "ChessLab original"]
@@ -2286,9 +2286,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/k7/8/8/1K6/1P6/8/8 b - - 0 1"]
+[FEN "8/8/1p6/1k6/8/8/K7/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb6 {Only move preserving the starting objective.} (1... Ka6 {White wins}) (1... Kb7 {White wins}) (1... Ka8 {White wins}) (1... Kb8 {White wins}) 2. Ka3 Ka5 3. Ka2 Ka6 4. Ka1 Ka5 5. Ka2 Ka6 6. Ka1 Ka5 7. Ka2 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Ka3 {Black wins}) (1. Kb2 {Black wins}) (1. Ka1 {Black wins}) (1. Kb1 {Black wins}) Ka6 2. Ka4 Ka7 3. Ka3 Ka8 4. Ka4 Ka7 5. Ka3 Ka8 6. Ka4 Ka7 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-78999 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -2298,9 +2298,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/1K6/8/8/1P6/3k4/8 b - - 0 1"]
+[FEN "8/3K4/1p6/8/8/1k6/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc3 {Only move preserving the starting objective.} (1... Kc1 {White wins}) (1... Kd1 {White wins}) (1... Ke1 {White wins}) (1... Kc2 {White wins}) (1... Ke2 {White wins}) (1... Kd3 {White wins}) (1... Ke3 {White wins}) 2. b4 Kxb4 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Kc8 {Black wins}) (1. Kd8 {Black wins}) (1. Ke8 {Black wins}) (1. Kc7 {Black wins}) (1. Ke7 {Black wins}) (1. Kd6 {Black wins}) (1. Ke6 {Black wins}) b5 2. Kxb5 {draw.} 1/2-1/2
 
 [Event "KPK-79376 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2312,7 +2312,7 @@
 [SetUp "1"]
 [FEN "8/8/4K3/8/8/1P6/k7/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the starting objective.} (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Kf6 {Draw}) (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) Ka1 2. b5 Ka2 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka1 6. Kd5 Ka2 7. Kc4 Ka1 8. Kc3 Ka2 9. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. b4 {Only move preserving the objective.} (1. Kd5 {Draw}) (1. Ke5 {Draw}) (1. Kf5 {Draw}) (1. Kd6 {Draw}) (1. Kf6 {Draw}) (1. Kd7 {Draw}) (1. Ke7 {Draw}) (1. Kf7 {Draw}) Ka1 2. b5 Ka2 3. b6 Ka1 4. b7 Ka2 5. b8=Q Ka1 6. Kd5 Ka2 7. Kc4 Ka1 8. Kc3 Ka2 9. Qb2# {checkmate.} 1-0
 
 [Event "KPK-82193 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2322,9 +2322,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/8/8/2P5/k7/2K5 b - - 0 1"]
+[FEN "2k5/K7/2p5/8/8/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kb3 {Only move preserving the starting objective.} (1... Ka1 {White wins}) (1... Ka3 {White wins}) 2. Kb1 Ka4 3. Ka1 Ka3 4. Kb1 Ka4 5. Ka1 Ka3 6. Kb1 Ka4 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb6 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Ka6 {Black wins}) Kb8 2. Ka5 Ka8 3. Ka6 Kb8 4. Ka5 Ka8 5. Ka6 Kb8 6. Ka5 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-82668 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -2336,7 +2336,7 @@
 [SetUp "1"]
 [FEN "8/6k1/8/8/8/2P5/8/5K2 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke2 {Only move preserving the starting objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. c4 {Draw}) Kf6 2. Kd3 Ke5 3. Kc4 Kd6 4. Kb5 Kc7 5. Kc5 Kb7 6. Kd6 Ka6 7. c4 Kb7 8. c5 Kc8 9. Kc6 Kb8 10. Kd7 Ka7 11. c6 Ka6 12. c7 Ka5 13. c8=Q Kb4 14. Qc1 Kb3 15. Qd2 Ka3 16. Kc6 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. Ke2 {Only move preserving the objective.} (1. Ke1 {Draw}) (1. Kg1 {Draw}) (1. Kf2 {Draw}) (1. Kg2 {Draw}) (1. c4 {Draw}) Kf6 2. Kd3 Ke5 3. Kc4 Kd6 4. Kb5 Kc7 5. Kc5 Kb7 6. Kd6 Ka6 7. c4 Kb7 8. c5 Kc8 9. Kc6 Kb8 10. Kd7 Ka7 11. c6 Ka6 12. c7 Ka5 13. c8=Q Kb4 14. Qc1 Kb3 15. Qd2 Ka3 16. Kc6 Kb3 17. Kb5 Ka3 18. Kc4 Ka4 19. Qa2# {checkmate.} 1-0
 
 [Event "KPK-84167 | tempo | intermediate"]
 [Site "ChessLab original"]
@@ -2346,9 +2346,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/8/3k4/8/1KP5/8/8 b - - 0 1"]
+[FEN "8/8/1kp5/8/3K4/8/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kc5 {Only move preserving the starting objective.} (1... Ke4 {White wins}) (1... Ke5 {White wins}) (1... Kc6 {White wins}) (1... Kd6 {White wins}) (1... Ke6 {White wins}) 2. Ka2 Kb5 3. Ka1 Ka4 4. Ka2 Ka5 5. Ka1 Ka4 6. Ka2 Ka5 7. Ka1 Ka4 {draw by threefold repetition.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc4 {Only move preserving the objective.} (1. Ke5 {Black wins}) (1. Ke4 {Black wins}) (1. Kc3 {Black wins}) (1. Kd3 {Black wins}) (1. Ke3 {Black wins}) Ka7 2. Kb4 Ka8 3. Ka5 Ka7 4. Ka4 Ka8 5. Ka5 Ka7 6. Ka4 Ka8 7. Ka5 {draw by threefold repetition.} 1/2-1/2
 
 [Event "KPK-85908 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2360,7 +2360,7 @@
 [SetUp "1"]
 [FEN "8/8/8/8/7K/2P5/2k5/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c4 {Only move preserving the starting objective.} (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kg4 {Draw}) (1. Kg5 {Draw}) (1. Kh5 {Draw}) Kb1 2. c5 Ka1 3. c6 Ka2 4. c7 Ka1 5. c8=Q Kb1 6. Qa6 Kb2 7. Qa4 Kb1 8. Kg3 Kb2 9. Kf2 Kb1 10. Ke3 Kb2 11. Kd2 Kb1 12. Kc3 Kc1 13. Qa1# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. c4 {Only move preserving the objective.} (1. Kg3 {Draw}) (1. Kh3 {Draw}) (1. Kg4 {Draw}) (1. Kg5 {Draw}) (1. Kh5 {Draw}) Kb1 2. c5 Ka1 3. c6 Ka2 4. c7 Ka1 5. c8=Q Kb1 6. Qa6 Kb2 7. Qa4 Kb1 8. Kg3 Kb2 9. Kf2 Kb1 10. Ke3 Kb2 11. Kd2 Kb1 12. Kc3 Kc1 13. Qa1# {checkmate.} 1-0
 
 [Event "KPK-96029 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -2370,9 +2370,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/8/6K1/8/8/3P4/6k1/8 b - - 0 1"]
+[FEN "8/6K1/3p4/8/8/6k1/8/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kf3 {Only move preserving the starting objective.} (1... Kf1 {White wins}) (1... Kg1 {White wins}) (1... Kh1 {White wins}) (1... Kf2 {White wins}) (1... Kh2 {White wins}) (1... Kg3 {White wins}) (1... Kh3 {White wins}) 2. d4 Ke4 3. d5 Kxd5 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf6 {Only move preserving the objective.} (1. Kf8 {Black wins}) (1. Kg8 {Black wins}) (1. Kh8 {Black wins}) (1. Kf7 {Black wins}) (1. Kh7 {Black wins}) (1. Kg6 {Black wins}) (1. Kh6 {Black wins}) d5 2. Ke5 d4 3. Kxd4 {draw.} 1/2-1/2
 
 [Event "KPK-96333 | tempo | advanced"]
 [Site "ChessLab original"]
@@ -2382,9 +2382,9 @@
 [Black "Black"]
 [Result "1/2-1/2"]
 [SetUp "1"]
-[FEN "8/K7/8/6k1/8/3P4/8/8 b - - 0 1"]
+[FEN "8/8/3p4/8/6K1/8/k7/8 w - - 0 1"]
 
-{Black to move and draw. Demonstration under optimal outcome-preserving play.} 1... Kf4 {Only move preserving the starting objective.} (1... Kg4 {White wins}) (1... Kh4 {White wins}) (1... Kf5 {White wins}) (1... Kh5 {White wins}) (1... Kf6 {White wins}) (1... Kg6 {White wins}) (1... Kh6 {White wins}) 2. Ka6 Ke3 3. Ka5 Kxd3 {draw.} 1/2-1/2
+{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf5 {Only move preserving the objective.} (1. Kg5 {Black wins}) (1. Kh5 {Black wins}) (1. Kf4 {Black wins}) (1. Kh4 {Black wins}) (1. Kf3 {Black wins}) (1. Kg3 {Black wins}) (1. Kh3 {Black wins}) Ka3 2. Ke6 Ka4 3. Kxd6 {draw.} 1/2-1/2
 
 [Event "KPK-98074 | tempo | foundation"]
 [Site "ChessLab original"]
@@ -2396,4 +2396,4 @@
 [SetUp "1"]
 [FEN "6K1/8/8/8/8/3P4/5k2/8 w - - 0 1"]
 
-{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d4 {Only move preserving the starting objective.} (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kf8 {Draw}) (1. Kh8 {Draw}) Ke1 2. d5 Kd1 3. d6 Kc1 4. d7 Kb1 5. d8=Q Kb2 6. Qc7 Ka1 7. Qb6 Ka2 8. Kf7 Ka1 9. Ke6 Ka2 10. Kd5 Ka1 11. Kc4 Ka2 12. Kc3 Ka1 13. Qb2# {checkmate.} 1-0
+{White to move and win. Demonstration under optimal outcome-preserving play.} 1. d4 {Only move preserving the objective.} (1. Kf7 {Draw}) (1. Kg7 {Draw}) (1. Kh7 {Draw}) (1. Kf8 {Draw}) (1. Kh8 {Draw}) Ke1 2. d5 Kd1 3. d6 Kc1 4. d7 Kb1 5. d8=Q Kb2 6. Qc7 Ka1 7. Qb6 Ka2 8. Kf7 Ka1 9. Ke6 Ka2 10. Kd5 Ka1 11. Kc4 Ka2 12. Kc3 Ka1 13. Qb2# {checkmate.} 1-0

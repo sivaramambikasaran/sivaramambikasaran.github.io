@@ -18,3 +18,6 @@ Both trainers now render classical Cburnett SVG pieces instead of platform-depen
 
 ## Full-variation training update
 Every exercise requires playing the assigned side until checkmate or the drawing conclusion. The computer replies automatically, all WDL-preserving moves are accepted, and Next exercise remains disabled until the ending or demonstration is finished. Explicit Skip records a failed attempt. Move history is visible by default, with move numbers, turn status and count. The v0.1 generator now writes legacy.html to avoid overwriting the main entry point. The browser regression test covers the redirect and ensures a correct first move cannot register a solved exercise. New browser/Pages run results pending.
+
+## Always-White training
+All 200 active exercises begin with White to move and the learner plays White. The 67 original Black-to-move defensive positions are colour-swapped and rank-reflected; the internal canonical table indices and saved review IDs remain unchanged. Displayed FEN, SAN, coordinates, pieces and exported PGNs use the normalized position. White starts at the bottom by default; manual board flip remains available. Independent tests check the normalized PGNs and actual browser move mapping. Deployment and regression test results pending.

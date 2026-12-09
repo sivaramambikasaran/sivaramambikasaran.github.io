@@ -22,3 +22,6 @@ The new code resides in v02/. Run node generate.cjs from v02/ to regenerate the 
 
 ## Default training entry point
 /chesslab/ redirects to /chesslab/v02/ for full-variation practice. The v0.1 single-move prototype is preserved at legacy.html. Never regenerate v0.1 into the main entry point. Correct first moves do not complete exercises; only terminal play can count as a solve. Explicit skipping/revealing is not an unassisted solve.
+
+## Always-White convention
+All active learner-facing exercises and PGN exports must start with White to move, including defensive exercises. For canonical Black-to-move KPK positions, exchange piece colours and reflect ranks (square XOR 56). Keep the canonical solver and stable exercise IDs unchanged. White is at the bottom by default. User-facing move notation, FEN, objective and board input must agree with this transformation. The legacy v0.1 archive is historical, not the active trainer.
