@@ -95,6 +95,7 @@ jobs:
           node chesslab/kpkp/test_rules.cjs
           node chesslab/kpkp/test_challenge.cjs
           node chesslab/kpkp/test_tactical.cjs
+          node chesslab/kpkp/test_precision.cjs
           node chesslab/test_difficulty.cjs kpkp
       - name: Browser integration with external requests blocked
         run: |
