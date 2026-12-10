@@ -17,7 +17,7 @@ def export(rows,path):
             g.headers["Event"]=f"{row['id']} | {row['theme']} | {row['difficulty']}"
             g.headers["Site"]="ChessLab original"
             g.headers["Result"]="1/2-1/2" if mirror else "1-0"
-            g.comment="White to move and "+("draw." if mirror else "win.")+" Complete reference ending."
+            g.comment="White to move and "+("draw." if mirror else "win.")+" Complete reference ending."+(f" Opponent policy {row['replyPolicy']}." if row.get("replyPolicy") else "")
             node=g
             for i,step in enumerate(row["pv"]):
                 m=actual_move(step["uci"],mirror);assert m in b.legal_moves
