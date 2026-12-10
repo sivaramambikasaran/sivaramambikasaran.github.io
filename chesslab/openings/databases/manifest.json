@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "source": "elite",
+  "file": "elite-2025-11.json",
+  "sha256": "e725cd312024904a2c6527fd927a755cb07b1c19023d0faa21e1a66448f84fa6",
+  "bytes": 7195935,
+  "count": 25111,
+  "games": 1805,
+  "sourceArchive": "https://database.nikonoel.fr/lichess_elite_2025-11.zip",
+  "sourceArchiveSHA256": "1ffa577aa0a1352fa04c9a890a6706049a3a79edc52810b136758d1e2a1a2eab",
+  "auditRun": 48592992258,
+  "license": "CC0-1.0 (underlying Lichess game data); attribution to nikonoel"
+}
