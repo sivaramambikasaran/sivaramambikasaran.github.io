@@ -1,0 +1,20 @@
+name: ChessLab actual opening pack live audit
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/openings/packs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright==1.51.0 python-chess==1.999 zstandard==0.23.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify deployment identity and opening smoke
+        run: python chesslab/research/verify_opening_beta_live.py
+      - name: Benchmark actual public installed pack
+        run: python chesslab/research/benchmark_actual_pack.py --live

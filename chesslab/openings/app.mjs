@@ -179,6 +179,27 @@ $("promote-go").onclick=()=>{const u=pending.find(u=>u.endsWith($("piece").value
 $("promote-cancel").onclick=()=>{$("promote").hidden=true;pending=[]};
 $("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...graph,study,studyRoot:root},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="chesslab-repertoire.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $("import").onchange=async()=>{try{const f=$("import").files[0];if(!f)return;if(f.size>5_000_000)throw Error("File exceeds pilot limit");const raw=await f.text(),next=loadGraph(raw),data=JSON.parse(raw),nextStudy=loadStudy(data.study?JSON.stringify(data.study):null);if(!confirm("Replace both local repertoires with this file?"))return;invalidate();graph=next;study=nextStudy;persist();saveStudy();render()}catch(e){notice(e.message)}finally{$("import").value=""}};
+// The official pack is a same-origin, independently verified release. Never
+// install incomplete downloads, and leave manually installed packs untouched on failure.
+$("pack-download").onclick=async()=>{
+ const button=$("pack-download");button.disabled=true;
+ try{
+  $("pack-status").textContent="Downloading verified Three Knights pack…";
+  const manifestResponse=await fetch("./packs/manifest.json",{cache:"no-cache",signal:AbortSignal.timeout(15000)});
+  if(!manifestResponse.ok)throw Error("Official pack not yet available; live analysis remains available");
+  const m=await manifestResponse.json();
+  if(m.schema!==1||m.file!=="three-knights-1000.json"||m.count!==1000||m.depth!==24||m.sha256!=="fdfd2162170bb1937327dcfaff0dfede39cad3ca174113937f384f1b6d825855"||!Number.isSafeInteger(m.bytes)||m.bytes<1||m.bytes>25_000_000)throw Error("Unrecognised release manifest");
+  const response=await fetch("./packs/"+m.file,{signal:AbortSignal.timeout(30000)});
+  if(!response.ok)throw Error("Pack download failed");
+  const bytes=await response.arrayBuffer();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+  if(bytes.byteLength!==m.bytes||hash!==m.sha256)throw Error("Pack checksum mismatch");
+  $("pack-status").textContent="Validating all positions and variations…";
+  await new Promise(resolve=>setTimeout(resolve,0));
+  const data=await installPack(JSON.parse(new TextDecoder().decode(bytes)));
+  $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
+ }catch(e){$("pack-status").textContent=e.message}finally{button.disabled=false}
+};
 $("pack-import").onchange=async()=>{
  try{const f=$("pack-import").files[0];if(!f)return;if(f.size>25_000_000)throw Error("Pack exceeds 25 MB limit");
  const data=await installPack(JSON.parse(await f.text()));
