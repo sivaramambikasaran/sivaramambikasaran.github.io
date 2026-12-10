@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
 let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
-let prefetchTimer=null,prefetchController=null;
+let prefetchTimer=null,prefetchController=null,treeTimer=null;
 try{study=loadStudy(localStorage.getItem(STUDY_STORAGE))}catch(e){$("notice").textContent="Study metadata not loaded: "+e.message}
 function atHorizon(){return !withinHorizon(path)}
 function ownerTurn(){return game.turn()===(color()==="white"?"w":"b")}
@@ -15,33 +15,41 @@ function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
 function invalidate(){clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
-function go(p,{follow=false,skip=[]}={}){invalidate();path=[...p];game=makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
-function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();const san=legal(game).get(u).san;go([...path,u],{follow});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
+function go(p,{follow=false,skip=[],nextGame=null}={}){invalidate();path=[...p];game=nextGame||makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
+function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist(),san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
 function render(){
- const board=$("board");board.replaceChildren();const targets=atHorizon()?[]:[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
+ const board=$("board");board.replaceChildren();const end=atHorizon(),over=game.isGameOver(),targets=end||!selected?[]:[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
  for(let r=8;r>=1;r--)for(let f=0;f<8;f++){
   const sq="abcdefgh"[f]+r,p=game.get(sq),b=makeButton("",()=>click(sq));b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"");
-  b.disabled=atHorizon();b.dataset.square=sq;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
+  b.disabled=end;b.dataset.square=sq;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
   if(p){const img=document.createElement("img");img.src="../v02/pieces/"+p.color+p.type.toUpperCase()+".svg";img.alt="";b.append(img)}
   if(r===1||f===0){const l=document.createElement("small");l.textContent=sq;b.append(l)}board.append(b);
  }
- $("turn").textContent=(game.turn()==="w"?"White":"Black")+" to move"+(game.isCheck()?" · Check":"")+(game.isGameOver()?" · Game over":"");
+ $("turn").textContent=(game.turn()==="w"?"White":"Black")+" to move"+(game.isCheck()?" · Check":"")+(over?" · Game over":"");
  $("history").textContent=game.history().map((s,i)=>(i%2===0?Math.floor(i/2)+1+". ":"")+s).join(" ");
  $("fen").textContent=game.fen();$("back").disabled=!path.length;
  const saved=$("saved");saved.replaceChildren();
  for(const e of graph[color()][identity(game)]||[]){const line=document.createElement("div");line.append(makeButton(e.san,()=>go([...path,e.uci])),makeButton("Remove "+e.san,()=>{removeEdge(graph,color(),game,e.uci);persist();render()}));saved.append(line)}
  $("stats").textContent=Object.keys(graph[color()]).length+" saved positions · "+Object.values(graph[color()]).flat().length+" continuations";
- $("analyze").disabled=atHorizon()||game.isGameOver();$("opponent-play").disabled=atHorizon()||ownerTurn()||game.isGameOver();$("add").disabled=atHorizon()||game.isGameOver();$("eval-custom").disabled=atHorizon()||game.isGameOver();$("horizon").textContent=Math.min(path.length,MAX_REPERTOIRE_PLY)+" / 30 plies"+(path.length>MAX_REPERTOIRE_PLY?" · legacy branch beyond scope":"");
+ $("analyze").disabled=end||over;$("opponent-play").disabled=end||ownerTurn()||over;$("add").disabled=end||over;$("eval-custom").disabled=end||over;$("horizon").textContent=Math.min(path.length,MAX_REPERTOIRE_PLY)+" / 30 plies"+(path.length>MAX_REPERTOIRE_PLY?" · legacy branch beyond scope":"");
  $("role").textContent=atHorizon()?"15-move horizon reached — mark prepared or explore another branch.":ownerTurn()?"Your turn — choose a repertoire move.":"Opponent's turn — ChessLab selects a reply, or you may override.";
  $("mark").textContent=marked(study,color(),path)?"Unmark prepared endpoint":"Mark variation prepared";
  $("another").disabled=!lastOpponent()||!withinHorizon(lastOpponent().parent);
- renderTree();renderRows();
+ scheduleTree();renderRows();
 }
 function lastOpponent(){
  for(let i=path.length-1;i>=root.length;i--)if((i%2===0?"white":"black")!==color())return {parent:path.slice(0,i),move:path[i]};
  return null;
+}
+// Coalesce secondary tree work after interactive board updates; next-gap
+// recomputes synchronously when explicitly requested, so stale display cannot choose a stale gap.
+function scheduleTree(){
+ clearTimeout(treeTimer);
+ $("coverage").textContent="Updating preparation coverage…";
+ $("next-gap").disabled=true;
+ treeTimer=setTimeout(()=>{treeTimer=null;renderTree()},180);
 }
 function renderTree(){
  const tree=$("tree"),info=walkRepertoire(graph,study,color(),root);
@@ -49,7 +57,7 @@ function renderTree(){
  $("coverage").textContent=info.gaps.length+" known preparation gaps · "+study[color()].prepared.length+" marked endpoints"+(info.truncated?" · traversal capped":"")+" (not exhaustive coverage)";
  const visible=info.lines.slice(0,100),nodes=new Map();
  for(const entry of visible){
-  const key=entry.path.join(" "),parent=entry.path.slice(0,-1).join(" "),g=makeGame(entry.path),h=g.history(),last=h.at(-1)||"Starting position";
+  const key=entry.path.join(" "),parent=entry.path.slice(0,-1).join(" "),last=entry.san.split(" ").at(-1)||"Starting position";
   const label=(entry.prepared?"✓ ":"")+(entry.path.length===root.length?(entry.san||"Starting position"):Math.ceil(entry.path.length/2)+(entry.path.length%2?". ":"... ")+last)+(entry.bounded?" · horizon":"");
   const branch=document.createElement("details"),summary=document.createElement("summary"),children=document.createElement("div");
   branch.className="variation-node";branch.open=entry.path.every((u,i)=>u===path[i])||entry.path.length===root.length;
@@ -92,9 +100,14 @@ function renderRows(){
 }
 async function run(custom=null,{autoPlay=false}={}){
  if(atHorizon()||game.isGameOver()){notice(atHorizon()?"15-move repertoire horizon reached":"Game over");return}
- invalidate();const at=epoch,p=[...path],g=makeGame(p),depth=+$("depth").value,side=color();
+ invalidate();const at=epoch,p=[...path],g=game,depth=+$("depth").value,side=color();
  const c=new AbortController();controller=c;const opts={depth,signal:c.signal};
  const cached=custom?null:lookupPack(p,depth),localStats=cached?.broadcast&&$("local-broadcast").checked?cached.broadcast:null;
+ if(autoPlay&&!ownerTurn()&&cached&&localStats){
+  db=localStats;rows=combine(g,cached.engine,db);completeUnion=true;providersSettled=true;controller=null;
+  study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();
+  playOpponent();return;
+ }
  $("sources").textContent="Engine and Masters loading…";notice("");
  if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective, centipawns or mate), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped; analyse for recommendations."}}return}
  // Show completed providers independently; automatic replies require the full union.
@@ -124,7 +137,7 @@ async function run(custom=null,{autoPlay=false}={}){
  providersSettled=true;
  const eng=er.status==="fulfilled"?er.value:[],summary=status();
  if(completeUnion&&!ownerTurn()){
-  study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();renderTree()
+  study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();scheduleTree()
  }
  // Opponent selection uses source ranks, never cross-evaluation: do not block on it.
  if(autoPlay&&side===color()&&!ownerTurn()){
