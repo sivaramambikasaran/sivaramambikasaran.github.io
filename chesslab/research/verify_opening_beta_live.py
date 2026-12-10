@@ -28,6 +28,12 @@ with sync_playwright() as pw:
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(BASE+"openings/?beta=1",wait_until="networkidle")
     page.wait_for_function("document.querySelectorAll('#board button').length===64")
+    assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")== "dark"
+    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 28, 27)"
+    assert page.evaluate("getComputedStyle(document.querySelector('.layout>section')).backgroundColor") == "rgb(32, 44, 41)"
+    assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(240, 217, 181)"
+    assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
+    print("OPENING_DARK_THEME_PASS",flush=True)
     page.locator("#depth").select_option("12")
     page.locator("#analyze").click()
     page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && /Masters: [0-9]+ games/.test(document.querySelector('#sources').textContent)",timeout=120000)

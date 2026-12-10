@@ -14,6 +14,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         mock={"white":50,"draws":40,"black":30,"moves":[{"uci":"g8f6","white":20,"draws":20,"black":20},{"uci":"f8c5","white":10,"draws":10,"black":10},{"uci":"f8b4","white":5,"draws":5,"black":5}]}
         page.route("https://explorer.lichess.ovh/**",lambda route:route.fulfill(json=mock,headers={"Access-Control-Allow-Origin":"*"}))
         page.goto(url);page.wait_for_function("document.querySelectorAll('#board button').length===64")
+        assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")== "dark"
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 28, 27)"
+        assert page.evaluate("getComputedStyle(document.querySelector('.layout>section')).backgroundColor") == "rgb(32, 44, 41)"
+        assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(240, 217, 181)"
+        assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
+        print("OPENING_DARK_THEME_PASS",flush=True)
         page.locator("#depth").select_option("12");page.locator("#analyze").click()
         page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves')",timeout=120000)
         page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
