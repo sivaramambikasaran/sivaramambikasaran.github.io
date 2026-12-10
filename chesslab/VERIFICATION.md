@@ -26,3 +26,8 @@ Previous KPK/KPKP full verification succeeded (48340151690, 48340151746). Direct
 ## Policy-5 release checkpoint — 10 December 2026
 
 [Run 48490398187](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398187), audited code commit 0d834a037ebf739a845ab6536bec99db8e4b852e: six regeneration jobs, candidate assembly, independent clock/tablebase/PGN/JS rules verification, offline browser integration and publication all passed. Published commit 481b5eff9674bc917a58af4841c93793073df310 contains policy-5 manifest and release-report.json: 240/240 roots, 7367 reference plies, 166 changed lines, 57794 cache entries across six shards, zero unresolved roots. General verification run 48490398222 succeeded. Actual Pages deployment, artifact-to-served identity, specific live regression smoke test, cache-hit measurements and expert review remain open. Reference-only offline coverage is not exhaustive off-reference history correctness. See [handover](docs/PROJECT-CONTINUITY.md).
+
+
+## Solution playback regression — 10 December 2026
+
+Added browser checks for initial and every subsequent solution-table row, both sides to move, winning and drawing demonstrations, terminal clearing and reset. KPKP checks current verified reference data and asserts no external requests in strong-cache mode. These are UI consistency checks against local audited chess data, not new tablebase-generation proofs. CI results and live deployment must be confirmed separately.

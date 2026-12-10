@@ -100,3 +100,8 @@ Later: game imports (consent, API terms, privacy), mistake detection, curriculum
 ## 7. Copy-paste prompt for a new chat
 
 > Take over my ChessLab chess training project from https://github.com/sivaramambikasaran/sivaramambikasaran.github.io. Read chesslab/docs/PROJECT-CONTINUITY.md in full, then all governing documents it lists. Inspect current source, GitHub Actions, manifest and artifacts before making changes. Continue the first unfinished priority task, preserve verified data and IDs, independently validate results, and commit the work and updated handover/status/verification records. Do not repeat completed work or claim pending tasks passed. Keep unrelated personal website content untouched.
+
+
+## Subsequent UI fix — 10 December 2026
+
+User reported that Next solution move advanced the board but left the move/outcome table stale. Both KPK and KPKP demonstration paths now refresh the table at every half-move, show the actual side-to-move alternatives with absolute outcome labels, and clear the table at a terminal state. KPKP uses audited reference rows only on their matching history, without new online requests. Browser regressions added for win/draw examples and terminal/reset states. Check latest CI and live deployment before declaring the UI fix verified; corpus and stable IDs unchanged. This does not change the P0 release/deployment priorities above.

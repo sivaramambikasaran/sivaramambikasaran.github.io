@@ -49,6 +49,25 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.locator("#solution").click();assert page.locator("#step").is_visible()
         page.locator("#step").click();assert page.locator("#history").inner_text()
         assert page.locator("#next").is_disabled()
+        # Compare rendered table with the current local tablebase at every ply,
+        # including actual Black-to-move positions and defensive colour swap.
+        for defender in (0,1):
+            page.evaluate("(defender) => {list=POSITIONS;idx=list.findIndex(a=>a.t===defender&&a.pv.length>=5);reset()}",defender)
+            page.locator("#solution").click()
+            result=page.evaluate("""() => {
+                let sides=new Set(),plies=0;
+                function check(){let actual=Array.from($("alternatives").children,r=>[r.children[0].textContent,r.children[1].textContent,r.children[1].className]);
+                    let expected=ended?[]:C.legal(s).map(m=>{let win=C.score(m.s,T)>1;return [displaySAN(C.san(s,m)),win?(p.t?"Black wins":"White wins"):"Draw",win===(C.score(s,T)>1)?"correct":"incorrect"]});
+                    if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error(p.id+" stale solution table at "+displayFEN(s));
+                    if(!ended)sides.add(displayFEN(s).split(" ")[1]);}
+                check();while(!ended&&plies<500){$("step").click();plies++;check()}
+                if(!ended||sides.size!==2||!$("step").hidden)throw Error("demo did not terminate");return plies;
+            }""")
+            assert result>=5
+            page.locator("#reset").click()
+            assert page.locator("#alternatives > div").count()==0
+        page.locator("#solution").click()
+        page.locator("#step").click()
         page.locator("#flip").click();assert page.locator(".sq").first.get_attribute("aria-label").startswith("h1")
         page.set_viewport_size({"width":375,"height":812})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

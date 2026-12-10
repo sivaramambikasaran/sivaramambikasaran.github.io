@@ -101,9 +101,24 @@ function choosePromotion(kind){let m=pending.find(m=>m.promo===kind);if(!m)retur
 function cancelPromotion(){closePromotion();note("Promotion cancelled. Choose a destination or another move.");render()}
 function click(i){if(!s||s.t!=="w"||busy||ended||demo||!choices||pending.length)return;if(R.color(s.b[i])==="w"){selected=selected===i?-1:i;render();return}let ms=R.legal(s).filter(m=>m.f===selected&&m.to===i);if(ms.some(m=>m.promo)){openPromotion(ms)}else if(ms.length===1)submit(ms[0]);else note("Select a highlighted legal destination.",true)}
 document.querySelectorAll("[data-promo]").forEach(b=>b.onclick=()=>choosePromotion(b.dataset.promo));$("cancel").onclick=cancelPromotion;$("promotion").addEventListener("cancel",e=>{e.preventDefault();cancelPromotion()});$("promotion").addEventListener("keydown",e=>{let k=e.key.toLowerCase();if(["q","r","b","n"].includes(k)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();choosePromotion(k)}});
-$("hint").onclick=()=>{if(!choices||!s||ended)return;assisted=true;let el=$("alternatives");el.replaceChildren();for(let a of choices){let row=document.createElement("div"),l=document.createElement("span"),v=document.createElement("span");l.textContent=a.san;v.textContent=a.v===1?"White wins":a.v===0?"Draw":"Black wins";v.className=a.v===p.objective?"correct":"incorrect";row.append(l,v);el.append(row)}note("Compare the outcomes of candidate moves.")};
-$("demo").onclick=()=>{if(!p)return;reset(true,false);stop();assisted=true;review(false);demo=true;note("Step through the verified reference variation.");render()};
-$("step").onclick=()=>{if(!demo||ended||stepIndex>=p.pv.length)return;let m=R.legal(s).find(m=>m.uci===p.pv[stepIndex++]);if(!m){note("Reference line does not match local rules.",true);return}if(!play(m)){if(stepIndex>=p.pv.length){note("Reference line did not reach a terminal result.",true);return}note("Demonstration: "+history.at(-1))}};
+// Display outcomes in White's perspective, but highlight the best moves for
+// the side actually to move. During a demonstration, use the independently
+// verified reference row on the exact current history; no remote lookup.
+function showAlternatives(options,best){
+ let el=$("alternatives");el.replaceChildren();if(!s||ended||!options.length)return;
+ for(let a of options){let row=document.createElement("div"),l=document.createElement("span"),v=document.createElement("span"),white=s.t==="w"?a.v:-a.v;l.textContent=a.san;v.textContent=white===1?"White wins":white===0?"Draw":"Black wins";v.className=a.v===best?"correct":"incorrect";row.append(l,v);el.append(row)}
+}
+function showDemoAlternatives(){
+ $("alternatives").replaceChildren();if(!s||ended)return true;
+ let ref=referenceRow(s,states);
+ if(!ref||!ref[2].length){note("Reference tablebase data does not match the current position.",true);return false}
+ let legal=R.legal(s),options=ref[2].map(a=>({uci:a[0],san:a[1],v:a[2]}));
+ if(options.length!==legal.length||new Set(options.map(a=>a.uci)).size!==legal.length||options.some(a=>{let m=legal.find(m=>m.uci===a.uci);return !m||R.san(s,m)!==a.san||![-1,0,1].includes(a.v)})){note("Reference tablebase move list does not match local rules.",true);return false}
+ showAlternatives(options,Math.max(...options.map(a=>a.v)));return true
+}
+$("hint").onclick=()=>{if(!choices||!s||ended)return;assisted=true;showAlternatives(choices,p.objective);note("Compare the outcomes of candidate moves.")};
+$("demo").onclick=()=>{if(!p)return;reset(true,false);stop();assisted=true;review(false);demo=true;note("Step through the verified reference variation.");showDemoAlternatives();render()};
+$("step").onclick=()=>{if(!demo||ended||stepIndex>=p.pv.length)return;let m=R.legal(s).find(m=>m.uci===p.pv[stepIndex]);if(!m){$("alternatives").replaceChildren();note("Reference line does not match local rules.",true);return}stepIndex++;let terminal=play(m);if(!showDemoAlternatives()||terminal)return;if(stepIndex>=p.pv.length){note("Reference line did not reach a terminal result.",true);return}note("Demonstration: "+history.at(-1))};
 $("retry").onclick=()=>{if(retryAction)retryAction()};$("reset").onclick=()=>reset(true);
 function abandon(){if(p&&!ended&&!recorded&&(history.length||assisted||mistake))review(false)}
 $("prev").onclick=()=>{if(idx>0){abandon();idx--;reset()}};$("next").onclick=()=>{if(p&&ended){idx=(idx+1)%list.length;reset()}};$("skip").onclick=()=>{if(p&&!ended&&confirm("Skip and record an unsuccessful attempt?")){review(false);idx=(idx+1)%list.length;reset()}};
