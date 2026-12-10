@@ -1,0 +1,46 @@
+name: ChessLab additional opening providers and Elite candidate
+on:
+  push:
+    branches: [chesslab/multidb-provider-audit]
+permissions:
+  contents: write
+jobs:
+  provider-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/research/probe_multi_db.py
+  elite-index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-chess==1.999
+      - run: |
+          mkdir -p elite-build
+          curl -fsSL --retry 2 --max-time 300 https://database.nikonoel.fr/lichess_elite_2025-11.zip -o elite-build/source.zip
+          sha256sum elite-build/source.zip
+          python - <<'PY'
+          import pathlib,zipfile
+          with zipfile.ZipFile('elite-build/source.zip') as z:
+           names=[n for n in z.namelist() if n.lower().endswith('.pgn')]
+           assert len(names)==1
+           with z.open(names[0]) as src,open('elite-build/source.pgn','wb') as dst:
+            import shutil
+            shutil.copyfileobj(src,dst)
+          PY
+          python chesslab/research/build_opening_database_index.py --source elite --attribution "Lichess Elite Database (nikonoel), November 2025, derived from CC0 Lichess games, source https://database.nikonoel.fr/lichess_elite_2025-11.zip; aggregate counts only" --output elite-build/elite.json elite-build/source.pgn
+      - run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {validateIndex} from './chesslab/openings/multi-db.mjs';
+          const data=validateIndex(JSON.parse(fs.readFileSync('elite-build/elite.json','utf8')));
+          console.log('ELITE_INDEPENDENT_PASS',data.count,data.games);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elite-three-knights-index-candidate
+          path: elite-build/elite.json
