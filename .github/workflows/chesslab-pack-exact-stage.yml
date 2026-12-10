@@ -1,0 +1,39 @@
+name: ChessLab stage exact verified knowledge pack
+on:
+  push:
+    branches: [chesslab/pack-exact-release]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: three-knights-verified-pack
+          run-id: 48572662530
+          github-token: ${{ github.token }}
+          path: pack-build
+      - run: |
+          echo "fdfd2162170bb1937327dcfaff0dfede39cad3ca174113937f384f1b6d825855  pack-build/three-knights.json" | sha256sum -c -
+          node chesslab/research/verify_three_knights_pack.mjs
+          mkdir -p chesslab/openings/packs
+          cp pack-build/three-knights.json chesslab/openings/packs/three-knights-1000.json
+          python - <<'PY'
+          import hashlib,json,pathlib
+          f=pathlib.Path("chesslab/openings/packs/three-knights-1000.json")
+          p=json.loads(f.read_text());assert p["count"]==1000 and p["depth"]==24
+          m={"schema":1,"count":1000,"depth":24,"file":f.name,"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size,"auditRun":48572662530}
+          (f.parent/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
+          print("RELEASE_PACK_MANIFEST",json.dumps(m),flush=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chesslab/openings/packs
+          git commit -m "Stage original independently verified 1000-position pack"
+          git push origin HEAD:refs/heads/chesslab/pack-exact-1000
+          echo "PACK_TREE $(git rev-parse HEAD:chesslab/openings/packs)"
+          echo "PACK_COMMIT $(git rev-parse HEAD)"
