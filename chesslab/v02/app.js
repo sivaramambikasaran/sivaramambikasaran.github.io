@@ -48,4 +48,11 @@ for(let id of ["theme","difficulty","mode"])$(id).onchange=()=>{abandon();refres
 $("startCycle").onclick=()=>{let ids=filters().map(a=>a.id);if(store.cycle&&!store.cycle.complete&&!confirm("Archive this unfinished cycle and start a new one?"))return;if(!ids.length)return;if(store.cycle){let c=store.cycle;c.elapsed=elapsed(c);c.running=false;store.archive.push(c)}let old=store.cycle;let same=old&&JSON.stringify(old.ids)===JSON.stringify(ids);store.cycle={ids,results:{},started:Date.now(),elapsed:0,running:true,complete:false,number:same?old.number+1:1,target:same&&old.complete?Math.max(1000,Math.round(old.elapsed*.75)):null};$("mode").value="cycle";save();refresh();note("Cycle "+store.cycle.number+" started."+(store.cycle.target?" Target: "+format(store.cycle.target):""));};
 $("pause").onclick=()=>{let c=store.cycle;if(!c||c.complete)return;if(c.running){c.elapsed=elapsed(c);c.running=false}else{c.started=Date.now();c.running=true}save();stats()};
 $("clear").onclick=()=>{if(confirm("Clear all ChessLab v0.2 progress in this browser?")){store=blank();$("mode").value="all";save();refresh()}};
-setInterval(stats,1000);save();refresh();
+// Catalogue links are read only at initial entry; ordinary filter changes retain their behaviour.
+function openCourse(){
+ const mode=new URLSearchParams(location.search).get("mode");
+ if(mode==="due"){$("mode").value="due";list=filters().filter(due).sort((a,b)=>Number(!!store.reviews[b.id])-Number(!!store.reviews[a.id]));idx=0;reset();return}
+ if(mode==="continue"){list=filters();idx=list.findIndex(a=>store.reviews[a.id]?.success!==true);if(idx<0)idx=list.findIndex(a=>due(a));if(idx<0)idx=0;reset();return}
+ refresh()
+}
+setInterval(stats,1000);save();openCourse();
