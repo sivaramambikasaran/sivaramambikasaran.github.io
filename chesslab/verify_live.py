@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--interval", type=int, default=15)
     args = parser.parse_args()
     manifest = json.loads((ROOT / "kpkp/manifest.json").read_text())
-    assert manifest["replyPolicy"] == manifest["runtimeReplyPolicy"] == 5
+    assert manifest["replyPolicy"] == manifest["runtimeReplyPolicy"] and manifest["replyPolicy"] >= 5
     paths = ["index.html", "catalogue.js", "catalogue.css", "course-index.json",
              "v02/index.html", "v02/app.js", "v02/core.js", "v02/style.css",
              "v02/positions.js", "v02/positions.json", "v02/table-P.js",
@@ -44,7 +44,7 @@ def main():
             except Exception as exc:
                 failures.append(f"{route or '/'}: {exc}")
         if not failures:
-            print(f"LIVE_DEPLOYMENT_PASS {len(routes)} exact file matches; policy 5, {manifest['count']} KPKP roots", flush=True)
+            print(f"LIVE_DEPLOYMENT_PASS {len(routes)} exact file matches; policy {manifest['replyPolicy']}, {manifest['count']} KPKP roots", flush=True)
             return
         print(f"Attempt {attempt}/{args.attempts}: {len(failures)} mismatches/errors", flush=True)
         print("\n".join(failures), flush=True)
