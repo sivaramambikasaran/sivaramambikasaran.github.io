@@ -19,10 +19,10 @@ async function synthetic(){
  const a={uci:"a",v:0,meta:[1,0,1,2,1,0,0,0,1,1,0,1,0]},b={...a,uci:"b",meta:a.meta.slice()};b.meta[12]=400;
  assert.equal(C.order([a,b])[0].uci,"b");
  for(const index of [0,6,8,9,10,11]){
-  const bad={...b,meta:b.meta.slice()};bad.meta[index]=index===0?0:bad.meta[index]-1;
+  const bad={...b,meta:b.meta.slice()};bad.meta[index]=index===0?2:bad.meta[index]-1;
   // distance for a draw is ignored, so test decisive progress separately.
   if(index===0){assert.equal(C.order([{...a,v:1},{...bad,v:1}])[0].uci,"a")}
-  else if(index!==6)assert.equal(C.order([a,bad])[0].uci,"a")
+  else assert.equal(C.order([a,bad])[0].uci,"a")
  }
  assert.equal(C.order([a,{...b,v:-1}])[0].uci,"a");
  console.log("POLICY7_SYNTHETIC_PASS");
@@ -61,6 +61,7 @@ async function audit(){
   }
  }
  assert.equal(counts.roots,manifest.count);
+ assert(counts.scored>0&&counts.changedReplies>0&&counts.policy7Pressure>counts.baselinePressure,"Policy 7 must improve at least one measured tied reply");
  const report=read("release-report.json");for(const k of Object.keys(counts)){if(k!=="roots")assert.equal(counts[k],report.benchmark[k]||0,k);assert.equal(heldout[k],report.heldout[k]||0,"subset "+k)}
  console.log("KPKP_POLICY7_PARITY_PASS",JSON.stringify({counts,fixedHashSubset:heldout}));
 }
