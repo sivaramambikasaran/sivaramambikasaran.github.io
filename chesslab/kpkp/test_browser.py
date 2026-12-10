@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
 manifest=json.loads((ROOT/"manifest.json").read_text())
-strong_cache=manifest.get("replyPolicy",0)>=2
+strong_cache=manifest.get("replyPolicy",0)>=manifest.get("runtimeReplyPolicy",2)
 # Legacy-corpus tests use the actual locally downloaded Syzygy data as a mock HTTP service.
 tb=chess.syzygy.open_tablebase(sys.argv[1]) if len(sys.argv)>1 else None
 Handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT.parent))
@@ -71,7 +71,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.set_viewport_size({"width":1280,"height":900})
         page.evaluate("prepare(epoch)")
         page.wait_for_function("!busy && !!choices")
-        if manifest.get("replyPolicy",0)>=3:
+        if manifest.get("runtimeReplyPolicy",manifest.get("replyPolicy",0))>=3:
             # The exact screenshot regression must be reached through the actual computer reply path.
             fixture=page.evaluate("""async () => {idx=list.findIndex(x=>x.id==='KPKP-e1049d10402a');reset(false,false);await prepare(epoch);for(let u of ['e6e7','e7e8q']){let m=choices.find(a=>a.uci===u)?.m;if(!m)throw Error('fixture move unavailable');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error('fixture lookup failed')}return {history,fen:R.fen(s)}}""")
             assert fixture["history"]==["e7","b3","e8=Q","b2"],fixture
