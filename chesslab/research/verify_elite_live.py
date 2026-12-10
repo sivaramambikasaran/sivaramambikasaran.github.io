@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 f=Path("chesslab/openings/databases/elite-2025-11.json")
 raw=json.loads(f.read_bytes())
 assert hashlib.sha256(f.read_bytes()).hexdigest()=="e725cd312024904a2c6527fd927a755cb07b1c19023d0faa21e1a66448f84fa6"
-root=next(e for e in raw["entries"] if e["path"]==["e2e4","e7e5","g1f3","b8c6","b1c3"])
+root=next(e for e in raw["entries"] if e["key"]=="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq -")
 top=sorted(root["moves"],key=lambda m:(-m["white"]-m["draws"]-m["black"],m["uci"]))[:3]
 with sync_playwright() as pw:
  b=pw.chromium.launch();page=b.new_page(viewport={"width":1440,"height":1000});errors=[];requests=[]
