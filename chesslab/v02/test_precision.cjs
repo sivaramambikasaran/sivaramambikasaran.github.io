@@ -35,7 +35,7 @@ for(const p of rows){
  for(const k of Object.keys(totals))totals[k]+=stats[k];
  if(BigInt("0x"+crypto.createHash("sha256").update(p.id).digest("hex"))%5n===0n)for(const k of Object.keys(subset))subset[k]+=stats[k];
 }
-assert.equal(totals.roots,200);assert(totals.changedReplies>0&&totals.policy7Pressure>totals.baselinePressure);
+assert.equal(totals.roots,200);assert(totals.changedReplies>0&&totals.policy7Pressure>totals.baselinePressure);assert(totals.policy7Critical>=totals.baselineCritical,"Corpus-wide critical decision count regressed");
 const report={policy:7,budget:256,depth:2,totals,fixedHashSubset:subset};
 fs.writeFileSync(path.join(__dirname,"precision-benchmark.json"),JSON.stringify(report,null,2)+"\n");
 console.log("KPK_POLICY7_PASS",JSON.stringify(report));
