@@ -5,12 +5,16 @@
 ## 1. Start here in every new chat
 
 1. Open [repository](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io) and locate `chesslab/`. Default branch: master. This is also a personal academic website; keep changes scoped to ChessLab and its dedicated workflows.
-2. Read this file in full, then [PROJECT_STATUS.md](../PROJECT_STATUS.md), [README.md](../README.md), [ROADMAP.md](../ROADMAP.md), [VERIFICATION.md](../VERIFICATION.md) and [KPKP README](../kpkp/README.md). Older entries are historical; the latest dated evidence and actual source supersede them.
+2. Read this file in full, then [PHILOSOPHY.md](PHILOSOPHY.md), [COURSES.md](COURSES.md), [PROJECT_STATUS.md](../PROJECT_STATUS.md), [README.md](../README.md), [ROADMAP.md](../ROADMAP.md), [VERIFICATION.md](../VERIFICATION.md) and [KPKP README](../kpkp/README.md). Older entries are historical; the latest dated evidence and actual source supersede them.
 3. Inspect master HEAD, manifest, relevant source and GitHub Actions jobs/steps/artifacts. Report what is implemented, tested, staged, published and deployed separately. Never infer successful release from a green unit test or generation job.
 4. Work on current master (or a feature branch based on it), not an old handover branch. During a release with an unchanged-master publication guard, stage documentation on a separate branch and merge only after that release terminates.
 5. Continue from the first unfinished task in Section 4; preserve all previously verified functionality, identifiers and progress. At each milestone, update continuity, status and verification records in GitHub; include commit, run/artifact IDs, exact test scope, failures and next actions. Do not claim work was performed unless there is evidence.
 
 ## 2. Product vision and non-negotiables
+
+> **The computer must not merely preserve the theoretical outcome; it must make achieving that outcome as challenging as reasonably possible for the learner.**
+
+Author-approved, mandatory for every course and all interactive content, including original and verified public-domain material. [PHILOSOPHY.md](PHILOSOPHY.md) is the governing specification: objective correctness first, meaningful practical resistance among equivalent moves, independent verification and no gratuitous material loss. Apply to all future academies, not just KPKP.
 
 ChessLab is an original, computationally rigorous training platform. The long-term loop is Play → Analyse → Identify → Learn → Practise → Repeat → Master. The pawn-endgame academy establishes the verified curriculum before connecting to opt-in Lichess/Chess.com game imports, mistake mining, personalised Woodpecker sets, and unseen-position mastery assessment.
 
@@ -99,7 +103,7 @@ Later: game imports (consent, API terms, privacy), mistake detection, curriculum
 
 ## 7. Copy-paste prompt for a new chat
 
-> Take over my ChessLab chess training project from https://github.com/sivaramambikasaran/sivaramambikasaran.github.io. Read chesslab/docs/PROJECT-CONTINUITY.md in full, then all governing documents it lists. Inspect current source, GitHub Actions, manifest and artifacts before making changes. Continue the first unfinished priority task, preserve verified data and IDs, independently validate results, and commit the work and updated handover/status/verification records. Do not repeat completed work or claim pending tasks passed. Keep unrelated personal website content untouched.
+> Take over my ChessLab chess training project from https://github.com/sivaramambikasaran/sivaramambikasaran.github.io. Read chesslab/docs/PROJECT-CONTINUITY.md and chesslab/docs/PHILOSOPHY.md in full, then all governing documents listed there. Inspect current source, GitHub Actions, manifest and artifacts before making changes. Continue the first unfinished priority task, preserve verified data and IDs, independently validate results, and commit the work and updated handover/status/verification records. Do not repeat completed work or claim pending tasks passed. Keep unrelated personal website content untouched.
 
 
 ## Subsequent UI fix — 10 December 2026
