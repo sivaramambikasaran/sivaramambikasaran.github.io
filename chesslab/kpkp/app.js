@@ -138,17 +138,18 @@ function openCourse(){
  refresh()
 }
 
-function replayAvailable(){return playedFrames.length>1&&playedFrames.every(Boolean)&&(!busy&&!pending.length)}
+function replayAvailable(){return playedFrames.length>1&&Array.from(playedFrames).every(Boolean)&&(!busy&&!pending.length)}
 function refreshReplayUI(){
  $("reviewLine").disabled=replayAt>=0||!replayAvailable();
  $("replayControls").hidden=replayAt<0;
+ $("feedback").hidden=replayAt>=0;
  if(replayAt<0)return;
  for(const id of replayLocks)$(id).disabled=true;
  $("step").hidden=true;
  $("replayFirst").disabled=$("replayBack").disabled=replayAt===0;
  $("replayForward").disabled=$("replayLast").disabled=replayAt===playedFrames.length-1;
  let frame=playedFrames[replayAt];
- $("replayStatus").textContent="Your played line · "+replayAt+" / "+(playedFrames.length-1)+" half-moves"+(frame.ended?" · Ending reached":frame.label?" · "+frame.label:" · Initial position")+(replayAssisted?" · Live attempt marked assisted.":"");
+ $("replayStatus").textContent="Your played line · "+replayAt+" / "+(playedFrames.length-1)+" half-moves"+(frame.ended?" · Ending reached":frame.label?" · "+frame.label:" · Initial position")+(replayAt+1<playedFrames.length?" · Next played: "+playedFrames[replayAt+1].label:"")+(replayAssisted?" · Live attempt marked assisted.":"");
  $("alternatives").replaceChildren();
  if(!frame.ended&&frame.options?.length)showAlternatives(frame.options,Math.max(...frame.options.map(a=>a.v)),frame.state,false);
  else if(!frame.ended){let message=document.createElement("p");message.textContent="Verified tablebase outcomes unavailable for this position. Return to the exercise and retry the lookup."; $("alternatives").append(message)}
