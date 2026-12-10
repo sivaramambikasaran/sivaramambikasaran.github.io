@@ -4,7 +4,7 @@
 
 **Governing training philosophy:** The computer must not merely preserve the theoretical outcome; it must make achieving that outcome as challenging as reasonably possible for the learner. See [PHILOSOPHY.md](docs/PHILOSOPHY.md). Applies to all courses, original and public-domain.
 
-**Current entry point:** `index.html` is the course catalogue; `v02/` (200 KPK) and `kpkp/` (240 KPKP) remain directly accessible. The historical v0.1 prototype described below is now `legacy.html`; the v0.1 generator writes that file. Run a local HTTP server to use the current app. See [course architecture](docs/COURSES.md) for new original or public-domain courses, progress semantics and catalogue verification.
+**Current entry point:** `index.html` is the course catalogue; `v02/` (200 KPK) and `kpkp/` (240 KPKP) remain directly accessible. The historical v0.1 prototype described below is now `legacy.html`; the v0.1 generator writes that file. Run a local HTTP server to use the current app. See [independent course releases](docs/RELEASES.md) and [course architecture](docs/COURSES.md) for new original or public-domain courses, progress semantics and catalogue verification.
 
 Working title, v0.1. A first vertical slice: independently generate endgame exercises, solve them exactly under an explicit rule model, and deliver interactive training with repetition cycles. No book or puzzle collection was transcribed.
 
