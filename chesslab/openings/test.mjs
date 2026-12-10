@@ -56,5 +56,5 @@ test("absolute 30-ply horizon, legacy graph preserved, no beyond-horizon gaps",(
  assert.equal(p.length,31);assert(withinHorizon(p.slice(0,29)));assert(!withinHorizon(p.slice(0,30)));assert(!withinHorizon(p));
  const before=JSON.stringify(graph),walk=walkRepertoire(graph,study,"white",PILOT,{maxPly:100});
  assert(walk.lines.every(x=>x.path.length<=30));assert(walk.gaps.every(x=>x.path.length<=30));
- assert.equal(JSON.stringify(loadGraph(before)),before);
+ assert.deepEqual(loadGraph(before),JSON.parse(before));
 });

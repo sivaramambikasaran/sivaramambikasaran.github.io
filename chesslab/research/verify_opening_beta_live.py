@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     incident.wait_for_function("document.querySelectorAll('#board button').length===64")
     for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
         incident.locator("#custom").fill(san);incident.locator("#add").click()
-    fen=incident.locator("#fen").inner_text()
+    fen=incident.locator("#fen").text_content()
     assert fen=="r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8",fen
     raw=incident.evaluate("""async fen=>{const u=new URL('https://explorer.lichess.ovh/masters');u.searchParams.set('fen',fen);u.searchParams.set('moves','256');u.searchParams.set('topGames','0');const r=await fetch(u);if(!r.ok)throw Error('Masters '+r.status);return r.json()}""",fen)
     print("REPORTED_POSITION_RAW_MASTERS",[(m["uci"],m.get("san"),m["white"]+m["draws"]+m["black"]) for m in raw["moves"]],flush=True)

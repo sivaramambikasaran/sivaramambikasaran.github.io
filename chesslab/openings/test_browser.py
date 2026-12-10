@@ -80,7 +80,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         incident.goto(url+"?manual=1");incident.wait_for_function("document.querySelectorAll('#board button').length===64")
         for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
             incident.locator("#custom").fill(san);incident.locator("#add").click()
-        assert incident.locator("#fen").inner_text()=="r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8"
+        assert incident.locator("#fen").text_content()=="r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8"
         incident.route("https://explorer.lichess.ovh/**",lambda route:route.fulfill(json={"white":20,"draws":20,"black":20,"moves":[{"uci":"e8h8","white":8,"draws":8,"black":8},{"uci":"d7d6","white":3,"draws":3,"black":3}]},headers={"Access-Control-Allow-Origin":"*"}))
         incident.locator(".settings summary").click();incident.locator("#opponent-mode").select_option("masters")
         incident.locator("#opponent-play").click()
