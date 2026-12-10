@@ -1,0 +1,59 @@
+name: ChessLab verified pack release audit
+on:
+  push:
+    branches: [chesslab/pack-release-1000]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify-and-stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful original generation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            read -r status conclusion < <(gh api repos/${{ github.repository }}/actions/runs/48572662530 --jq '[.status,.conclusion // "pending"] | @tsv')
+            if [ "$status" = completed ]; then test "$conclusion" = success; exit $?; fi
+            sleep 15
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: three-knights-verified-pack
+          run-id: 48572662530
+          github-token: ${{ github.token }}
+          path: pack-build
+      - name: Verify exact original pack independently
+        run: |
+          node chesslab/research/verify_three_knights_pack.mjs
+          mkdir -p chesslab/openings/packs
+          cp pack-build/three-knights.json chesslab/openings/packs/three-knights-1000.json
+          python - <<'PY'
+          import hashlib,json,pathlib
+          f=pathlib.Path("chesslab/openings/packs/three-knights-1000.json")
+          p=json.loads(f.read_text());assert p["count"]==1000 and p["depth"]==24
+          m={"schema":1,"count":1000,"depth":24,"file":f.name,"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"bytes":f.stat().st_size,"auditRun":48572662530}
+          (f.parent/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
+          print("RELEASE_PACK_MANIFEST",json.dumps(m),flush=True)
+          PY
+      - run: python -m pip install playwright==1.51.0 python-chess==1.999 zstandard==0.23.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/research/benchmark_actual_pack.py
+      - name: Stage exact independently verified data only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chesslab/openings/packs
+          git commit -m "Stage verified Three Knights 1000-position pack"
+          git push origin HEAD:refs/heads/chesslab/pack-published-1000
+          git rev-parse HEAD
+          git rev-parse HEAD:chesslab/openings/packs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-opening-release
+          path: chesslab/openings/packs/
