@@ -1,0 +1,38 @@
+name: ChessLab stage verified Elite opening index
+on:
+  push:
+    branches: [chesslab/elite-release]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: elite-three-knights-index-candidate
+          run-id: 48592992258
+          github-token: ${{ github.token }}
+          path: elite-build
+      - run: |
+          echo "e725cd312024904a2c6527fd927a755cb07b1c19023d0faa21e1a66448f84fa6  elite-build/elite.json" | sha256sum -c -
+          mkdir -p chesslab/openings/databases
+          cp elite-build/elite.json chesslab/openings/databases/elite-2025-11.json
+          python - <<'PY'
+          import pathlib,json,hashlib
+          p=pathlib.Path('chesslab/openings/databases/elite-2025-11.json')
+          raw=json.loads(p.read_text());assert raw['source']=='elite' and raw['games']==1805 and len(raw['entries'])==25111
+          m={'schema':1,'source':'elite','file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'count':25111,'games':1805,'sourceArchive':'https://database.nikonoel.fr/lichess_elite_2025-11.zip','sourceArchiveSHA256':'1ffa577aa0a1352fa04c9a890a6706049a3a79edc52810b136758d1e2a1a2eab','auditRun':48592992258,'license':'CC0-1.0 (underlying Lichess game data); attribution to nikonoel'}
+          (p.parent/'manifest.json').write_text(json.dumps(m,indent=2)+'\n')
+          print('ELITE_MANIFEST',json.dumps(m),flush=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chesslab/openings/databases
+          git commit -m "Stage independently verified Elite opening index"
+          git push origin HEAD:refs/heads/chesslab/elite-exact
+          echo "ELITE_TREE $(git rev-parse HEAD:chesslab/openings/databases)"
+          echo "ELITE_COMMIT $(git rev-parse HEAD)"
