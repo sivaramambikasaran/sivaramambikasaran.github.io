@@ -7,6 +7,7 @@ let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
 let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
 let prefetchTimer=null,prefetchController=null,treeTimer=null;
+let packAvailable=false;
 let prefs=settings(null),providerRows=new Map(),providerStatus=new Map(),engineRows=[],scoreRows=[],selectionLabel="";
 try{prefs=settings(localStorage.getItem(PREF_KEY))}catch{}
 try{study=loadStudy(localStorage.getItem(STUDY_STORAGE))}catch(e){$("notice").textContent="Study metadata not loaded: "+e.message}
@@ -147,6 +148,13 @@ function renderRows(){
    const evaluation=document.createElement("div");evaluation.className="move-eval";const v=row.evaluation,value=document.createElement("strong"),meta=document.createElement("span");
    value.textContent=v?(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue>0?"+":"")+(v.whiteValue/100).toFixed(2)):"—";
    meta.textContent=v?(v.pack?"Pack · ":"White · ")+"depth "+v.depth:"Not evaluated";if(v)meta.title=v.version;
+   if(prefs.mode==="safeguard"&&v){
+    // Flag a materially worse scored move without suppressing a database candidate.
+    const sign=game.turn()==="w"?1:-1,scored=rows.map(x=>x.evaluation).filter(x=>x&&x.kind==="cp");
+    const best=Math.max(...scored.map(x=>sign*x.whiteValue));
+    const losingMate=v.kind==="mate"&&sign*v.whiteValue<0;
+    if(losingMate||(v.kind==="cp"&&best-sign*v.whiteValue>=150)){meta.textContent+=" · tactical caution";meta.className="tactical-caution"}
+   }
    evaluation.append(value,meta);
    const stats=document.createElement("div");stats.className="move-stats";const freq=document.createElement("strong"),detail=document.createElement("span");
    freq.textContent=source?.total?(100*m.games/source.total).toFixed(2)+"%":"—";
@@ -172,9 +180,9 @@ async function run(custom=null,{autoPlay=false}={}){
  const c=new AbortController();controller=c;const opts={depth,signal:c.signal};
  if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped."}}return}
  const useEngine=mode==="hybrid"||mode==="engine",ids=mode==="engine"?[]:prefs.ids;
- const cached=lookupPack(p,depth);
+ const statisticsPack=lookupPack(p,1),cached=statisticsPack?.engine.every(x=>x.depth>=depth)?statisticsPack:null;
  if(prefs.verify&&cached)scoreRows=cached.engine;
- let failures=0;
+ let failures=0,uninstalled=0;
  const status=()=>[...(useEngine?["Engine: "+(providerStatus.get("engine")||"loading…")]:[]),...DATABASES.filter(d=>ids.includes(d.id)).map(d=>d.short+": "+(providerStatus.get(d.id)||"loading…"))].join(" · ")||"No databases selected.";
  const publish=()=>{
   if(epoch!==at)return;
@@ -187,9 +195,13 @@ async function run(custom=null,{autoPlay=false}={}){
  const remote=[];
  for(const id of ids){
   if(LOCAL_IDS.includes(id)||id==="broadcast"){
-   const data=id==="broadcast"?cached?.broadcast:localIndex(id,g);
+   const data=id==="broadcast"?statisticsPack?.broadcast:localIndex(id,g);
    if(data){providerRows.set(id,data);providerStatus.set(id,data.total+" games")}
-   else{providerStatus.set(id,id==="broadcast"?"pack unavailable at position":"index not installed");failures++}
+   else{
+    const missing=id==="broadcast"?!packAvailable:!localInfo(id);
+    providerStatus.set(id,missing?"index not installed":"pack unavailable at position");
+    if(missing)uninstalled++;else failures++
+   }
   }else remote.push(id);
  }
  if(useEngine&&cached){engineRows=cached.engine;providerStatus.set("engine",engineRows.length+" moves (precomputed)")}
@@ -203,7 +215,7 @@ async function run(custom=null,{autoPlay=false}={}){
   providersSettled=true;completeUnion=failures===0;
   rows=union(g,engineRows,providerRows,scoreRows);
   const names=DATABASES.filter(d=>providerRows.has(d.id)&&providerRows.get(d.id).top.length).map(d=>d.short);
-  selectionLabel=[...(engineRows.length?["Engine"]:[]),...names].join(" + ")+" union"+(completeUnion?"":" — partial sources");
+  selectionLabel=[...(engineRows.length?["Engine"]:[]),...names].join(" + ")+" union"+(completeUnion?(uninstalled?" — installed sources only":""):" — partial sources");
   // Preserve legacy provenance for single-source hybrid/fallback regression.
   if(engineRows.length&&!names.length&&mode==="hybrid")selectionLabel="Engine-only fallback — Masters unavailable";
   if(!engineRows.length&&names.length&&mode==="hybrid")selectionLabel="Masters-only fallback — engine unavailable";
@@ -289,13 +301,13 @@ $("pack-download").onclick=async()=>{
   if(bytes.byteLength!==m.bytes||hash!==m.sha256)throw Error("Pack checksum mismatch");
   $("pack-status").textContent="Validating all positions and variations…";
   await new Promise(resolve=>setTimeout(resolve,0));
-  const data=await installPack(JSON.parse(new TextDecoder().decode(bytes)));
+  const data=await installPack(JSON.parse(new TextDecoder().decode(bytes)));packAvailable=true;
   $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
  }catch(e){$("pack-status").textContent=e.message}finally{button.disabled=false}
 };
 $("pack-import").onchange=async()=>{
  try{const f=$("pack-import").files[0];if(!f)return;if(f.size>25_000_000)throw Error("Pack exceeds 25 MB limit");
- const data=await installPack(JSON.parse(await f.text()));
+ const data=await installPack(JSON.parse(await f.text()));packAvailable=true;
  $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
  }catch(e){$("pack-status").textContent=e.message}finally{$("pack-import").value=""}
 };
@@ -329,5 +341,5 @@ updateProviderUI();
 let paused=false;try{paused=localStorage.getItem("chesslab-opening-auto-paused")==="yes"}catch{}
 $("auto").checked=!paused&&!new URLSearchParams(location.search).has("manual");render();
 const startupEpoch=epoch;
-Promise.all([restorePack(),restoreIndexes()]).then(([data])=>{updateProviderUI();if(data)$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally";if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
+Promise.all([restorePack(),restoreIndexes()]).then(([data])=>{updateProviderUI();if(data){packAvailable=true;$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally"}if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
 
