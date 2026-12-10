@@ -26,5 +26,23 @@ function render(el,report){
  }
  add("p","Use Review my line to examine the verified tablebase alternatives at each position. Results are separate from practice progress.")
 }
-root.Examination={decision,summarize,render,label};
+// Three-piece WDL uses canonical pawn-owner wins, converted to actual White
+// outcomes. Immediate training adjudications override the clock-free table.
+const stateKey=(C,s)=>s.kind+":"+C.encode(s);
+function kpkOptions(C,T,s,learner,half,seen){
+ return C.legal(s).map(m=>{
+  let v=0;
+  if(m.s&&!["B","N"].includes(m.s.kind)){
+   if(!C.legal(m.s).length)v=C.checked(m.s)?(learner?-1:1):0;
+   else if((s.kind==="P"&&m.f===s.p?0:half+1)<100&&(seen.get(stateKey(C,m.s))||0)<2)v=C.score(m.s,T)>1?(learner?-1:1):0
+  }
+  return {m,uci:m.uci,san:C.san(s,m),v}
+ })
+}
+function kpkReply(C,T,s,learner,half,seen,policy){
+ const all=kpkOptions(C,T,s,learner,half,seen),best=Math.min(...all.map(a=>a.v));
+ const eligible=all.filter(a=>a.v===best),preferred=(policy===7?C.challenge7:C.challenge)(s,T,seen);
+ return eligible.find(a=>a.uci===preferred?.uci)?.m||eligible.sort((a,b)=>C.compareRank(C.challengeRank(s,a.m,T,seen),C.challengeRank(s,b.m,T,seen))||a.uci.localeCompare(b.uci))[0]?.m
+}
+root.Examination={decision,summarize,render,label,kpkOptions,kpkReply};
 })(typeof module!=="undefined"?module.exports:globalThis);
