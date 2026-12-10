@@ -32,6 +32,8 @@ jobs:
               curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-$suffix/$name.$ext" -o "/tmp/kpkp-syzygy/$name.$ext"
             done
           done
+      - name: Rebuild challenging reference lines
+        run: python chesslab/kpkp/challenge.py /tmp/kpkp-syzygy --emit
       - name: Generate and verify exact exercises
         run: |
           python chesslab/kpkp/generate.py /tmp/kpkp-syzygy

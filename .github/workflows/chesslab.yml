@@ -27,6 +27,8 @@ jobs:
         run: |
           node generate.cjs
           git diff --exit-code -- table-P.js table-Q.js table-R.js positions.js positions.json solver-report.json
+      - name: Challenge policy regression
+        run: node test_challenge.cjs
       - name: Install independent chess library
         run: python -m pip install python-chess==1.999
       - name: Download independent Syzygy WDL tables

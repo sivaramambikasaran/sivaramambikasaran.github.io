@@ -27,3 +27,6 @@ Generate 200 independently sampled king-and-pawn versus king-and-pawn positions 
 
 ### KPKP generation and publication
 Run 48339197897 succeeded: 200 original positions, 40 in each of five classes; 123 wins and 77 draws; 13 foundation, 151 intermediate and 36 advanced. 4595 reference half-moves, each with independently probed Syzygy outcomes for all legal alternatives. Corpus, full PGNs and browser trainer published under /chesslab/kpkp/; linked from KPK. The reference lines are playable offline once loaded. Alternative branches may need Lichess API availability. New separate independent corpus / JS rules / browser regression checks initiated; do not describe them as passed until verified. Existing always-White KPK verification run 48338275866 succeeded.
+
+## Challenging Black replies — 10 December 2026
+Previous KPK and KPKP published verification runs 48340151690 and 48340151746 succeeded. New KPK challenge policy implemented and executed across all 200 roots: 1659 computer replies, 726 differed from the previous selection; all 200 reached a terminal state. KPKP stronger reference-line rebuild uses identical roots, exact WDL first, DTZ in decisive positions and White correct-reply scarcity in draws. Generation and publication are tracked separately.

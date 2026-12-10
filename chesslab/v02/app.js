@@ -35,7 +35,7 @@ let k=key(s),n=(seen.get(k)||0)+1;seen.set(k,n);if(n>=3||half>=100){finish("draw
 render()}
 function move(m){if(ended||!s)return;$("alternatives").replaceChildren();let good=(C.score(m.s,T)>1)===(p.t===0);
 if(!good){mistake=true;selected=-1;note(displaySAN(C.san(s,m))+" fails the objective. Try another move.",true);render();return}
-let label=displaySAN(C.san(s,m));playerMoves++;play(m);if(!ended){let reply=C.best(s,T);if(reply){let name=displaySAN(C.san(s,reply));play(reply);if(!ended)note("Correct: "+label+". Computer replies "+name+". Your turn again — continue until "+(p.t?"the draw is reached":"checkmate")+". ")}}
+let label=displaySAN(C.san(s,m));playerMoves++;play(m);if(!ended){let reply=C.challenge(s,T,seen);if(reply){let name=displaySAN(C.san(s,reply));play(reply);if(!ended)note("Correct: "+label+". Computer replies "+name+". Your turn again — continue until "+(p.t?"the draw is reached":"checkmate")+". ")}}
 }
 function click(a){if(!s||ended||demo||pending.length||s.t!==p.t)return;let own=s.t?a===s.b:a===s.w||a===s.p;if(own){selected=selected===a?-1:a;render();return}let choices=C.legal(s).filter(m=>m.f===selected&&m.to===a);if(choices.length>1){pending=choices;$("promotions").hidden=false;return}if(choices.length===1)move(choices[0]);else note("Select a highlighted legal move.",true)}
 document.querySelectorAll("[data-promo]").forEach(b=>b.onclick=()=>{let m=pending.find(m=>m.promo===b.dataset.promo);pending=[];$("promotions").hidden=true;if(m)move(m)});$("cancelPromotion").onclick=()=>{pending=[];$("promotions").hidden=true};

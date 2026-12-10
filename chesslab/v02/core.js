@@ -20,6 +20,20 @@ return {vals:v,stats:{kind,legal:nlegal,wins,draws,max}}}
 function score(s,tables){if(!s||["B","N"].includes(s.kind))return 1;let v=tables[s.kind][encode(s)];return typeof v==="string"?alphabet.indexOf(v):v}
 function optimal(s,tables){let win=score(s,tables)>1;return legal(s).filter(m=>(score(m.s,tables)>1)===win)}
 function best(s,tables){let ms=optimal(s,tables),distance=m=>m.s&&m.s.kind===s.kind?score(m.s,tables):0;return ms.sort((a,b)=>score(s,tables)>1?(s.t?distance(b)-distance(a):distance(a)-distance(b))||a.uci.localeCompare(b.uci):a.uci.localeCompare(b.uci))[0]||null}
+// A separate training policy: preserve exact WDL, prolong losses, then
+// minimise the learner's proportion/number of outcome-preserving replies.
+// The original best() remains the reproducible reference generator.
+function challengeRank(s,m,tables,seen=new Map()){
+ const next=m.s,legalReplies=next&&!["B","N"].includes(next.kind)?legal(next):[];
+ const end=!legalReplies.length||(next&&(seen.get(next.kind+":"+encode(next))||0)>=2);
+ const good=legalReplies.filter(a=>(score(a.s,tables)>1)===(score(next,tables)>1)).length;
+ const win=score(s,tables)>1;
+ const distance=win&&next&&next.kind===s.kind?score(next,tables):0;
+ // Computer is canonical Black in won positions, canonical White in draws.
+ return [win?(s.t?-distance:distance):0,end?1:0,legalReplies.length?good/legalReplies.length:1,good,next&&(seen.get(next.kind+":"+encode(next))||0)||0,next&&checked(next)?-1:0];
+}
+function compareRank(a,b){for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0}
+function challenge(s,tables,seen=new Map()){return optimal(s,tables).map(m=>({m,r:challengeRank(s,m,tables,seen)})).sort((a,b)=>compareRank(a.r,b.r)||a.m.uci.localeCompare(b.m.uci))[0]?.m||null}
 function san(s,m){let z=(m.f===s.p?s.kind==="P"?"":s.kind:"K")+(m.s===null?"x":"")+square(m.to)+(m.promo?"="+m.promo:"");if(m.s&&checked(m.s))z+=["B","N"].includes(m.s.kind)||legal(m.s).length?"+":"#";return z}
-return {SIZE,FULL,alphabet,x,y,encode,decode,valid,checked,square,legal,fen,solve,score,optimal,best,san};}
+return {SIZE,FULL,alphabet,x,y,encode,decode,valid,checked,square,legal,fen,solve,score,optimal,best,challenge,challengeRank,compareRank,san};}
 if(typeof module!=='undefined')module.exports=core;
