@@ -45,3 +45,8 @@ Each available course is an independently verifiable and releasable unit. Regist
 ## Played-line review standard
 
 Added Review my line beside Show line in both KPK and KPKP trainers. Capture the actual accepted White moves and Black replies with their exact position/clock history, including off-reference branches; replay Start/Previous/Next/End and return to the original exercise or solution demonstration. Display legal alternatives and absolute outcomes with side-to-move best-move highlighting after each half-move, clearing at terminal positions. KPK uses the existing local table convention; KPKP reuses validated history-specific outcomes obtained during play, never guesses or queries during replay. If a lookup was unavailable, say so and allow return to retry. Review is read-only apart from marking an unfinished unrecorded attempt assisted; completed results and persistence are untouched. Preserve the actual line when showing the solution, clear on reset/new exercise; no new persistent move-history schema. Rejected incorrect attempts do not enter the played line. Future courses should provide equivalent replay; examination must restrict tablebase review until completion.
+
+
+## Difficulty and expansion gate
+
+All courses must follow [DIFFICULTY.md](DIFFICULTY.md). Display explicitly provisional difficulty evidence, separate theoretical correctness from human difficulty and never force quotas or remove stable roots simply to raise difficulty. Current new-course expansion is deferred until existing-course upgrade gates pass.
