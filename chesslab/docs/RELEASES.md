@@ -41,3 +41,6 @@ The shared `difficulty.js` and `test_difficulty.cjs` are now declared common rel
 
 
 Shared `completion.js` and `test_completion.cjs` are common course dependencies; both independent releases and live identity checks include them. See [COMPLETION.md](COMPLETION.md).
+
+
+Shared `examination.js` and `test_examination.cjs` are common course release dependencies; both release audits and live identity checks include them.
