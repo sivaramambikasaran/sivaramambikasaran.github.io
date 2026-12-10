@@ -1,0 +1,74 @@
+{
+  "policy": 5,
+  "positions": 240,
+  "referencePlies": 7367,
+  "cacheEntries": 57794,
+  "shards": [
+    {
+      "theme": "races",
+      "expected": 40,
+      "passed": 40,
+      "cachePositions": 13296,
+      "unresolved": []
+    },
+    {
+      "theme": "contact",
+      "expected": 40,
+      "passed": 40,
+      "cachePositions": 7428,
+      "unresolved": []
+    },
+    {
+      "theme": "blockade",
+      "expected": 40,
+      "passed": 40,
+      "cachePositions": 2665,
+      "unresolved": []
+    },
+    {
+      "theme": "king",
+      "expected": 40,
+      "passed": 40,
+      "cachePositions": 4659,
+      "unresolved": []
+    },
+    {
+      "theme": "tempo",
+      "expected": 40,
+      "passed": 40,
+      "cachePositions": 10622,
+      "unresolved": []
+    },
+    {
+      "theme": "critical",
+      "expected": 40,
+      "passed": 40,
+      "cachePositions": 19124,
+      "unresolved": []
+    }
+  ],
+  "changedLines": 166,
+  "fixture": [
+    "c6c7",
+    "f3g3",
+    "c7c8q",
+    "f4f3",
+    "c8c6",
+    "g3g2",
+    "a3b2",
+    "g2g3",
+    "b2c3",
+    "g3g2",
+    "c3d2",
+    "g2f2",
+    "c6g6",
+    "f2f1",
+    "g6g3",
+    "f3f2",
+    "d2e3",
+    "f1e1",
+    "g3f2",
+    "e1d1",
+    "f2d2"
+  ]
+}

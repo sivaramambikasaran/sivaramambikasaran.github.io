@@ -18,10 +18,19 @@
     "intermediate": 173,
     "advanced": 43
   },
-  "referencePlies": 6119,
-  "replyPolicy": 2,
+  "referencePlies": 7367,
+  "replyPolicy": 5,
   "challengeSourceRun": 48468951893,
-  "criticalRaceCount": 55,
+  "criticalRaceCount": 126,
   "criticalSourceRun": 48470612525,
-  "runtimeReplyPolicy": 5
+  "runtimeReplyPolicy": 5,
+  "cacheFiles": {
+    "races": "data/cache-races.json",
+    "contact": "data/cache-contact.json",
+    "blockade": "data/cache-blockade.json",
+    "king": "data/cache-king.json",
+    "tempo": "data/cache-tempo.json",
+    "critical": "data/cache-critical.json"
+  },
+  "cachePositions": 57794
 }
