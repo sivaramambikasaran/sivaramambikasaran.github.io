@@ -14,6 +14,22 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.goto(url+"v02/");assert page.locator(".sq").count()==64
         assert page.locator("#board img.piece-art").count()==3
         page.wait_for_function("Array.from(document.querySelectorAll('#board img.piece-art')).every(i=>i.complete && i.naturalWidth>0)")
+
+        # Five-level reference-path difficulty and independently filtered challenge collections.
+        assert page.evaluate("difficultyProfiles.size")==200
+        assert page.locator('#difficulty option[value="expert"]').count()==1
+        assert page.locator('#difficulty option[value="master"]').count()==1
+        page.locator("#difficulty").select_option("master")
+        assert page.evaluate("list.length>0 && list.every(a=>difficultyProfiles.get(a.id).level==='master')")
+        assert "reference-line estimate" in page.locator("#difficultyEvidence").inner_text()
+        page.locator("#difficulty").select_option("all")
+        page.locator("#collection").select_option("only-move")
+        assert page.evaluate("list.length>0 && list.every(a=>difficultyProfiles.get(a.id).critical>=3)")
+        page.locator("#collection").select_option("precision")
+        assert page.evaluate("list.length>0 && list.every(a=>{let d=difficultyProfiles.get(a.id);return d.critical>=5&&d.longest>=2})")
+        page.locator("#collection").select_option("all")
+        assert page.evaluate("list.length")==200
+
         assert page.locator("#board img.piece-art").first.get_attribute("alt")==""
         assert page.locator("#due").inner_text()=="200"
         assert page.locator("#next").is_disabled()
