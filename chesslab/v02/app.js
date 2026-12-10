@@ -7,6 +7,7 @@ const blank=()=>({reviews:{},cycle:null,archive:[]});
 let store=blank(),persist=true;
 try{let raw=JSON.parse(localStorage.getItem("chesslab-v2")||"null");if(raw&&raw.reviews&&Array.isArray(raw.archive))store=raw}catch{persist=false}
 let list=[],idx=0,p=null,s=null,selected=-1,flipped=false,ended=false,assisted=false,mistake=false,recorded=false,history=[],seen=new Map(),half=0,demo=false,pending=[],outcome=null,playerMoves=0;
+let playedFrames=[],replayAt=-1;
 function save(){try{localStorage.setItem("chesslab-v2",JSON.stringify(store))}catch{persist=false}$("storage").textContent=persist?"Progress saved in this browser.":"Storage unavailable; progress is session-only."}
 function due(a,now=Date.now()){return !store.reviews[a.id]||store.reviews[a.id].due<=now}
 function elapsed(c){return c?c.elapsed+(c.running?Math.max(0,Date.now()-c.started):0):0}
@@ -18,14 +19,14 @@ store.reviews[p.id]={streak,due:Date.now()+(success?days*DAY:10*60000),last:Date
 let c=store.cycle;if($("mode").value==="cycle"&&c&&!c.complete&&c.ids.includes(p.id)&&!Object.hasOwn(c.results,p.id)){c.results[p.id]=success;if(Object.keys(c.results).length===c.ids.length){c.elapsed=elapsed(c);c.running=false;c.complete=true;note("Cycle complete. Time: "+format(c.elapsed)+". First-pass accuracy: "+Math.round(100*Object.values(c.results).filter(Boolean).length/c.ids.length)+"%.")}}save();stats()}
 function filters(){return POSITIONS.filter(a=>($("theme").value==="all"||a.theme===$("theme").value)&&($("difficulty").value==="all"||a.difficulty===$("difficulty").value))}
 function refresh(){let mode=$("mode").value;list=mode==="cycle"&&store.cycle?store.cycle.ids.map(id=>POSITIONS.find(a=>a.id===id)).filter(Boolean):filters().filter(a=>mode!=="due"||due(a));idx=0;reset()}
-function reset(){flipped=false;p=list[idx]||null;s=p?{w:p.w,b:p.b,p:p.p,t:p.t,kind:p.kind}:null;selected=-1;ended=!p;assisted=false;mistake=false;recorded=false;history=[];seen=new Map();half=0;demo=false;pending=[];outcome=null;playerMoves=0;$("promotions").hidden=true;$("step").hidden=true;$("alternatives").replaceChildren();$("history").textContent="";if(p){seen.set(key(s),1);let l=LESSONS[p.theme];$("category").textContent=p.theme+" · "+p.difficulty+" · "+(idx+1)+"/"+list.length;$("objective").textContent=p.t?"White to move — hold the draw":"White to move — play to checkmate";$("instruction").textContent="You play White. The computer plays Black. The exercise is complete only at "+(p.t?"a drawn ending":"checkmate")+". All outcome-preserving moves are accepted. "+p.tags.join(" · ");let article=$("lesson");article.replaceChildren();let h=document.createElement("h3");h.textContent=l[0];article.append(h);for(let t of l.slice(1)){let a=document.createElement("p");a.textContent=t;article.append(a)}note("Your turn. Select a piece and play the first move.")}else{$("category").textContent="No exercises";$("objective").textContent="No positions match this selection";$("instruction").textContent="Change filters or return to study mode.";$("lesson").replaceChildren();note("Nothing due or no matching difficulty.")}render();stats()}
+function reset(){playedFrames=[];replayAt=-1;flipped=false;p=list[idx]||null;s=p?{w:p.w,b:p.b,p:p.p,t:p.t,kind:p.kind}:null;selected=-1;ended=!p;assisted=false;mistake=false;recorded=false;history=[];seen=new Map();half=0;demo=false;pending=[];outcome=null;playerMoves=0;$("promotions").hidden=true;$("step").hidden=true;$("alternatives").replaceChildren();$("history").textContent="";if(p){seen.set(key(s),1);let l=LESSONS[p.theme];$("category").textContent=p.theme+" · "+p.difficulty+" · "+(idx+1)+"/"+list.length;$("objective").textContent=p.t?"White to move — hold the draw":"White to move — play to checkmate";$("instruction").textContent="You play White. The computer plays Black. The exercise is complete only at "+(p.t?"a drawn ending":"checkmate")+". All outcome-preserving moves are accepted. "+p.tags.join(" · ");let article=$("lesson");article.replaceChildren();let h=document.createElement("h3");h.textContent=l[0];article.append(h);for(let t of l.slice(1)){let a=document.createElement("p");a.textContent=t;article.append(a)}note("Your turn. Select a piece and play the first move.")}else{$("category").textContent="No exercises";$("objective").textContent="No positions match this selection";$("instruction").textContent="Change filters or return to study mode.";$("lesson").replaceChildren();note("Nothing due or no matching difficulty.")}render();stats()}
 // Internally the pawn always belongs to canonical White. For defensive lessons, mirror ranks and exchange colours; the learner is always actual White.
 function displaySquare(a){return p&&p.t?(a^56):a}
 function displaySAN(m){return p&&p.t?m.replace(/([a-h])([1-8])/g,(_,f,r)=>f+(9-Number(r))):m}
-function displayFEN(s){let f=C.fen(s).split(" ");if(p&&p.t){f[0]=f[0].split("/").reverse().join("/").replace(/[kqrbnpKQRBNP]/g,c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase());f[1]=f[1]==="w"?"b":"w"}f[4]=String(half);f[5]=String(1+Math.floor(history.length/2));return f.join(" ")}
-function render(){let b=$("board");b.replaceChildren();let ms=s&&!ended&&!demo&&s.t===p.t?C.legal(s):[];for(let i=0;i<64;i++){let visual=flipped?(i>>3)*8+7-i%8:(7-(i>>3))*8+i%8,a=displaySquare(visual),pc=s?(a===s.w?"K":a===s.b?"k":a===s.p?s.kind:""):"",btn=document.createElement("button");if(p&&p.t&&pc)pc=pc===pc.toUpperCase()?pc.toLowerCase():pc.toUpperCase();btn.className="sq "+((C.x(visual)+C.y(visual))%2?"light":"dark")+(pc&&pc===pc.toLowerCase()?" black":" white")+(selected===a?" selected":"")+(ms.some(m=>m.f===selected&&m.to===a)?" target":"");btn.setAttribute("aria-label",C.square(visual)+(pc?" "+pc:""));if(pc){const img=document.createElement("img");img.className="piece-art";img.alt="";img.draggable=false;img.src="pieces/"+(pc===pc.toUpperCase()?"w":"b")+pc.toUpperCase()+".svg";btn.append(img);}btn.disabled=!s||ended||demo;if(i%8===0){let t=document.createElement("span");t.className="coord";t.textContent=C.y(visual)+1;btn.append(t)}if(i>=56){let t=document.createElement("span");t.className="coord file";t.textContent=C.square(visual)[0];btn.append(t)}btn.onclick=()=>click(a);b.append(btn)}
-$("fen").textContent=s?displayFEN(s):"";$("history").textContent=history.map((m,i)=>{let ply=i,n=Math.floor(ply/2)+1;return (ply%2===0?n+". ":"")+m}).join(" ");$("moveCount").textContent=playerMoves+" player move"+(playerMoves===1?"":"s")+" · "+history.length+" half-moves";$("turnState").textContent=!p?"No exercise":ended?(demo?"Demonstration finished":outcome===(p.t?"draw":"win")?"Exercise finished":"Objective not reached"):demo?"Solution demonstration":s.t===p.t?"Your turn":"Computer’s turn";$("prev").disabled=idx===0;$("next").disabled=!list.length||!ended;$("skip").disabled=!p||ended;$("hint").disabled=!s||ended||demo;$("solution").disabled=!p;$("reset").disabled=!p;$("step").hidden=!demo||ended}
-function showAlternatives(){let el=$("alternatives");el.replaceChildren();if(!s||ended)return;for(let m of C.legal(s)){let row=document.createElement("div"),a=document.createElement("span"),b=document.createElement("span");a.textContent=displaySAN(C.san(s,m));let win=C.score(m.s,T)>1;b.textContent=win?(p.t?"Black wins":"White wins"):"Draw";b.className=win===(C.score(s,T)>1)?"correct":"incorrect";row.append(a,b);el.append(row)}}
+function displayFEN(s,clock=half,plies=history.length){let f=C.fen(s).split(" ");if(p&&p.t){f[0]=f[0].split("/").reverse().join("/").replace(/[kqrbnpKQRBNP]/g,c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase());f[1]=f[1]==="w"?"b":"w"}f[4]=String(clock);f[5]=String(1+Math.floor(plies/2));return f.join(" ")}
+function render(){if(s&&!demo&&replayAt<0)playedFrames[history.length]={state:{...s},clock:half,ended,label:history.at(-1)||""};const frame=replayAt>=0?playedFrames[replayAt]:null,view=frame?.state||s,viewHistory=frame?playedFrames.slice(1,replayAt+1).map(x=>x.label):history;let b=$("board");b.replaceChildren();let ms=!frame&&s&&!ended&&!demo&&s.t===p.t?C.legal(s):[];for(let i=0;i<64;i++){let visual=flipped?(i>>3)*8+7-i%8:(7-(i>>3))*8+i%8,a=displaySquare(visual),pc=view?(a===view.w?"K":a===view.b?"k":a===view.p?view.kind:""):"",btn=document.createElement("button");if(p&&p.t&&pc)pc=pc===pc.toUpperCase()?pc.toLowerCase():pc.toUpperCase();btn.className="sq "+((C.x(visual)+C.y(visual))%2?"light":"dark")+(pc&&pc===pc.toLowerCase()?" black":" white")+(!frame&&selected===a?" selected":"")+(ms.some(m=>m.f===selected&&m.to===a)?" target":"");btn.setAttribute("aria-label",C.square(visual)+(pc?" "+pc:""));if(pc){const img=document.createElement("img");img.className="piece-art";img.alt="";img.draggable=false;img.src="pieces/"+(pc===pc.toUpperCase()?"w":"b")+pc.toUpperCase()+".svg";btn.append(img);}btn.disabled=!!frame||!s||ended||demo;if(i%8===0){let t=document.createElement("span");t.className="coord";t.textContent=C.y(visual)+1;btn.append(t)}if(i>=56){let t=document.createElement("span");t.className="coord file";t.textContent=C.square(visual)[0];btn.append(t)}btn.onclick=()=>click(a);b.append(btn)}
+$("fen").textContent=view?displayFEN(view,frame?frame.clock:half,viewHistory.length):"";$("history").textContent=viewHistory.map((m,i)=>{let ply=i,n=Math.floor(ply/2)+1;return (ply%2===0?n+". ":"")+m}).join(" ");$("moveCount").textContent=frame?replayAt+" / "+(playedFrames.length-1)+" half-moves":playerMoves+" player move"+(playerMoves===1?"":"s")+" · "+history.length+" half-moves";$("turnState").textContent=frame?"Reviewing your line · "+(frame.ended?"Ending reached":view.t===p.t?"White to move":"Black to move"):!p?"No exercise":ended?(demo?"Demonstration finished":outcome===(p.t?"draw":"win")?"Exercise finished":"Objective not reached"):demo?"Solution demonstration":s.t===p.t?"Your turn":"Computer’s turn";$("prev").disabled=idx===0;$("next").disabled=!list.length||!ended;$("skip").disabled=!p||ended;$("hint").disabled=!s||ended||demo;$("solution").disabled=!p;$("reset").disabled=!p;$("step").hidden=!demo||ended;refreshReplayUI()}
+function showAlternatives(position=s,terminal=ended){let el=$("alternatives");el.replaceChildren();if(!position||terminal)return;for(let m of C.legal(position)){let row=document.createElement("div"),a=document.createElement("span"),b=document.createElement("span");a.textContent=displaySAN(C.san(position,m));let win=C.score(m.s,T)>1;b.textContent=win?(p.t?"Black wins":"White wins"):"Draw";b.className=win===(C.score(position,T)>1)?"correct":"incorrect";row.append(a,b);el.append(row)}}
 function finish(result,desc){ended=true;outcome=result;pending=[];$("promotions").hidden=true;let success=result===(p.t?"draw":"win");note((demo?"Demonstration finished. ":success?"Exercise complete! ":"Objective not reached. ")+desc+(demo?"":success?(assisted||mistake?" Completed with assistance or mistakes; scheduled for review.":" All required moves played successfully."):" Try the exercise again."),!demo&&!success);if(!demo)review(!assisted&&!mistake&&success);render()}
 function play(m){let old=s;history.push(displaySAN(C.san(s,m)));half=(old.kind==="P"&&m.f===old.p)||!m.s?0:half+1;
 if(!m.s){s={...old,b:m.to,p:-1,t:0};finish("draw","Draw: the last pawn or piece has been captured.");return}
@@ -33,14 +34,14 @@ s=m.s;selected=-1;if(["B","N"].includes(s.kind)){finish("draw","Draw: insufficie
 let ms=C.legal(s);if(!ms.length){let mate=C.checked(s);finish(mate?"win":"draw",mate?(p.t?"Checkmate. Black wins.":"Checkmate. White wins."):"Stalemate. Draw.");return}
 let k=key(s),n=(seen.get(k)||0)+1;seen.set(k,n);if(n>=3||half>=100){finish("draw",n>=3?"Draw claimed by threefold repetition.":"Draw claimed by the fifty-move rule.");return}
 render()}
-function move(m){if(ended||!s)return;$("alternatives").replaceChildren();let good=(C.score(m.s,T)>1)===(p.t===0);
+function move(m){if(replayAt>=0||ended||!s)return;$("alternatives").replaceChildren();let good=(C.score(m.s,T)>1)===(p.t===0);
 if(!good){mistake=true;selected=-1;note(displaySAN(C.san(s,m))+" fails the objective. Try another move.",true);render();return}
 let label=displaySAN(C.san(s,m));playerMoves++;play(m);if(!ended){let reply=C.challenge(s,T,seen);if(reply){let name=displaySAN(C.san(s,reply));play(reply);if(!ended)note("Correct: "+label+". Computer replies "+name+". Your turn again — continue until "+(p.t?"the draw is reached":"checkmate")+". ")}}
 }
-function click(a){if(!s||ended||demo||pending.length||s.t!==p.t)return;let own=s.t?a===s.b:a===s.w||a===s.p;if(own){selected=selected===a?-1:a;render();return}let choices=C.legal(s).filter(m=>m.f===selected&&m.to===a);if(choices.length>1){pending=choices;$("promotions").hidden=false;return}if(choices.length===1)move(choices[0]);else note("Select a highlighted legal move.",true)}
+function click(a){if(replayAt>=0||!s||ended||demo||pending.length||s.t!==p.t)return;let own=s.t?a===s.b:a===s.w||a===s.p;if(own){selected=selected===a?-1:a;render();return}let choices=C.legal(s).filter(m=>m.f===selected&&m.to===a);if(choices.length>1){pending=choices;$("promotions").hidden=false;return}if(choices.length===1)move(choices[0]);else note("Select a highlighted legal move.",true)}
 document.querySelectorAll("[data-promo]").forEach(b=>b.onclick=()=>{let m=pending.find(m=>m.promo===b.dataset.promo);pending=[];$("promotions").hidden=true;if(m)move(m)});$("cancelPromotion").onclick=()=>{pending=[];$("promotions").hidden=true};
 $("hint").onclick=()=>{if(!s||ended)return;assisted=true;let m=C.best(s,T);if(m)note("Consider moving the "+(m.f===s.p?(s.kind==="P"?"pawn":"promoted piece"):"king")+". Compare the outcome of alternatives.");showAlternatives()};
-$("solution").onclick=()=>{if(!p)return;let wasRecorded=recorded;reset();assisted=true;recorded=wasRecorded;if(!recorded)review(false);demo=true;note("Demonstration: advance through an optimal line to its conclusion.");showAlternatives();render()};
+$("solution").onclick=()=>{if(!p||replayAt>=0)return;let wasRecorded=recorded,actual=playedFrames;reset();playedFrames=actual;assisted=true;recorded=wasRecorded;if(!recorded)review(false);demo=true;note("Demonstration: advance through an optimal line to its conclusion.");showAlternatives();render()};
 $("step").onclick=()=>{if(!demo||ended)return;let m=s.t===p.t?C.best(s,T):C.challenge(s,T,seen);if(m){let label=displaySAN(C.san(s,m));play(m);showAlternatives();if(!ended)note("Demonstration: "+label)}};
 $("reset").onclick=()=>{let a=assisted,m=mistake,r=recorded;reset();assisted=a;mistake=m;recorded=r};
 $("flip").onclick=()=>{flipped=!flipped;render()};function abandon(){if(p&&!ended&&!recorded&&(history.length||assisted||mistake))review(false)}$("prev").onclick=()=>{if(idx>0){if(!ended&&history.length&&!confirm("Leave this unfinished exercise? It will not count as solved."))return;abandon();idx--;reset()}};$("next").onclick=()=>{if(!list.length||!ended)return;idx=(idx+1)%list.length;reset()};$("skip").onclick=()=>{if(!p||ended||!confirm("Skip this exercise? It will count as an unsuccessful attempt, not a solution."))return;review(false);idx=(idx+1)%list.length;reset()};
@@ -55,4 +56,40 @@ function openCourse(){
  if(mode==="continue"){list=filters();idx=list.findIndex(a=>store.reviews[a.id]?.success!==true);if(idx<0)idx=list.findIndex(a=>due(a));if(idx<0)idx=0;reset();return}
  refresh()
 }
+
+function replayAvailable(){return playedFrames.length>1&&playedFrames.every(Boolean)&&(!pending.length)}
+function refreshReplayUI(){
+ $("reviewLine").disabled=replayAt>=0||!replayAvailable();
+ $("replayControls").hidden=replayAt<0;
+ if(replayAt<0)return;
+ for(const id of replayLocks)$(id).disabled=true;
+ $("step").hidden=true;
+ $("replayFirst").disabled=$("replayBack").disabled=replayAt===0;
+ $("replayForward").disabled=$("replayLast").disabled=replayAt===playedFrames.length-1;
+ let frame=playedFrames[replayAt];
+ $("replayStatus").textContent="Your played line · "+replayAt+" / "+(playedFrames.length-1)+" half-moves"+(frame.ended?" · Ending reached":frame.label?" · "+frame.label:" · Initial position")+(replayAssisted?" · Live attempt marked assisted.":"");
+ showAlternatives(frame.state,frame.ended);
+}
+const replayLocks=["reset","hint","solution","prev","next","skip","step","theme","difficulty","mode","startCycle","clear"];
+let replaySaved=null,replayAssisted=false;
+function openReplay(){
+ if(replayAt>=0||!replayAvailable())return;
+ replayAssisted=!ended&&!demo&&!recorded;if(replayAssisted)assisted=true;
+ replaySaved={disabled:replayLocks.map(id=>$(id).disabled),table:Array.from($("alternatives").childNodes,n=>n.cloneNode(true))};
+ replayAt=0;render()
+}
+function exitReplay(){
+ if(replayAt<0)return;
+ replayAt=-1;
+ if(replaySaved){replayLocks.forEach((id,i)=>$(id).disabled=replaySaved.disabled[i]);$("alternatives").replaceChildren(...replaySaved.table)}
+ replaySaved=null;render()
+}
+function seekReplay(i){if(replayAt<0)return;replayAt=Math.max(0,Math.min(playedFrames.length-1,i));render()}
+$("reviewLine").onclick=openReplay;
+$("replayFirst").onclick=()=>seekReplay(0);
+$("replayBack").onclick=()=>seekReplay(replayAt-1);
+$("replayForward").onclick=()=>seekReplay(replayAt+1);
+$("replayLast").onclick=()=>seekReplay(playedFrames.length-1);
+$("replayExit").onclick=exitReplay;
+
 setInterval(stats,1000);save();openCourse();
