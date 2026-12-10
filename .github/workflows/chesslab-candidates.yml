@@ -1,0 +1,64 @@
+name: ChessLab Expert and Master candidate audit
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/research/candidate_*.py', 'chesslab/research/candidate_*.cjs', '.github/workflows/chesslab-candidates.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chesslab-candidate-research-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  candidate:
+    strategy:
+      fail-fast: false
+      matrix:
+        course: [kpk, kpkp]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-chess==1.999
+      - name: Download exact Syzygy tables
+        shell: bash
+        run: |
+          mkdir -p /tmp/chesslab-research-tb
+          pieces=(Q R B N P)
+          names=(KQvK KRvK KBvK KNvK KPvK)
+          exts=(rtbw)
+          if [ '${{ matrix.course }}' = kpkp ]; then
+            exts+=(rtbz)
+            for ((i=0;i<5;i++)); do for ((j=i;j<5;j++)); do names+=("K${pieces[i]}vK${pieces[j]}"); done; done
+          fi
+          for name in "${names[@]}"; do
+            for ext in "${exts[@]}"; do
+              suffix=wdl; [[ "$ext" == rtbz ]] && suffix=dtz
+              curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-$suffix/$name.$ext" -o "/tmp/chesslab-research-tb/$name.$ext"
+            done
+          done
+      - name: Discover original candidates (read-only corpus)
+        run: |
+          if [ '${{ matrix.course }}' = kpk ]; then
+            node chesslab/research/candidate_kpk.cjs candidate-stage/kpk
+          else
+            python chesslab/research/candidate_kpkp.py /tmp/chesslab-research-tb candidate-stage/kpkp
+          fi
+      - name: Independent legality, Syzygy, branch facts and PGN audit
+        run: python chesslab/research/candidate_verify.py ${{ matrix.course }} /tmp/chesslab-research-tb candidate-stage/${{ matrix.course }}
+      - name: JavaScript difficulty and Policy 7 reference parity
+        run: node chesslab/research/candidate_js_audit.cjs ${{ matrix.course }} candidate-stage/${{ matrix.course }}
+      - name: Ensure active corpus and source are unchanged
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: staged-${{ matrix.course }}-candidates
+          path: candidate-stage/${{ matrix.course }}/
+          if-no-files-found: warn
