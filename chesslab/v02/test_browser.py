@@ -46,6 +46,40 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.locator("#pause").click();assert page.locator("#pause").inner_text()=="Resume cycle"
         page.locator("#pause").click();assert page.locator("#pause").inner_text()=="Pause cycle"
         page.evaluate("idx=list.findIndex(a=>a.pv.length>=5);reset()")
+        # Play actual variations in both colour normalisations; never substitute the stored PV.
+        for defender in (0,1):
+            result=page.evaluate("""defender => {
+                list=POSITIONS;idx=list.findIndex(a=>a.t===defender&&a.pv.length>=5);reset();
+                if(!$("reviewLine").disabled)throw Error("review enabled on empty attempt");
+                let alternative=false;
+                for(let i=0;i<220&&!ended;i++){
+                    let best=C.best(s,T),other=C.legal(s).find(m=>m.uci!==best.uci&&(C.score(m.s,T)>1)===(p.t===0));
+                    if(other&&!alternative){alternative=true;move(other)}else move(best)
+                }
+                if(!ended||!recorded)throw Error("played ending incomplete");
+                const live=JSON.stringify({s,half,history,ended,assisted,mistake,recorded,store,seen:Array.from(seen)});
+                const storage=localStorage.getItem("chesslab-v2"),last=playedFrames.length-1;
+                const labels=history.slice();
+                function check(i){
+                    let f=playedFrames[i],expected=f.ended?[]:C.legal(f.state).map(m=>{let win=C.score(m.s,T)>1;return [displaySAN(C.san(f.state,m)),win?(p.t?"Black wins":"White wins"):"Draw",win===(C.score(f.state,T)>1)?"correct":"incorrect"]});
+                    let got=Array.from($("alternatives").children,r=>[r.children[0].textContent,r.children[1].textContent,r.children[1].className]);
+                    if(JSON.stringify(got)!==JSON.stringify(expected)||$("fen").textContent!==displayFEN(f.state,f.clock,i))throw Error("replay table/FEN mismatch "+i);
+                    let shown=labels.slice(0,i).map((m,j)=>(j%2===0?1+Math.floor(j/2)+". ":"")+m).join(" ");
+                    if($("history").textContent!==shown||!Array.from($("board").children).every(b=>b.disabled))throw Error("replay history/board mismatch");
+                }
+                $("reviewLine").click();check(0);
+                for(let i=1;i<=last;i++){$("replayForward").click();check(i)}
+                for(let i=last-1;i>=0;i--){$("replayBack").click();check(i)}
+                $("replayLast").click();check(last);$("replayExit").click();
+                if(live!==JSON.stringify({s,half,history,ended,assisted,mistake,recorded,store,seen:Array.from(seen)})||storage!==localStorage.getItem("chesslab-v2"))throw Error("review changed completed attempt");
+                $("solution").click();$("step").click();let solutionFen=$("fen").textContent;
+                $("reviewLine").click();$("replayLast").click();check(last);$("replayExit").click();
+                if($("fen").textContent!==solutionFen)throw Error("did not restore demonstration");
+                $("reset").click();if(!$("reviewLine").disabled)throw Error("stale line after reset");
+                return {last,alternative};
+            }""",defender)
+            assert result["last"]>=5
+        page.evaluate("""() => {list=POSITIONS;idx=list.findIndex(a=>a.pv.length>=5);reset();move(C.best(s,T));let before=JSON.stringify({s,history,half,store});$("reviewLine").click();$("replayLast").click();$("replayExit").click();if(!assisted||before!==JSON.stringify({s,history,half,store}))throw Error("unfinished replay must mark assistance without changing position or progress");reset()}""")
         page.locator("#solution").click();assert page.locator("#step").is_visible()
         page.locator("#step").click();assert page.locator("#history").inner_text()
         assert page.locator("#next").is_disabled()
