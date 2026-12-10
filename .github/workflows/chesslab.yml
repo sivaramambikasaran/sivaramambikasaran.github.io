@@ -70,6 +70,8 @@ jobs:
     needs: verify
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
     permissions:
       contents: write
     steps:
@@ -84,4 +86,18 @@ jobs:
           name: audited-kpk-bundle
           path: ${{ runner.temp }}/kpk-bundle
       - name: Publish audited KPK course only
+        id: publish
         run: python chesslab/course_release.py publish kpk "${{ github.sha }}" "${{ runner.temp }}/kpk-bundle"
+  live:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.commit }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm this course's exact published files on the live site
+        run: python chesslab/verify_live.py --course kpk --attempts 6 --interval 20
