@@ -224,6 +224,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         multi.locator("#color").select_option("white");multi.locator("#opponent-play").click()
         multi.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')")
         assert "Masters + Classic Chess union" in multi.locator("#last-reply").inner_text()
+        for i in range(5):
+            old=multi.locator("#history").inner_text();multi.locator("#another").click()
+            multi.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move') && document.querySelector('#history').textContent!=="+json.dumps(old),timeout=15000)
+        saved=multi.evaluate("Object.values(JSON.parse(localStorage.getItem('chesslab-opening-studio-v1')).white).map(x=>x.length)")
+        assert max(saved)==6,saved
+        print("MULTI_DATABASE_OPPONENT_ALL_SIX_PASS",flush=True)
         multi.locator("#color").select_option("black")
         multi.locator("#analysis-mode").select_option("engine")
         assert multi.locator("#db-masters").is_disabled()

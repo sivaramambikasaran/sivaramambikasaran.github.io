@@ -1,7 +1,7 @@
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=multi14";
 import {analyze,masters} from "./sources.mjs?v=multi14";
 import {lookupPack,installPack,restorePack} from "./knowledge-pack.mjs?v=pack9";
-import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,restoreIndexes} from "./multi-db.mjs?v=multi14";
+import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,restoreIndexes} from "./multi-db.mjs?v=multi16";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
@@ -264,7 +264,7 @@ function playOpponent(){
  const mode=$("opponent-mode").value;
  let row=opponentMove(game,graph,color(),rows,mode==="engine"&&!["hybrid","engine"].includes(prefs.mode)?"explore":mode==="masters"&&prefs.mode==="engine"?"explore":mode,excluded);
  if(!row&&!completeUnion)row=opponentMove(game,graph,color(),rows,"explore",excluded);
- if(!row){notice("No available legal recommended reply. Retry analysis or manually override.");return}
+ if(!row){notice(prefs.mode==="masters"||prefs.mode==="safeguard"?"No available database reply. Choose a legal move manually, enable a database, or switch analysis mode.":"No available legal recommended reply. Retry analysis or manually override.");return}
  const provenance=selectionLabel||"Available recommendation sources";
  choose(row.uci,{computer:true,provenance})
 }
