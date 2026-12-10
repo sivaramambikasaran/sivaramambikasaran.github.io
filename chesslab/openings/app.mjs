@@ -1,7 +1,7 @@
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=multi14";
 import {analyze,masters} from "./sources.mjs?v=multi14";
 import {lookupPack,installPack,restorePack} from "./knowledge-pack.mjs?v=pack9";
-import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,restoreIndexes} from "./multi-db.mjs?v=multi16";
+import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=elite17";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
@@ -328,6 +328,17 @@ function changeProviders(){
 }
 $("analysis-mode").onchange=changeProviders;$("precomputed-evals").onchange=changeProviders;
 for(const d of DATABASES)$("db-"+d.id).onchange=changeProviders;
+$("elite-download").onclick=async()=>{
+ const button=$("elite-download");button.disabled=true;
+ try{
+  $("database-status").textContent="Downloading verified Lichess Elite index…";
+  const response=await fetch("./databases/elite-2025-11.json",{signal:AbortSignal.timeout(30000)});
+  if(!response.ok)throw Error("Elite index not yet available");
+  const v=await installOfficialElite(await response.arrayBuffer());
+  prefs.ids=[...new Set([...prefs.ids,"elite"])];updateProviderUI();changeProviders();
+  $("database-status").textContent="Lichess Elite: "+v.count.toLocaleString()+" positions · "+v.games.toLocaleString()+" games · "+(v.persisted?"saved locally":"session only");
+ }catch(e){$("database-status").textContent=e.message}finally{button.disabled=false}
+};
 $("database-import").onchange=async()=>{
  const f=$("database-import").files[0];if(!f)return;
  try{

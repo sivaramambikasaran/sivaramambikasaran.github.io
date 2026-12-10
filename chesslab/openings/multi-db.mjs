@@ -60,7 +60,19 @@ export function validateIndex(raw){
  }
  return {id:raw.source,count:rows.size,games:raw.games,attribution:raw.attribution,rows}
 }
-export function localIndex(id,g){const data=local.get(id);return data?data.rows.get(identity(g))||{total:0,top:[],rows:[]}:null}
+export function localIndex(id,g){
+ const data=local.get(id);if(!data)return null;
+ const key=identity(g),entry=data.rows.get(key);
+ if(!entry)return {total:0,top:[],rows:[]};
+ if(!data.official||entry.top)return entry;
+ // The released bytes were fully independently replayed; validate the actual
+ // queried position once more, not 25k game histories on every startup.
+ const totals={white:0,draws:0,black:0};
+ for(const m of entry.moves)for(const k of Object.keys(totals))totals[k]+=m[k];
+ const db=parseMasters({...totals,moves:entry.moves},g);
+ if(db.total>data.games||db.rows.reduce((n,m)=>n+m.games,0)!==db.total)throw Error("Invalid Elite counts");
+ data.rows.set(key,db);return db
+}
 export function localInfo(id){return local.get(id)}
 export async function installIndex(raw){
  const info=validateIndex(raw);local.set(info.id,info);
@@ -68,6 +80,24 @@ export async function installIndex(raw){
   const persisted=await new Promise(resolve=>{const t=db.transaction("indexes","readwrite");t.oncomplete=()=>resolve(true);t.onerror=t.onabort=()=>resolve(false);t.objectStore("indexes").put(raw,info.id)});return {...info,persisted};
  }catch{return {...info,persisted:false}}
 }
+const ELITE_SHA="e725cd312024904a2c6527fd927a755cb07b1c19023d0faa21e1a66448f84fa6";
+async function officialElite(bytes){
+ if(!(bytes instanceof ArrayBuffer)||bytes.byteLength>25_000_000)throw Error("Invalid Elite release bytes");
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+ if(hash!==ELITE_SHA)throw Error("Elite index checksum mismatch");
+ const raw=JSON.parse(new TextDecoder().decode(bytes));
+ if(raw.source!=="elite"||raw.schema!==1||raw.maxPly!==30||raw.games!==1805||raw.entries.length!==25111)throw Error("Elite manifest mismatch");
+ const rows=new Map(raw.entries.map(e=>[e.key,{moves:e.moves}]));
+ if(rows.size!==25111)throw Error("Elite position count mismatch");
+ const data={id:"elite",count:rows.size,games:raw.games,attribution:raw.attribution,rows,official:true};
+ local.set("elite",data);return data
+}
+export async function installOfficialElite(bytes){
+ const info=await officialElite(bytes);
+ try{const db=await openDB();if(!db)return {...info,persisted:false};
+  const persisted=await new Promise(resolve=>{const t=db.transaction("indexes","readwrite");t.oncomplete=()=>resolve(true);t.onerror=t.onabort=()=>resolve(false);t.objectStore("indexes").put({official:true,bytes},"elite")});return {...info,persisted}
+ }catch{return {...info,persisted:false}}
+}
 export async function restoreIndexes(){
- try{const db=await openDB();if(!db)return;const raws=await new Promise(resolve=>{const r=db.transaction("indexes").objectStore("indexes").getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve([])});for(const raw of raws)try{const info=validateIndex(raw);local.set(info.id,info)}catch{} }catch{}
+ try{const db=await openDB();if(!db)return;const raws=await new Promise(resolve=>{const r=db.transaction("indexes").objectStore("indexes").getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>resolve([])});for(const raw of raws)try{if(raw.official)await officialElite(raw.bytes);else{const info=validateIndex(raw);local.set(info.id,info)}}catch{} }catch{}
 }
