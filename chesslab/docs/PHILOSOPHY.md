@@ -17,7 +17,7 @@ Author-approved, 10 December 2026. This is a mandatory, platform-wide design and
 
 - Original and public-domain courses share the same interactive opposition standard. Retain historical lines and attributions as historical evidence, not as mandatory computer replies; identify independently verified corrections and alternative defences separately. A classic author's illustrative line must not constrain interactive play when a better defence exists.
 - Learn: explain the main idea and meaningful defensive alternatives, distinguish illustrative examples from adversarial training, and show why tempting moves fail.
-- Practise: accept all objectively valid learner moves for the exercise goal; continue through the full required variation or terminal outcome against resourceful opposition. Spaced repetition and timed cycles retain the same opposition standard.
+- Practise: accept all objectively valid learner moves for the exercise goal; continue against resourceful opposition until the intended technique is demonstrated at a verified educational checkpoint or a formal terminal outcome. Never prolong routine play solely to reach a game result; never prematurely stop a technique that still requires precision. Spaced repetition and timed cycles retain the same opposition standard.
 - Examination: no hints or immediate corrective feedback; realistic, resourceful opposition; permit legal errors under the examination rules and report them after completion. Do not lower the opposition standard to guarantee success.
 - Personalised training: select exercises that address weaknesses and calibrate the curriculum difficulty, rather than intentionally weakening the opponent. Preserve valid alternative learner solutions and stable progress IDs.
 
@@ -33,3 +33,6 @@ After 1.e7 b3 2.e8=Q b2 3.Qe1 Ka2 4.Qa5+ Kb1 5.Kd7 Kc2 6.Qa2 Kc1 7.Qc4+ Kd2 8.Qb
 
 
 Implementation of the two-decision bounded practical-resistance metric is specified in [POLICY-7.md](POLICY-7.md). This is a secondary score only; correctness, tactical safeguards and meaningful progress remain primary, and incomplete evaluation cannot be treated as a confirmed improvement.
+
+
+All courses must define their educational completion criterion separately from formal adjudication, per [COMPLETION.md](COMPLETION.md). Preserve optional full play and full references when useful; Examination requires its own explicitly specified assessment rule.
