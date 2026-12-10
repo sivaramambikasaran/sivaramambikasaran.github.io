@@ -18,12 +18,12 @@
     "intermediate": 173,
     "advanced": 43
   },
-  "referencePlies": 7479,
-  "replyPolicy": 6,
+  "referencePlies": 7475,
+  "replyPolicy": 7,
   "challengeSourceRun": 48468951893,
   "criticalRaceCount": 127,
   "criticalSourceRun": 48470612525,
-  "runtimeReplyPolicy": 6,
+  "runtimeReplyPolicy": 7,
   "cacheFiles": {
     "races": "data/cache-races.json",
     "contact": "data/cache-contact.json",
@@ -32,5 +32,5 @@
     "tempo": "data/cache-tempo.json",
     "critical": "data/cache-critical.json"
   },
-  "cachePositions": 58461
+  "cachePositions": 86409
 }

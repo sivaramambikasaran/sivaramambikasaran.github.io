@@ -1,53 +1,153 @@
 {
-  "policy": 6,
+  "policy": 7,
   "positions": 240,
-  "referencePlies": 7479,
-  "cacheEntries": 58461,
+  "referencePlies": 7475,
+  "cacheEntries": 86409,
   "shards": [
     {
       "theme": "races",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 13553,
-      "unresolved": []
+      "cachePositions": 16403,
+      "unresolved": [],
+      "policy": 7,
+      "benchmark": {
+        "contests": 95,
+        "budgetFallback": 81,
+        "scored": 14,
+        "baselinePressure": 629,
+        "policy7Pressure": 1173,
+        "changedReplies": 4
+      },
+      "heldout": {
+        "contests": 29,
+        "budgetFallback": 29,
+        "roots": 11
+      }
     },
     {
       "theme": "contact",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 7428,
-      "unresolved": []
+      "cachePositions": 11003,
+      "unresolved": [],
+      "policy": 7,
+      "benchmark": {
+        "contests": 144,
+        "budgetFallback": 104,
+        "scored": 40,
+        "baselinePressure": 5406,
+        "policy7Pressure": 5909,
+        "changedReplies": 8
+      },
+      "heldout": {
+        "contests": 30,
+        "budgetFallback": 24,
+        "roots": 10,
+        "scored": 6,
+        "baselinePressure": 370,
+        "policy7Pressure": 370,
+        "changedReplies": 0
+      }
     },
     {
       "theme": "blockade",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 2665,
-      "unresolved": []
+      "cachePositions": 11288,
+      "unresolved": [],
+      "policy": 7,
+      "benchmark": {
+        "contests": 283,
+        "budgetFallback": 211,
+        "scored": 72,
+        "baselinePressure": 17348,
+        "policy7Pressure": 17820,
+        "changedReplies": 10
+      },
+      "heldout": {
+        "contests": 44,
+        "scored": 7,
+        "baselinePressure": 1398,
+        "policy7Pressure": 1400,
+        "changedReplies": 1,
+        "budgetFallback": 37,
+        "roots": 7
+      }
     },
     {
       "theme": "king",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 4698,
-      "unresolved": []
+      "cachePositions": 11259,
+      "unresolved": [],
+      "policy": 7,
+      "benchmark": {
+        "contests": 208,
+        "scored": 46,
+        "baselinePressure": 4542,
+        "policy7Pressure": 5113,
+        "changedReplies": 8,
+        "budgetFallback": 162
+      },
+      "heldout": {
+        "contests": 21,
+        "scored": 7,
+        "baselinePressure": 2041,
+        "policy7Pressure": 2041,
+        "changedReplies": 0,
+        "budgetFallback": 14,
+        "roots": 3
+      }
     },
     {
       "theme": "tempo",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 10615,
-      "unresolved": []
+      "cachePositions": 16327,
+      "unresolved": [],
+      "policy": 7,
+      "benchmark": {
+        "contests": 183,
+        "budgetFallback": 163,
+        "scored": 20,
+        "baselinePressure": 2855,
+        "policy7Pressure": 3251,
+        "changedReplies": 6
+      },
+      "heldout": {
+        "contests": 9,
+        "budgetFallback": 9,
+        "roots": 2
+      }
     },
     {
       "theme": "critical",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 19502,
-      "unresolved": []
+      "cachePositions": 20129,
+      "unresolved": [],
+      "policy": 7,
+      "benchmark": {
+        "contests": 26,
+        "budgetFallback": 18,
+        "scored": 8,
+        "baselinePressure": 181,
+        "policy7Pressure": 181,
+        "changedReplies": 0
+      },
+      "heldout": {
+        "roots": 7,
+        "contests": 3,
+        "budgetFallback": 2,
+        "scored": 1,
+        "baselinePressure": 0,
+        "policy7Pressure": 0,
+        "changedReplies": 0
+      }
     }
   ],
-  "changedLines": 0,
+  "changedLines": 24,
   "fixture": [
     "c6c7",
     "f3g3",
@@ -70,5 +170,32 @@
     "g3f2",
     "e1d1",
     "f2d2"
-  ]
+  ],
+  "pairedReferenceComparison": {
+    "previousPolicy": 6,
+    "roots": 240,
+    "previousCritical": 733,
+    "policy7Critical": 735,
+    "improvedRoots": 4,
+    "worsenedRoots": 3,
+    "unchangedRoots": 233,
+    "previousPlies": 7479
+  },
+  "benchmark": {
+    "contests": 939,
+    "budgetFallback": 739,
+    "scored": 200,
+    "baselinePressure": 30961,
+    "policy7Pressure": 33447,
+    "changedReplies": 36
+  },
+  "heldout": {
+    "contests": 136,
+    "budgetFallback": 115,
+    "roots": 40,
+    "scored": 21,
+    "baselinePressure": 3809,
+    "policy7Pressure": 3811,
+    "changedReplies": 1
+  }
 }
