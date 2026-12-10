@@ -76,14 +76,14 @@ test("branch deletion prunes exclusive descendants and preserves shared transpos
  addEdge(graph,"white",makeGame(a),"g8f6");addEdge(graph,"white",makeGame(n),"f1b5");
  addEdge(graph,"white",makeGame(a),"f8c5");addEdge(graph,"white",makeGame(c),"f1b5");
  addEdge(graph,"black",makeGame(a),"g8f6");
- togglePrepared(study,"white",[...n,"f1b5"]);togglePrepared(study,"white",[...c,"f1b5"]);
+ togglePrepared(study,"white",[...b,"g8f6","f1b5"]);togglePrepared(study,"white",[...b,"f8c5","f1b5"]);togglePrepared(study,"white",[...n,"f1b5"]);
  const other=JSON.stringify(graph.black);
  let x=deleteBranch(graph,study,"white",a.slice(0,2),a[2]);assert(x.removedEdges>=1);
  assert(graph.white[identity(makeGame(a))].some(e=>e.uci==="g8f6"));
  assert(graph.white[identity(makeGame(n))]);assert.equal(JSON.stringify(graph.black),other);
  x=deleteBranch(graph,study,"white",b,"g8f6");assert.equal(x.removedEdges,2);
  assert(!graph.white[identity(makeGame(n))]);assert(graph.white[identity(makeGame(c))]);
- assert(!marked(study,"white",[...n,"f1b5"]));assert(marked(study,"white",[...c,"f1b5"]));
+ assert(!marked(study,"white",[...n,"f1b5"]));assert(!marked(study,"white",[...b,"g8f6","f1b5"]));assert(marked(study,"white",[...b,"f8c5","f1b5"]));
  resetRepertoire(graph,study,"white");assert.deepEqual(graph.white,{});assert.deepEqual(study.white,emptyStudy().white);assert.equal(JSON.stringify(graph.black),other);
  resetRepertoire(graph,study,"both");assert.deepEqual(graph,emptyGraph());assert.deepEqual(study,emptyStudy());
 });
