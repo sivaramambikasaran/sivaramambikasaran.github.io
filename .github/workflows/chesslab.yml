@@ -35,19 +35,26 @@ jobs:
         run: python ../test_course_release.py
       - name: Reproduce exact tables and exercise corpus
         run: |
-          node generate.cjs
-          if [ "${{ inputs.rebuild }}" != 'true' ]; then
-            git diff --exit-code -- table-P.js table-Q.js table-R.js positions.js positions.json solver-report.json
+          if python -c 'import json; assert all(p.get("replyPolicy")==7 for p in json.load(open("positions.json")))'; then
+            node generate.cjs
+            if [ "${{ inputs.rebuild }}" != 'true' ]; then
+              git diff --exit-code -- table-P.js table-Q.js table-R.js positions.js positions.json solver-report.json
+            fi
+          else
+            node generate.cjs --policy7
+            git diff --exit-code -- table-P.js table-Q.js table-R.js solver-report.json
           fi
       - name: Reference-path difficulty and collections regression
         run: node ../test_difficulty.cjs kpk
       - name: Challenge policy regression
         run: node test_challenge.cjs
+      - name: Policy 7 benchmark and reference/runtime agreement
+        run: node test_precision.cjs
       - name: Install independent chess library
         run: python -m pip install python-chess==1.999
-      - name: Export regenerated PGNs (explicit rebuild only)
-        if: inputs.rebuild == true
-        run: python export_pgn.py
+      - name: Export candidate PGNs if references changed
+        run: |
+          if ! git diff --quiet -- positions.json || [ "${{ inputs.rebuild }}" = true ]; then python export_pgn.py; fi
       - name: Download independent Syzygy WDL tables
         run: |
           mkdir -p /tmp/chesslab-syzygy
