@@ -19,9 +19,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.add_init_script("sessionStorage.setItem('chesslab-full-ending','true')")
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         unexpected=[]
+        exam_probe=False
         def tablebase(route):
-            unexpected.append(route.request.url)
-            if strong_cache or tb is None:
+            if not exam_probe:unexpected.append(route.request.url)
+            if (strong_cache and not exam_probe) or tb is None:
                 route.abort();return
             board=chess.Board(parse_qs(urlparse(route.request.url).query)["fen"][0])
             moves=[]
@@ -229,6 +230,42 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.evaluate("Array.from(document.querySelectorAll(\".controls select\")).every(e=>e.getBoundingClientRect().right<=innerWidth)")
         page.screenshot(path=str(ROOT/"mobile-qa.png"),full_page=True)
         page.set_viewport_size({"width":1280,"height":900});page.screenshot(path=str(ROOT/"desktop-qa.png"),full_page=True)
+        # Novel examination branches are evaluated by the independent local
+        # Syzygy mock, never by real network calls. Existing reference tests above
+        # continue to block every external lookup.
+        if tb:
+            exam_probe=True
+            exam=page.evaluate("""async () => {
+              const before=localStorage.getItem(KEY);$("mode").value="exam";list=positions;
+              const specs=[["KPKP-e34567a3d89d",null,1],["KPKP-e34567a3d89d","g3f2",0],["KPKP-24dcd284b0c0","h3g3",-1]];
+              let summary=[];
+              for(let [id,bad,expected] of specs){
+                idx=list.findIndex(a=>a.id===id);reset(false,false);await prepare(epoch);
+                if(!examActive||!$("hint").hidden||!$("demo").hidden||!$("reviewLine").disabled||!$("reset").disabled||!$("examReport").hidden||!$("lesson").hidden)throw Error("exam controls leak");
+                $("hint").onclick();$("demo").onclick();openReplay();
+                if(demo||assisted||replayAt!==-1||$("alternatives").children.length)throw Error("exam assistance leak");
+                for(let i=0;i<500&&!ended;i++){
+                  let a=i===0&&bad?choices.find(x=>x.uci===bad):choices[0];
+                  if(!a)throw Error("missing verified exam choice");
+                  submit(a.m);while(busy)await new Promise(r=>setTimeout(r,0));
+                  if(retryAction)throw Error("exam lookup failed");
+                  if(!ended&&($("alternatives").children.length||!$("examReport").hidden||!$("reviewLine").disabled))throw Error("feedback leaked");
+                }
+                if(!ended||checkpoint||!recorded||!examReport||$("examReport").hidden||R.terminal(s,states)?.v!==expected)throw Error("exam terminal mismatch "+id+" "+JSON.stringify(examReport));
+                if(bad&&(!examReport.first||examReport.first.ply!==1||examReport.success))throw Error("wrong error report");
+                if(!bad&&(!examReport.success||!examReport.perfect))throw Error("good exam failed");
+                let raw=localStorage.getItem(EXAM_KEY);$("reviewLine").click();$("replayFirst").click();
+                if(!$("alternatives").children.length)throw Error("missing exam replay alternatives");
+                $("replayExit").click();if(raw!==localStorage.getItem(EXAM_KEY))throw Error("exam review regraded");
+                summary.push({goal:examReport.goal,result:examReport.result,errors:examReport.errors});
+              }
+              if(before!==localStorage.getItem(KEY))throw Error("exam modified practice progress");
+              $("mode").value="all";idx=0;reset(false,false);await prepare(epoch);
+              if(examActive||$("hint").hidden||$("demo").hidden||!$("examReport").hidden)throw Error("practice controls not restored");
+              return summary
+            }""")
+            assert [x["result"] for x in exam]==[1,0,-1],exam
+            exam_probe=False
         assert not errors,errors
         browser.close()
 if tb:tb.close()
