@@ -192,7 +192,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
             assert page.locator("#alternatives > div").count()==0
             page.wait_for_function("!!choices && !busy")
         if strong_cache:assert not unexpected,unexpected[:5]
-        page.set_viewport_size({"width":375,"height":812});assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.set_viewport_size({"width":375,"height":812});assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),page.evaluate("Array.from(document.querySelectorAll(\".controls, .controls label, .controls select, .layout, .panel\")).map(e=>[e.id||e.tagName,e.getBoundingClientRect().right,innerWidth])")
+        assert page.evaluate("Array.from(document.querySelectorAll(\".controls select\")).every(e=>e.getBoundingClientRect().right<=innerWidth)")
         page.screenshot(path=str(ROOT/"mobile-qa.png"),full_page=True)
         page.set_viewport_size({"width":1280,"height":900});page.screenshot(path=str(ROOT/"desktop-qa.png"),full_page=True)
         assert not errors,errors
