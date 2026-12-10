@@ -49,7 +49,7 @@ jobs:
       - name: Educational completion regression
         run: |
           node ../test_completion.cjs kpk
-          node ../test_examination.cjs
+          node ../test_examination.cjs kpk
       - name: Challenge policy regression
         run: node test_challenge.cjs
       - name: Policy 7 benchmark and reference/runtime agreement
