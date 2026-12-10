@@ -52,7 +52,7 @@ function maybeCheckpoint(){
  const c=Completion.fromKpk(C,T,s,p,{played:history.length,terminal:ended,full:fullEndingRequired()});
  if(!c)return false;
  checkpoint=c;ended=true;outcome="win";selected=-1;pending=[];
- showAlternatives(s,false);note(Completion.describe(c).replace($("mode").value==="cycle"&&store.cycle&&!store.cycle.complete?" You may continue the full ending.":"\u0000",$("mode").value==="cycle"?" Full continuation is available outside the active timed cycle.":"")+(demo?"":assisted||mistake?" Scheduled for review.":" Exercise complete!"));if(!demo)review(!assisted&&!mistake);render();return true
+ showAlternatives(s,false);note(($("mode").value==="cycle"&&store.cycle&&!store.cycle.complete?Completion.describe(c).replace(" You may continue the full ending."," Full continuation is available outside the active timed cycle."):Completion.describe(c))+(demo?"":assisted||mistake?" Scheduled for review.":" Exercise complete!"));if(!demo)review(!assisted&&!mistake);render();return true
 }
 $("continueEnding").onclick=()=>{
  if(!checkpoint||replayAt>=0||($("mode").value==="cycle"&&store.cycle&&!store.cycle.complete))return;
