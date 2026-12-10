@@ -153,7 +153,18 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.set_viewport_size({"width":1280,"height":900});page.screenshot(path=str(ROOT/"desktop-qa.png"),full_page=True)
         # Examination is a separate, no-feedback mode; accept losing legal moves.
         exam=page.evaluate("""() => {
-          const before=localStorage.getItem("chesslab-v2");$("mode").value="exam";$("fullEnding").checked=false;list=POSITIONS;
+          // Entering examination deliberately pauses an active Woodpecker cycle.
+          // Verify this one permitted transition independently, then demand byte-for-byte
+          // isolation of practice storage for all examination attempts and replay.
+          const prior=JSON.parse(localStorage.getItem("chesslab-v2"));
+          if(!prior.cycle?.running)throw Error("fixture must have a running cycle");
+          const lower=elapsed(store.cycle);
+          $("mode").value="exam";$("fullEnding").checked=false;list=POSITIONS;idx=0;reset();
+          const paused=JSON.parse(localStorage.getItem("chesslab-v2")),upper=elapsed(store.cycle);
+          if(paused.cycle.running||paused.cycle.elapsed<lower||paused.cycle.elapsed!==upper)throw Error("exam did not pause cycle correctly");
+          const expected=JSON.parse(JSON.stringify(prior));expected.cycle.running=false;expected.cycle.elapsed=paused.cycle.elapsed;
+          if(JSON.stringify(expected)!==JSON.stringify(paused))throw Error("exam entry changed practice progress beyond timer pause");
+          const before=localStorage.getItem("chesslab-v2");
           let summary=[];
           for(const spec of [{t:0,bad:false},{t:0,bad:true},{t:1,bad:true}]){
             idx=list.findIndex(a=>a.t===spec.t&&a.pv.length>=5&&C.legal({w:a.w,b:a.b,p:a.p,t:a.t,kind:a.kind}).some(m=>(C.score(m.s,T)>1)!==(a.t===0)));reset();
@@ -177,6 +188,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
           }
           if(before!==localStorage.getItem("chesslab-v2"))throw Error("exam modified practice progress");
           $("mode").value="all";idx=0;reset();if(examActive||$("hint").hidden||$("solution").hidden||!$("examReport").hidden)throw Error("practice controls not restored");
+          if(before!==localStorage.getItem("chesslab-v2")||store.cycle.running)throw Error("leaving exam changed practice progress or restarted timer");
+          $("pause").click();if(!store.cycle.running||store.cycle.elapsed!==paused.cycle.elapsed||JSON.stringify(store.cycle.results)!==JSON.stringify(prior.cycle.results))throw Error("cycle resume lost progress");
+          $("pause").click();
           return summary
         }""")
         assert [x["result"] for x in exam]==[1,0,-1],exam
