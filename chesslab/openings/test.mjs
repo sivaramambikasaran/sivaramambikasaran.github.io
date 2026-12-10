@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {PILOT,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,loadGraph,combine,parseMasters,parseInfo,validatePV,opponentMove,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
+import {PILOT,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,loadGraph,combine,parseMasters,parseInfo,validatePV,normalizeMastersMove,opponentMove,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
 test("Three Knights root, legal moves, SAN and transpositions",()=>{
  const g=makeGame(PILOT);assert.equal(g.turn(),"b");assert.equal(g.fen(),"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3");
  assert(legal(g).has("g8f6"));assert.equal(identity(g),identity(makeGame(["e2e4","e7e5","b1c3","b8c6","g1f3"])));
@@ -32,4 +32,16 @@ test("opponent modes, exclusion, explore and known gap traversal",()=>{
  const p=[...PILOT,"g8f6"];togglePrepared(study,"white",p);assert(marked(study,"white",p));assert(!walkRepertoire(graph,study,"white",PILOT).gaps.some(x=>x.kind==="owner"));
  assert.deepEqual(JSON.parse(JSON.stringify(loadStudy(JSON.stringify(study)))),JSON.parse(JSON.stringify(study)));
  assert.equal(walkRepertoire(graph,study,"black",PILOT).gaps[0].kind,"owner");
+});
+
+test("reported Three Knights castling position, aliases and duplicates",()=>{
+ const p=[...PILOT,"f8c5","f3e5","c6e5","d2d4","c5d6","d4e5","d6e5","f1d3","g8f6","e1g1"],g=makeGame(p);
+ assert.equal(g.fen(),"r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8");
+ assert.equal(normalizeMastersMove(g,"e8h8"),"e8g8");
+ assert.throws(()=>normalizeMastersMove(makeGame(PILOT),"e8h8"));
+ const m=(uci,white=2)=>({uci,white,draws:3,black:1});
+ const raw={white:20,draws:20,black:20,moves:[m("e8h8"),m("e8g8"),m("d7d6",4),m("c7c6",3)]};
+ const db=parseMasters(raw,g);assert.equal(db.rows.length,3);assert.equal(db.rows.find(x=>x.uci==="e8g8").games,6);
+ assert.equal(combine(g,[{uci:"e8g8"}],db).length,3);
+ assert.throws(()=>parseMasters({...raw,moves:[m("e8h8"),m("e8g8",5)]},g),/Conflicting/);
 });

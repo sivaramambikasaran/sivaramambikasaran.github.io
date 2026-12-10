@@ -1,9 +1,9 @@
-import {PILOT,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
-import {analyze,masters} from "./sources.mjs?v=fast4";
+import {PILOT,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=reply5";
+import {analyze,masters} from "./sources.mjs?v=reply5";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
-let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false;
+let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
 try{study=loadStudy(localStorage.getItem(STUDY_STORAGE))}catch(e){$("notice").textContent="Study metadata not loaded: "+e.message}
 function ownerTurn(){return game.turn()===(color()==="white"?"w":"b")}
 function automatic(){return $("auto").checked}
@@ -11,9 +11,9 @@ function saveStudy(){try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study
 function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
-function invalidate(){epoch++;controller?.abort();controller=null;rows=[];db=null;completeUnion=false;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
+function invalidate(){epoch++;controller?.abort();controller=null;rows=[];db=null;completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
 function go(p,{follow=false,skip=[]}={}){invalidate();path=[...p];game=makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
-function choose(u,{computer=false,follow=true}={}){try{if(game.isGameOver())throw Error("Game over — go back to continue");if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();const san=legal(game).get(u).san;go([...path,u],{follow});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation.")}catch(e){notice(e.message)}}
+function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(game.isGameOver())throw Error("Game over — go back to continue");if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();const san=legal(game).get(u).san;go([...path,u],{follow});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation.");if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
 function render(){
@@ -97,8 +97,19 @@ async function run(custom=null,{autoPlay=false}={}){
   renderRows();
  };
  const settle=(promise,fn)=>promise.then(value=>{fn({status:"fulfilled",value})},reason=>{fn({status:"rejected",reason})});
- await Promise.all([settle(analyze(p,opts),v=>{er=v;publish()}),settle(masters(p,{signal:c.signal,token:$("token").value.trim()}),v=>{mr=v;publish()})]);
+ // Bound the opponent's database wait (including queue time). The owner's
+ // statistics can take longer; they never prevent legal move selection.
+ const dbAbort=new AbortController(),abortDb=()=>dbAbort.abort();
+ c.signal.addEventListener("abort",abortDb,{once:true});
+ const dbBudget=autoPlay?2200:20000;
+ let timer;
+ const dbRequest=Promise.race([
+  masters(p,{signal:dbAbort.signal,token:$("token").value.trim()}),
+  new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error("Masters lookup exceeded "+(dbBudget/1000)+" s"));dbAbort.abort()},dbBudget)})
+ ]).finally(()=>{clearTimeout(timer);c.signal.removeEventListener("abort",abortDb)});
+ await Promise.all([settle(analyze(p,opts),v=>{er=v;publish()}),settle(dbRequest,v=>{mr=v;publish()})]);
  if(epoch!==at)return;
+ providersSettled=true;
  const eng=er.status==="fulfilled"?er.value:[],summary=status();
  if(completeUnion&&!ownerTurn()){
   study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();renderTree()
@@ -106,7 +117,6 @@ async function run(custom=null,{autoPlay=false}={}){
  // Opponent selection uses source ranks, never cross-evaluation: do not block on it.
  if(autoPlay&&side===color()&&!ownerTurn()){
   controller=null;
-  if(!completeUnion){renderRows();notice("Automatic reply paused: both sources must succeed. Retry or manually override.");return}
   playOpponent();return
  }
  // On the owner's turn the choices are already clickable; fill optional scores asynchronously.
@@ -121,10 +131,13 @@ async function run(custom=null,{autoPlay=false}={}){
 
 function playOpponent(){
  if(ownerTurn()||game.isGameOver())return;
- if(!completeUnion){if(!controller)run(null,{autoPlay:true});return}
- const row=opponentMove(game,graph,color(),rows,$("opponent-mode").value,excluded);
- if(!row){notice("No other reply available in this selection mode. Change mode or manually override.");return}
- choose(row.uci,{computer:true})
+ if(!providersSettled&&!completeUnion){if(!controller)run(null,{autoPlay:true});return}
+ const mode=$("opponent-mode").value;
+ let row=opponentMove(game,graph,color(),rows,mode,excluded);
+ if(!row&&!completeUnion)row=opponentMove(game,graph,color(),rows,"explore",excluded);
+ if(!row){notice("No available legal recommended reply. Retry analysis or manually override.");return}
+ const provenance=completeUnion?"Engine + Masters union":row.engineRank?"Engine-only fallback — Masters unavailable":"Masters-only fallback — engine unavailable";
+ choose(row.uci,{computer:true,provenance})
 }
 $("pilot").onclick=()=>{root=[...PILOT];go(root,{follow:true})};
 $("start").onclick=()=>{root=[];go(root,{follow:true})};

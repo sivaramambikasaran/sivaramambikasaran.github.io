@@ -32,12 +32,27 @@ export function addEdge(graph,color,g,u){
  const a=graph[color][from]??=[];if(!a.some(x=>x.uci===u))a.push(edge);return edge;
 }
 export function removeEdge(graph,color,g,u){const key=identity(g);graph[color][key]=(graph[color][key]||[]).filter(e=>e.uci!==u);if(!graph[color][key].length)delete graph[color][key]}
+// Opening Explorer uses king-to-rook UCI for castling. Normalize only if
+// the corresponding standard king move is legal and actually castles.
+export function normalizeMastersMove(g,u,moves=legal(g)){
+ if(moves.has(u))return u;
+ const alias={e1h1:"e1g1",e1a1:"e1c1",e8h8:"e8g8",e8a8:"e8c8"}[u];
+ const m=alias&&moves.get(alias);
+ if(m&&(m.san==="O-O"||m.san==="O-O-O"||/^O-O(?:-O)?[+#]$/.test(m.san)))return alias;
+ throw Error("Illegal Masters move: "+u);
+}
 export function parseMasters(raw,g){
  const count=x=>["white","draws","black"].reduce((s,k)=>{if(!Number.isSafeInteger(x[k])||x[k]<0)throw Error("Invalid Masters counts");return s+x[k]},0);
- const total=count(raw),moves=legal(g),seen=new Set();
+ const total=count(raw),moves=legal(g),seen=new Map();
  if(!Array.isArray(raw.moves))throw Error("Invalid Masters response");
- const rows=raw.moves.map(x=>{if(!moves.has(x.uci)||seen.has(x.uci))throw Error("Illegal or duplicate Masters move");seen.add(x.uci);const games=count(x);if(games>total)throw Error("Invalid Masters denominator");return {uci:x.uci,games,white:x.white,draws:x.draws,black:x.black}});
- rows.sort((a,b)=>b.games-a.games||a.uci.localeCompare(b.uci));
+ for(const x of raw.moves){
+  const u=normalizeMastersMove(g,x.uci,moves),games=count(x);
+  if(games>total)throw Error("Invalid Masters denominator");
+  const previous=seen.get(u);
+  if(previous){if(["white","draws","black"].some(k=>previous[k]!==x[k]))throw Error("Conflicting duplicate Masters move: "+u);continue}
+  seen.set(u,{uci:u,games,white:x.white,draws:x.draws,black:x.black});
+ }
+ const rows=[...seen.values()];rows.sort((a,b)=>b.games-a.games||a.uci.localeCompare(b.uci));
  return {total,rows,top:rows.slice(0,3).filter(x=>x.games>0)};
 }
 export function combine(g,engine,masters,cross=[]){

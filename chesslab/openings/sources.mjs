@@ -1,4 +1,4 @@
-import {makeGame,legal,validatePV,parseInfo,parseMasters} from "./model.mjs";
+import {makeGame,legal,validatePV,parseInfo,parseMasters} from "./model.mjs?v=reply5";
 const workerUrl=new URL("./vendor/stockfish-19-lite-single.js",import.meta.url);
 // Keep one completed worker warm; cancel a busy worker by terminating it.
 // Cache exact requested depth + full move history + ordered searchmoves, never mix clocks or ranks.

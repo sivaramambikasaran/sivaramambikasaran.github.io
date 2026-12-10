@@ -21,7 +21,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
         print("OPENING_DARK_THEME_PASS",flush=True)
         assert page.locator("#depth").input_value()=="12"
-        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=fast4');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
+        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=reply5');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
         assert timings["fast"]["count"]==timings["detailed"]["count"]==3
         assert timings["fast"]["depth"]==12 and timings["detailed"]["depth"]==18
         assert timings["cached"]["ms"]<100,timings
@@ -69,6 +69,43 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert not auto_errors,auto_errors
         auto.close()
         print("SEMI_AUTO_BOTH_COLORS_PASS",flush=True)
+        # Reproduce the reported 8.O-O position; use real Stockfish with
+        # Lichess-style castling alias and verify the actual automatic reply.
+        incident=browser.new_page()
+        incident.goto(url+"?manual=1");incident.wait_for_function("document.querySelectorAll('#board button').length===64")
+        for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
+            incident.locator("#custom").fill(san);incident.locator("#add").click()
+        assert incident.locator("#fen").inner_text()=="r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8"
+        incident.route("https://explorer.lichess.ovh/**",lambda route:route.fulfill(json={"white":20,"draws":20,"black":20,"moves":[{"uci":"e8h8","white":8,"draws":8,"black":8},{"uci":"d7d6","white":3,"draws":3,"black":3}]},headers={"Access-Control-Allow-Origin":"*"}))
+        incident.locator("#opponent-mode").select_option("masters")
+        incident.locator("#opponent-play").click()
+        incident.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
+        assert "O-O" in incident.locator("#last-reply").inner_text() and "Engine + Masters union" in incident.locator("#last-reply").inner_text()
+        incident.close()
+        print("REPORTED_CASTLING_AUTO_REPLY_PASS",flush=True)
+        # A failed provider must never leave the opponent turn stalled.
+        fail=browser.new_page()
+        fail.route("https://explorer.lichess.ovh/**",lambda route:route.fulfill(status=503,body="unavailable",headers={"Access-Control-Allow-Origin":"*"}))
+        fail.goto(url+"?manual=1");fail.wait_for_function("document.querySelectorAll('#board button').length===64")
+        fail.locator("#opponent-play").click()
+        fail.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
+        assert "Engine-only fallback" in fail.locator("#last-reply").inner_text()
+        known=fail.evaluate("JSON.parse(localStorage.getItem('chesslab-opening-study-v1')||'{\"white\":{\"known\":{}}}').white.known")
+        assert not known,known
+        fail.close()
+        print("MASTERS_FAILURE_AUTO_FALLBACK_PASS",flush=True)
+        # A never-resolving provider is cut off by the opponent lookup budget.
+        slow=browser.new_page()
+        slow.add_init_script("""const original=window.fetch;window.fetch=(url,opts)=>String(url).includes('explorer.lichess.ovh')?new Promise((resolve,reject)=>opts.signal.addEventListener('abort',()=>reject(new DOMException('Cancelled','AbortError')),{once:true})):original(url,opts);""")
+        slow.goto(url+"?manual=1");slow.wait_for_function("document.querySelectorAll('#board button').length===64")
+        import time
+        started=time.monotonic();slow.locator("#opponent-play").click()
+        slow.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
+        elapsed=time.monotonic()-started
+        assert elapsed<8,elapsed
+        assert "Engine-only fallback" in slow.locator("#last-reply").inner_text()
+        print("MASTERS_TIMEOUT_AUTO_FALLBACK_PASS",round(elapsed,3),flush=True)
+        slow.close()
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)

@@ -68,4 +68,21 @@ with sync_playwright() as pw:
     page.locator("#cancel").click()
     assert not errors,errors
     print("OPENING_LIVE_SEMI_AUTO_PASS",flush=True)
+    # Exact reported position: inspect actual upstream castling UCI and
+    # validate the normalized response independently of the UI.
+    incident=browser.new_page()
+    incident.goto(BASE+"openings/?manual=1",wait_until="networkidle")
+    incident.wait_for_function("document.querySelectorAll('#board button').length===64")
+    for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
+        incident.locator("#custom").fill(san);incident.locator("#add").click()
+    fen=incident.locator("#fen").inner_text()
+    assert fen=="r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8",fen
+    raw=incident.evaluate("""async fen=>{const u=new URL('https://explorer.lichess.ovh/masters');u.searchParams.set('fen',fen);u.searchParams.set('moves','256');u.searchParams.set('topGames','0');const r=await fetch(u);if(!r.ok)throw Error('Masters '+r.status);return r.json()}""",fen)
+    print("REPORTED_POSITION_RAW_MASTERS",[(m["uci"],m.get("san"),m["white"]+m["draws"]+m["black"]) for m in raw["moves"]],flush=True)
+    parsed=incident.evaluate("""async raw=>{const {makeGame,parseMasters,PILOT}=await import('./model.mjs?v=reply5');return parseMasters(raw,makeGame([...PILOT,'f8c5','f3e5','c6e5','d2d4','c5d6','d4e5','d6e5','f1d3','g8f6','e1g1']))}""",raw)
+    print("REPORTED_POSITION_NORMALIZED_MASTERS",parsed["top"],flush=True)
+    started=time.monotonic();incident.locator("#opponent-play").click()
+    incident.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
+    print("REPORTED_POSITION_LIVE_AUTO_REPLY",incident.locator("#last-reply").inner_text(),round(time.monotonic()-started,3),flush=True)
+    assert "Engine + Masters union" in incident.locator("#last-reply").inner_text()
     browser.close()
