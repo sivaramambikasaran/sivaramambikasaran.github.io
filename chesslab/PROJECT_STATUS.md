@@ -75,3 +75,8 @@ Fixed user-reported stale move/outcome table after Next solution move in v02 (KP
 ## Course catalogue — 10 December 2026
 
 The former redirect at `/chesslab/` is replaced by a responsive branded course catalogue. Two available original courses (200 KPK and 240 KPKP); two planned courses (100 KPPK and 250 KPPKP). Course cards use original board compositions/verified roots and existing attributed piece artwork. Search and content-source filters support future original and public-domain classic courses. Local progress reads the existing storage keys and actual corpus IDs without writing; Continue and Review due/new deep links select existing roots/queues, with trainer navigation back to catalogue. No corpus, saved schema, opponent policy or direct course URLs changed. Added reproducible ID index and browser tests; CI/live deployment verification pending. See docs/COURSES.md. Prior solution-table fix general verification run 48494020150 passed; KPKP run 48494020168 was last observed in progress.
+
+
+## Catalogue QA correction — 10 December 2026
+
+Initial catalogue CI runs 48495583009 and 48495533990 exposed a KPK review-due link bug: Array.filter supplied an index as the optional timestamp parameter. Corrected the callback and cache-busted the trainer script; added explicit ordering and future-due exclusion checks. Earlier solution-table fix passed KPKP run 48494020168 as well as general run 48494020150. Corrected catalogue CI/live verification remains pending until actual evidence is available.
