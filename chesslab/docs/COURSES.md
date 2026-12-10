@@ -4,6 +4,12 @@
 
 The landing page is an academy/course catalogue rather than a single trainer. Organisation: platform → academy → course → concepts/chapters → exercises. Original courses and responsibly sourced public-domain classic-book courses are distinct content categories, not separate platforms.
 
+## Mandatory training standard
+
+> **The computer must not merely preserve the theoretical outcome; it must make achieving that outcome as challenging as reasonably possible for the learner.**
+
+Every course, including public-domain adaptations, must comply with [PHILOSOPHY.md](PHILOSOPHY.md). Preserve historical attribution and illustrative variations, but independently verify and supply challenging interactive replies; do not force historical moves or artificially weaken the opponent. Document the correctness oracle, opposition policy, search limits, and practical-resistance regression evidence for each course.
+
 ## Files and extension contract
 
 - `index.html`: accessible entry point, branding, search/filter, catalogue container, method and fallback links.
@@ -28,5 +34,5 @@ Classic courses: before importing any content, document the exact author, title,
 
 1. Add registry metadata and verified corpus index, stable IDs, accessible artwork and source metadata.
 2. Verify all course counts and real progress semantics, direct URLs, deep links, mobile layout and keyboard navigation; no network dependence for landing statistics beyond the small local index.
-3. Verify trainer chess logic independently; keep course-specific QA separate from catalogue checks. Confirm deployment and actual live assets.
+3. Verify trainer chess logic and practical-resistance acceptance tests independently; keep course-specific QA separate from catalogue checks. Confirm deployment and actual live assets.
 4. Update handover, status, verification and roadmap documents with evidence, limitations and next tasks. Never advertise planned material as available.

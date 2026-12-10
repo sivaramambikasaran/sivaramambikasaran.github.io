@@ -3,6 +3,11 @@
 **Current priorities (10 December 2026):** the latest [handover](docs/PROJECT-CONTINUITY.md) supersedes older numerical targets below: 240 KPKP exercises exist; finish policy-5 consolidation before the proposed Learn/Practise/Examination modes and 100 KPPK exercises. Long-term pawn-endgame target: 2,000 original exercises. See the handover for the complete allocation and gates. The milestone table below records the original roadmap.
 
 ## Product thesis
+
+> **The computer must not merely preserve the theoretical outcome; it must make achieving that outcome as challenging as reasonably possible for the learner.**
+
+[PHILOSOPHY.md](docs/PHILOSOPHY.md) applies across all planned academies, modes and source categories. Each new course requires objective-correctness and practical-resistance acceptance gates; human difficulty is separately evaluated and not inferred from engine score or move count.
+
 Play → Analyse → Identify → Learn → Practise → Repeat → Master. The core product connects independently developed conceptual curricula with positions from a player's own games. Exact chess verification and pedagogical quality are distinct requirements.
 
 ## Architecture (proposed)
