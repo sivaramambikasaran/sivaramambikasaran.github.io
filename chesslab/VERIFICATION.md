@@ -21,3 +21,8 @@ GitHub Actions 48339197897 completed successfully with local Syzygy WDL/DTZ and 
 
 ## Stronger opponent policy
 Previous KPK/KPKP full verification succeeded (48340151690, 48340151746). Direct KPK simulation: all 200 terminated under stronger policy, 1,659 Black replies, 726 changed; selection compared with all optimal moves. KPKP policy unit checks passed for WDL precedence, delaying forced loss, avoiding immediate draws, scarce correct replies and avoiding repeated positions. KPKP reference rebuild and end-to-end regression remain separate gates.
+
+
+## Policy-5 release checkpoint — 10 December 2026
+
+[Run 48490398187](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398187), commit 0d834a037ebf739a845ab6536bec99db8e4b852e: six regeneration jobs, assembly, and independent clock/tablebase/PGN/JS rules verification step passed. Browser integration with external requests blocked remained in progress. General verification run 48490398222 succeeded. Publication and deployment of the replacement corpus, and the specific KPKP-d27a24481549 browser regression, remain unconfirmed. See [handover](docs/PROJECT-CONTINUITY.md) for the required follow-up checks. Reference-only offline coverage is not a claim of exhaustive off-reference history correctness.
