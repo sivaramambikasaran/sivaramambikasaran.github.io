@@ -20,3 +20,7 @@ Pinned chess.js 1.4.0 (BSD-2-Clause), stockfish npm 19.0.1 (GPLv3), lite single-
 4. Add PGN import/export, graph traversal/editing, coverage/gap detection; then recall, spaced repetition, Woodpecker and examination. Future personal game import with consent. Human learning effectiveness requires real data, not synthetic labels.
 
 Implementation branch chesslab/opening-studio-pilot, commit c6ab21baf8eeb66cf4bad77f576ee630788e05f3; audit 48545565135. See [PROJECT-CONTINUITY.md](PROJECT-CONTINUITY.md) for current acceptance state. 
+
+## First pilot CI result
+
+all pilot gates passed (job 149148653545): pinned assets, 4/4 Node tests, Python-chess independent Three Knights root, actual local Stockfish Chromium MultiPV and mocked Masters union, illegal/custom move handling, reload persistence and mobile layout. Separate actual browser Masters probe after 3...Nf6 succeeded without a token: 18255 games, top moves f1b5 (Bb5), d2d4 (d4), g2g3 (g3); point-in-time data, not fixed fixtures. Artifact 16405926913 contains lockfile and local test assets. This is not exhaustive independent PV verification or production acceptance.
