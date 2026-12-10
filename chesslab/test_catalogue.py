@@ -71,6 +71,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             assert page.evaluate("p.id")==ids[course][1]
             assert page.locator("#mode").input_value()=="due"
             assert page.evaluate("list.length")==len(ids[course])-1
+            assert page.evaluate("list.slice(0,2).map(a=>a.id)")==ids[course][1:3]
+            assert ids[course][0] not in page.evaluate("list.map(a=>a.id)")
             page.get_by_role("link",name="All courses").click()
             page.wait_for_function("document.querySelectorAll('progress').length===2")
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
