@@ -25,6 +25,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
         assert 3<=page.locator("#recommendations article").count()<=6
         assert page.locator("#recommendations").inner_text().count("depth 12")>=3
+        assert page.locator("#recommendations .move-name").count()==page.locator("#recommendations article").count()
+        assert "PV:" not in page.locator("#recommendations").inner_text()
+        assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
+        print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
         page.locator("#custom").fill("a8a1");page.locator("#add").click();assert "Illegal" in page.locator("#notice").inner_text() or "Invalid" in page.locator("#notice").inner_text()
         page.locator("#custom").fill("Nf6");page.locator("#add").click();assert "White to move" in page.locator("#turn").inner_text()
         page.locator("#back").click();assert page.get_by_role("button",name="Remove Nf6",exact=True).count()==1

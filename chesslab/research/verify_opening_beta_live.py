@@ -43,6 +43,10 @@ with sync_playwright() as pw:
     report=page.locator("#sources").inner_text()
     assert "unavailable" not in report,report
     assert page.locator("#recommendations").inner_text().count("depth 12")==count
+    assert page.locator("#recommendations .move-name").count()==page.locator("#recommendations article").count()
+    assert "PV:" not in page.locator("#recommendations").inner_text()
+    assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
+    print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
     page.locator("#custom").fill("Nf6");page.locator("#add").click()
     assert "White to move" in page.locator("#turn").inner_text()
     page.locator("#back").click()

@@ -60,12 +60,24 @@ function click(sq){
 function renderRows(){
  const target=$("recommendations");target.replaceChildren();
  for(const row of rows){
-  const a=document.createElement("article"),label=document.createElement("strong");label.textContent=row.san+" · "+[row.engineRank?"Engine #"+row.engineRank:"",row.mastersRank?"Masters #"+row.mastersRank:""].filter(Boolean).join(" / ");a.append(label);
-  const e=document.createElement("p"),d=document.createElement("p"),pv=document.createElement("p");
-  const v=row.evaluation;e.textContent=v?("White evaluation "+(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue/100).toFixed(2))+" · depth "+v.depth+" · "+v.version):"Engine evaluation unavailable";
-  d.textContent=row.database?row.database.games+" master games"+(db?.total?" ("+(100*row.database.games/db.total).toFixed(2)+"% of "+db.total+")":"")+" · W/D/L "+row.database.white+"/"+row.database.draws+"/"+row.database.black:"Masters statistics unavailable";
-  pv.textContent=v?"PV: "+v.sanPV.join(" "):"";
-  a.append(e,d,pv,makeButton((ownerTurn()?"Choose ":"Override with ")+row.san,()=>choose(row.uci)));target.append(a)
+  const a=document.createElement("article"),label=document.createElement("strong");
+  a.className="move-option";label.className="move-name";label.textContent=row.san;
+  const ranks=document.createElement("span");ranks.className="move-ranks";
+  ranks.textContent=[row.engineRank?"Engine #"+row.engineRank:"",row.mastersRank?"Masters #"+row.mastersRank:""].filter(Boolean).join(" · ");
+  const heading=document.createElement("div");heading.className="move-heading";heading.append(label,ranks);
+  const evaluation=document.createElement("div");evaluation.className="move-eval";
+  const v=row.evaluation;const value=document.createElement("strong");
+  value.textContent=v?(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue>0?"+":"")+(v.whiteValue/100).toFixed(2)):"—";
+  const meta=document.createElement("span");meta.textContent=v?"White · depth "+v.depth:"Engine unavailable";if(v)meta.title=v.version;
+  evaluation.append(value,meta);
+  const stats=document.createElement("div");stats.className="move-stats";
+  const freq=document.createElement("strong");
+  freq.textContent=row.database&&db?.total?(100*row.database.games/db.total).toFixed(2)+"%":"—";
+  const detail=document.createElement("span");
+  detail.textContent=row.database?row.database.games.toLocaleString()+" games · W/D/L "+row.database.white+"/"+row.database.draws+"/"+row.database.black:"Masters unavailable";
+  stats.append(freq,detail);
+  const button=makeButton((ownerTurn()?"Choose ":"Override with ")+row.san,()=>choose(row.uci));button.className="move-select";
+  a.append(heading,evaluation,stats,button);target.append(a)
  }
 }
 async function run(custom=null,{autoPlay=false}={}){
