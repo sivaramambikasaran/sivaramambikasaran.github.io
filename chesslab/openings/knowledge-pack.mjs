@@ -1,4 +1,4 @@
-import {makeGame,identity,legal,validatePV,parseMasters,PILOT,MAX_REPERTOIRE_PLY} from "./model.mjs?v=horizon7";
+import {makeGame,play,identity,legal,validatePV,parseMasters,PILOT,MAX_REPERTOIRE_PLY} from "./model.mjs?v=horizon7";
 const ROOT=identity(makeGame(PILOT)),DB="chesslab-opening-pack-v1",STORE="packs";
 let installed=null,dbPromise;
 function database(){
@@ -31,7 +31,7 @@ export function lookupPack(path,depth){
  if(!installed||path.length<5||path.length>=MAX_REPERTOIRE_PLY||depth>installed.depth)return null;
  const g=makeGame(path);if(g.isGameOver())return null;
  // Avoid reusing history-insensitive pack scores on a repeated position.
- const keys=new Set();for(let i=0;i<=path.length;i++){const k=identity(makeGame(path.slice(0,i)));if(keys.has(k))return null;keys.add(k)}
+ const probe=makeGame(),keys=new Set([identity(probe)]);for(const u of path){play(probe,u);const k=identity(probe);if(keys.has(k))return null;keys.add(k)}
  return installed.index.get(identity(g))||null
 }
 export async function installPack(raw){

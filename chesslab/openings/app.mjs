@@ -1,6 +1,6 @@
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=horizon7";
 import {analyze,masters} from "./sources.mjs?v=horizon7";
-import {lookupPack,installPack,restorePack} from "./knowledge-pack.mjs?v=pack8";
+import {lookupPack,installPack,restorePack} from "./knowledge-pack.mjs?v=pack9";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
@@ -189,6 +189,6 @@ $("local-broadcast").checked=false;
 try{$("local-broadcast").checked=localStorage.getItem("chesslab-use-broadcast")==="yes"}catch{}
 $("local-broadcast").onchange=()=>{try{localStorage.setItem("chesslab-use-broadcast",$("local-broadcast").checked?"yes":"no")}catch{}};
 $("auto").checked=!new URLSearchParams(location.search).has("manual");render();
-restorePack().then(data=>{if(data)$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally"});
-if(automatic())run(null,{autoPlay:!ownerTurn()});
+const startupEpoch=epoch;
+restorePack().then(data=>{if(data)$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally";if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
 
