@@ -49,7 +49,8 @@ function checkedRaw(s,rows){
  if(!Array.isArray(rows)||rows.length!==ms.length||new Set(rows.map(a=>a[0])).size!==ms.length)throw Error("Tablebase move list mismatch");
  return rows.map(([uci,san,w,d])=>{let m=ms.find(x=>x.uci===uci);if(!m||R.san(s,m)!==san||![-2,-1,0,1,2].includes(w)||!Number.isFinite(d))throw Error("Invalid tablebase move facts");return {uci,san,w,d,m}})
 }
-async function loadRaw(s,e){
+class PrecisionCacheMiss extends Error{}
+async function loadRaw(s,e,localOnly=false){
  let k=R.positionKey(s);
  if(!rawFacts.has(k)&&cacheFiles[p?.theme]){
   let theme=p.theme;
@@ -58,6 +59,7 @@ async function loadRaw(s,e){
  }
  if(e!==epoch)throw Error("Cancelled analysis");
  if(rawFacts.has(k))return checkedRaw(s,rawFacts.get(k));
+ if(localOnly)throw new PrecisionCacheMiss("Policy 7 local cache miss");
  let controller=new AbortController();request=controller;let timer=setTimeout(()=>controller.abort(),12000);
  try{
   // Query at a fresh clock. The position's actual clock and repetition history
@@ -106,7 +108,28 @@ async function challengingBlack(s,options,e){
  for(const a of candidates){let n=R.apply(s,a.m),terminal=R.terminal(n,[...states,n]);a.next=n;a.end=terminal;let d=n.half===0||terminal?1:Number.isFinite(a.dtz)?1+Math.abs(a.dtz):0;
  a.meta=[d,Number(!!terminal),terminal?0:R.legal(n).length,terminal?0:R.legal(n).length,Math.min(2,1+states.filter(h=>R.positionKey(h)===R.positionKey(n)).length),Number(R.checked(n))];if(replyPolicy>=3)a.meta.push(...Challenge.raceMetrics(R,s,a.m,n,terminal));if(replyPolicy>=4)a.meta.push(...Challenge.retention(R,n,terminal));if(replyPolicy>=5)a.meta.push(tactics.get(a.uci));if(replyPolicy>=6)a.meta.push(Challenge.defendedRetention(R,n,terminal))}
  let sorted=Challenge.order(candidates),top=sorted[0],primary=a=>Challenge.rank(a).slice(0,8).join("|");
- let tied=sorted.filter(a=>primary(a)===primary(top)).slice(0,4);
+ let group=sorted.filter(a=>primary(a)===primary(top));
+ // No network probes solely for practical difficulty. All tied candidates
+ // must have complete, history-aware local lookahead or all use Policy 6.
+ if(replyPolicy>=7&&group.length>1){
+  try{
+   const localOptions=(n,h)=>Adjudication.options(R,n,h,x=>loadRaw(x,e,true));
+   const scores=await Precision.evaluate(R,s,states,group,localOptions);
+   if(e!==epoch)return null;
+   if(scores){
+    const complete=[];
+    for(const a of group){
+     let child=a.end?[]:await localOptions(a.next,[...states,a.next]);
+     if(e!==epoch)return null;
+     let v=Math.max(...child.map(x=>x.v)),meta=a.meta.slice();
+     meta[2]=child.filter(x=>x.v===v).length;meta[3]=child.length;meta[12]=scores.get(a.uci);
+     complete.push({...a,meta})
+    }
+    return Challenge.order(complete)[0]
+   }
+  }catch(err){if(e!==epoch)return null;if(!(err instanceof PrecisionCacheMiss))throw err}
+ }
+ let tied=group.slice(0,4);
  // A unique WDL/DTZ choice already gives the strongest primary defence.
  if(tied.length===1)return tied[0];
  for(const a of tied){if(a.end)continue;let child=await analyze(a.next,e,[...states,a.next]);if(e!==epoch||!child)return null;let v=Math.max(...child.map(x=>x.v));a.meta[2]=child.filter(x=>x.v===v).length;a.meta[3]=child.length}
