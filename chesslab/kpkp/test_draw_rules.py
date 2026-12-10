@@ -24,7 +24,7 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
     b=chess.Board("7k/8/8/8/8/8/8/KQ6 w - - 99 1")
     # Mate takes precedence over clock: test explicitly with a mate-in-one.
     b=chess.Board("7k/8/5KQ1/8/8/8/8/8 w - - 99 1")
-    mate=next(m for m in b.legal_moves if (lambda c:c.is_checkmate())(b.copy(stack=False)) ) if False else None
+    mate=None
     for m in list(b.legal_moves):
         b.push(m)
         if b.is_checkmate():assert terminal(b)=="checkmate" and o.value(b)==-1;mate=m
@@ -32,7 +32,8 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
     assert mate is not None
     b=chess.Board("7k/8/8/8/8/8/8/KQ6 w - - 0 1")
     # Same placement/turn, different history. Third occurrence is a draw.
-    for u in ["a1a2","h8h7","a2a1","h7h8"]*2:b.push_uci(u)
+    for u in ["a1a2","h8g8","a2a1","g8h8"]*2:
+        m=chess.Move.from_uci(u);assert m in b.legal_moves;b.push(m)
     assert terminal(b)=="threefold repetition"
     fresh=chess.Board(b.fen());assert terminal(fresh) is None
     assert o.value(b)==0 and o.value(fresh)==1

@@ -2,7 +2,7 @@ name: ChessLab verified KPKP release
 on:
   push:
     branches: [master]
-    paths: ['chesslab/kpkp/release_rebuild.py', 'chesslab/kpkp/adjudication.py', 'chesslab/kpkp/adjudication.js', 'chesslab/kpkp/assemble_release.py', 'chesslab/kpkp/verify_release.py', 'chesslab/kpkp/test_draw_rules.py', '.github/workflows/chesslab-kpkp-release.yml']
+    paths: ['chesslab/kpkp/release_rebuild.py', 'chesslab/kpkp/adjudication.py', 'chesslab/kpkp/adjudication.js', 'chesslab/kpkp/assemble_release.py', 'chesslab/kpkp/verify_release.py', 'chesslab/kpkp/test_draw_rules.py', 'chesslab/kpkp/test_adjudication.cjs', '.github/workflows/chesslab-kpkp-release.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -88,6 +88,7 @@ jobs:
         run: |
           python chesslab/kpkp/test_draw_rules.py /tmp/kpkp-syzygy
           python chesslab/kpkp/verify_release.py /tmp/kpkp-syzygy
+          node chesslab/kpkp/test_adjudication.cjs
           node chesslab/kpkp/test_rules.cjs
           node chesslab/kpkp/test_challenge.cjs
           node chesslab/kpkp/test_tactical.cjs

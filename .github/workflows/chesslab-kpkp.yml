@@ -43,6 +43,7 @@ jobs:
         if: hashFiles('chesslab/kpkp/manifest.json') != ''
         run: |
           python chesslab/kpkp/verify.py /tmp/kpkp-syzygy
+          node chesslab/kpkp/test_adjudication.cjs
           node chesslab/kpkp/test_rules.cjs
           node chesslab/kpkp/test_challenge.cjs
           node chesslab/kpkp/test_tactical.cjs
