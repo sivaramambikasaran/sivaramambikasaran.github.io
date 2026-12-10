@@ -5,9 +5,9 @@
 ## 1. Start here in every new chat
 
 1. Open [repository](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io) and locate `chesslab/`. Default branch: master. This is also a personal academic website; keep changes scoped to ChessLab and its dedicated workflows.
-2. Read this file in full, then [PHILOSOPHY.md](PHILOSOPHY.md), [COURSES.md](COURSES.md), [PROJECT_STATUS.md](../PROJECT_STATUS.md), [README.md](../README.md), [ROADMAP.md](../ROADMAP.md), [VERIFICATION.md](../VERIFICATION.md) and [KPKP README](../kpkp/README.md). Older entries are historical; the latest dated evidence and actual source supersede them.
+2. Read this file in full, then [PHILOSOPHY.md](PHILOSOPHY.md), [COURSES.md](COURSES.md), [RELEASES.md](RELEASES.md), [PROJECT_STATUS.md](../PROJECT_STATUS.md), [README.md](../README.md), [ROADMAP.md](../ROADMAP.md), [VERIFICATION.md](../VERIFICATION.md) and [KPKP README](../kpkp/README.md). Older entries are historical; the latest dated evidence and actual source supersede them.
 3. Inspect master HEAD, manifest, relevant source and GitHub Actions jobs/steps/artifacts. Report what is implemented, tested, staged, published and deployed separately. Never infer successful release from a green unit test or generation job.
-4. Work on current master (or a feature branch based on it), not an old handover branch. During a release with an unchanged-master publication guard, stage documentation on a separate branch and merge only after that release terminates.
+4. Work on current master (or a feature branch based on it), not an old handover branch. Use the independent release process in [RELEASES.md](RELEASES.md). The historical whole-master guard is replaced by course dependency fingerprints; unrelated docs/site/course changes need not block an audited release. Changes to actual shared dependencies still require re-audit.
 5. Continue from the first unfinished task in Section 4; preserve all previously verified functionality, identifiers and progress. At each milestone, update continuity, status and verification records in GitHub; include commit, run/artifact IDs, exact test scope, failures and next actions. Do not claim work was performed unless there is evidence.
 
 ## 2. Product vision and non-negotiables
@@ -66,7 +66,7 @@ Remaining (in order):
 - [ ] Measure cache coverage, online requests per exercise, cache misses and latency; sample meaningful off-reference lines, including underpromotion, both-queen and repetition/clock boundaries. Add high-value cached branches if needed; confirm online failure pauses safely. The 57794 entries are not a measured cache-hit rate or proof of offline coverage of every possible learner history.
 - [ ] Update PROJECT_STATUS.md, VERIFICATION.md and this handover with actual deployment, measured cache metrics and residual issues. Independent expert review, difficulty calibration and broader accessibility/cross-browser validation remain open.
 
-**Do not start the next curriculum module before consolidation and deployment checks pass.** Never bypass the unchanged-source guard, import unaudited shards, suppress assertions or hardcode successful lines. If a failure is found, retain the last verified corpus, provide logs and precise reproducer, and rerun affected gates.
+**Do not start the next curriculum module before consolidation and deployment checks pass.** Never bypass the course dependency guard, import unaudited shards, suppress assertions or hardcode successful lines. If a failure is found, retain the last verified corpus, provide logs and precise reproducer, and rerun affected gates.
 
 ## 5. Next development after P0
 
@@ -124,3 +124,10 @@ Initial catalogue CI 48495583009 and 48495533990 failed the KPK review-due deep-
 ## New immediate blocker — defended pawn policy 6
 
 Prioritize the newly reported 8.Qb3 hanging-promotion regression before curriculum expansion. User's exact FEN is 8/3K4/8/8/8/1Q6/1p1k4/8 b - - 11 8. On equal tactical scores, a legal recapture of equal or greater material means the White capture is not free. Policy 6 adds a defended-retention count ahead of raw retention and promotion pressure, after exact root WDL and tactical minimax; no move is hardcoded. Direct JS result selects Kc1, with Qxb2+ Kxb2 a draw. Rebuild all 240 roots with policy 6, independently verify WDL and new metrics and run both previous and new browser fixtures; publish only via existing guarded release, then confirm live deployment. Keep policy 5 active until successful audited publication. Check latest runs and manifest; verify_live.py accepts matched policy versions >=5. This supersedes the older P0 checklist only where policy version changed.
+
+
+## Independent course releases — 10 December 2026
+
+Policy 6 release run 48498165392 completed all six regeneration jobs, independent clock/tablebase/PGN/rules/tactical audit, offline browser integration and publication. Published commit b7c578074c21d252a421b5f01c62aa1a33a83d5a; 240 roots, 7479 reference plies, 58461 cache entries, 8 changed lines, zero unresolved roots; reference and runtime policy 6. Philosophy PR #6 merged at 474a77de0a18602f1168bd388dad0c774d1d1449. Catalogue correction general run 48496788382 and its live check 48496788307 passed; policy-6 source commit live run 48498165395 passed against that checkout, not proof of the subsequent policy-6 corpus deployment.
+
+Author requested independently verifiable/releasable units. Read [RELEASES.md](RELEASES.md) for the new KPK/KPKP separate audit/publish/live workflows, artifact seals, stable-root checks, dependency-scoped guard, non-force race-safe retry, and catalogue-only integration. New infrastructure CI/publication/deployment evidence remains to be confirmed; report these separately. Course releases protect generated outputs, not separate Pages hosting. Next: verify new guard tests, each independent release receipt and live identity; retain cache/branch measurement and mode/curriculum priorities.

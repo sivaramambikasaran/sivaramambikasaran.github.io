@@ -1,4 +1,4 @@
-"""Compare publicly served ChessLab assets to this checkout, including the policy-5 corpus."""
+"""Compare publicly served ChessLab assets to this checkout, for each independent course."""
 import argparse
 import hashlib
 import json
@@ -13,21 +13,31 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--attempts", type=int, default=1)
     parser.add_argument("--interval", type=int, default=15)
+    parser.add_argument("--course", choices=["all","catalogue","kpk","kpkp"], default="all")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "kpkp/manifest.json").read_text())
-    assert manifest["replyPolicy"] == manifest["runtimeReplyPolicy"] and manifest["replyPolicy"] >= 5
-    paths = ["index.html", "catalogue.js", "catalogue.css", "course-index.json",
-             "v02/index.html", "v02/app.js", "v02/core.js", "v02/style.css",
-             "v02/positions.js", "v02/positions.json", "v02/table-P.js",
-             "v02/table-Q.js", "v02/table-R.js", "v02/training.pgn",
-             "kpkp/index.html", "kpkp/app.js", "kpkp/rules.js", "kpkp/challenge.js",
-             "kpkp/tactical.js", "kpkp/adjudication.js", "kpkp/style.css",
-             "kpkp/manifest.json", "kpkp/training.pgn"]
-    paths += ["kpkp/"+p for p in manifest["files"] + list(manifest["cacheFiles"].values())]
-    paths += ["v02/pieces/"+color+piece+".svg" for color in "wb" for piece in "KQRBNP"]
-    # Actual directory routes must serve the corresponding index, not an old redirect.
-    routes = [("", "index.html"), ("v02/", "v02/index.html"), ("kpkp/", "kpkp/index.html")]
-    routes += [(p,p) for p in paths if p not in {"index.html","v02/index.html","kpkp/index.html"}]
+    paths=[];routes=[]
+    if args.course in ("all","catalogue"):
+        paths += ["catalogue.js","catalogue.css","course-index.json","v02/pieces/bN.svg"]
+        routes.append(("","index.html"))
+    if args.course in ("all","kpk"):
+        routes.append(("v02/","v02/index.html"))
+        paths += ["v02/"+p for p in ("app.js","core.js","style.css","positions.js","positions.json",
+                    "table-P.js","table-Q.js","table-R.js","training.pgn","lessons.html")]
+        paths += [f"v02/training-{n}.pgn" for n in range(1,9)]
+        if (ROOT/"v02/release-identity.json").exists():paths.append("v02/release-identity.json")
+    if args.course in ("all","kpkp"):
+        manifest=json.loads((ROOT/"kpkp/manifest.json").read_text())
+        assert manifest["replyPolicy"] == manifest["runtimeReplyPolicy"] and manifest["replyPolicy"] >= 5
+        routes.append(("kpkp/","kpkp/index.html"))
+        paths += ["kpkp/"+p for p in ("app.js","rules.js","challenge.js","tactical.js","adjudication.js",
+                    "style.css","manifest.json","training.pgn","release-report.json")]
+        paths += [f"kpkp/training-{n}.pgn" for n in range(1,11)]
+        paths += ["kpkp/"+p for p in manifest["files"]+list(manifest["cacheFiles"].values())]
+        paths.append("v02/style.css")
+        if (ROOT/"kpkp/release-identity.json").exists():paths.append("kpkp/release-identity.json")
+    if args.course in ("all","kpk","kpkp"):
+        paths += ["v02/pieces/"+color+piece+".svg" for color in "wb" for piece in "KQRBNP"]
+    routes += [(p,p) for p in sorted(set(paths))]
     for attempt in range(1, args.attempts+1):
         failures = []
         for route, path in routes:
@@ -44,7 +54,7 @@ def main():
             except Exception as exc:
                 failures.append(f"{route or '/'}: {exc}")
         if not failures:
-            print(f"LIVE_DEPLOYMENT_PASS {len(routes)} exact file matches; policy {manifest['replyPolicy']}, {manifest['count']} KPKP roots", flush=True)
+            print(f"LIVE_DEPLOYMENT_PASS {args.course} {len(routes)} exact file matches", flush=True)
             return
         print(f"Attempt {attempt}/{args.attempts}: {len(failures)} mismatches/errors", flush=True)
         print("\n".join(failures), flush=True)

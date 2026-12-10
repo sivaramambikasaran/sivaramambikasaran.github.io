@@ -1,6 +1,6 @@
 # Project roadmap
 
-**Current priorities (10 December 2026):** the latest [handover](docs/PROJECT-CONTINUITY.md) supersedes older numerical targets below: 240 KPKP exercises exist; finish policy-5 consolidation before the proposed Learn/Practise/Examination modes and 100 KPPK exercises. Long-term pawn-endgame target: 2,000 original exercises. See the handover for the complete allocation and gates. The milestone table below records the original roadmap.
+**Current priorities (10 December 2026):** the latest [handover](docs/PROJECT-CONTINUITY.md) supersedes older numerical targets below: 240 KPKP exercises exist; finish policy-6 deployment and independent release consolidation before the proposed Learn/Practise/Examination modes and 100 KPPK exercises. Long-term pawn-endgame target: 2,000 original exercises. See the handover for the complete allocation and gates. The milestone table below records the original roadmap.
 
 ## Product thesis
 
@@ -18,6 +18,10 @@ Course catalogue implemented as a registry-driven landing page: academy → cour
 3. Training: interactive chessboard, solution trees, hints, engine sparring, spaced repetition and timed Woodpecker cycles.
 4. Personal coach: opt-in Lichess/Chess.com imports, error extraction and concept hypotheses, confidence estimates, personalised exercise selection and game-transfer metrics.
 5. Storage/service: start static; later use Python API, PostgreSQL, background worker pool and a responsive web UI. Defer a graph database until the workload demonstrates a need.
+
+## Independent releases
+
+Each course owns its audit, generated-output publication, release identity and deployment verification. Shared dependencies and catalogue integration are explicit. See [RELEASES.md](docs/RELEASES.md); unrelated repository commits no longer require regenerating an unchanged course.
 
 ## Content contract
 Position ID and FEN, side and objective, all accepted moves, solution tree, outcome convention, verification method/version/configuration, provenance and licence, concept tags with evidence, prerequisite concepts, difficulty estimate and calibration data, hint and explanation, review status and date. Distinguish exact tablebase values from approximate engine scores. Do not label a position as teaching a particular concept without evidence or review. Preserve valid alternative solutions.

@@ -51,3 +51,10 @@ Direct execution of JS Rules/Tactical/Challenge on exact 8.Qb3 history selected 
 ## Platform-wide opposition acceptance standard — 10 December 2026
 
 Author approved the governing principle in [PHILOSOPHY.md](docs/PHILOSOPHY.md): The computer must not merely preserve the theoretical outcome; it must make achieving that outcome as challenging as reasonably possible for the learner. Every course must independently verify objective preservation and assess practical resistance separately, including counterplay, recaptures, meaningful sacrifices and unnecessary material loss. Document engine/tablebase limits, full-line replay and reference/live parity. No claim that current courses already meet a globally optimal human-difficulty criterion; the policy-6 release is separately gated.
+
+
+## Independent release architecture — 10 December 2026
+
+Policy 6 release run 48498165392 completed all six regeneration jobs, independent clock/tablebase/PGN/rules/tactical audit, offline browser integration and publication. Published commit b7c578074c21d252a421b5f01c62aa1a33a83d5a; 240 roots, 7479 reference plies, 58461 cache entries, 8 changed lines, zero unresolved roots; reference and runtime policy 6. Philosophy PR #6 merged at 474a77de0a18602f1168bd388dad0c774d1d1449. Catalogue correction general run 48496788382 and its live check 48496788307 passed; policy-6 source commit live run 48498165395 passed against that checkout, not proof of the subsequent policy-6 corpus deployment.
+
+Added real-Git regression suite test_course_release.py; checks scoped dependency additions/deletions, shared files, concurrent unrelated commits, same-course stale publication, root identity and artifact integrity. KPK and KPKP release jobs seal independently audited output bundles, verify current relevant tree identity, publish only allowlisted paths with a fast-forward push and bounded retry, and independently check live deployment. Catalogue integration is separate. New workflow execution and postpublication identity results pending; see [RELEASES.md](docs/RELEASES.md).

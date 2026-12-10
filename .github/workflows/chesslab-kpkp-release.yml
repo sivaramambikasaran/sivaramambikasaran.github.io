@@ -2,7 +2,7 @@ name: ChessLab verified KPKP release
 on:
   push:
     branches: [master]
-    paths: ['chesslab/kpkp/release_rebuild.py', 'chesslab/kpkp/challenge.js', 'chesslab/kpkp/test_defence.py', 'chesslab/kpkp/adjudication.py', 'chesslab/kpkp/adjudication.js', 'chesslab/kpkp/assemble_release.py', 'chesslab/kpkp/verify_release.py', 'chesslab/kpkp/test_draw_rules.py', 'chesslab/kpkp/test_adjudication.cjs', '.github/workflows/chesslab-kpkp-release.yml']
+    paths: ['chesslab/kpkp/*.py', 'chesslab/kpkp/*.js', 'chesslab/kpkp/*.cjs', 'chesslab/kpkp/index.html', 'chesslab/kpkp/style.css', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab-kpkp-release.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -65,6 +65,8 @@ jobs:
         with:
           pattern: shard-*
           path: release-stage
+      - name: Course-scoped release guard regression
+        run: python chesslab/test_course_release.py
       - name: Assemble candidate (not published)
         run: |
           for d in release-stage/shard-*; do mv "$d" "release-stage/${d##*shard-}"; done
@@ -97,6 +99,12 @@ jobs:
         run: |
           python -m playwright install --with-deps chromium
           python chesslab/kpkp/test_browser.py /tmp/kpkp-syzygy
+      - name: Seal independently audited KPKP outputs
+        run: python chesslab/course_release.py seal kpkp "${{ github.sha }}" "${{ runner.temp }}/kpkp-bundle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audited-kpkp-bundle
+          path: ${{ runner.temp }}/kpkp-bundle/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -111,26 +119,34 @@ jobs:
     needs: audit
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: audited-kpkp-release
-          path: chesslab/kpkp
-      - name: Publish only the audited corpus if source head is unchanged
-        env:
-          EXPECTED: ${{ github.sha }}
-        run: |
-          git fetch origin master
-          test "$(git rev-parse origin/master)" = "$EXPECTED" || { echo "Source changed; do not publish stale corpus"; exit 1; }
-          test -f chesslab/kpkp/release-report.json
-          git config user.name "ChessLab verification"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add chesslab/kpkp/data/*.json chesslab/kpkp/manifest.json chesslab/kpkp/release-report.json chesslab/kpkp/training*.pgn
-          git diff --cached --quiet && exit 0
-          git commit -m "Publish audited policy-6 KPKP corpus and offline branch cache"
-          git push origin HEAD:master
+          name: audited-kpkp-bundle
+          path: ${{ runner.temp }}/kpkp-bundle
+      - name: Publish audited KPKP course only
+        id: publish
+        run: python chesslab/course_release.py publish kpkp "${{ github.sha }}" "${{ runner.temp }}/kpkp-bundle"
+  live:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.commit }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm this course's exact published files on the live site
+        run: python chesslab/verify_live.py --course kpkp --attempts 6 --interval 20

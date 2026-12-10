@@ -83,6 +83,11 @@ def main():
                     board=chess.Board(p["fen"])
                     if p["t"]:board=board.mirror()
                     assert game.board().fen()==board.fen()
+                    def actual(s):
+                        m=chess.Move.from_uci(s)
+                        return chess.Move(chess.square_mirror(m.from_square),chess.square_mirror(m.to_square),promotion=m.promotion).uci() if p["t"] else s
+                    assert [m.uci() for m in game.mainline_moves()]==[actual(m["uci"]) for m in p["pv"]],p["id"]
+                    assert {node.move.uci() for node in game.variations}=={actual(m["uci"]) for m in p["moves"]},p["id"]
                 assert chess.pgn.read_game(f) is None
     report["positions"]=200
     report["table_sha256"]={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(tbdir.glob("*.rtbw"))}

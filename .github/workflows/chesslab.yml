@@ -1,11 +1,19 @@
-name: ChessLab verification
+name: ChessLab KPK verification and release
 on:
   push:
     branches: [master]
-    paths: ['chesslab/**', '.github/workflows/chesslab.yml']
+    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
   pull_request:
-    paths: ['chesslab/**', '.github/workflows/chesslab.yml']
+    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Regenerate the KPK corpus and PGNs with unchanged root IDs/FEN/objectives
+        type: boolean
+        default: false
+concurrency:
+  group: chesslab-kpk-release-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -23,14 +31,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Course-scoped release guard regression
+        run: python ../test_course_release.py
       - name: Reproduce exact tables and exercise corpus
         run: |
           node generate.cjs
-          git diff --exit-code -- table-P.js table-Q.js table-R.js positions.js positions.json solver-report.json
+          if [ "${{ inputs.rebuild }}" != 'true' ]; then
+            git diff --exit-code -- table-P.js table-Q.js table-R.js positions.js positions.json solver-report.json
+          fi
       - name: Challenge policy regression
         run: node test_challenge.cjs
       - name: Install independent chess library
         run: python -m pip install python-chess==1.999
+      - name: Export regenerated PGNs (explicit rebuild only)
+        if: inputs.rebuild == true
+        run: python export_pgn.py
       - name: Download independent Syzygy WDL tables
         run: |
           mkdir -p /tmp/chesslab-syzygy
@@ -43,10 +58,16 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
-      - name: Course catalogue and progress integration
-        run: python ../test_catalogue.py
       - name: Browser integration and mobile QA
         run: python test_browser.py
+      - name: Seal independently audited KPK outputs
+        if: github.ref == 'refs/heads/master'
+        run: python ../course_release.py seal kpk "${{ github.sha }}" "${{ runner.temp }}/kpk-bundle"
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/master'
+        with:
+          name: audited-kpk-bundle
+          path: ${{ runner.temp }}/kpk-bundle/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -55,5 +76,38 @@ jobs:
             chesslab/v02/independent-report.json
             chesslab/v02/mobile-qa.png
             chesslab/v02/desktop-qa.png
-            chesslab/catalogue-desktop-qa.png
-            chesslab/catalogue-mobile-qa.png
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: audited-kpk-bundle
+          path: ${{ runner.temp }}/kpk-bundle
+      - name: Publish audited KPK course only
+        id: publish
+        run: python chesslab/course_release.py publish kpk "${{ github.sha }}" "${{ runner.temp }}/kpk-bundle"
+  live:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.commit }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm this course's exact published files on the live site
+        run: python chesslab/verify_live.py --course kpk --attempts 6 --interval 20
