@@ -1,5 +1,11 @@
 # ChessLab v0.2 beta — 9 December 2026
 
+## Opening Repertoire Studio — pilot implementation checkpoint, 10 December 2026
+
+Author-approved [opening studio specification](docs/OPENING-REPERTOIRE.md) (under chesslab/docs). Implementation is isolated in branch [chesslab/opening-studio-pilot](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/tree/chesslab/opening-studio-pilot), commit c6ab21baf8eeb66cf4bad77f576ee630788e05f3. Pilot CI [48545565135](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48545565135): pinned dependency installation, local engine asset preparation and Node unit tests passed; independent Python reference position, Chromium actual engine/mock Masters, and live Masters probe still pending at this checkpoint. Not merged or deployed. Do not link publicly until all release gates pass.
+
+The 473-exercise endgame release remains accepted and live. Opening recommendations: union of three unrestricted Stockfish MultiPV moves and three most frequently played Lichess Masters moves, deduplicated by legal UCI; any legal user choice allowed; cross-evaluate Masters-only moves. Three Knights is pilot root, not hardcoded restriction. Separate White/Black graph and storage; browser-only Stockfish 19 lite single-threaded WASM and chess.js 1.4.0. Missing/failed provider data explicitly labelled. Before publication: verify real API access, independent rules/variations, browser and error paths, lock dependencies, GPLv3 corresponding-source and BSD notices, package asset deployment and live identity. PGN and training are subsequent work. Human difficulty calibration remains open.
+
 ## Accepted 473-exercise release — 10 December 2026
 
 Published and independently verified live at commit [f389e0e](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/commit/f389e0e62b9d4c26822770261b3b4682fe34c732). Active inventory: KPK 218 (139 wins, 79 draws); KPKP 255 (144 wins, 111 draws); total 473 (283 wins, 190 draws). All 33 additions admitted (24 Expert, 9 Master); existing ordered roots and full records retained, local storage keys unchanged. Difficulty labels remain computational heuristics, not human-calibrated ratings.
