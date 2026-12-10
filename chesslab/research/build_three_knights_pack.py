@@ -80,12 +80,24 @@ def analyze(shard,shards,depth):
  data=Path("pack-build");seed=json.loads((data/"seed.json").read_text())
  eng=chess.engine.SimpleEngine.popen_uci(os.environ["STOCKFISH"],timeout=180)
  eng.configure({"Threads":1,"Hash":128})
- out=[]
+ out=[];reused=0
+ previous=Path("chesslab/openings/packs/three-knights-1000.json")
+ old={}
+ if previous.exists():
+  pack=json.loads(previous.read_text())
+  if pack["depth"]==depth and pack["engineSha256"]==digest(os.environ["STOCKFISH"]):
+   old={e["key"]:e for e in pack["entries"]}
  try:
   for i,e in enumerate(seed["entries"]):
    if i%shards!=shard:continue
    b=position(e["path"]);assert key(b)==e["key"] and len(e["path"])<30
-   n=min(3,b.legal_moves.count());result=eng.analyse(b,chess.engine.Limit(depth=depth),multipv=n,game=object())
+   n=min(3,b.legal_moves.count())
+   # Reuse only exact original move history and engine build/depth.
+   prior=old.get(e["key"])
+   if prior and prior["path"]==e["path"] and len(prior["engine"])==n:
+    out.append({"key":e["key"],"engine":prior["engine"]});reused+=1
+    continue
+   result=eng.analyse(b,chess.engine.Limit(depth=depth),multipv=n,game=object())
    rows=[]
    for rank,x in enumerate(result,1):
     assert x["depth"]>=depth and not x.get("lowerbound") and not x.get("upperbound")
@@ -96,7 +108,8 @@ def analyze(shard,shards,depth):
    out.append({"key":e["key"],"engine":rows})
    print("ANALYSED",i,"depth",depth,flush=True)
  finally:eng.quit()
- dump(data/f"shard-{shard}.json",{"engineSha256":digest(os.environ["STOCKFISH"]),"depth":depth,"rows":out})
+ print("SHARD_PASS",shard,"positions",len(out),"reused",reused,flush=True)
+ dump(data/f"shard-{shard}.json",{"engineSha256":digest(os.environ["STOCKFISH"]),"depth":depth,"rows":out,"reused":reused})
 def merge(shards,depth):
  data=Path("pack-build");seed=json.loads((data/"seed.json").read_text());allrows={};hashes=set()
  for i in range(shards):
