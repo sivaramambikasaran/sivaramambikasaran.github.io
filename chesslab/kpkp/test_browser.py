@@ -97,6 +97,25 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert "0 / 40" in page.locator("#progress").inner_text()
         page.locator("#pause").click();assert page.locator("#pause").inner_text()=="Resume cycle"
         page.locator("#demo").click();page.locator("#step").click();assert page.locator("#history").inner_text().startswith("1.")
+        # Every demonstration position must render its own verified move list,
+        # with absolute White/Black outcomes and side-to-move highlighting.
+        for objective in (0,1):
+            page.evaluate("(objective) => {list=positions;idx=list.findIndex(a=>a.objective===objective&&a.pv.length>=5);reset(false,false)}",objective)
+            page.locator("#demo").click()
+            result=page.evaluate("""() => {
+                let sides=new Set(),plies=0;
+                function check(){let actual=Array.from($("alternatives").children,r=>[r.children[0].textContent,r.children[1].textContent,r.children[1].className]);
+                    let expected=[];if(!ended){let row=p.states[history.length];if(row[0]!==R.fen(s))throw Error("wrong reference position");let best=Math.max(...row[2].map(a=>a[2]));
+                    expected=row[2].map(a=>{let v=s.t==="w"?a[2]:-a[2];return [a[1],v===1?"White wins":v===0?"Draw":"Black wins",a[2]===best?"correct":"incorrect"]});sides.add(s.t)}
+                    if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error(p.id+" stale solution table at "+R.fen(s));}
+                check();while(!ended&&plies<p.pv.length){$("step").click();plies++;check()}
+                if(!ended||sides.size!==2||!$("step").hidden)throw Error("demo did not terminate");return plies;
+            }""")
+            assert result>=5
+            page.locator("#reset").click()
+            assert page.locator("#alternatives > div").count()==0
+            page.wait_for_function("!!choices && !busy")
+        if strong_cache:assert not unexpected,unexpected[:5]
         page.set_viewport_size({"width":375,"height":812});assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.screenshot(path=str(ROOT/"mobile-qa.png"),full_page=True)
         page.set_viewport_size({"width":1280,"height":900});page.screenshot(path=str(ROOT/"desktop-qa.png"),full_page=True)
