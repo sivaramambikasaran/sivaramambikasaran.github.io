@@ -139,13 +139,14 @@ def publish(repo,course,source,bundle,run_id,attempts=5):
                 receipt.write_text(json.dumps(record,indent=2,sort_keys=True)+"\n")
                 git(work,"add","--",*output_paths(course),receipt_path(course))
                 if subprocess.run(["git","-C",str(work),"diff","--cached","--quiet"]).returncode==0:
-                    print("COURSE_ALREADY_PUBLISHED",course,flush=True);return
+                    print("COURSE_ALREADY_PUBLISHED",course,flush=True);return head
                 git(work,"-c","user.name=ChessLab verification","-c","user.email=github-actions[bot]@users.noreply.github.com",
                     "commit","-m",f"Publish audited ChessLab {course} release",capture=False)
                 # A normal fast-forward push is the final atomic race check.
                 pushed=subprocess.run(["git","-C",str(work),"push","origin","HEAD:refs/heads/master"]).returncode==0
                 if pushed:
-                    print("COURSE_PUBLISHED",course,rev(work,"HEAD"),flush=True);return
+                    published=rev(work,"HEAD")
+                    print("COURSE_PUBLISHED",course,published,flush=True);return published
             finally:
                 git(repo,"worktree","remove","--force",str(work),capture=False)
         git(repo,"fetch","origin","refs/heads/master:refs/remotes/origin/master",capture=False)
@@ -159,5 +160,7 @@ def main():
     p.add_argument("bundle",type=Path);p.add_argument("--run-id",default=os.getenv("GITHUB_RUN_ID","local"))
     a=p.parse_args();repo=Path(git(Path.cwd(),"rev-parse","--show-toplevel").decode().strip())
     source=rev(repo,a.source+"^{commit}")
-    (seal if a.action=="seal" else publish)(repo,a.course,source,a.bundle.resolve(),a.run_id)
+    result=(seal if a.action=="seal" else publish)(repo,a.course,source,a.bundle.resolve(),a.run_id)
+    if a.action=="publish" and os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("commit="+result+"\n")
 if __name__=="__main__":main()
