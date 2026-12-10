@@ -111,7 +111,7 @@ async function challengingBlack(s,options,e){
  let group=sorted.filter(a=>primary(a)===primary(top));
  // No network probes solely for practical difficulty. All tied candidates
  // must have complete, history-aware local lookahead or all use Policy 6.
- if(replyPolicy>=7&&group.length>1){
+ if(replyPolicy>=7&&group.length>1&&s.b.some(p=>p==='P'||p==='p')){
   try{
    const localOptions=(n,h)=>Adjudication.options(R,n,h,x=>loadRaw(x,e,true));
    const scores=await Precision.evaluate(R,s,states,group,localOptions);
