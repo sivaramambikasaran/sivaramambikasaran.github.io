@@ -55,3 +55,6 @@ All courses must follow [DIFFICULTY.md](DIFFICULTY.md). Display explicitly provi
 ## Educational completion
 
 Each future course must specify objective-specific stopping predicates, separate from WDL and formal game adjudication; see [COMPLETION.md](COMPLETION.md). A routine conversion is sufficient for a pawn technique exercise but not for a dedicated mating-technique exercise. Preserve full reference evidence, optionally continue, and keep timed-cycle conventions comparable.
+
+
+Every course must define examination grading and feedback isolation, per [EXAMINATION.md](EXAMINATION.md). Assess actual best available outcomes after legal mistakes; keep assessment history separate from practice.
