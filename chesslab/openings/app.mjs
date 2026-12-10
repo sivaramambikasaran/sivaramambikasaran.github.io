@@ -1,9 +1,10 @@
-import {PILOT,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=reply5";
-import {analyze,masters} from "./sources.mjs?v=reply5";
+import {PILOT,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=realtime6";
+import {analyze,masters} from "./sources.mjs?v=realtime6";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
 let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
+let prefetchTimer=null,prefetchController=null;
 try{study=loadStudy(localStorage.getItem(STUDY_STORAGE))}catch(e){$("notice").textContent="Study metadata not loaded: "+e.message}
 function ownerTurn(){return game.turn()===(color()==="white"?"w":"b")}
 function automatic(){return $("auto").checked}
@@ -11,7 +12,7 @@ function saveStudy(){try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study
 function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
-function invalidate(){epoch++;controller?.abort();controller=null;rows=[];db=null;completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
+function invalidate(){clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
 function go(p,{follow=false,skip=[]}={}){invalidate();path=[...p];game=makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
 function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(game.isGameOver())throw Error("Game over — go back to continue");if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();const san=legal(game).get(u).san;go([...path,u],{follow});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation.");if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
@@ -126,8 +127,20 @@ async function run(custom=null,{autoPlay=false}={}){
   try{const x=await analyze(p,{...opts,restrict:missing});if(epoch!==at)return;rows=combine(g,eng,db,x);$("sources").textContent=summary+" · cross-evaluation complete"}
   catch(e){if(epoch===at)$("sources").textContent=summary+" · cross-evaluation unavailable: "+e.message}
  }
- if(epoch===at){controller=null;renderRows()}
+ if(epoch===at){controller=null;renderRows();schedulePrefetch()}
 }
+// Only one low-priority local engine search at a time, never speculative external API calls.
+function schedulePrefetch(){
+ if(!automatic()||!ownerTurn()||!rows.length||game.isGameOver()||document.hidden||!$("prefetch").checked)return;
+ const at=epoch,p=[...path],depth=+$("depth").value;
+ const next=rows.find(r=>r.engineRank===1)||rows[0];
+ prefetchTimer=setTimeout(async()=>{
+  if(epoch!==at||controller||document.hidden||!$("prefetch").checked)return;
+  const c=new AbortController();prefetchController=c;
+  try{await analyze([...p,next.uci],{depth,signal:c.signal,timeout:2500})}catch{}finally{if(prefetchController===c)prefetchController=null}
+ },350);
+}
+
 
 function playOpponent(){
  if(ownerTurn()||game.isGameOver())return;

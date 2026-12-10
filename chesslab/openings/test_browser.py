@@ -21,11 +21,16 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
         print("OPENING_DARK_THEME_PASS",flush=True)
         assert page.locator("#depth").input_value()=="12"
-        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=reply5');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
+        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=realtime6');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
         assert timings["fast"]["count"]==timings["detailed"]["count"]==3
         assert timings["fast"]["depth"]==12 and timings["detailed"]["depth"]==18
         assert timings["cached"]["ms"]<100,timings
         print("ENGINE_LATENCY_BENCHMARK",json.dumps(timings),flush=True)
+        page.wait_for_function("""async()=>{const {readEngine}=await import('./analysis-cache.mjs?v=realtime6');return !!await readEngine(JSON.stringify(['stockfish-19-lite-single-19.0.1',['e2e4','e7e5','g1f3','b8c6','b1c3'],12,[]]))}""")
+        page.reload();page.wait_for_function("document.querySelectorAll('#board button').length===64")
+        persisted=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=realtime6');const Original=window.Worker;window.Worker=function(){throw Error('Worker must not start on cache hit')};try{const t=performance.now(),r=await analyze(['e2e4','e7e5','g1f3','b8c6','b1c3'],{depth:12});return {ms:performance.now()-t,count:r.length}}finally{window.Worker=Original}}""")
+        assert persisted["count"]==3,persisted
+        print("PERSISTENT_ENGINE_CACHE_PASS",json.dumps(persisted),flush=True)
         page.locator("#depth").select_option("12");page.locator("#analyze").click()
         page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
         page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
