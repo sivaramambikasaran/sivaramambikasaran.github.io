@@ -132,6 +132,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert not boundary.locator("#add").is_disabled()
         boundary.close()
         print("HORIZON_MOBILE_BOUNDARY_PASS",flush=True)
+        # Synthetic pack fixture tests plumbing only; actual generated pack requires separate audit.
+        packpage=browser.new_page()
+        packpage.goto(url+"?manual=1")
+        packpage.wait_for_function("document.querySelectorAll('#board button').length===64")
+        packpage.evaluate("""async()=>{const {installPack}=await import('./knowledge-pack.mjs?v=pack8');const {makeGame,identity,PILOT}=await import('./model.mjs?v=horizon7');const engine=['g8f6','f8c5','f8b4'].map((uci,i)=>({uci,rank:i+1,depth:24,kind:'cp',value:0,pv:[uci],version:'Stockfish 17.1'}));await installPack({schema:1,opening:'Three Knights',root:PILOT,maxPly:30,depth:24,count:1,source:'Lichess Broadcast',license:'CC BY-SA 4.0',ratingFilter:'Both recorded Elo >= 2200',engineSha256:'a'.repeat(64),months:[{url:'https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst',sha256:'b'.repeat(64)}],entries:[{key:identity(makeGame(PILOT)),path:PILOT,engine,broadcast:[{uci:'g8f6',white:1,draws:2,black:1}]}]});document.querySelector('#local-broadcast').checked=true}""")
+        external=[];packpage.route("https://explorer.lichess.ovh/**",lambda route:(external.append(route.request.url),route.abort()))
+        duration=packpage.evaluate("""async()=>{const t=performance.now();document.querySelector('#opponent-play').click();while(!document.querySelector('#turn').textContent.startsWith('White to move'))await new Promise(r=>setTimeout(r,1));return performance.now()-t}""")
+        assert "Engine + Broadcast 2200+ union" in packpage.locator("#last-reply").inner_text()
+        assert not external,external
+        assert duration<100,duration
+        print("SYNTHETIC_PACK_REPLY_PASS_MS",duration,flush=True)
+        packpage.reload()
+        packpage.wait_for_function("document.querySelector('#pack-status').textContent.includes('saved locally')")
+        packpage.close()
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)

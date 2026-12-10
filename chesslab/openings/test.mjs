@@ -58,3 +58,11 @@ test("absolute 30-ply horizon, legacy graph preserved, no beyond-horizon gaps",(
  assert(walk.lines.every(x=>x.path.length<=30));assert(walk.gaps.every(x=>x.path.length<=30));
  assert.deepEqual(loadGraph(before),JSON.parse(before));
 });
+
+test("knowledge pack validates legal transposition-aware data, rejects corrupt rows",async()=>{
+ const {validatePack}=await import("./knowledge-pack.mjs");
+ const g=makeGame(PILOT),engine=["g8f6","f8c5","f8b4"].map((uci,i)=>({uci,rank:i+1,depth:24,kind:"cp",value:0,pv:[uci],version:"Stockfish 17.1"}));
+ const raw={schema:1,opening:"Three Knights",root:PILOT,maxPly:30,depth:24,count:1,source:"Lichess Broadcast",license:"CC BY-SA 4.0",ratingFilter:"Both recorded Elo >= 2200",engineSha256:"a".repeat(64),months:[{url:"https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst",sha256:"b".repeat(64)}],entries:[{key:identity(g),path:PILOT,engine,broadcast:[{uci:"g8f6",white:1,draws:2,black:1}]}]};
+ assert.equal(validatePack(raw).count,1);
+ raw.entries[0].engine[0].pv=["a8a1"];assert.throws(()=>validatePack(raw));
+});

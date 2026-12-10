@@ -1,5 +1,6 @@
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=horizon7";
 import {analyze,masters} from "./sources.mjs?v=horizon7";
+import {lookupPack,installPack,restorePack} from "./knowledge-pack.mjs?v=pack8";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
@@ -65,18 +66,19 @@ function click(sq){
  const options=[...legal(game)].filter(([,m])=>m.from===selected&&m.to===sq);
  if(options.length===1)choose(options[0][0]);else if(options.length>1){pending=options.map(([u])=>u);$("promote").hidden=false}else notice("Choose a legal highlighted destination.");
 }
+function dataName(){return db?.source||"Masters"}
 function renderRows(){
  const target=$("recommendations");target.replaceChildren();
  for(const row of rows){
   const a=document.createElement("article"),label=document.createElement("strong");
   a.className="move-option";label.className="move-name";label.textContent=row.san;
   const ranks=document.createElement("span");ranks.className="move-ranks";
-  ranks.textContent=[row.engineRank?"Engine #"+row.engineRank:"",row.mastersRank?"Masters #"+row.mastersRank:""].filter(Boolean).join(" · ");
+  ranks.textContent=[row.engineRank?"Engine #"+row.engineRank:"",row.mastersRank?dataName()+" #"+row.mastersRank:""].filter(Boolean).join(" · ");
   const heading=document.createElement("div");heading.className="move-heading";heading.append(label,ranks);
   const evaluation=document.createElement("div");evaluation.className="move-eval";
   const v=row.evaluation;const value=document.createElement("strong");
   value.textContent=v?(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue>0?"+":"")+(v.whiteValue/100).toFixed(2)):"—";
-  const meta=document.createElement("span");meta.textContent=v?"White · depth "+v.depth:(controller?"Engine pending":"Engine unavailable");if(v)meta.title=v.version;
+  const meta=document.createElement("span");meta.textContent=v?(v.pack?"Pack · ":"White · ")+"depth "+v.depth:(controller?"Engine pending":"Engine unavailable");if(v)meta.title=v.version;
   evaluation.append(value,meta);
   const stats=document.createElement("div");stats.className="move-stats";
   const freq=document.createElement("strong");
@@ -92,11 +94,12 @@ async function run(custom=null,{autoPlay=false}={}){
  if(atHorizon()||game.isGameOver()){notice(atHorizon()?"15-move repertoire horizon reached":"Game over");return}
  invalidate();const at=epoch,p=[...path],g=makeGame(p),depth=+$("depth").value,side=color();
  const c=new AbortController();controller=c;const opts={depth,signal:c.signal};
+ const cached=custom?null:lookupPack(p,depth),localStats=cached?.broadcast&&$("local-broadcast").checked?cached.broadcast:null;
  $("sources").textContent="Engine and Masters loading…";notice("");
  if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective, centipawns or mate), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped; analyse for recommendations."}}return}
  // Show completed providers independently; automatic replies require the full union.
  let er=null,mr=null;
- const status=()=> "Engine: "+(!er?"loading…":er.status==="fulfilled"?er.value.length+" moves":"unavailable — "+er.reason.message)+" · Masters: "+(!mr?"loading…":mr.status==="fulfilled"?mr.value.total+" games":"unavailable — "+mr.reason.message);
+ const status=()=> "Engine: "+(!er?"loading…":er.status==="fulfilled"?er.value.length+" moves"+(cached?" (precomputed)":""):"unavailable — "+er.reason.message)+" · "+(localStats?"Broadcast 2200+":"Masters")+": "+(!mr?"loading…":mr.status==="fulfilled"?mr.value.total+" games":"unavailable — "+mr.reason.message);
  const publish=()=>{
   if(epoch!==at)return;
   const eng=er?.status==="fulfilled"?er.value:[];db=mr?.status==="fulfilled"?mr.value:null;
@@ -113,10 +116,10 @@ async function run(custom=null,{autoPlay=false}={}){
  const dbBudget=autoPlay?2200:20000;
  let timer;
  const dbRequest=Promise.race([
-  masters(p,{signal:dbAbort.signal,token:$("token").value.trim()}),
+  localStats?Promise.resolve(localStats):masters(p,{signal:dbAbort.signal,token:$("token").value.trim()}),
   new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error("Masters lookup exceeded "+(dbBudget/1000)+" s"));dbAbort.abort()},dbBudget)})
  ]).finally(()=>{clearTimeout(timer);c.signal.removeEventListener("abort",abortDb)});
- await Promise.all([settle(analyze(p,opts),v=>{er=v;publish()}),settle(dbRequest,v=>{mr=v;publish()})]);
+ await Promise.all([settle(cached?Promise.resolve(cached.engine):analyze(p,opts),v=>{er=v;publish()}),settle(dbRequest,v=>{mr=v;publish()})]);
  if(epoch!==at)return;
  providersSettled=true;
  const eng=er.status==="fulfilled"?er.value:[],summary=status();
@@ -143,7 +146,7 @@ function schedulePrefetch(){
  const at=epoch,p=[...path],depth=+$("depth").value;
  const next=rows.find(r=>r.engineRank===1)||rows[0];
  prefetchTimer=setTimeout(async()=>{
-  if(epoch!==at||controller||document.hidden||!$("prefetch").checked)return;
+  if(epoch!==at||controller||document.hidden||!$("prefetch").checked||lookupPack([...p,next.uci],depth))return;
   const c=new AbortController();prefetchController=c;
   try{await analyze([...p,next.uci],{depth,signal:c.signal,timeout:2500})}catch{}finally{if(prefetchController===c)prefetchController=null}
  },350);
@@ -157,7 +160,7 @@ function playOpponent(){
  let row=opponentMove(game,graph,color(),rows,mode,excluded);
  if(!row&&!completeUnion)row=opponentMove(game,graph,color(),rows,"explore",excluded);
  if(!row){notice("No available legal recommended reply. Retry analysis or manually override.");return}
- const provenance=completeUnion?"Engine + Masters union":row.engineRank?"Engine-only fallback — Masters unavailable":"Masters-only fallback — engine unavailable";
+ const provenance=completeUnion?(db?.source?"Engine + Broadcast 2200+ union":"Engine + Masters union"):row.engineRank?"Engine-only fallback — Masters unavailable":"Masters-only fallback — engine unavailable";
  choose(row.uci,{computer:true,provenance})
 }
 $("pilot").onclick=()=>{root=[...PILOT];go(root,{follow:true})};
@@ -176,4 +179,16 @@ $("promote-go").onclick=()=>{const u=pending.find(u=>u.endsWith($("piece").value
 $("promote-cancel").onclick=()=>{$("promote").hidden=true;pending=[]};
 $("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...graph,study,studyRoot:root},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="chesslab-repertoire.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $("import").onchange=async()=>{try{const f=$("import").files[0];if(!f)return;if(f.size>5_000_000)throw Error("File exceeds pilot limit");const raw=await f.text(),next=loadGraph(raw),data=JSON.parse(raw),nextStudy=loadStudy(data.study?JSON.stringify(data.study):null);if(!confirm("Replace both local repertoires with this file?"))return;invalidate();graph=next;study=nextStudy;persist();saveStudy();render()}catch(e){notice(e.message)}finally{$("import").value=""}};
-$("auto").checked=!new URLSearchParams(location.search).has("manual");render();if(automatic())run(null,{autoPlay:!ownerTurn()});
+$("pack-import").onchange=async()=>{
+ try{const f=$("pack-import").files[0];if(!f)return;if(f.size>25_000_000)throw Error("Pack exceeds 25 MB limit");
+ const data=await installPack(JSON.parse(await f.text()));
+ $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
+ }catch(e){$("pack-status").textContent=e.message}finally{$("pack-import").value=""}
+};
+$("local-broadcast").checked=false;
+try{$("local-broadcast").checked=localStorage.getItem("chesslab-use-broadcast")==="yes"}catch{}
+$("local-broadcast").onchange=()=>{try{localStorage.setItem("chesslab-use-broadcast",$("local-broadcast").checked?"yes":"no")}catch{}};
+$("auto").checked=!new URLSearchParams(location.search).has("manual");render();
+restorePack().then(data=>{if(data)$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally"});
+if(automatic())run(null,{autoPlay:!ownerTurn()});
+
