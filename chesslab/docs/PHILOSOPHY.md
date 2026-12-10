@@ -30,3 +30,6 @@ A release must include adversarial regression tests covering defended captures a
 ## Canonical example
 
 After 1.e7 b3 2.e8=Q b2 3.Qe1 Ka2 4.Qa5+ Kb1 5.Kd7 Kc2 6.Qa2 Kc1 7.Qc4+ Kd2 8.Qb3, Black should prefer ...Kc1 to a freely hanging promotion when the theoretical outcome and tactical scores are equal. After ...Kc1, Qxb2+ Kxb2 draws. This is a general principle about defended resources, not a hardcoded move or a claim that the pending policy-6 release has completed. See the continuity and verification documents for current evidence.
+
+
+Implementation of the two-decision bounded practical-resistance metric is specified in [POLICY-7.md](POLICY-7.md). This is a secondary score only; correctness, tactical safeguards and meaningful progress remain primary, and incomplete evaluation cannot be treated as a confirmed improvement.

@@ -56,7 +56,7 @@ def main():
                 q=chess.Move.from_uci(step["uci"]);assert q in b.legal_moves,(p["id"],step)
                 assert b.san(q)==step["san"],(p["id"],step,b.san(q))
                 expected=exact(b,tb);b.push(q);assert exact(b,tb)==expected,(p["id"],step,"outcome not preserved")
-            assert b.is_checkmate() if p["terminal"]=="checkmate" else (b.is_stalemate() or b.is_insufficient_material() or b.is_repetition(3)),(p["id"],p["terminal"],b.fen())
+            assert b.is_checkmate() if p["terminal"]=="checkmate" else (b.is_stalemate() or b.is_insufficient_material() or b.is_repetition(3) or b.halfmove_clock>=100),(p["id"],p["terminal"],b.fen())
         with (ROOT/"training.pgn").open() as f:
             count=0
             while (game:=chess.pgn.read_game(f)) is not None:
@@ -72,7 +72,7 @@ def main():
                 for m in game.mainline_moves():
                     assert m in board.legal_moves
                     board.push(m)
-                assert board.is_checkmate() if not p["t"] else (board.is_stalemate() or board.is_insufficient_material() or board.is_repetition(3))
+                assert board.is_checkmate() if not p["t"] else (board.is_stalemate() or board.is_insufficient_material() or board.is_repetition(3) or board.halfmove_clock>=100)
                 count+=1
             assert count==200
         for n in range(1,9):

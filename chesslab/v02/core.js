@@ -34,6 +34,41 @@ function challengeRank(s,m,tables,seen=new Map()){
 }
 function compareRank(a,b){for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0}
 function challenge(s,tables,seen=new Map()){return optimal(s,tables).map(m=>({m,r:challengeRank(s,m,tables,seen)})).sort((a,b)=>compareRank(a.r,b.r)||a.m.uci.localeCompare(b.m.uci))[0]?.m||null}
+// Policy 7: same WDL and progress tier as the existing three-piece challenge.
+// Two learner decisions; pessimistic over all correct learner alternatives.
+// Repeated positions and routine mating phases add no precision credit.
+function precisionChoice(s,tables,seen=new Map(),limit=256){
+ const ordered=optimal(s,tables).map(m=>({m,r:challengeRank(s,m,tables,seen)})).sort((a,b)=>compareRank(a.r,b.r)||a.m.uci.localeCompare(b.m.uci));
+ if(!ordered.length)return {m:null};
+ const baseline=ordered[0],group=ordered.filter(a=>a.r[0]===baseline.r[0]&&a.r[1]===baseline.r[1]);
+ if(group.length<2||s.kind!=="P")return {m:baseline.m,contested:false};
+ let remaining=limit,learner=1-s.t,exhausted=false;
+ const counts=new Map(seen),id=n=>n.kind+":"+encode(n);
+ // Caller histories include current position; guard standalone calls too.
+ if(!counts.has(id(s)))counts.set(id(s),1);
+ function visit(n,depth){
+  if(!n||n.kind!=="P"||depth===0||counts.has(id(n)))return 0;
+  const ms=legal(n);if(!ms.length)return 0;
+  if(remaining<=0){exhausted=true;return 0}remaining--;
+  const good=optimal(n,tables).sort((a,b)=>a.uci.localeCompare(b.uci)),white=n.t===learner;
+  if(!good.length)throw Error("Missing exact KPK alternatives");
+  let demand=white&&ms.length>1?Math.floor(100*(ms.length-good.length)/ms.length)+(good.length===1?100:0):0;
+  if(white&&depth===1)return demand;
+  counts.set(id(n),1);
+  let values=[];
+  for(const m of good){values.push(visit(m.s,depth-Number(white)));if(exhausted)break}
+  counts.delete(id(n));
+  return white?demand+Math.min(...values):Math.max(...values)
+ }
+ const scores=new Map();
+ for(const a of group.slice().sort((a,b)=>a.m.uci.localeCompare(b.m.uci))){
+  scores.set(a.m.uci,visit(a.m.s,2));
+  if(exhausted)return {m:baseline.m,contested:true,fallback:true}
+ }
+ const chosen=group.slice().sort((a,b)=>scores.get(b.m.uci)-scores.get(a.m.uci)||compareRank(a.r,b.r)||a.m.uci.localeCompare(b.m.uci))[0];
+ return {m:chosen.m,contested:true,fallback:false,score:scores.get(chosen.m.uci),baselineScore:scores.get(baseline.m.uci),changed:chosen.m.uci!==baseline.m.uci}
+}
+function challenge7(s,tables,seen=new Map()){return precisionChoice(s,tables,seen).m}
 function san(s,m){let z=(m.f===s.p?s.kind==="P"?"":s.kind:"K")+(m.s===null?"x":"")+square(m.to)+(m.promo?"="+m.promo:"");if(m.s&&checked(m.s))z+=["B","N"].includes(m.s.kind)||legal(m.s).length?"+":"#";return z}
-return {SIZE,FULL,alphabet,x,y,encode,decode,valid,checked,square,legal,fen,solve,score,optimal,best,challenge,challengeRank,compareRank,san};}
+return {SIZE,FULL,alphabet,x,y,encode,decode,valid,checked,square,legal,fen,solve,score,optimal,best,challenge,challenge7,precisionChoice,challengeRank,compareRank,san};}
 if(typeof module!=='undefined')module.exports=core;

@@ -50,7 +50,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator("#history").inner_text()
         page.locator("#reset").click()
         # Play each position to its terminal state using the same table-optimal policy
-        result=page.evaluate("""() => {let n=0; for(let i=0;i<POSITIONS.length;i++){idx=i;reset();if(displayFEN(s).split(" ")[1]!=="w")throw Error("not White to move");if(document.querySelector(".sq").getAttribute("aria-label").split(" ")[0]!=="a8")throw Error("wrong orientation");for(let j=0;j<220&&!ended;j++){let m=C.best(s,T);if(!m)throw Error("no move");move(m)}if(!ended||outcome!==(p.t?'draw':'win'))throw Error(p.id+' wrong outcome');n++}return n}""")
+        result=page.evaluate("""() => {let n=0; for(let i=0;i<POSITIONS.length;i++){idx=i;reset();if(displayFEN(s).split(" ")[1]!=="w")throw Error("not White to move");if(document.querySelector(".sq").getAttribute("aria-label").split(" ")[0]!=="a8")throw Error("wrong orientation");for(let j=0;j<220&&!ended;j++){let m=C.best(s,T);if(!m)throw Error("no move");move(m)}if(!ended||outcome!==(p.t?'draw':'win'))throw Error(p.id+' wrong outcome');if(p.replyPolicy===7&&JSON.stringify(history)!==JSON.stringify(p.pv.map(m=>displaySAN(m.san))))throw Error(p.id+' live/reference mismatch');n++}return n}""")
         assert result==200
         assert page.locator("#next").is_enabled()
         assert "Exercise complete!" in page.locator("#feedback").inner_text()
@@ -121,7 +121,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.locator("#step").click()
         page.locator("#flip").click();assert page.locator(".sq").first.get_attribute("aria-label").startswith("h1")
         page.set_viewport_size({"width":375,"height":812})
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),page.evaluate("Array.from(document.querySelectorAll(\".controls, .controls label, .controls select, .layout, .panel\")).map(e=>[e.id||e.tagName,e.getBoundingClientRect().right,innerWidth])")
+        assert page.evaluate("Array.from(document.querySelectorAll(\".controls select\")).every(e=>e.getBoundingClientRect().right<=innerWidth)")
         page.screenshot(path=str(ROOT/"mobile-qa.png"),full_page=True)
         page.set_viewport_size({"width":1280,"height":900});page.screenshot(path=str(ROOT/"desktop-qa.png"),full_page=True)
         assert not errors,errors

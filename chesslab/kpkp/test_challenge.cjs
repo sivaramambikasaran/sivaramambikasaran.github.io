@@ -21,6 +21,6 @@ console.log("PASS: actual Qe1 fixture avoids hanging promotion among equal WDL c
 if(manifest.replyPolicy>=4){const R=require("./rules.js").Rules;for(let p of manifest.files.flatMap(read)){let s=R.parse(p.fen);for(let [f,best,moves] of p.states){let ms=R.legal(s);if(s.t==="b")for(let [u,san,v,meta] of moves){let m=ms.find(x=>x.uci===u);assert.deepEqual(C.retention(R,R.apply(s,m),!!meta[1]),meta.slice(8,10),p.id+" "+u)}s=R.apply(s,ms.find(x=>x.uci===best))}}}
 
 if(manifest.replyPolicy>=6){const R=require("./rules.js").Rules;let count=0;
- for(const p of manifest.files.flatMap(read)){let s=R.parse(p.fen);for(const [f,best,moves] of p.states){let ms=R.legal(s);if(s.t==="b")for(const [u,san,v,meta] of moves){let m=ms.find(x=>x.uci===u);assert.equal(meta.length,12);assert.equal(C.defendedRetention(R,R.apply(s,m),!!meta[1]),meta[11],p.id+" "+u);count++}s=R.apply(s,ms.find(x=>x.uci===best))}}
+ for(const p of manifest.files.flatMap(read)){let s=R.parse(p.fen);for(const [f,best,moves] of p.states){let ms=R.legal(s);if(s.t==="b")for(const [u,san,v,meta] of moves){let m=ms.find(x=>x.uci===u);assert.equal(meta.length,manifest.replyPolicy>=7?13:12);assert.equal(C.defendedRetention(R,R.apply(s,m),!!meta[1]),meta[11],p.id+" "+u);count++}s=R.apply(s,ms.find(x=>x.uci===best))}}
  console.log("PASS: independent JS/Python defended retention agreement on",count,"Black candidates");
 }
