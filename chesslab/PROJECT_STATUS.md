@@ -80,3 +80,8 @@ The former redirect at `/chesslab/` is replaced by a responsive branded course c
 ## Catalogue QA correction — 10 December 2026
 
 Initial catalogue CI runs 48495583009 and 48495533990 exposed a KPK review-due link bug: Array.filter supplied an index as the optional timestamp parameter. Corrected the callback and cache-busted the trainer script; added explicit ordering and future-due exclusion checks. Earlier solution-table fix passed KPKP run 48494020168 as well as general run 48494020150. Corrected catalogue CI/live verification remains pending until actual evidence is available.
+
+
+## Defended-pawn opposition (staged policy 6) — 10 December 2026
+
+User supplied full variation ending 8.Qb3 with Black to move at FEN 8/3K4/8/8/8/1Q6/1p1k4/8 b - - 11 8. Policy 5 selects a hanging promotion on equal tactical scores because immediate retention counts even a queen sacrifice as a pawn capture. Analogous published reference with White Kc7 has all Black WDL=-1 and all tactical scores -900. Direct JavaScript test of exact user position: Kc1 and all promotions score -900, new defended-retention metric 1 vs 0; Kc1 ranks first on equal WDL. After Kc1, Qxb2+ Kxb2 draws by insufficient material. Added recapture-aware secondary metric, independent Python/JS implementations, Syzygy fixture, live-path browser regression and audited 240-root rebuild. Exact WDL remains first, then tactical minimax, then defended retention; this is not a full exchange proof. Existing policy 5 remains active until the complete policy-6 release passes all gates. No hardcoded moves. Check CI and published manifest before claiming active or deployed.
