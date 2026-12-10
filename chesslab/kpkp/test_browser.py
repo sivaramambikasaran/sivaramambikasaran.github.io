@@ -236,8 +236,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         if tb:
             exam_probe=True
             exam=page.evaluate("""async () => {
-              const before=localStorage.getItem(KEY);$("mode").value="exam";list=positions;
-              const specs=[["KPKP-e34567a3d89d",null,1],["KPKP-e34567a3d89d","g3f2",0],["KPKP-24dcd284b0c0","h3g3",-1]];
+              const before=localStorage.getItem(KEY);$("mode").value="exam";$("fullEnding").checked=false;list=positions;
+              const specs=[["KPKP-e34567a3d89d",null,1],["KPKP-e34567a3d89d","g3f2",0],["KPKP-24dcd284b0c0","h3g3",-1],["KPKP-4bc420130d75",null,0]];
               let summary=[];
               for(let [id,bad,expected] of specs){
                 idx=list.findIndex(a=>a.id===id);reset(false,false);await prepare(epoch);
@@ -254,6 +254,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
                 if(!ended||checkpoint||!recorded||!examReport||$("examReport").hidden||R.terminal(s,states)?.v!==expected)throw Error("exam terminal mismatch "+id+" "+JSON.stringify(examReport));
                 if(bad&&(!examReport.first||examReport.first.ply!==1||examReport.success))throw Error("wrong error report");
                 if(!bad&&(!examReport.success||!examReport.perfect))throw Error("good exam failed");
+                if(id==="KPKP-4bc420130d75"&&history.length!==p.pv.length)throw Error("exam stopped at educational checkpoint");
                 let raw=localStorage.getItem(EXAM_KEY);$("reviewLine").click();$("replayFirst").click();
                 if(!$("alternatives").children.length)throw Error("missing exam replay alternatives");
                 $("replayExit").click();if(raw!==localStorage.getItem(EXAM_KEY))throw Error("exam review regraded");
@@ -264,7 +265,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
               if(examActive||$("hint").hidden||$("demo").hidden||!$("examReport").hidden)throw Error("practice controls not restored");
               return summary
             }""")
-            assert [x["result"] for x in exam]==[1,0,-1],exam
+            assert [x["result"] for x in exam]==[1,0,-1,0],exam
             exam_probe=False
         assert not errors,errors
         browser.close()
