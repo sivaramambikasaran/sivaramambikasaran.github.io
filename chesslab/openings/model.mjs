@@ -124,3 +124,44 @@ export function walkRepertoire(graph,study,color,root,{limit=400,maxPly=MAX_REPE
  }
  return {lines,gaps,truncated:queue.length>0};
 }
+
+
+// The graph merges transpositions. Delete the chosen edge globally for this
+// colour, pruning only descendants without a surviving external route.
+export function deleteBranch(graph,study,color,parent,u){
+ if(!["white","black"].includes(color))throw Error("Invalid repertoire colour");
+ const from=identity(makeGame(parent)),nodes=graph[color],edge=(nodes[from]||[]).find(e=>e.uci===u);
+ if(!edge)return null;
+ const descendants=new Set(),visit=(seeds,seen)=>{
+  const queue=[...seeds];for(let i=0;i<queue.length;i++){
+   const k=queue[i];if(seen.has(k))continue;seen.add(k);
+   for(const e of nodes[k]||[])queue.push(e.to)
+  }
+ };
+ visit([edge.to],descendants);
+ const removed=new Set([from+"|"+u]);
+ removeEdge(graph,color,makeGame(parent),u);
+ const anchors=new Set([from,identity(makeGame()),identity(makeGame(PILOT))]);
+ for(const [k,edges] of Object.entries(nodes))if(!descendants.has(k))for(const e of edges)if(descendants.has(e.to))anchors.add(e.to);
+ const keep=new Set();visit(anchors,keep);
+ let removedEdges=1,removedPositions=0;
+ for(const k of descendants)if(!keep.has(k)){
+  for(const e of nodes[k]||[]){removed.add(k+"|"+e.uci);removedEdges++}
+  if(nodes[k]){delete nodes[k];removedPositions++}
+  delete study[color].known[k];
+ }
+ // Prepared paths using any removed edge are no longer prepared. Also clear
+ // the chosen parent endpoint, so the removed variation can be explored again.
+ const old=study[color].prepared.length;
+ study[color].prepared=study[color].prepared.filter(p=>{
+  if(samePath(p,parent))return false;
+  const g=makeGame();for(const m of p){if(removed.has(identity(g)+"|"+m))return false;play(g,m)}return true
+ });
+ return {removedEdges,removedPositions,removedPrepared:old-study[color].prepared.length};
+}
+export function resetRepertoire(graph,study,scope){
+ if(!["white","black","both"].includes(scope))throw Error("Invalid reset scope");
+ for(const side of scope==="both"?["white","black"]:[scope]){
+  graph[side]={};study[side]={known:{},prepared:[]};
+ }
+}

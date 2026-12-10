@@ -1,4 +1,4 @@
-import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=horizon7";
+import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=manage13";
 import {analyze,masters} from "./sources.mjs?v=horizon7";
 import {lookupPack,installPack,restorePack} from "./knowledge-pack.mjs?v=pack9";
 const $=id=>document.getElementById(id);
@@ -16,7 +16,7 @@ function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
 function invalidate(){clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
 function go(p,{follow=false,skip=[],nextGame=null}={}){invalidate();path=[...p];game=nextGame||makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
-function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist(),san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
+function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");clearUndo();addEdge(graph,color(),game,u);const saved=persist(),san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
 function render(){
@@ -31,7 +31,7 @@ function render(){
  $("history").textContent=game.history().map((s,i)=>(i%2===0?Math.floor(i/2)+1+". ":"")+s).join(" ");
  $("fen").textContent=game.fen();$("back").disabled=!path.length;
  const saved=$("saved");saved.replaceChildren();
- for(const e of graph[color()][identity(game)]||[]){const line=document.createElement("div");line.append(makeButton(e.san,()=>go([...path,e.uci])),makeButton("Remove "+e.san,()=>{removeEdge(graph,color(),game,e.uci);persist();render()}));saved.append(line)}
+ for(const e of graph[color()][identity(game)]||[]){const line=document.createElement("div");line.append(makeButton(e.san,()=>go([...path,e.uci])),makeButton("Remove "+e.san,()=>requestDelete([...path],e.uci,e.san)));saved.append(line)}
  $("stats").textContent=Object.keys(graph[color()]).length+" saved positions · "+Object.values(graph[color()]).flat().length+" continuations";
  $("analyze").disabled=end||over;$("opponent-play").disabled=end||ownerTurn()||over;$("add").disabled=end||over;$("eval-custom").disabled=end||over;$("horizon").textContent=Math.min(path.length,MAX_REPERTOIRE_PLY)+" / 30 plies"+(path.length>MAX_REPERTOIRE_PLY?" · legacy branch beyond scope":"");
  $("role").textContent=atHorizon()?"15-move horizon reached — mark prepared or explore another branch.":ownerTurn()?"Your turn — choose a repertoire move.":"Opponent's turn — ChessLab selects a reply, or you may override.";
@@ -62,11 +62,63 @@ function renderTree(){
   const branch=document.createElement("details"),summary=document.createElement("summary"),children=document.createElement("div");
   branch.className="variation-node";branch.open=entry.path.every((u,i)=>u===path[i])||entry.path.length===root.length;
   const b=makeButton(label,()=>go(entry.path));b.className="tree-line";
-  summary.append(b);branch.append(summary,children);nodes.set(key,children);
+  summary.append(b);
+  if(entry.path.length>root.length){
+   const del=document.createElement("button");del.textContent="Delete";del.className="delete-branch";del.setAttribute("aria-label","Delete variation "+label);del.title="Delete this move and unshared descendants";
+   del.onclick=event=>{event.preventDefault();event.stopPropagation();requestDelete(entry.path.slice(0,-1),entry.path.at(-1),label)};
+   summary.append(del);
+  }
+  branch.append(summary,children);nodes.set(key,children);
   (nodes.get(parent)||tree).append(branch)
  }
  $("next-gap").disabled=!info.gaps.length;
 }
+// Pause automatic play after destructive edits, including across reloads,
+// so a removed line is not immediately recreated.
+function pauseForEdit(){
+ $("auto").checked=false;
+ try{localStorage.setItem("chesslab-opening-auto-paused","yes")}catch{}
+ invalidate();$("last-reply").textContent="";
+}
+let undoEdit=null;
+function saveEdit(nextGraph,nextStudy,nextPath,message){
+ // Keep a backup in memory for one undo. Storage failure must be visible.
+ const before={graph,study,path:[...path],color:color()};
+ const oldGraph=JSON.stringify(graph),oldStudy=JSON.stringify(study);
+ try{
+  localStorage.setItem(STORAGE,JSON.stringify(nextGraph));
+  localStorage.setItem(STUDY_STORAGE,JSON.stringify(nextStudy));
+ }catch(e){
+  try{localStorage.setItem(STORAGE,oldGraph);localStorage.setItem(STUDY_STORAGE,oldStudy)}catch{}
+  notice("Edit could not be saved: "+e.message);return false
+ }
+ pauseForEdit();undoEdit=before;graph=nextGraph;study=nextStudy;
+ $("undo-edit").disabled=false;go(nextPath);notice(message+" Automatic play paused; resume when ready.");return true
+}
+function requestDelete(parent,u,label){
+ const side=color(),g=structuredClone(graph),s=structuredClone(study);
+ const result=deleteBranch(g,s,side,parent,u);if(!result){notice("This continuation is not saved.");return}
+ if(!confirm("Delete "+label+" from the "+side+" repertoire? This removes the move from all transpositions of the same position and "+(result.removedEdges-1)+" unshared descendant continuation(s). Other reachable branches are retained."))return;
+ saveEdit(g,s,parent,"Deleted "+result.removedEdges+" continuation(s).");
+}
+function requestReset(scope){
+ const label=scope==="both"?"both White and Black":scope;
+ if(!confirm("Reset "+label+" repertoire? All saved lines and prepared markers in this scope will be removed. Installed knowledge packs and analysis caches are retained. Export a backup first if needed."))return;
+ const g=structuredClone(graph),s=structuredClone(study);resetRepertoire(g,s,scope);
+ saveEdit(g,s,root,"Reset "+label+" repertoire.");
+}
+$("reset-current").onclick=()=>requestReset(color());
+$("reset-both").onclick=()=>requestReset("both");
+$("undo-edit").onclick=()=>{
+ if(!undoEdit)return;
+ const previous=undoEdit;
+ // Undo is available only until a subsequent repertoire edit.
+ if(saveEdit(previous.graph,previous.study,previous.path,"Restored previous repertoire.")){
+  undoEdit=null;$("undo-edit").disabled=true;
+  $("color").value=previous.color;go(previous.path);notice("Previous repertoire restored. Automatic play paused.")
+ }
+};
+function clearUndo(){undoEdit=null;$("undo-edit").disabled=true}
 function click(sq){
  if(atHorizon()||pending.length||game.isGameOver())return;
  const piece=game.get(sq);
@@ -110,7 +162,7 @@ async function run(custom=null,{autoPlay=false}={}){
  const cached=custom?null:lookupPack(p,depth),localStats=cached?.broadcast&&$("local-broadcast").checked?cached.broadcast:null;
  if(autoPlay&&!ownerTurn()&&cached&&localStats){
   db=localStats;rows=combine(g,cached.engine,db);completeUnion=true;providersSettled=true;controller=null;
-  study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();
+  clearUndo();study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();
   playOpponent();return;
  }
  $("sources").textContent=ownerTurn()?"Engine and Masters loading…":"Selecting opponent reply…";notice("");
@@ -186,10 +238,10 @@ $("pilot").onclick=()=>{root=[...PILOT];go(root,{follow:true})};
 $("start").onclick=()=>{root=[];go(root,{follow:true})};
 $("back").onclick=()=>go(path.slice(0,-1));
 $("color").onchange=()=>go(root,{follow:true});
-$("auto").onchange=()=>{invalidate();render();if(automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})};
+$("auto").onchange=()=>{if(automatic()){clearUndo();try{localStorage.removeItem("chesslab-opening-auto-paused")}catch{}}invalidate();render();if(automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})};
 $("opponent-play").onclick=()=>playOpponent();
 $("another").onclick=()=>{const prev=lastOpponent();if(!prev||!withinHorizon(prev.parent))return;go(prev.parent,{skip:[prev.move]});run(null,{autoPlay:true})};
-$("mark").onclick=()=>{invalidate();togglePrepared(study,color(),path);saveStudy();render();notice(marked(study,color(),path)?"Variation endpoint marked prepared.":"Prepared marker removed.")};
+$("mark").onclick=()=>{clearUndo();invalidate();togglePrepared(study,color(),path);saveStudy();render();notice(marked(study,color(),path)?"Variation endpoint marked prepared.":"Prepared marker removed.")};
 $("next-gap").onclick=()=>{const gap=walkRepertoire(graph,study,color(),root).gaps[0];if(!gap)return;if(gap.kind==="reply"){go(gap.path.slice(0,-1));choose(gap.path.at(-1),{computer:true})}else go(gap.path,{follow:true})};
 $("analyze").onclick=()=>run();$("cancel").onclick=()=>{invalidate();notice("Analysis cancelled.")};
 $("add").onclick=()=>{try{choose(readCustom())}catch(e){notice(e.message)}};
@@ -197,7 +249,7 @@ $("eval-custom").onclick=()=>{try{run(readCustom())}catch(e){notice(e.message)}}
 $("promote-go").onclick=()=>{const u=pending.find(u=>u.endsWith($("piece").value));if(u)choose(u)};
 $("promote-cancel").onclick=()=>{$("promote").hidden=true;pending=[]};
 $("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...graph,study,studyRoot:root},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="chesslab-repertoire.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-$("import").onchange=async()=>{try{const f=$("import").files[0];if(!f)return;if(f.size>5_000_000)throw Error("File exceeds pilot limit");const raw=await f.text(),next=loadGraph(raw),data=JSON.parse(raw),nextStudy=loadStudy(data.study?JSON.stringify(data.study):null);if(!confirm("Replace both local repertoires with this file?"))return;invalidate();graph=next;study=nextStudy;persist();saveStudy();render()}catch(e){notice(e.message)}finally{$("import").value=""}};
+$("import").onchange=async()=>{try{const f=$("import").files[0];if(!f)return;if(f.size>5_000_000)throw Error("File exceeds pilot limit");const raw=await f.text(),next=loadGraph(raw),data=JSON.parse(raw),nextStudy=loadStudy(data.study?JSON.stringify(data.study):null);if(!confirm("Replace both local repertoires with this file?"))return;clearUndo();invalidate();graph=next;study=nextStudy;persist();saveStudy();render()}catch(e){notice(e.message)}finally{$("import").value=""}};
 // The official pack is a same-origin, independently verified release. Never
 // install incomplete downloads, and leave manually installed packs untouched on failure.
 $("pack-download").onclick=async()=>{
@@ -228,7 +280,8 @@ $("pack-import").onchange=async()=>{
 $("local-broadcast").checked=false;
 try{$("local-broadcast").checked=localStorage.getItem("chesslab-use-broadcast")==="yes"}catch{}
 $("local-broadcast").onchange=()=>{try{localStorage.setItem("chesslab-use-broadcast",$("local-broadcast").checked?"yes":"no")}catch{}};
-$("auto").checked=!new URLSearchParams(location.search).has("manual");render();
+let paused=false;try{paused=localStorage.getItem("chesslab-opening-auto-paused")==="yes"}catch{}
+$("auto").checked=!paused&&!new URLSearchParams(location.search).has("manual");render();
 const startupEpoch=epoch;
 restorePack().then(data=>{if(data)$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally";if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
 

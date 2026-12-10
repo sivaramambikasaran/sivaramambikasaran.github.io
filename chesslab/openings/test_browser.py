@@ -162,6 +162,43 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         packpage.reload()
         packpage.wait_for_function("document.querySelector('#pack-status').textContent.includes('saved locally')")
         packpage.close()
+        manage=browser.new_page(viewport={"width":390,"height":844})
+        manage.goto(url+"?manual=1");manage.wait_for_function("document.querySelectorAll('#board button').length===64")
+        def move(s):
+            manage.locator("#custom").fill(s);manage.locator("#add").click()
+        move("Nf6");move("Bb5");manage.locator("#mark").click()
+        manage.locator("#pilot").evaluate("(e)=>e.click()");move("Bc5");move("Bb5")
+        manage.locator("#color").select_option("black");move("Nf6")
+        manage.locator("#color").select_option("white")
+        original=manage.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")
+        manage.once("dialog",lambda d:d.dismiss())
+        manage.get_by_role("button",name="Remove Nf6",exact=True).click()
+        assert manage.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")==original
+        manage.once("dialog",lambda d:d.accept())
+        manage.get_by_role("button",name="Remove Nf6",exact=True).click()
+        assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==0
+        assert manage.get_by_role("button",name="Remove Bc5",exact=True).count()==1
+        manage.locator(".manage-repertoire summary").click()
+        manage.locator("#undo-edit").click()
+        assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==1
+        manage.wait_for_function("document.querySelectorAll('.delete-branch').length>0")
+        manage.once("dialog",lambda d:d.accept())
+        manage.get_by_role("button",name="Delete variation 3... Nf6",exact=True).click()
+        assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==0
+        manage.once("dialog",lambda d:d.accept())
+        manage.locator("#reset-current").click()
+        data=manage.evaluate("JSON.parse(localStorage.getItem('chesslab-opening-studio-v1'))")
+        assert data["white"]=={} and data["black"]
+        manage.reload();manage.wait_for_function("document.querySelectorAll('#board button').length===64")
+        assert not manage.locator("#auto").is_checked()
+        manage.locator(".manage-repertoire summary").click()
+        manage.once("dialog",lambda d:d.accept())
+        manage.locator("#reset-both").click()
+        data=manage.evaluate("JSON.parse(localStorage.getItem('chesslab-opening-studio-v1'))")
+        assert data["white"]==data["black"]=={}
+        assert manage.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        manage.close()
+        print("REPERTOIRE_DELETE_RESET_UNDO_PASS",flush=True)
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)

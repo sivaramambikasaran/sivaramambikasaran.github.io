@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,loadGraph,combine,parseMasters,parseInfo,validatePV,normalizeMastersMove,opponentMove,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
+import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,loadGraph,combine,parseMasters,parseInfo,validatePV,normalizeMastersMove,opponentMove,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
 test("Three Knights root, legal moves, SAN and transpositions",()=>{
  const g=makeGame(PILOT);assert.equal(g.turn(),"b");assert.equal(g.fen(),"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3");
  assert(legal(g).has("g8f6"));assert.equal(identity(g),identity(makeGame(["e2e4","e7e5","b1c3","b8c6","g1f3"])));
@@ -65,4 +65,25 @@ test("knowledge pack validates legal transposition-aware data, rejects corrupt r
  const raw={schema:1,opening:"Three Knights",root:PILOT,maxPly:30,depth:24,count:1,source:"Lichess Broadcast",license:"CC BY-SA 4.0",ratingFilter:"Both recorded Elo >= 2200",engineSha256:"a".repeat(64),months:[{url:"https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst",sha256:"b".repeat(64)}],entries:[{key:identity(g),path:PILOT,engine,broadcast:[{uci:"g8f6",white:1,draws:2,black:1}]}]};
  assert.equal(validatePack(raw).count,1);
  raw.entries[0].engine[0].pv=["a8a1"];assert.throws(()=>validatePack(raw));
+});
+
+test("branch deletion prunes exclusive descendants and preserves shared transpositions, other colour and markers",()=>{
+ const graph=emptyGraph(),study=emptyStudy();
+ // Both move orders transpose at the pilot root.
+ const a=PILOT,b=["e2e4","e7e5","b1c3","b8c6","g1f3"];
+ for(const p of [a,b])for(let i=0;i<p.length;i++)addEdge(graph,"white",makeGame(p.slice(0,i)),p[i]);
+ const n=[...a,"g8f6"],c=[...a,"f8c5"];
+ addEdge(graph,"white",makeGame(a),"g8f6");addEdge(graph,"white",makeGame(n),"f1b5");
+ addEdge(graph,"white",makeGame(a),"f8c5");addEdge(graph,"white",makeGame(c),"f1b5");
+ addEdge(graph,"black",makeGame(a),"g8f6");
+ togglePrepared(study,"white",[...n,"f1b5"]);togglePrepared(study,"white",[...c,"f1b5"]);
+ const other=JSON.stringify(graph.black);
+ let x=deleteBranch(graph,study,"white",a.slice(0,2),a[2]);assert(x.removedEdges>=1);
+ assert(graph.white[identity(makeGame(a))].some(e=>e.uci==="g8f6"));
+ assert(graph.white[identity(makeGame(n))]);assert.equal(JSON.stringify(graph.black),other);
+ x=deleteBranch(graph,study,"white",b,"g8f6");assert.equal(x.removedEdges,2);
+ assert(!graph.white[identity(makeGame(n))]);assert(graph.white[identity(makeGame(c))]);
+ assert(!marked(study,"white",[...n,"f1b5"]));assert(marked(study,"white",[...c,"f1b5"]));
+ resetRepertoire(graph,study,"white");assert.deepEqual(graph.white,{});assert.deepEqual(study.white,emptyStudy().white);assert.equal(JSON.stringify(graph.black),other);
+ resetRepertoire(graph,study,"both");assert.deepEqual(graph,emptyGraph());assert.deepEqual(study,emptyStudy());
 });

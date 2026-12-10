@@ -97,3 +97,10 @@ header h1 {font-size:1.45rem;margin:0} header h1 small,header span {font-size:.8
 .variation-node .tree-line {margin:0;min-height:28px;font-size:.8rem;padding:3px 7px}
 #tree {display:block}
 @media(max-width:760px){main{padding:9px}.layout{grid-template-columns:1fr;gap:10px}.board-panel{position:static;max-height:none;overflow:visible}.layout>section{padding:9px}.turnbar label{font-size:.72rem}header{gap:7px}header h1{font-size:1.2rem}.quickbar{gap:7px}.quickbar select{min-height:34px;padding:4px 6px}.board-actions button{min-height:38px}#recommendations .move-option{grid-template-columns:minmax(62px,.8fr) minmax(70px,.8fr) minmax(94px,1.2fr)}.move-select{grid-column:1/-1}}
+
+/* Destructive controls are distinct but compact. */
+button.danger,.delete-branch {color:#ffd4ca;border-color:#a56a5b}
+button.danger:hover,.delete-branch:hover {background:#703d34;color:#fff}
+.variation-node .delete-branch {margin:0 0 0 5px;font-size:.72rem;min-height:28px;padding:3px 6px}
+.manage-repertoire p {font-size:.82rem;color:var(--muted)}
+#recommendations[hidden] {display:none}

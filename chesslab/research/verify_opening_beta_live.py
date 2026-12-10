@@ -94,4 +94,24 @@ with sync_playwright() as pw:
     incident.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
     print("REPORTED_POSITION_LIVE_AUTO_REPLY",incident.locator("#last-reply").inner_text(),round(time.monotonic()-started,3),flush=True)
     assert "Engine + Masters union" in incident.locator("#last-reply").inner_text()
+    # Disposable fresh browser context: do not touch any real user's saved data.
+    manage=browser.new_page()
+    manage.goto(BASE+"openings/?manual=1")
+    manage.wait_for_function("document.querySelectorAll('#board button').length===64")
+    for san in ["Nf6","Bb5"]:
+        manage.locator("#custom").fill(san);manage.locator("#add").click()
+    manage.locator("#pilot").evaluate("(e)=>e.click()")
+    manage.once("dialog",lambda d:d.accept())
+    manage.get_by_role("button",name="Remove Nf6",exact=True).click()
+    assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==0
+    manage.locator(".manage-repertoire summary").click()
+    manage.locator("#undo-edit").click()
+    assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==1
+    manage.once("dialog",lambda d:d.accept())
+    manage.locator("#reset-current").click()
+    manage.reload()
+    manage.wait_for_function("document.querySelectorAll('#board button').length===64")
+    assert not manage.locator("#auto").is_checked()
+    assert manage.evaluate("Object.keys(JSON.parse(localStorage.getItem('chesslab-opening-studio-v1')).white).length")==0
+    print("LIVE_REPERTOIRE_MANAGEMENT_PASS",flush=True)
     browser.close()
