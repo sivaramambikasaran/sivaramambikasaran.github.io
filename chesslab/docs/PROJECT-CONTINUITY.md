@@ -1,51 +1,102 @@
-# Project continuity
+# ChessLab — project handover and continuity
 
-ChessLab is an original, computationally rigorous chess education project. The current home is the chesslab/ directory of sivaramambikasaran/sivaramambikasaran.github.io, served through the personal site's existing GitHub Pages setup. Keep changes scoped to this directory; preserve academic website content.
+**Last checked:** 10 December 2026 (IST). **Audited code baseline:** `0d834a037ebf739a845ab6536bec99db8e4b852e`. **Published corpus commit:** `481b5eff9674bc917a58af4841c93793073df310` on master. This document is the entry point for a new developer or ChatGPT conversation; GitHub and verified artifacts, not chat history, are authoritative. Status below is a dated snapshot, not a live guarantee.
 
-## Non-negotiables
-- Do not transcribe or reconstruct copyrighted chess books or puzzle collections.
-- Use independent generation, appropriately licensed data and traceable provenance.
-- Verify legal moves and all accepted solutions; distinguish exact tablebase results from heuristic engine scores.
-- Test explanations independently of move correctness. Accept objectively equivalent correct moves.
-- Teach concepts conversationally, with motivation, examples, counterexamples, graded practice, repetition and mastery assessment.
-- Track unresolved validation honestly; never mark a build or verification complete without evidence.
-- Preserve private user data; no credentials or private game records in this public repository.
+## 1. Start here in every new chat
 
-## Workflow
-Read README.md, ROADMAP.md, VERIFICATION.md and PROJECT_STATUS.md. Reproduce with python3 src/generate.py and run src/test_browser.py with Playwright and Chromium. Update status and verification documentation whenever content or algorithms change. Verify GitHub Pages deployment after commits. Next milestone: v0.2, independent tablebase cross-checks and 200 graded pawn endgames with conceptual lessons and multi-move solutions.
+1. Open [repository](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io) and locate `chesslab/`. Default branch: master. This is also a personal academic website; keep changes scoped to ChessLab and its dedicated workflows.
+2. Read this file in full, then [PROJECT_STATUS.md](../PROJECT_STATUS.md), [README.md](../README.md), [ROADMAP.md](../ROADMAP.md), [VERIFICATION.md](../VERIFICATION.md) and [KPKP README](../kpkp/README.md). Older entries are historical; the latest dated evidence and actual source supersede them.
+3. Inspect master HEAD, manifest, relevant source and GitHub Actions jobs/steps/artifacts. Report what is implemented, tested, staged, published and deployed separately. Never infer successful release from a green unit test or generation job.
+4. Work on current master (or a feature branch based on it), not an old handover branch. During a release with an unchanged-master publication guard, stage documentation on a separate branch and merge only after that release terminates.
+5. Continue from the first unfinished task in Section 4; preserve all previously verified functionality, identifiers and progress. At each milestone, update continuity, status and verification records in GitHub; include commit, run/artifact IDs, exact test scope, failures and next actions. Do not claim work was performed unless there is evidence.
 
-## Structure
-The HTML file is generated from src/template.html and positions.json. Do not hand-edit generated exercises without updating the reproducible pipeline. Keep code and content provenance explicit.
+## 2. Product vision and non-negotiables
 
-## v0.2 beta workflow
-The new code resides in v02/. Run node generate.cjs from v02/ to regenerate the tables and positions. Run verify.py with independently downloaded Syzygy WDL tables, and test_browser.py with Playwright. CI .github/workflows/chesslab.yml is the independent release gate. Do not conflate its status with GitHub Pages deployment. Existing v0.1 is retained until the beta is validated. The root workflow file is the only authorised repository-wide change for ChessLab testing.
+ChessLab is an original, computationally rigorous training platform. The long-term loop is Play → Analyse → Identify → Learn → Practise → Repeat → Master. The pawn-endgame academy establishes the verified curriculum before connecting to opt-in Lichess/Chess.com game imports, mistake mining, personalised Woodpecker sets, and unseen-position mastery assessment.
 
-## Default training entry point
-/chesslab/ redirects to /chesslab/v02/ for full-variation practice. The v0.1 single-move prototype is preserved at legacy.html. Never regenerate v0.1 into the main entry point. Correct first moves do not complete exercises; only terminal play can count as a solve. Explicit skipping/revealing is not an unassisted solve.
+- Independently generate positions and explanations; do not transcribe books, curated collections, annotations or their ordering. Record provenance and third-party licences. Keep personal game records and credentials out of the public repository.
+- Always play White, White to move at the start and White at the bottom. Normalise canonical Black-to-move KPK roots by colour exchange and rank reflection (square XOR 56); preserve stable IDs. The legacy prototype is historical.
+- Accept all moves preserving the assigned theoretical objective. Require the complete ending, not just a correct opening move. A skip or reveal is not an unassisted solve. Preserve review records, local-storage compatibility, and separate module progress.
+- Use resourceful, challenging Black opposition within exact theoretical constraints. Do not confuse WDL/DTZ with practical difficulty. Teach concepts with original explanations, motivations, examples, counterexamples and graded practice. Concept tags and difficulty heuristics require independent pedagogical review.
+- Prefer local/cached tablebase facts; use exact online Lichess lookups for uncached supported positions and pause on errors instead of guessing. Do not send personal details or full game history. Never silently downgrade correctness to a heuristic engine move.
+- Explicit promotion UI with Q/R/B/N, cancellation, mouse/touch and keyboard; no auto-queen. Maintain legal move, FEN, SAN and board consistency.
+- Keep existing release data intact until its replacement passes every gate. Quality over quantity. Review licensing, accessibility, privacy, security, and naming before public stable release.
 
-## Always-White convention
-All active learner-facing exercises and PGN exports must start with White to move, including defensive exercises. For canonical Black-to-move KPK positions, exchange piece colours and reflect ranks (square XOR 56). Keep the canonical solver and stable exercise IDs unchanged. White is at the bottom by default. User-facing move notation, FEN, objective and board input must agree with this transformation. The legacy v0.1 archive is historical, not the active trainer.
+## 3. What has been done
 
-## KPKP module
-New module at chesslab/kpkp/ with deterministic python-chess/Syzygy generation, original conceptual lessons, browser rules and full-variation practice. Manifest and five theme JSON files contain the 200 published records. Full reference states cached; alternative branches use public Lichess tablebase lookup and fail closed if unavailable. Maintain the always-White convention, local SVG pieces, terminal-only completion, stable IDs, independent legality and PGN checks. Existing KPK remains at v02/. The module-specific workflow is .github/workflows/chesslab-kpkp.yml.
+| Module | Current corpus | Evidence / implementation |
+|---|---:|---|
+| v0.1 archive | 48 | Single-decision original KPK prototype, retained in legacy.html; not additional active curriculum |
+| Module I KPK | 200 | Full endgame play, independent all-state KPK/KQK/KRK Syzygy checks, PGN/SAN validation, browser regression, local spaced review and timed cycles |
+| Module II KPKP | 240 | Six themes × 40; 137 wins and 103 draws; published reference and runtime policy 5; deployment verification pending |
+| Total active | 440 | Beta, not a claim of independent expert review or exhaustive history-perfect play |
 
-## Computer opposition policy
-Always play the most testing tablebase-optimal move as Black: preserve the best WDL, use distance-to-mate/promotion (KPK) or next zeroing move (KPKP) to prolong forced losses, avoid gratuitous immediate draws, and prefer fewer correct learner replies. Use deterministic UCI only as final tie-break. KPKP precomputes full pressure metrics for reference states; novel states use exact WDL/DTZ plus a bounded lookahead of up to four tied replies. Do not silently fall back to arbitrary moves if a lookup fails. Never label heuristic practical difficulty as a mathematical maximum. Keep original root IDs and spaced-review records.
+KPK v0.2 uses original retrograde tables, 200 full demonstrations (133 mate, 67 draw), and all accepted alternatives. Previous verification runs 48331879120, 48338275866 and 48340151690 passed their documented scopes. KPK stronger-opposition simulation terminated all 200 roots (1659 Black replies, 726 changed). KPKP baseline 200 roots generated in run 48339197897, stronger policy-2 references in 48468951893; 40 critical roots added in 48470612525. Critical race evidence includes both queens within the stated horizon or a specific wrong White move enabling Black promotion. Published policy-5 manifest: 240 roots, 7367 reference plies, 126 critical-labelled positions, replyPolicy=5, runtimeReplyPolicy=5, 57794 cache entries across six shards. Do not confuse the 126 filter matches with the 40 dedicated critical-theme roots. The previous policy-2 manifest had 6119 plies and 55 critical filter matches.
 
-## Promotion UI
-Use an explicit, immediately visible promotion chooser for all legal promotions. Do not auto-queen: underpromotion is part of the curriculum. Support mouse/touch and Q/R/B/N keys, with cancellation preserving the current position. KPKP now uses a native modal; retain actual-click mobile regression coverage.
+### Opponent evolution
 
-## Critical position selection
-Do not infer a useful race merely from separated passed pawns. Require concrete tablebase-verified tactical evidence: both sides queen promptly on a reference line, or a wrong White decision permits a specific outcome-worsening Black promotion. Critical labels must be supported by stored evidence. Keep unique roots and preserve outcome-optimal opposition, full variation play and stable IDs. Distinguish a verified counterfactual from a heuristic human-difficulty claim.
+Policy 2: WDL first, distance/progress and scarcity of correct White replies. Policy 3: viable counter-promotion and king support during actual races rather than dummy king moves or DTZ maximisation alone. Policy 4: conservative material retention after White's legal response, preventing immediately hanging promotions. Policy 5: bounded Black-perspective minimax before the one-ply retention/race/distance tie-breaks. Root WDL constraint is mandatory; deeper tactical scores are heuristic.
 
-## Human-critical opposition
-During a genuine advanced-pawn race (including White queen versus an advancing Black pawn), exact WDL is the primary constraint; viable counter-promotion advances outrank DTZ delays. Do not equate DTZ maximisation with human difficulty. Track mixed Black king/pawn play as evidence, not an arbitrary constraint that could degrade defence. Regression fixture: 3K4/8/4P3/8/1p6/k7/8/8 w - - 0 1, expected 1.e7 b3 2.e8=Q b2 if WDL verified. A near-promotion pawn with a clear path is a geometric threat, not necessarily a forced promotion. Preserve all correct learner moves and full ending play.
+For each eligible Black move evaluate its successor by legal-move minimax, maximising for Black and minimising for White; leaf evaluation is signed material (P=100, N=320, B=330, R=500, Q=900 centipawns), with mate/draw terminal scores. Search three plies after candidate in four-piece positions, two in three-piece positions, then up to two quiescence plies (captures, promotions and check evasions; stand pat only outside check). Alpha-beta, exact-only transposition caching, 12000-node per-candidate cap, common completed-depth fallback. Preserve all WDL-equivalent correct learner replies. Tactical search recognises recaptures, defended pieces and meaningful exchanges/sacrifices but is not a full WDL or repetition-history proof. Beyond four pieces recalibrate depth/budget and verify policy; do not assume this restricted rules engine generalises automatically.
 
-## Material survival (policy 4)
-Never award nominal promotion material without accounting for immediate legal White captures. Among WDL-equivalent Black moves, prefer maximizing the minimum surviving non-king piece count over all legal White replies, then viable promotion pressure, then surviving material value, DTZ and prior pressure metrics. Material floor is a conservative one-ply heuristic, not a prohibition on sacrifices when WDL requires them. Regression: after 1.e7 b3 2.e8=Q b2 3.Qe1, prefer a material-preserving king move over hanging b1=Q when WDL permits. Apply consistently to cached and live branches; verify full lines independently.
+**Regression example:** FEN `3K4/8/4P3/8/1p6/k7/8/8 w - - 0 1`. After 1.e7 b3 2.e8=Q b2 3.Qe1, prefer a material-preserving king move over b1=Q/R/B/N immediately captured by White, if the WDL outcome is equal. Do not hardcode moves or prohibit necessary sacrifices. Keep defended-promotion/recapture fixture and independent Python minimax oracle. Run 48488131941 passed the independent tactical audit.
 
-## Tactical minimax (policy 5)
-Within exact WDL-equivalent Black candidates, rank bounded legal-move minimax before one-ply retention. Search 3 plies after candidate in four-piece positions (2 in three-piece positions), then up to 2 quiescence plies for captures, promotions and check evasions; alpha-beta, exact-only cache, common-depth fallback under node budget. Evaluate signed net material from Black's perspective and terminal mate/draw; practical scores are heuristic, not proof. A defended sacrifice or exchange can outrank raw piece retention when tactical compensation is present. Never override root WDL. Keep screenshot regression and defended-promotion recapture fixture. Offline reference policy version must be audited separately.
+### Clock and repetition consolidation
 
-## Consolidation release gate
-The policy-5 release is rebuilt by six independent theme jobs, with original roots and IDs preserved. Raw cache facts are keyed by legal position (not the halfmove or fullmove counters); clock and repetition are adjudicated on the actual path. At DTZ rounding boundary, recurse through legal moves rather than treating DTZ as exact. Training auto-adjudicates at 100 halfmoves / third occurrence with mate priority; not the full optional-claim FIDE rule. Never certify arbitrary history-perfect play from a position-only WDL. Release publication is conditional on independent tablebase, PGN parser, JS rules, tactical and offline browser checks and unchanged source head. Do not publish partial shards. Keep full diagnostic history on regression failure.
+Raw WDL/DTZ cache keyed by legal board position (including side, legal en passant), not halfmove counter or complete history. Adjudicate actual history separately, reset clock on pawn moves/captures, checkmate before draws, account for Syzygy rounded DTZ around the 100-halfmove boundary via additional legal search. Progress-aware sorting prevents a test player merely cycling through WDL-preserving moves. Current practice convention auto-adjudicates third occurrence or 100 halfmoves; this is **not** the complete optional FIDE draw-claim procedure, nor proof of arbitrary history-perfect play. Future Examination mode needs explicit claim handling and automatic terminal rules consistent with its chosen ruleset. Keep limitations visible.
+
+## 4. Immediate next tasks — release consolidation (P0)
+
+**Latest evidence, 10 December 2026:** [Release run 48490398187](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398187) completed all six regeneration jobs, candidate assembly, independent clock/tablebase/PGN/JS rules verification, offline browser integration and publication successfully. Master contains [publication commit 481b5eff](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/commit/481b5eff9674bc917a58af4841c93793073df310), policy-5 manifest and release-report.json. The report records all 240 roots passed, 166 reference lines changed, 7367 plies, 57794 cache entries (sum over shards, not deduplicated across shards), zero unresolved roots and a 21-ply reference for the previously failing KPKP-d27a24481549. General verification [48490398222](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398222) succeeded. The separate generation run 48490398180 was last observed in browser testing; refresh if relevant. No Pages run was returned for the publication commit by the push-run lookup; actual live deployment is not certified.
+
+Completed:
+- [x] Regenerate all 240 references under policy 5, preserving root IDs/FEN/objectives.
+- [x] Independently verify candidate clocks, tablebase, PGNs, JS rules and tactical tests through release gate.
+- [x] Complete offline browser integration gate, resolving the previous full-suite blocker at the release level.
+- [x] Publish audited policy-5 corpus and six raw cache shards to master. Confirmed manifest and release report.
+- [x] Record the handover with current source and CI evidence.
+
+Remaining (in order):
+- [ ] **Verify live deployment first.** Confirm GitHub Pages build and actual served manifest (replyPolicy=5, runtimeReplyPolicy=5, 240 roots, 7367 plies), PGNs, cache shards and browser assets. GitHub Actions token pushes may not trigger Pages; use an authorised deployment path if needed. Compare published data with served data and audited release artifact, record run/artifact IDs and identity/digests. Do not conflate master publication with live delivery.
+- [ ] Inspect final browser logs for exact per-root outcomes and regression KPKP-d27a24481549 (FEN `8/8/2P5/8/5p2/K4k2/8/8 w - - 0 1`, White win, unique first move c6c7). Earlier run 48488132027 failed. Release browser gate passed; retain a specific live smoke test and complete history/FEN trace for future failures. Confirm mate priority, legal en passant keys, clock resets and history-dependent draw fixtures; expand coverage if new counterexamples arise.
+- [ ] Measure cache coverage, online requests per exercise, cache misses and latency; sample meaningful off-reference lines, including underpromotion, both-queen and repetition/clock boundaries. Add high-value cached branches if needed; confirm online failure pauses safely. The 57794 entries are not a measured cache-hit rate or proof of offline coverage of every possible learner history.
+- [ ] Update PROJECT_STATUS.md, VERIFICATION.md and this handover with actual deployment, measured cache metrics and residual issues. Independent expert review, difficulty calibration and broader accessibility/cross-browser validation remain open.
+
+**Do not start the next curriculum module before consolidation and deployment checks pass.** Never bypass the unchanged-source guard, import unaudited shards, suppress assertions or hardcode successful lines. If a failure is found, retain the last verified corpus, provide logs and precise reproducer, and rerun affected gates.
+
+## 5. Next development after P0
+
+P1: Design/implement Learn, Practise, and Examination as separate modes, preserving current Woodpecker/due-review functionality. Learn: conceptual explanations, annotated examples/counterexamples, interactive demonstrations. Practise: complete endgame against challenging opposition, optional hints, immediate feedback. Examination: no hints or immediate evaluation; allow legal mistakes and continue to actual terminal outcome, analysis after completion; explicit draw-claim policy, consistent grading and progress isolation. Test mode transitions, persistence and feedback leaks. Current modes in UI are Practice, Due review and Woodpecker cycle; the three pedagogical modes are proposed, not implemented as a complete feature.
+
+P2: King + two pawns vs king (KPPK), 100 original exercises: connected passed 15, isolated passed 15, doubled 15, widely separated 15, sacrifice/deflection 15, reserve tempi/zugzwang 15, stalemate and rook-pawn exceptions 10. Use genuine conceptual evidence, avoid trivial material wins and mirrored duplicates, independent four-piece tablebase verification, full play, PGN, cache and browser gates. Confirm rules engine supports all resulting material transitions. Preserve KPK/KPKP data and IDs.
+
+### Proposed 2,000-exercise pawn curriculum
+
+| Module | Existing | Target |
+|---|---:|---:|
+| KPK | 200 | 200 |
+| KPKP | 240 | 240 |
+| KPPK | 0 | 100 |
+| KPPKP | 0 | 250 |
+| KPPKPP | 0 | 300 |
+| KPPPKP | 0 | 150 |
+| KPPPKPP | 0 | 300 |
+| KPPPPKP | 0 | 100 |
+| Complex practical pawn endings | 0 | 360 |
+| Total | 440 | 2000 |
+
+Later: game imports (consent, API terms, privacy), mistake detection, curriculum concept mapping, adaptive repetition, calibrated difficulty, unseen transfer tests, accessibility/mobile and expert review. Five-to-seven-piece tablebase support and beyond-tablebase verification must be designed explicitly; no claim of exactness beyond supported resources.
+
+## 6. Repository and reproducibility map
+
+- `chesslab/index.html`: redirect to `v02/`. `legacy.html`, `src/`: archived v0.1; generator must never replace active redirect.
+- `chesslab/v02/`: KPK full-play beta, `generate.cjs`, `verify.py`, `test_browser.py`, local SVG pieces and attribution.
+- `chesslab/kpkp/`: `index.html`, `app.js`, `rules.js`, `challenge.js`, `tactical.js`, `adjudication.js`; manifest.json, data/*.json, training*.pgn.
+- KPKP generation: `generate.py`, `critical.py`, `human.py`; consolidation: `adjudication.py`, `release_rebuild.py`, `assemble_release.py`, `verify_release.py`; regressions: `test_draw_rules.py`, `test_adjudication.cjs`, `test_rules.cjs`, `test_challenge.cjs`, `test_tactical.cjs`, `test_browser.py`.
+- Workflows: `.github/workflows/chesslab.yml`, `chesslab-kpkp.yml`, `chesslab-kpkp-release.yml` (under .github/workflows). Read their current versions for canonical commands, dependencies and gates.
+- Release environment: Ubuntu 24.04, Python 3.12, Node 22, python-chess==1.999, Playwright==1.51.0, local 3/4-piece Syzygy WDL and DTZ. See release workflow for table downloads, six-theme staging commands and publish guard. Run `python chesslab/kpkp/verify_release.py /path/to/syzygy` against assembled candidate, plus draw/JS tests and `python chesslab/kpkp/test_browser.py /path/to/syzygy`. Run generators in a clean isolated checkout; never regenerate into the published working tree before audit.
+- Live: [KPK](https://sivaramambikasaran.com/chesslab/v02/), [KPKP](https://sivaramambikasaran.com/chesslab/kpkp/). Verify actual deployed URLs and versions rather than relying on links alone.
+
+## 7. Copy-paste prompt for a new chat
+
+> Take over my ChessLab chess training project from https://github.com/sivaramambikasaran/sivaramambikasaran.github.io. Read chesslab/docs/PROJECT-CONTINUITY.md in full, then all governing documents it lists. Inspect current source, GitHub Actions, manifest and artifacts before making changes. Continue the first unfinished priority task, preserve verified data and IDs, independently validate results, and commit the work and updated handover/status/verification records. Do not repeat completed work or claim pending tasks passed. Keep unrelated personal website content untouched.
