@@ -23,16 +23,16 @@ COURSES = {
         "dependencies": ("chesslab/v02", "chesslab/positions.json", ".github/workflows/chesslab.yml"),
         "outputs": ("positions.js", "positions.json", "table-P.js", "table-Q.js",
                     "table-R.js", "solver-report.json", "training.pgn",
-                    *(f"training-{i}.pgn" for i in range(1,9))),
+                    *(f"training-{i}.pgn" for i in range(1,10))),
     },
     "kpkp": {
         "directory": "chesslab/kpkp",
         "dependencies": ("chesslab/kpkp", "chesslab/v02/style.css",
                          "chesslab/v02/pieces", ".github/workflows/chesslab-kpkp-release.yml"),
         "outputs": ("manifest.json", "release-report.json", "training.pgn",
-                    *(f"training-{i}.pgn" for i in range(1,11)),
+                    *(f"training-{i}.pgn" for i in range(1,12)),
                     *(f"data/{prefix}{theme}.json" for prefix in ("","cache-")
-                      for theme in ("races","contact","blockade","king","tempo","critical"))),
+                      for theme in ("races","contact","blockade","king","tempo","critical","advanced"))),
     },
 }
 def git(repo, *args, capture=True, check=True):

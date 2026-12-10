@@ -12,5 +12,14 @@ candidates.sort((a,b)=>a.order-b.order);for(const theme of ["pawn","king","defen
 if(selected.length!==200)throw Error("selection incomplete "+JSON.stringify(counts));selected.sort((a,b)=>a.theme.localeCompare(b.theme)||a.id.localeCompare(b.id));return {selected,counts};}
 const R=C.solve('R'),Q=C.solve('Q'),P=C.solve('P',{R:R.vals,Q:Q.vals}),tables={P:P.vals,Q:Q.vals,R:R.vals};
 const {selected,counts}=generate(C,tables,JSON.parse(fs.readFileSync(path.join(__dirname,'../positions.json'),'utf8')));
+const extraPath=path.join(__dirname,"advanced-roots.json");
+if(fs.existsSync(extraPath)){
+ const extra=JSON.parse(fs.readFileSync(extraPath,"utf8")),D=require("../difficulty.js");
+ for(const p of extra){
+  const s={w:p.w,b:p.b,p:p.p,t:p.t,kind:p.kind};
+  if(selected.some(x=>x.id===p.id)||C.fen(s)!==p.fen||C.encode(s)!==Number(p.id.slice(4))||C.optimal(s,tables).length!==1||D.fromKpk(p,C,tables).level!==p.difficulty)throw Error("Invalid advanced root "+p.id);
+  selected.push(p);counts[p.theme]++;
+ }
+}
 const encodeTable=a=>{let out=[];for(let i=0;i<a.length;i+=8192)out.push(Array.from(a.subarray(i,i+8192),v=>C.alphabet[v]).join(""));return out.join("")};
 const write=(p,s)=>fs.writeFileSync(path.join(__dirname,p),s);write('positions.js','const POSITIONS='+JSON.stringify(selected)+';\n');write('positions.json',JSON.stringify(selected,null,1)+'\n');for(const [k,a] of Object.entries(tables))write('table-'+k+'.js',"const TABLE_"+k+"='"+encodeTable(a)+"';\n");write('solver-report.json',JSON.stringify({P:P.stats,Q:Q.stats,R:R.stats,counts},null,2)+'\n');console.log(P.stats,Q.stats,R.stats,counts);

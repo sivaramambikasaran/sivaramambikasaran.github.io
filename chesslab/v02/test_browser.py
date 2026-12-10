@@ -17,7 +17,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.wait_for_function("Array.from(document.querySelectorAll('#board img.piece-art')).every(i=>i.complete && i.naturalWidth>0)")
 
         # Five-level reference-path difficulty and independently filtered challenge collections.
-        assert page.evaluate("difficultyProfiles.size")==200
+        assert page.evaluate("difficultyProfiles.size")==218
         assert page.locator('#difficulty option[value="expert"]').count()==1
         assert page.locator('#difficulty option[value="master"]').count()==1
         page.locator("#difficulty").select_option("master")
@@ -29,10 +29,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.locator("#collection").select_option("precision")
         assert page.evaluate("list.length>0 && list.every(a=>{let d=difficultyProfiles.get(a.id);return d.critical>=5&&d.longest>=2})")
         page.locator("#collection").select_option("all")
-        assert page.evaluate("list.length")==200
+        assert page.evaluate("list.length")==218
 
         assert page.locator("#board img.piece-art").first.get_attribute("alt")==""
-        assert page.locator("#due").inner_text()=="200"
+        assert page.locator("#due").inner_text()=="218"
         assert page.locator("#next").is_disabled()
         # Defensive lesson uses a white king, black pawn and actual White to move.
         view=page.evaluate("""() => {idx=POSITIONS.findIndex(a=>a.t===1&&a.pv.length>=5);reset();let m=C.best(s,T);return {fen:displayFEN(s),from:C.square(displaySquare(m.f)),to:C.square(displaySquare(m.to)),san:displaySAN(C.san(s,m))}}""")
@@ -52,14 +52,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.locator("#reset").click()
         # Play each position to its terminal state using the same table-optimal policy
         result=page.evaluate("""() => {let n=0; for(let i=0;i<POSITIONS.length;i++){idx=i;reset();if(displayFEN(s).split(" ")[1]!=="w")throw Error("not White to move");if(document.querySelector(".sq").getAttribute("aria-label").split(" ")[0]!=="a8")throw Error("wrong orientation");for(let j=0;j<220&&!ended;j++){let m=C.best(s,T);if(!m)throw Error("no move");move(m)}if(!ended||outcome!==(p.t?'draw':'win'))throw Error(p.id+' wrong outcome');if(p.replyPolicy===7&&JSON.stringify(history)!==JSON.stringify(p.pv.map(m=>displaySAN(m.san))))throw Error(p.id+' live/reference mismatch');n++}return n}""")
-        assert result==200
+        assert result==218
         assert page.locator("#next").is_enabled()
         assert "Exercise complete!" in page.locator("#feedback").inner_text()
         assert page.locator("#due").inner_text()=="0"
         page.reload();assert page.locator("#due").inner_text()=="0"
         page.locator("#mode").select_option("due");assert "No positions" in page.locator("#objective").inner_text()
         page.locator("#mode").select_option("all");page.locator("#theme").select_option("tempo");page.locator("#startCycle").click()
-        assert "0 / 50" in page.locator("#progress").inner_text()
+        assert "0 / "+str(page.evaluate("store.cycle.ids.length")) in page.locator("#progress").inner_text()
         page.locator("#pause").click();assert page.locator("#pause").inner_text()=="Resume cycle"
         page.locator("#pause").click();assert page.locator("#pause").inner_text()=="Pause cycle"
         page.evaluate("idx=list.findIndex(a=>a.pv.length>=5);reset()")
@@ -196,4 +196,4 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert [x["result"] for x in exam]==[1,0,-1],exam
         assert not errors,errors
         browser.close()
-print("PASS: direct course URL, first-move completion guard, 200 full games, local persistence, due review, fixed-set timer, demonstration, flip, responsive layout and no page errors.")
+print("PASS: direct course URL, first-move completion guard, 218 full games, local persistence, due review, fixed-set timer, demonstration, flip, responsive layout and no page errors.")

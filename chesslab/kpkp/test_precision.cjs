@@ -62,7 +62,7 @@ async function audit(){
  }
  assert.equal(counts.roots,manifest.count);
  assert(counts.scored>0&&counts.changedReplies>0&&counts.policy7Pressure>counts.baselinePressure,"Policy 7 must improve at least one measured tied reply");
- const report=read("release-report.json");for(const k of Object.keys(counts)){if(k!=="roots")assert.equal(counts[k],report.benchmark[k]||0,k);assert.equal(heldout[k],report.heldout[k]||0,"subset "+k)}
+ const report=read("release-report.json");if(process.argv.includes("--migration-benchmark")){report.benchmark=counts;report.heldout=heldout;fs.writeFileSync(path.join(__dirname,"release-report.json"),JSON.stringify(report,null,2)+"\n")}for(const k of Object.keys(counts)){if(k!=="roots")assert.equal(counts[k],report.benchmark[k]||0,k);assert.equal(heldout[k],report.heldout[k]||0,"subset "+k)}
  console.log("KPKP_POLICY7_PARITY_PASS",JSON.stringify({counts,fixedHashSubset:heldout}));
 }
 audit().catch(e=>{console.error(e);process.exitCode=1});

@@ -6,7 +6,7 @@ from build_course_index import index
 ROOT = Path(__file__).resolve().parent
 ids = json.loads((ROOT / "course-index.json").read_text())
 assert ids == index()
-assert len(ids["kpk"]) == 200 and len(ids["kpkp"]) == 240
+assert len(ids["kpk"]) == 218 and len(ids["kpkp"]) == 255
 Handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
 with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -24,8 +24,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         assert page.locator(".cover-board span").count()==256
         page.wait_for_function("Array.from(document.querySelectorAll('.cover-board img')).every(i=>i.complete&&i.naturalWidth>0)")
         assert page.locator("#course-total").inner_text()=="2"
-        assert page.locator("#exercise-total").inner_text()=="440"
-        for course,count in (("kpk",200),("kpkp",240)):
+        assert page.locator("#exercise-total").inner_text()=="473"
+        for course,count in (("kpk",218),("kpkp",255)):
             card=page.locator('[data-course="'+course+'"]')
             assert card.locator("progress").get_attribute("max")==str(count)
             assert card.locator("progress").get_attribute("value")=="0"
@@ -39,7 +39,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
           let [a,b,c]=ids[course],reviews={[a]:{streak:1,due:now+86400000,success:true},[b]:{streak:0,due:now-1000,success:false},[c]:{streak:2,due:now-1000,success:true},obsolete:{streak:1,due:now-1000,success:true}};
           out[key]=JSON.stringify({reviews,cycle:null,archive:[]});localStorage.setItem(key,out[key]);}return out}""",ids)
         page.reload();page.wait_for_function("document.querySelectorAll('progress').length===2")
-        for course,count in (("kpk",200),("kpkp",240)):
+        for course,count in (("kpk",218),("kpkp",255)):
             card=page.locator('[data-course="'+course+'"]')
             assert card.locator("progress").get_attribute("value")=="2"
             assert card.locator(".metric strong").all_inner_texts()==["3","2",str(count-3)]

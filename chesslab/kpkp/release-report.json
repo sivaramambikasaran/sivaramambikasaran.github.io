@@ -1,8 +1,8 @@
 {
   "policy": 7,
-  "positions": 240,
-  "referencePlies": 7475,
-  "cacheEntries": 86409,
+  "positions": 255,
+  "referencePlies": 7990,
+  "cacheEntries": 91575,
   "shards": [
     {
       "theme": "races",
@@ -182,20 +182,41 @@
     "previousPlies": 7475
   },
   "benchmark": {
-    "contests": 939,
-    "budgetFallback": 739,
-    "scored": 200,
-    "baselinePressure": 30961,
-    "policy7Pressure": 33447,
-    "changedReplies": 36
+    "roots": 255,
+    "contests": 1080,
+    "scored": 245,
+    "budgetFallback": 835,
+    "changedReplies": 45,
+    "baselinePressure": 40893,
+    "policy7Pressure": 43974
   },
   "heldout": {
-    "contests": 136,
-    "budgetFallback": 115,
-    "roots": 40,
-    "scored": 21,
-    "baselinePressure": 3809,
-    "policy7Pressure": 3811,
-    "changedReplies": 1
-  }
+    "roots": 45,
+    "contests": 181,
+    "scored": 44,
+    "budgetFallback": 137,
+    "changedReplies": 4,
+    "baselinePressure": 9030,
+    "policy7Pressure": 9308
+  },
+  "preMigrationBenchmark": {
+    "benchmark": {
+      "contests": 939,
+      "budgetFallback": 739,
+      "scored": 200,
+      "baselinePressure": 30961,
+      "policy7Pressure": 33447,
+      "changedReplies": 36
+    },
+    "heldout": {
+      "contests": 136,
+      "budgetFallback": 115,
+      "roots": 40,
+      "scored": 21,
+      "baselinePressure": 3809,
+      "policy7Pressure": 3811,
+      "changedReplies": 1
+    }
+  },
+  "candidateSourceRun": 48532364238
 }

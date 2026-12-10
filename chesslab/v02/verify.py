@@ -43,8 +43,8 @@ def main():
             report[k]={"states":count,"wins":win,"draws":draw}
             print(k,report[k],flush=True)
         positions=json.loads((ROOT/"positions.json").read_text())
-        assert len(positions)==200 and len({p["id"] for p in positions})==200
-        assert collections.Counter(p["theme"] for p in positions)==dict.fromkeys(["king","pawn","defence","tempo"],50)
+        assert len(positions)==218 and len({p["id"] for p in positions})==218
+        assert collections.Counter(p["theme"] for p in positions[:200])==dict.fromkeys(["king","pawn","defence","tempo"],50)
         for p in positions:
             b=chess.Board(p["fen"]);assert b.is_valid()
             assert set(m.uci() for m in b.legal_moves)==set(m["uci"] for m in p["moves"])
@@ -74,8 +74,8 @@ def main():
                     board.push(m)
                 assert board.is_checkmate() if not p["t"] else (board.is_stalemate() or board.is_insufficient_material() or board.is_repetition(3) or board.halfmove_clock>=100)
                 count+=1
-            assert count==200
-        for n in range(1,9):
+            assert count==218
+        for n in range(1,10):
             with (ROOT/f"training-{n}.pgn").open() as f:
                 for p in positions[(n-1)*25:n*25]:
                     game=chess.pgn.read_game(f)
@@ -89,7 +89,7 @@ def main():
                     assert [m.uci() for m in game.mainline_moves()]==[actual(m["uci"]) for m in p["pv"]],p["id"]
                     assert {node.move.uci() for node in game.variations}=={actual(m["uci"]) for m in p["moves"]},p["id"]
                 assert chess.pgn.read_game(f) is None
-    report["positions"]=200
+    report["positions"]=218
     report["table_sha256"]={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(tbdir.glob("*.rtbw"))}
     (ROOT/"independent-report.json").write_text(json.dumps(report,indent=2)+"\n")
     print("PASS: exhaustive Syzygy WDL/validity, all exercise alternatives, SAN, PVs and PGN import parser.",flush=True)

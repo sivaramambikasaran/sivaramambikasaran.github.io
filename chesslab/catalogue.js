@@ -2,8 +2,8 @@
 // Course metadata is independent of trainer implementation and progress IDs.
 // Add courses here; the generated course-index.json contains only published root IDs.
 const COURSES=[
- {id:"kpk",academy:"Pawn Endgame Academy",title:"King + Pawn vs King",number:"01",level:"Foundation",status:"available",origin:"original",count:200,href:"v02/",key:"chesslab-v2",fen:"8/3K4/8/8/4k3/8/1P6/8",description:"Master key squares, opposition, pawn timing and drawing defence.",themes:4},
- {id:"kpkp",academy:"Pawn Endgame Academy",title:"King + Pawn vs King + Pawn",number:"02",level:"Intermediate",status:"available",origin:"original",count:240,href:"kpkp/",key:"chesslab-kpkp-v1",fen:"8/8/2P5/8/5p2/K4k2/8/8",description:"Calculate pawn races, promotion threats, exchanges and critical tempi.",themes:6},
+ {id:"kpk",academy:"Pawn Endgame Academy",title:"King + Pawn vs King",number:"01",level:"Foundation",status:"available",origin:"original",count:218,href:"v02/",key:"chesslab-v2",fen:"8/3K4/8/8/4k3/8/1P6/8",description:"Master key squares, opposition, pawn timing and drawing defence.",themes:4},
+ {id:"kpkp",academy:"Pawn Endgame Academy",title:"King + Pawn vs King + Pawn",number:"02",level:"Intermediate",status:"available",origin:"original",count:255,href:"kpkp/",key:"chesslab-kpkp-v1",fen:"8/8/2P5/8/5p2/K4k2/8/8",description:"Calculate pawn races, promotion threats, exchanges and critical tempi.",themes:6},
  {id:"kppk",academy:"Pawn Endgame Academy",title:"King + Two Pawns vs King",number:"03",level:"Intermediate",status:"planned",origin:"original",count:100,fen:"8/4k3/8/2PP4/3K4/8/8/8",description:"Connected and isolated pawns, reserve tempi, sacrifices and stalemate traps."},
  {id:"kppkp",academy:"Pawn Endgame Academy",title:"King + Two Pawns vs King + Pawn",number:"04",level:"Intermediate",status:"planned",origin:"original",count:250,fen:"8/4k3/8/2PP4/5p2/3K4/8/8",description:"Pawn majorities, breakthroughs and complex pawn exchanges."}
 ];

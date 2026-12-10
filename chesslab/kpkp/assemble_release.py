@@ -39,12 +39,12 @@ def main():
     for f in m["files"]:
         theme=Path(f).stem;folder=stage/theme
         rs=json.loads((folder/f"{theme}.json").read_text());report=json.loads((folder/f"report-{theme}.json").read_text())
-        assert report["policy"]==7 and report["passed"]==report["expected"]==40 and not report["unresolved"],report
-        assert len(rs)==40 and all(r["theme"]==theme for r in rs)
+        assert report["policy"]==7 and report["passed"]==report["expected"]==len(json.loads((ROOT/f).read_text())) and not report["unresolved"],report
+        assert len(rs)==report["expected"] and all(r["theme"]==theme or theme=="advanced" for r in rs)
         rows+=rs;reports.append(report);cache[theme]=f"data/cache-{theme}.json"
         shutil.copyfile(folder/f"{theme}.json",ROOT/f)
         shutil.copyfile(folder/f"cache-{theme}.json",ROOT/cache[theme])
-    assert len(rows)==240 and len({r["id"] for r in rows})==240
+    assert len(rows)==m["count"]==255 and len({r["id"] for r in rows})==255
     assert [(r["id"],r["fen"],r["objective"]) for r in old]==[(r["id"],r["fen"],r["objective"]) for r in rows]
     m.update(replyPolicy=7,runtimeReplyPolicy=7,cacheFiles=cache,referencePlies=sum(len(r["pv"]) for r in rows),
              cachePositions=sum(r["cachePositions"] for r in reports),

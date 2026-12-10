@@ -9,7 +9,7 @@ def main():
     a=argparse.ArgumentParser();a.add_argument("tables");a.add_argument("--theme");args=a.parse_args()
     m=json.loads((ROOT/"manifest.json").read_text());assert m["replyPolicy"] in (5,6,7)
     rows=[r for f in m["files"] for r in json.loads((ROOT/f).read_text())]
-    assert len(rows)==240 and len({r["id"] for r in rows})==240
+    assert len(rows)==255 and len({r["id"] for r in rows})==255
     counts=collections.Counter();plies=alternatives=raw_count=0
     with chess.syzygy.open_tablebase(args.tables) as tb:
         o=Oracle(tb)

@@ -20,7 +20,7 @@ function verify(rows,fn,course){
 const scope=process.argv[2]||"all";
 if(scope==="all"||scope==="kpk"){
  const C=require("./v02/core.js")(),T={};for(const k of ["P","Q","R"])T[k]=vm.runInNewContext(fs.readFileSync(path.join(__dirname,"v02","table-"+k+".js"),"utf8")+";TABLE_"+k);
- const rows=read("v02/positions.json");assert.equal(rows.length,200);verify(rows,p=>D.fromKpk(p,C,T),"kpk");
+ const rows=read("v02/positions.json");assert.equal(rows.length,218);verify(rows,p=>D.fromKpk(p,C,T),"kpk");
 }
 if(scope==="all"||scope==="kpkp"){
  const m=read("kpkp/manifest.json"),rows=m.files.flatMap(f=>read("kpkp/"+f));assert.equal(rows.length,m.count);

@@ -23,7 +23,7 @@ def main():
         routes.append(("v02/","v02/index.html"))
         paths += ["v02/"+p for p in ("app.js","core.js","style.css","positions.js","positions.json",
                     "table-P.js","table-Q.js","table-R.js","training.pgn","lessons.html")]
-        paths += [f"v02/training-{n}.pgn" for n in range(1,9)]
+        paths += [f"v02/training-{n}.pgn" for n in range(1,10)]
         if (ROOT/"v02/release-identity.json").exists():paths.append("v02/release-identity.json")
     if args.course in ("all","kpkp"):
         manifest=json.loads((ROOT/"kpkp/manifest.json").read_text())
@@ -31,7 +31,7 @@ def main():
         routes.append(("kpkp/","kpkp/index.html"))
         paths += ["kpkp/"+p for p in ("app.js","rules.js","challenge.js","tactical.js","adjudication.js","precision.js",
                     "style.css","manifest.json","training.pgn","release-report.json")]
-        paths += [f"kpkp/training-{n}.pgn" for n in range(1,11)]
+        paths += [f"kpkp/training-{n}.pgn" for n in range(1,12)]
         paths += ["kpkp/"+p for p in manifest["files"]+list(manifest["cacheFiles"].values())]
         paths.append("v02/style.css")
         if (ROOT/"kpkp/release-identity.json").exists():paths.append("kpkp/release-identity.json")

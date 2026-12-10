@@ -12,5 +12,5 @@ for(let i=0;i<500;i++){
  half=s.kind==="P"&&m.f===s.p||!m.s?0:half+1;s=m.s;
  if(i===499)throw Error("Nonterminating "+p.id);
 }}
-assert.equal(terminal,200);assert.ok(changed>0);
-console.log(JSON.stringify({positions:200,computerReplies:black,winningExercisesReplies:win,drawingExercisesReplies:draw,changedFromPreviousPolicy:changed,terminal}));
+assert.equal(terminal,218);assert.ok(changed>0);
+console.log(JSON.stringify({positions:218,computerReplies:black,winningExercisesReplies:win,drawingExercisesReplies:draw,changedFromPreviousPolicy:changed,terminal}));

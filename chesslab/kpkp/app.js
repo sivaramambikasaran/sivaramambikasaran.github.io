@@ -101,8 +101,8 @@ function checkedRaw(s,rows){
 class PrecisionCacheMiss extends Error{}
 async function loadRaw(s,e,localOnly=false){
  let k=R.positionKey(s);
- if(!rawFacts.has(k)&&cacheFiles[p?.theme]){
-  let theme=p.theme;
+ if(!rawFacts.has(k)&&cacheFiles[p?.cacheShard||p?.theme]){
+  let theme=p.cacheShard||p.theme;
   if(!rawShards.has(theme))rawShards.set(theme,fetch(cacheFiles[theme]).then(async r=>{if(!r.ok)throw Error("Verified cache file unavailable");return r.json()}).then(rows=>{for(let [key,v] of Object.entries(rows))rawFacts.set(key,v)}).catch(err=>{rawShards.delete(theme);throw err}));
   await rawShards.get(theme);
  }

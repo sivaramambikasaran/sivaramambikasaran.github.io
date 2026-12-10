@@ -172,7 +172,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator("#due").inner_text()=="0"
         page.locator("#theme").select_option("tempo");page.wait_for_function("!!choices && !busy")
         page.locator("#cycle").click();page.wait_for_function("!!choices && !busy")
-        assert "0 / 40" in page.locator("#progress").inner_text()
+        assert "0 / "+str(page.evaluate("store.cycle.ids.length")) in page.locator("#progress").inner_text()
         page.locator("#pause").click();assert page.locator("#pause").inner_text()=="Resume cycle"
         page.locator("#demo").click();page.locator("#step").click();assert page.locator("#history").inner_text().startswith("1.")
         # Every demonstration position must render its own verified move list,
