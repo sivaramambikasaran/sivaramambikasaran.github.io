@@ -37,7 +37,7 @@ function challenge(s,tables,seen=new Map()){return optimal(s,tables).map(m=>({m,
 // Policy 7: same WDL and progress tier as the existing three-piece challenge.
 // Two learner decisions; pessimistic over all correct learner alternatives.
 // Repeated positions and routine mating phases add no precision credit.
-function precisionChoice(s,tables,seen=new Map(),limit=64){
+function precisionChoice(s,tables,seen=new Map(),limit=256){
  const ordered=optimal(s,tables).map(m=>({m,r:challengeRank(s,m,tables,seen)})).sort((a,b)=>compareRank(a.r,b.r)||a.m.uci.localeCompare(b.m.uci));
  if(!ordered.length)return {m:null};
  const baseline=ordered[0],group=ordered.filter(a=>a.r[0]===baseline.r[0]&&a.r[1]===baseline.r[1]);
