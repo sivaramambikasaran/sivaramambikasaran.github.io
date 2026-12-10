@@ -31,3 +31,6 @@ New module at chesslab/kpkp/ with deterministic python-chess/Syzygy generation, 
 
 ## Computer opposition policy
 Always play the most testing tablebase-optimal move as Black: preserve the best WDL, use distance-to-mate/promotion (KPK) or next zeroing move (KPKP) to prolong forced losses, avoid gratuitous immediate draws, and prefer fewer correct learner replies. Use deterministic UCI only as final tie-break. KPKP precomputes full pressure metrics for reference states; novel states use exact WDL/DTZ plus a bounded lookahead of up to four tied replies. Do not silently fall back to arbitrary moves if a lookup fails. Never label heuristic practical difficulty as a mathematical maximum. Keep original root IDs and spaced-review records.
+
+## Promotion UI
+Use an explicit, immediately visible promotion chooser for all legal promotions. Do not auto-queen: underpromotion is part of the curriculum. Support mouse/touch and Q/R/B/N keys, with cancellation preserving the current position. KPKP now uses a native modal; retain actual-click mobile regression coverage.

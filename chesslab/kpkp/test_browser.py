@@ -38,11 +38,39 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator("#board img.piece-art").count()==4
         page.wait_for_function("Array.from(document.querySelectorAll('#board img')).every(i=>i.complete && i.naturalWidth>0)")
         assert page.locator("#next").is_disabled()
-        page.evaluate("""() => {let m=choices[0].m;click(m.f);click(m.to);if(pending.length){let x=pending.find(x=>x.promo===m.promo);pending=[];submit(x)}}""")
+        page.evaluate("""() => {let m=choices[0].m;click(m.f);click(m.to);if(pending.length)choosePromotion(m.promo)}""")
         page.wait_for_function("!busy && !!choices")
         assert page.locator("#next").is_disabled()
         assert page.locator("#history").inner_text().startswith("1.")
         assert page.locator("#fen").inner_text().split()[1]=="w"
+        # Exercise the real modal using a verified White promotion state from the corpus.
+        info=page.evaluate("""() => {for(let a of positions){for(let [f,best,moves] of a.states){let st=R.parse(f);if(st.t!=='w')continue;let m=R.legal(st).find(m=>m.promo==='q'&&moves.some(x=>x[0]===m.uci&&x[2]===a.objective));if(!m)continue;idx=list.findIndex(x=>x.id===a.id);reset(false,false);s=st;states=[s];choices=moves.map(x=>({uci:x[0],san:x[1],v:x[2],m:R.legal(s).find(y=>y.uci===x[0])}));render();return {from:R.sq(m.f),to:R.sq(m.to),uci:m.uci,fen:R.fen(s)}}}throw Error('no verified queen promotion')}""")
+        page.set_viewport_size({"width":375,"height":812})
+        def open_promotion():
+            page.locator("#board button[aria-label^='"+info["from"]+"']").click()
+            page.locator("#board button[aria-label^='"+info["to"]+"']").click()
+            page.locator("#promotion").wait_for(state="visible")
+            assert page.locator("#promotion [data-promo]:enabled").count()==4
+            assert page.evaluate("document.activeElement.dataset.promo")=="q"
+            assert page.evaluate("(()=>{let r=document.querySelector('#promotion').getBoundingClientRect();return r.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})()")
+            assert page.locator("#fen").inner_text()==info["fen"]
+        open_promotion()
+        page.keyboard.press("Escape")
+        assert not page.locator("#promotion").is_visible()
+        assert page.locator("#fen").inner_text()==info["fen"]
+        # The source remains selected after cancellation; click destination directly.
+        page.locator("#board button[aria-label^='"+info["to"]+"']").click()
+        page.locator("#promotion").wait_for(state="visible")
+        # Intercept only the subsequent lookup so this isolated UI test does not depend on remote branches.
+        page.evaluate("window.promotionOriginalPrepare=prepare;prepare=()=>{}")
+        page.get_by_role("button",name="Promote to queen",exact=True).click()
+        assert not page.locator("#promotion").is_visible()
+        assert "=Q" in page.locator("#history").inner_text()
+        assert page.evaluate("s.b[R.ix('"+info["to"]+"')]==='Q'")
+        page.evaluate("prepare=window.promotionOriginalPrepare;idx=0;reset(false,false)")
+        page.set_viewport_size({"width":1280,"height":900})
+        page.evaluate("prepare(epoch)")
+        page.wait_for_function("!busy && !!choices")
         # Run all games through the actual training interface; strong-cache runs must not require the network.
         result=page.evaluate("""async () => {let n=0;for(let i=0;i<positions.length;i++){idx=i;reset(false,false);await prepare(epoch);for(let j=0;j<500&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+' no cached choice');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+' unexpected remote branch')}if(!ended||!recorded||!store.reviews[p.id].success)throw Error(p.id+' incomplete');n++}return n}""")
         assert result==200
