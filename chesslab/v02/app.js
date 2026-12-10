@@ -117,21 +117,8 @@ let k=key(s),n=(seen.get(k)||0)+1;seen.set(k,n);if(n>=3||half>=100){finish("draw
 if(maybeCheckpoint())return;
 render()}
 
-function examValue(m){
- if(!m.s||["B","N"].includes(m.s.kind))return 0;
- if(!C.legal(m.s).length)return C.checked(m.s)?(p.t?-1:1):0;
- const nextHalf=s.kind==="P"&&m.f===s.p?0:half+1;
- if(nextHalf>=100||(seen.get(key(m.s))||0)>=2)return 0;
- return C.score(m.s,T)>1?(p.t?-1:1):0
-}
-function examOptions(){return C.legal(s).map(m=>({m,uci:m.uci,san:displaySAN(C.san(s,m)),v:examValue(m)}))}
-function examReply(){
- const all=examOptions(),best=Math.min(...all.map(a=>a.v));
- const eligible=all.filter(a=>a.v===best);
- const preferred=(p.replyPolicy===7?C.challenge7:C.challenge)(s,T,seen);
- return eligible.find(a=>a.uci===preferred?.uci)?.m||eligible.sort((a,b)=>C.compareRank(C.challengeRank(s,a.m,T,seen),C.challengeRank(s,b.m,T,seen))||a.uci.localeCompare(b.uci))[0]?.m
-}
-
+function examOptions(){return Examination.kpkOptions(C,T,s,p.t,half,seen).map(a=>({...a,san:displaySAN(a.san)}))}
+function examReply(){return Examination.kpkReply(C,T,s,p.t,half,seen,p.replyPolicy)}
 function move(m){if(replayAt>=0||ended||!s)return;$("alternatives").replaceChildren();let good=(C.score(m.s,T)>1)===(p.t===0);
 if(examActive){examMoves.push(Examination.decision(history.length+1,displaySAN(C.san(s,m)),examOptions(),m.uci));}else if(!good){mistake=true;selected=-1;note(displaySAN(C.san(s,m))+" fails the objective. Try another move.",true);render();return}
 let label=displaySAN(C.san(s,m));playerMoves++;play(m);if(!ended){let reply=examActive?examReply():(p.replyPolicy===7?C.challenge7:C.challenge)(s,T,seen);if(reply){let name=displaySAN(C.san(s,reply));play(reply);if(!ended)note((examActive?label:"Correct: "+label)+". Computer replies "+name+". Your turn again.")}}
