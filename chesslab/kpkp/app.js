@@ -144,7 +144,7 @@ function maybeCheckpoint(options){
  const c=Completion.fromKpkp(R,s,p.objective,options,{played:history.length,terminal:ended,full:fullEndingRequired()});
  if(!c)return false;
  checkpoint=c;ended=true;busy=false;selected=-1;pending=[];closePromotion();
- showAlternatives(options,p.objective,s,false);note(Completion.describe(c).replace($("mode").value==="cycle"&&store.cycle&&!store.cycle.complete?" You may continue the full ending.":"\u0000",$("mode").value==="cycle"?" Full continuation is available outside the active timed cycle.":"")+(demo?"":assisted||mistake?" Scheduled for review.":" Exercise complete!"));if(!demo)review(!assisted&&!mistake);render();return true
+ showAlternatives(options,p.objective,s,false);note(($("mode").value==="cycle"&&store.cycle&&!store.cycle.complete?Completion.describe(c).replace(" You may continue the full ending."," Full continuation is available outside the active timed cycle."):Completion.describe(c))+(demo?"":assisted||mistake?" Scheduled for review.":" Exercise complete!"));if(!demo)review(!assisted&&!mistake);render();return true
 }
 $("continueEnding").onclick=()=>{
  if(!checkpoint||replayAt>=0||($("mode").value==="cycle"&&store.cycle&&!store.cycle.complete))return;
