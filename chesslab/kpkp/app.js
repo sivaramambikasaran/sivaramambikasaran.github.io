@@ -24,6 +24,11 @@ function examUI(){
  const locked=examActive&&!ended;
  $("examReport").hidden=!examActive||!examReport;
  Examination.render($("examReport"),examActive?examReport:null);
+ if(examActive&&examReport?.first&&replayAt<0&&replayAvailable()){
+  const b=document.createElement("button");b.textContent="Review first error";
+  b.onclick=()=>{openReplay();seekReplay(examReport.first.ply-1)};
+  $("examReport").append(b)
+ }
  $("examStats").hidden=!examActive;
  if(examActive){
   const completed=examArchive.filter(x=>x.status==="finished"),wins=completed.filter(x=>x.success).length,perfect=completed.filter(x=>x.perfect).length;
@@ -32,7 +37,7 @@ function examUI(){
  $("lesson").hidden=examActive;$("difficultyEvidence").hidden=examActive;
  $("hint").hidden=examActive;$("demo").hidden=examActive;
  $("hint").disabled=examActive||$("hint").disabled;$("demo").disabled=examActive||$("demo").disabled;
- $("fullEnding").closest("label").hidden=examActive;
+ for(const e of document.querySelectorAll(".completion-note"))e.hidden=examActive;
  $("fullEnding").disabled=examActive||$("fullEnding").disabled;
  $("cycle").hidden=examActive;
  $("pause").hidden=examActive;
@@ -41,7 +46,7 @@ function examUI(){
  if(examActive&&p){
   $("category").textContent="Examination · "+(idx+1)+"/"+list.length;
   $("objective").textContent=p.objective===1?"White to move — win":"White to move — hold at least a draw";
-  $("instruction").textContent="All legal moves are accepted. Play to a formal training game result. No hints, evaluation or solution until completion. A third occurrence or 100 half-moves is treated as a draw (checkmate takes precedence).";
+  $("instruction").textContent="All legal moves are accepted. Play to a formal training game result. No hints or evaluation during play. Review your actual line after completion. A third occurrence or 100 half-moves is treated as a draw (checkmate takes precedence).";
   $("reset").disabled=locked;$("prev").disabled=locked||idx===0;
   $("skip").textContent="Abandon exam";
   if(locked)$("alternatives").replaceChildren();
@@ -138,6 +143,14 @@ async function analyze(s,e,h=states,forceLive=false){
 }
 async function challengingBlack(s,options,e){
  let best=Math.max(...options.map(a=>a.v)), candidates=options.filter(a=>a.v===best);
+ if(examActive&&best===1){
+  // After a learner error, Black must convert its actual win.
+  const metric=a=>{const n=R.apply(s,a.m),end=R.terminal(n,[...states,n]);
+   return [end?.v===-1?0:1,n.half===0?0:1,Math.abs(a.dtz??0),Number(states.some(x=>R.positionKey(x)===R.positionKey(n)))]};
+  const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
+  candidates.sort((a,b)=>cmp(metric(a),metric(b))||a.uci.localeCompare(b.uci));
+  const tier=metric(candidates[0]);candidates=candidates.filter(a=>cmp(metric(a),tier)===0);
+ }
  if(candidates.length===1)return candidates[0];
  let verified=referencePolicy>=5&&referenceRow(s,states);if(verified){let best=candidates.find(a=>a.uci===verified[1]);if(!best)throw Error("Reference Black move not outcome-preserving");return best}
  // Published reference positions have all successor pressure metrics computed offline.
