@@ -1,0 +1,22 @@
+name: ChessLab live deployment
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/**', '.github/workflows/chesslab-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chesslab-live
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify public deployment matches committed assets
+        run: python chesslab/verify_live.py --attempts 6 --interval 20
