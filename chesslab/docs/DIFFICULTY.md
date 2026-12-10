@@ -32,3 +32,8 @@ The shared module and its regression tests are explicit dependencies of both cou
 ## Prior release evidence
 
 Played-line review: KPK run 48502868302 passed verification, publish and live; KPKP run 48502868312 passed published-corpus and browser checks; catalogue 48502868405 and live matrix 48502868444 passed. Subsequent independent KPKP run 48502868409 completed all six regeneration, audit, publish and live jobs successfully; published commit 4b8cb7530d71508fc692acbb304d0d68d48cae0a. Earlier artifact-upload failure is superseded. New difficulty upgrade is a separate release, not yet certified by these earlier checks.
+
+
+## Policy 7 implementation checkpoint
+
+Policy 7 staged for both KPK and KPKP; see [POLICY-7.md](POLICY-7.md). Two future learner decisions, minimax over all exact correct alternatives, budgets 256 local KPK / 64 KPKP, preserve previous WDL/tactical/defended/progress tier, common-budget fallback, no extra online difficulty probes. Direct KPK paired benchmark: all 200 outcomes correct; 667 complete tied searches of 862, 195 fallbacks, 180 changed replies, same-state pressure 115661→129450, critical decisions 597→726 (28 roots improved, 9 worsened, 163 unchanged). KPKP synthetic tests passed; corpus-wide Python/JS parity, six-shard regeneration, complete browser/live verification and publication pending. Corrected the shared 375px filter overflow in source; previous KPK and KPKP browser audits failed mobile QA, so do not claim corrected browser results yet. Existing live policy remains active until verified course artifacts are published. No new roots or progress changes.
