@@ -90,3 +90,10 @@ User supplied full variation ending 8.Qb3 with Black to move at FEN 8/3K4/8/8/8/
 ## Governing philosophy — 10 December 2026
 
 Author approved: **The computer must not merely preserve the theoretical outcome; it must make achieving that outcome as challenging as reasonably possible for the learner.** Applies to all present and future content, original and public-domain, with exact or documented approximate objective correctness taking precedence. Canonical specification: [docs/PHILOSOPHY.md](docs/PHILOSOPHY.md). Future development and release checks must follow it. Documentation change only; does not certify pending policy-6 tests or change the current corpus.
+
+
+## Independent release architecture — 10 December 2026
+
+Policy 6 release run 48498165392 completed all six regeneration jobs, independent clock/tablebase/PGN/rules/tactical audit, offline browser integration and publication. Published commit b7c578074c21d252a421b5f01c62aa1a33a83d5a; 240 roots, 7479 reference plies, 58461 cache entries, 8 changed lines, zero unresolved roots; reference and runtime policy 6. Philosophy PR #6 merged at 474a77de0a18602f1168bd388dad0c774d1d1449. Catalogue correction general run 48496788382 and its live check 48496788307 passed; policy-6 source commit live run 48498165395 passed against that checkout, not proof of the subsequent policy-6 corpus deployment.
+
+Implemented separately scoped KPK and KPKP audit/publication/live workflows, catalogue integration workflow, shared dependency fingerprints, sealed output bundles, per-course release-identity receipts, non-force concurrent publication retry and real-Git regression tests. Existing corpus and local progress keys unchanged by infrastructure changes. New infrastructure verification pending; see [RELEASES.md](docs/RELEASES.md).
