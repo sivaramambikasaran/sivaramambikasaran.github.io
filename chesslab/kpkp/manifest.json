@@ -17,5 +17,8 @@
     "intermediate": 151,
     "advanced": 36
   },
-  "referencePlies": 4595
+  "referencePlies": 5178,
+  "replyPolicy": 2,
+  "challengeSourceRun": 48468951893,
+  "criticalRaceCount": 15
 }

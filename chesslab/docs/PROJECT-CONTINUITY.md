@@ -34,3 +34,6 @@ Always play the most testing tablebase-optimal move as Black: preserve the best 
 
 ## Promotion UI
 Use an explicit, immediately visible promotion chooser for all legal promotions. Do not auto-queen: underpromotion is part of the curriculum. Support mouse/touch and Q/R/B/N keys, with cancellation preserving the current position. KPKP now uses a native modal; retain actual-click mobile regression coverage.
+
+## Critical position selection
+Do not infer a useful race merely from separated passed pawns. Require concrete tablebase-verified tactical evidence: both sides queen promptly on a reference line, or a wrong White decision permits a specific outcome-worsening Black promotion. Critical labels must be supported by stored evidence. Keep unique roots and preserve outcome-optimal opposition, full variation play and stable IDs. Distinguish a verified counterfactual from a heuristic human-difficulty claim.
