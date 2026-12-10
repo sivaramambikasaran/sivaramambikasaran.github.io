@@ -57,10 +57,11 @@ def ranked(b,o,proc,policy=7,benchmark=None):
     if policy<7:return baseline
     tier=rank(*baseline[0])[:8]
     eligible=[x for x,meta in baseline if rank(x,meta)[:8]==tier]
-    scores=precision_evaluate(b,o,eligible) if len(eligible)>1 else {}
+    contested=len(eligible)>1 and bool(b.pawns)
+    scores=precision_evaluate(b,o,eligible) if contested else {}
     for x,meta in out:meta.append(0 if scores is None else scores.get(x[0].uci(),0))
     result=sorted(out,key=lambda a:rank(*a))
-    if benchmark is not None and len(eligible)>1:
+    if benchmark is not None and contested:
         benchmark["contests"]+=1
         if scores is None:benchmark["budgetFallback"]+=1
         else:
