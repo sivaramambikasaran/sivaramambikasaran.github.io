@@ -29,3 +29,6 @@ Requires Python 3.9+ and a C++17 compiler (`g++` by default). Run `python3 src/g
 
 ## Rule model
 White has one pawn on ranks 2–7 plus a king; Black has a king. The solver enumerates positions with separated kings, distinct piece squares, and no impossible check to the nonmoving king. A black pawn capture draws. Safe promotion to queen or rook wins in the absence of immediate capture or stalemate; bishop/knight promotion draws. King and pawn transitions use explicit chess rules. Retrograde propagation computes the least fixed point of the White-win attractor; remaining states draw. The fifty-move and repetition claim rules are not modelled. The distance is minimax half-moves to a winning promotion or mate, not full distance to checkmate. No assertion of full historical reachability from the standard initial position is made. The initial 48 positions exclude immediate promotions. The solver has not been independently compared against Syzygy or Stockfish; such comparison is a release gate.
+
+
+**Current priority:** [Difficulty and challenge upgrade](docs/DIFFICULTY.md) before adding new courses.
