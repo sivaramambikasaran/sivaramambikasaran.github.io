@@ -83,7 +83,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
             page.evaluate("idx=0;reset(false,false)");page.evaluate("prepare(epoch)")
             page.wait_for_function("!busy && !!choices")
         # Run all games through the actual training interface; strong-cache runs must not require the network.
-        result=page.evaluate("""async () => {let n=0;for(let i=0;i<positions.length;i++){idx=i;reset(false,false);await prepare(epoch);for(let j=0;j<500&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+' no cached choice');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+' unexpected remote branch')}if(!ended||!recorded||!store.reviews[p.id].success)throw Error(p.id+' incomplete');n++}return n}""")
+        result=page.evaluate("""async () => {let n=0;for(let i=0;i<positions.length;i++){idx=i;reset(false,false);await prepare(epoch);for(let j=0;j<500&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+' no cached choice');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+' unexpected remote branch')}if(!ended||!recorded||!store.reviews[p.id].success)throw Error(p.id+' incomplete '+JSON.stringify({fen:R.fen(s),history,ended,recorded,assisted,mistake,feedback:$("feedback").textContent,review:store.reviews[p.id]}));n++}return n}""")
         assert result==manifest["count"]
         if strong_cache:assert not unexpected,unexpected[:5]
         page.locator("#theme").select_option("critical");page.wait_for_function("!!choices && !busy")

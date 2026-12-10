@@ -63,7 +63,7 @@ class Oracle:
             v=-self.value(b,w,d)
             # A losing opponent may force an immediate training draw by
             # reaching the third occurrence / clock threshold on its reply.
-            if v==1 and not terminal(b):
+            if v==1 and b.halfmove_clock>=7 and not terminal(b):
                 for reply in list(b.legal_moves):
                     b.push(reply);end=terminal(b);b.pop()
                     if end in ("threefold repetition","fifty-move claim"):

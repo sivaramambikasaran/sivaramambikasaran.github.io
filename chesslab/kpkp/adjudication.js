@@ -17,7 +17,7 @@ async function value(R,s,h,w,d,load){
 async function options(R,s,h,load){
  let raw=await load(s),out=[];
  for(let a of raw){let n=R.apply(s,a.m),hh=[...h,n],v=-await value(R,n,hh,a.w,a.d,load);
- if(v===1&&!R.terminal(n,hh)){for(let reply of R.legal(n)){let end=R.terminal(R.apply(n,reply),[...hh,R.apply(n,reply)]);if(end&&end.v===0&&/Threefold|Fifty/.test(end.text)){v=0;break}}}
+ if(v===1&&n.half>=7&&!R.terminal(n,hh)){for(let reply of R.legal(n)){let end=R.terminal(R.apply(n,reply),[...hh,R.apply(n,reply)]);if(end&&end.v===0&&/Threefold|Fifty/.test(end.text)){v=0;break}}}
  out.push({...a,v,dtz:a.d})}
  return order(R,s,out,h)
 }

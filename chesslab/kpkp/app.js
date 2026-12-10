@@ -1,7 +1,7 @@
 
 "use strict";
 const R=Rules,$=id=>document.getElementById(id),LESSONS={"critical":["Critical pawn races","Calculate both promotion threats. Check whether either promotion gives check, whether a queen can stop the opposing pawn, and whether the resulting queen ending is won or drawn. A single inaccurate tempo can change the result."],"races":["Pawn races","Count the moves to promotion for both sides, including a possible initial double step. Then calculate whether either king can capture or block a pawn, whether a promotion gives check, and whether the new piece can stop the other pawn. The first promotion does not necessarily win."],"contact":["Pawn contact","When pawns occupy neighbouring files, advances change their capture squares. A pawn exchange can lead to a winning or drawn king-and-pawn ending; analyse that resulting position before deciding. En passant is possible immediately after a qualifying double step."],"blockade":["Blocked pawns","Opposing pawns on the same file cannot pass through one another. King access and the side to move can decide the ending. Calculate which king can attack the opposing pawn without abandoning its own."],"king":["King activity","The king can approach one pawn while controlling a square needed to intercept the other. Compare routes, rather than relying only on distance to the pawn. The Réti idea illustrates how diagonal king moves can serve two objectives at once, but not every position in this group is a Réti manoeuvre."],"tempo":["Tempo sensitivity","For these positions changing the starting side to move changes the theoretical outcome. Calculate what each legal move concedes. Do not assume that all tempo-sensitive positions are reciprocal zugzwangs or direct opposition."]},KEY="chesslab-kpkp-v1",DAY=86400000;
-let replyPolicy=2,positions=[],list=[],idx=0,p=null,s=null,states=[],history=[],choices=null,selected=-1,pending=[],ended=false,busy=false,demo=false,stepIndex=0,assisted=false,mistake=false,recorded=false,epoch=0,cache=new Map(),liveCache=new Map(),request=null,retryAction=null;
+let referencePolicy=2,cacheFiles={},rawShards=new Map(),rawFacts=new Map(),replyPolicy=2,positions=[],list=[],idx=0,p=null,s=null,states=[],history=[],choices=null,selected=-1,pending=[],ended=false,busy=false,demo=false,stepIndex=0,assisted=false,mistake=false,recorded=false,epoch=0,cache=new Map(),liveCache=new Map(),request=null,retryAction=null;
 let store={reviews:{},cycle:null,archive:[]},persist=true;try{let x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.reviews&&Array.isArray(x.archive))store=x}catch{persist=false}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch{persist=false}$("storage").textContent=persist?"Progress saved on this device.":"Local storage unavailable; session-only progress."}
 function due(a){return !store.reviews[a.id]||store.reviews[a.id].due<=Date.now()}
@@ -18,12 +18,61 @@ function reset(preserve=false,prepareNow=true){let a=assisted,m=mistake,r=record
 $("category").textContent=(p.humanEvidence?.bothQueen?"Critical race · Both sides queen":p.humanEvidence?.blackThreatPlies?.length?"Critical race · Black promotion threat":p.raceEvidence?"Critical race · "+(p.raceEvidence.kind==="both-queen"?"Competing promotions":"Avoid losing promotion"):LESSONS[p.theme][0])+" · "+p.difficulty+" · "+(idx+1)+"/"+list.length;$("objective").textContent=p.objective?"White to move — win":"White to move — draw";let h=document.createElement("h3"),q=document.createElement("p");let lesson=p.raceEvidence?LESSONS.critical:LESSONS[p.theme];h.textContent=lesson[0];q.textContent=lesson[1];$("lesson").append(h,q);note("Your turn. Find a move that preserves the objective.");render();if(prepareNow)prepare(epoch)}
 function render(){let b=$("board");b.replaceChildren();let playable=s&&!ended&&!busy&&!demo&&s.t==="w"&&!!choices;let ms=playable?R.legal(s):[];for(let j=0;j<64;j++){let i=(7-(j>>3))*8+j%8,pc=s?s.b[i]:".",btn=document.createElement("button");btn.className="sq "+((i%8+(i>>3))%2?"light":"dark")+(selected===i?" selected":"")+(ms.some(m=>m.f===selected&&m.to===i)?" target":"");btn.setAttribute("aria-label",R.sq(i)+(pc!=="."?" "+pc:""));if(pc!=="."){let img=document.createElement("img");img.src="../v02/pieces/"+R.color(pc)+pc.toUpperCase()+".svg";img.className="piece-art";img.alt="";img.draggable=false;btn.append(img)}if(j%8===0){let x=document.createElement("span");x.className="coord";x.textContent=(i>>3)+1;btn.append(x)}if(j>=56){let x=document.createElement("span");x.className="coord file";x.textContent=R.sq(i)[0];btn.append(x)}btn.disabled=!playable;btn.onclick=()=>click(i);b.append(btn)}
 $("fen").textContent=s?R.fen(s):"";$("history").textContent=history.map((m,i)=>(i%2===0?(1+Math.floor(i/2))+". ":"")+m).join(" ");$("moveCount").textContent=Math.ceil(history.length/2)+" White moves · "+history.length+" half-moves";$("turnState").textContent=!p?"No exercise":ended?"Ending reached":demo?"Solution demonstration":busy?"Checking tablebase…":retryAction?"Lookup paused":s.t==="w"?"Your turn — White":"Computer — Black";$("next").disabled=!p||!ended;$("prev").disabled=idx===0||busy;$("skip").disabled=!p||ended;$("reset").disabled=!p;$("hint").disabled=!playable;$("demo").disabled=!p;$("step").hidden=!demo||ended;$("retry").hidden=!retryAction;stats()}
-function effective(s,m,v,h=states){let next=R.apply(s,m),end=R.terminal(next,[...h,next]);return end?(s.t==="w"?end.v:-end.v):v}
-async function analyze(s,e,h=states,forceLive=false){let f=R.fen(s),ms=R.legal(s),row=cache.get(f),raw;if(liveCache.has(f)){raw=liveCache.get(f)}else if(row&&!forceLive){raw=row[2].map(x=>({uci:x[0],san:x[1],v:x[2],meta:x[3]||null}))}else{let controller=new AbortController();request=controller;let timer=setTimeout(()=>controller.abort(),12000);try{let response=await fetch("https://tablebase.lichess.ovh/standard?fen="+encodeURIComponent(f),{signal:controller.signal,cache:"default"});if(!response.ok)throw Error("Tablebase HTTP "+response.status);let d=await response.json();if(!Array.isArray(d.moves))throw Error("Invalid tablebase reply");raw=d.moves.map(x=>{let move=ms.find(m=>m.uci===x.uci);if(!move)throw Error("Unexpected move");let next=R.apply(s,move),v;if(x.checkmate)v=1;else if(["draw","cursed-win","blessed-loss"].includes(x.category))v=0;else if(x.category==="win"||x.category==="loss"){if(next.half&&(!Number.isFinite(x.dtz)||Math.abs(x.dtz)+next.half>100))v=0;else v=x.category==="loss"?1:-1}else throw Error("Uncertain tablebase category "+x.category);return {uci:x.uci,san:x.san,v,dtz:x.dtz,meta:null}});if(e===epoch)liveCache.set(f,raw)}finally{clearTimeout(timer);if(request===controller)request=null}}
-if(e!==epoch)return null;if(new Set(raw.map(x=>x.uci)).size!==ms.length||raw.some(x=>!ms.some(m=>m.uci===x.uci)))throw Error("Move list disagrees with local rules");return raw.map(a=>{let m=ms.find(m=>m.uci===a.uci);if(a.san!==R.san(s,m))throw Error("Notation mismatch");return {...a,m,v:effective(s,m,a.v,h)}}).sort((a,b)=>b.v-a.v)}
+function referenceRow(s,h=states){
+ if(!p||h.length>p.states.length)return null;
+ for(let i=0;i<h.length;i++)if(R.fen(h[i])!==p.states[i][0])return null;
+ return p.states[h.length-1];
+}
+function checkedRaw(s,rows){
+ let ms=R.legal(s);
+ if(!Array.isArray(rows)||rows.length!==ms.length||new Set(rows.map(a=>a[0])).size!==ms.length)throw Error("Tablebase move list mismatch");
+ return rows.map(([uci,san,w,d])=>{let m=ms.find(x=>x.uci===uci);if(!m||R.san(s,m)!==san||![-2,-1,0,1,2].includes(w)||!Number.isFinite(d))throw Error("Invalid tablebase move facts");return {uci,san,w,d,m}})
+}
+async function loadRaw(s,e){
+ let k=R.positionKey(s);
+ if(!rawFacts.has(k)&&cacheFiles[p?.theme]){
+  let theme=p.theme;
+  if(!rawShards.has(theme))rawShards.set(theme,fetch(cacheFiles[theme]).then(async r=>{if(!r.ok)throw Error("Verified cache file unavailable");return r.json()}).then(rows=>{for(let [key,v] of Object.entries(rows))rawFacts.set(key,v)}).catch(err=>{rawShards.delete(theme);throw err}));
+  await rawShards.get(theme);
+ }
+ if(e!==epoch)throw Error("Cancelled analysis");
+ if(rawFacts.has(k))return checkedRaw(s,rawFacts.get(k));
+ let controller=new AbortController();request=controller;let timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  // Query at a fresh clock. The position's actual clock and repetition history
+  // are applied locally, never taken from a cached historical outcome.
+  let response=await fetch("https://tablebase.lichess.ovh/standard?fen="+encodeURIComponent(k+" 0 1"),{signal:controller.signal,cache:"default"});
+  if(!response.ok)throw Error("Tablebase HTTP "+response.status);
+  let data=await response.json();
+  const wdl={"win":2,"loss":-2,"draw":0,"cursed-win":1,"blessed-loss":-1};
+  if(!Array.isArray(data.moves))throw Error("Invalid tablebase response");
+  let rows=data.moves.map(a=>[a.uci,a.san,a.checkmate?-2:wdl[a.category],a.dtz??0]);
+  let parsed=checkedRaw(s,rows);if(e===epoch)rawFacts.set(k,rows);return parsed
+ }finally{clearTimeout(timer);if(request===controller)request=null}
+}
+async function analyze(s,e,h=states,forceLive=false){
+ let row=referenceRow(s,h);
+ // Historical corpus may be served during staging. Use stored outcomes only
+ // on exactly the verified path; never reuse them for a different repetition history.
+ if(referencePolicy<5&&row&&!forceLive&&s.half<90){
+  let ms=R.legal(s);
+  return row[2].map(a=>{let m=ms.find(x=>x.uci===a[0]);if(!m||R.san(s,m)!==a[1])throw Error("Legacy move mismatch");let n=R.apply(s,m),end=R.terminal(n,[...h,n]);return {uci:a[0],san:a[1],v:end?(s.t==="w"?end.v:-end.v):a[2],m,meta:a[3]||null}}).sort((a,b)=>b.v-a.v)
+ }
+ let a=await Adjudication.options(R,s,h,n=>loadRaw(n,e));
+ if(e!==epoch)return null;
+ if(row&&referencePolicy>=5){
+  let metas=new Map(row[2].map(x=>[x[0],x[3]]));
+  if(a.some(x=>x.v!==row[2].find(y=>y[0]===x.uci)?.[2]))throw Error("Reference outcome disagrees with current history");
+  a=a.map(x=>({...x,meta:metas.get(x.uci)||null}));
+  // White reference choice is deterministic; all other correct moves remain playable.
+  if(s.t==="w")a.sort((x,y)=>y.v-x.v||Number(y.uci===row[1])-Number(x.uci===row[1]))
+ }
+ return a
+}
 async function challengingBlack(s,options,e){
  let best=Math.max(...options.map(a=>a.v)), candidates=options.filter(a=>a.v===best);
  if(candidates.length===1)return candidates[0];
+ let verified=referencePolicy>=5&&referenceRow(s,states);if(verified){let best=candidates.find(a=>a.uci===verified[1]);if(!best)throw Error("Reference Black move not outcome-preserving");return best}
  // Published reference positions have all successor pressure metrics computed offline.
  const cached=candidates.every(a=>Array.isArray(a.meta));
  // Older reference data has WDL but no DTZ / pressure metadata. Obtain actual tablebase values instead of silently using the old arbitrary tie-break.
@@ -62,4 +111,4 @@ for(let id of ["theme","difficulty","mode"])$(id).onchange=()=>{abandon();refres
 $("cycle").onclick=()=>{let ids=filtered().map(a=>a.id);if(!ids.length)return;if(store.cycle&&!store.cycle.complete&&!confirm("Archive the unfinished cycle?"))return;abandon();let c=store.cycle;if(c){c.elapsed=elapsed(c);c.running=false;store.archive.push(c)}let same=c&&JSON.stringify(c.ids)===JSON.stringify(ids);store.cycle={ids,results:{},started:Date.now(),elapsed:0,running:true,complete:false,number:same?c.number+1:1,target:same&&c.complete?Math.round(c.elapsed*.75):null};$("mode").value="cycle";save();refresh()};
 $("pause").onclick=()=>{let c=store.cycle;if(!c||c.complete)return;if(c.running){c.elapsed=elapsed(c);c.running=false}else{c.started=Date.now();c.running=true}save();stats()};$("clear").onclick=()=>{if(confirm("Clear this module's local progress?")){store={reviews:{},cycle:null,archive:[]};save();$("mode").value="all";refresh()}};
 setInterval(stats,1000);save();
-fetch("manifest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Verified corpus not yet published");return r.json()}).then(async m=>{let a=(await Promise.all(m.files.map(async f=>{let r=await fetch(f);if(!r.ok)throw Error("Missing verified corpus file");return r.json()}))).flat();if(a.length!==m.count||a.some(x=>R.parse(x.fen).t!=="w"))throw Error("Invalid training corpus");replyPolicy=m.runtimeReplyPolicy||m.replyPolicy||2;for(let id of ["black-threat","mixed-resources"])$("theme").querySelector('option[value="'+id+'"]').hidden=!a.some(x=>x.humanEvidence);positions=a;refresh()}).catch(e=>{note(e.message+". This module will not offer unverified positions.",true);render()});
+fetch("manifest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Verified corpus not yet published");return r.json()}).then(async m=>{let a=(await Promise.all(m.files.map(async f=>{let r=await fetch(f);if(!r.ok)throw Error("Missing verified corpus file");return r.json()}))).flat();if(a.length!==m.count||a.some(x=>R.parse(x.fen).t!=="w"))throw Error("Invalid training corpus");referencePolicy=m.replyPolicy||2;cacheFiles=m.cacheFiles||{};replyPolicy=m.runtimeReplyPolicy||m.replyPolicy||2;for(let id of ["black-threat","mixed-resources"])$("theme").querySelector('option[value="'+id+'"]').hidden=!a.some(x=>x.humanEvidence);positions=a;refresh()}).catch(e=>{note(e.message+". This module will not offer unverified positions.",true);render()});
