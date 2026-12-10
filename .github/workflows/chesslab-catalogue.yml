@@ -2,9 +2,9 @@ name: ChessLab catalogue integration
 on:
   push:
     branches: [master]
-    paths: ['chesslab/index.html', 'chesslab/catalogue.*', 'chesslab/course-index.json', 'chesslab/build_course_index.py', 'chesslab/test_catalogue.py', 'chesslab/v02/**', 'chesslab/kpkp/**', '.github/workflows/chesslab-catalogue.yml', '!chesslab/**/*.md', '!chesslab/**/release-identity.json']
+    paths: ['chesslab/index.html', 'chesslab/difficulty.js', 'chesslab/catalogue.*', 'chesslab/course-index.json', 'chesslab/build_course_index.py', 'chesslab/test_catalogue.py', 'chesslab/v02/**', 'chesslab/kpkp/**', '.github/workflows/chesslab-catalogue.yml', '!chesslab/**/*.md', '!chesslab/**/release-identity.json']
   pull_request:
-    paths: ['chesslab/index.html', 'chesslab/catalogue.*', 'chesslab/course-index.json', 'chesslab/build_course_index.py', 'chesslab/test_catalogue.py', 'chesslab/v02/**', 'chesslab/kpkp/**', '.github/workflows/chesslab-catalogue.yml', '!chesslab/**/*.md', '!chesslab/**/release-identity.json']
+    paths: ['chesslab/index.html', 'chesslab/difficulty.js', 'chesslab/catalogue.*', 'chesslab/course-index.json', 'chesslab/build_course_index.py', 'chesslab/test_catalogue.py', 'chesslab/v02/**', 'chesslab/kpkp/**', '.github/workflows/chesslab-catalogue.yml', '!chesslab/**/*.md', '!chesslab/**/release-identity.json']
   workflow_dispatch:
 permissions:
   contents: read
