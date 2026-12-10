@@ -33,7 +33,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
                 board.pop()
             route.fulfill(status=200,content_type="application/json",body=json.dumps(dict(moves=moves)),headers={"Access-Control-Allow-Origin":"*"})
         page.route("https://tablebase.lichess.ovh/**",tablebase)
-        page.goto(url);page.wait_for_function("positions.length===200 && !!choices && !busy")
+        page.goto(url);page.wait_for_function("positions.length===%d && !!choices && !busy"%manifest["count"])
         assert page.locator(".sq").count()==64
         assert page.locator("#board img.piece-art").count()==4
         page.wait_for_function("Array.from(document.querySelectorAll('#board img')).every(i=>i.complete && i.naturalWidth>0)")
@@ -73,13 +73,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.wait_for_function("!busy && !!choices")
         # Run all games through the actual training interface; strong-cache runs must not require the network.
         result=page.evaluate("""async () => {let n=0;for(let i=0;i<positions.length;i++){idx=i;reset(false,false);await prepare(epoch);for(let j=0;j<500&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+' no cached choice');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+' unexpected remote branch')}if(!ended||!recorded||!store.reviews[p.id].success)throw Error(p.id+' incomplete');n++}return n}""")
-        assert result==200
+        assert result==manifest["count"]
         if strong_cache:assert not unexpected,unexpected[:5]
         page.locator("#theme").select_option("critical");page.wait_for_function("!!choices && !busy")
         assert page.evaluate("list.length")==manifest["criticalRaceCount"]
         page.locator("#theme").select_option("all");page.wait_for_function("!!choices && !busy")
         assert page.locator("#due").inner_text()=="0"
-        page.reload();page.wait_for_function("positions.length===200 && !!choices && !busy")
+        page.reload();page.wait_for_function("positions.length===%d && !!choices && !busy"%manifest["count"])
         assert page.locator("#due").inner_text()=="0"
         page.locator("#theme").select_option("tempo");page.wait_for_function("!!choices && !busy")
         page.locator("#cycle").click();page.wait_for_function("!!choices && !busy")
@@ -92,4 +92,4 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert not errors,errors
         browser.close()
 if tb:tb.close()
-print("PASS: 200 full games, first-move guard, artwork, White orientation, storage, cycles and responsive layout; strong cache:",strong_cache)
+print("PASS: all full games, first-move guard, artwork, White orientation, storage, cycles and responsive layout; strong cache:",strong_cache)

@@ -7,8 +7,8 @@ from challenge import ranked
 ROOT=Path(__file__).resolve().parent
 manifest=json.loads((ROOT/"manifest.json").read_text())
 data=[r for f in manifest["files"] for r in json.loads((ROOT/f).read_text())]
-assert len(data)==200 and len({r["id"] for r in data})==200
-assert collections.Counter(r["theme"] for r in data)==dict.fromkeys(THEMES,40)
+assert len(data)==manifest["count"] and len({r["id"] for r in data})==len(data)
+assert collections.Counter(r["theme"] for r in data)==dict.fromkeys((*THEMES,"critical"),40)
 counts=collections.Counter();plies=0
 with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
     for r in data:
@@ -35,7 +35,7 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
         assert terminal(b)==r["end"]
         assert b.is_checkmate() if r["objective"] else not b.is_checkmate()
         counts[r["objective"]]+=1
-    for file,chunk in [("training.pgn",data)]+[(f"training-{i+1}.pgn",data[i*25:(i+1)*25]) for i in range(8)]:
+    for file,chunk in [("training.pgn",data)]+[(f"training-{i+1}.pgn",data[i*25:(i+1)*25]) for i in range((len(data)+24)//25)]:
         with (ROOT/file).open() as f:
             for r in chunk:
                 g=chess.pgn.read_game(f);assert g and not g.errors and g.board().fen()==r["fen"]

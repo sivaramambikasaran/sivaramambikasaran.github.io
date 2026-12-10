@@ -1,7 +1,7 @@
 const fs=require("node:fs"),assert=require("node:assert/strict"),path=require("node:path"),R=require("./rules.js").Rules;
 const read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8")),manifest=read("manifest.json"),positions=manifest.files.flatMap(read);
 let tested=0,alternatives=0,promotions=0,captures=0,ep=0;
-assert.equal(positions.length,200);assert.equal(new Set(positions.map(p=>p.id)).size,200);
+assert.equal(positions.length,manifest.count);assert.equal(new Set(positions.map(p=>p.id)).size,manifest.count);
 for(let p of positions){
  let s=R.parse(p.fen),h=[s];assert.equal(s.t,"w");assert.equal(R.fen(s),p.fen);assert.equal(p.states.length,p.pv.length);
  assert.equal(p.states[0][2].filter(m=>m[2]===p.objective).length,1);
