@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        theme: [races, contact, blockade, king, tempo, critical]
+        theme: [races, contact, blockade, king, tempo, critical, advanced]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
