@@ -96,6 +96,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
                         if(JSON.stringify(got)!==JSON.stringify(expected[i])||$("fen").textContent!==R.fen(frames[i].state))throw Error("wrong replay table/FEN "+i);
                         let shown=labels.slice(0,i).map((m,j)=>(j%2===0?1+Math.floor(j/2)+". ":"")+m).join(" ");
                         if($("history").textContent!==shown||!Array.from($("board").children).every(b=>b.disabled))throw Error("wrong replay history or interactive board");
+                        for(let btn of $("board").children){let [sq,pc]=btn.getAttribute("aria-label").split(" ");if((pc||".")!==frames[i].state.b[R.ix(sq)])throw Error("wrong replay piece "+sq)}
                     }
                     $("reviewLine").click();check(0);
                     for(let i=1;i<=last;i++){$("replayForward").click();check(i)}
