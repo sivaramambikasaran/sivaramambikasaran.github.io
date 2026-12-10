@@ -2,8 +2,14 @@ name: ChessLab live deployment
 on:
   push:
     branches: [master]
-    paths: ['chesslab/**', '.github/workflows/chesslab-live.yml']
+    paths: ['chesslab/**', '.github/workflows/chesslab-live.yml', '!chesslab/**/*.md']
   workflow_dispatch:
+    inputs:
+      course:
+        description: Select independent live verification scope
+        type: choice
+        options: [all, catalogue, kpk, kpkp]
+        default: all
 permissions:
   contents: read
 concurrency:
@@ -11,6 +17,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   live:
+    strategy:
+      fail-fast: false
+      matrix:
+        course: ${{ fromJSON(github.event.inputs.course == 'kpk' && '["kpk"]' || github.event.inputs.course == 'kpkp' && '["kpkp"]' || github.event.inputs.course == 'catalogue' && '["catalogue"]' || '["catalogue","kpk","kpkp"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -19,4 +29,4 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify public deployment matches committed assets
-        run: python chesslab/verify_live.py --attempts 6 --interval 20
+        run: python chesslab/verify_live.py --course ${{ matrix.course }} --attempts 6 --interval 20
