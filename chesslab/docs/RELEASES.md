@@ -35,3 +35,6 @@ New courses must register their directory, explicit output allowlist, transitive
 ## Migration evidence
 
 Policy 6 was published successfully by the previous guard, before this migration: run 48498165392, commit b7c578074c21d252a421b5f01c62aa1a33a83d5a. 240 roots, 7479 plies, 58461 cache entries, 8 changed references, zero unresolved, all independent and offline browser gates passed. New guard/workflow execution and publication receipts require separate confirmation. Do not infer new infrastructure success from the earlier release. The former whole-master restriction is superseded only when the new workflows are merged and tested.
+
+
+The shared `difficulty.js` and `test_difficulty.cjs` are now declared common release dependencies. Both course audit triggers and live checks include the applicable difficulty module; see [DIFFICULTY.md](DIFFICULTY.md).

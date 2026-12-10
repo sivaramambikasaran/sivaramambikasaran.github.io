@@ -1,6 +1,6 @@
 # Project roadmap
 
-**Current priorities (10 December 2026):** the latest [handover](docs/PROJECT-CONTINUITY.md) supersedes older numerical targets below: 240 KPKP exercises exist; finish policy-6 deployment and independent release consolidation before the proposed Learn/Practise/Examination modes and 100 KPPK exercises. Long-term pawn-endgame target: 2,000 original exercises. See the handover for the complete allocation and gates. The milestone table below records the original roadmap.
+**Current priorities (10 December 2026):** Author approved prioritising harder existing courses before any new course. See [DIFFICULTY.md](docs/DIFFICULTY.md) for the expansion gate, version-1 reference-path precision metric, provisional five-level thresholds, challenge filters, measured counts, and ordered remaining Policy 7, Examination, harder-content and calibration work. Phase 1 reclassifies all 440 existing roots in the trainers without changing corpus IDs, legacy PGN metadata, opponent policy or saved progress. CI/browser/live validation of this change is pending. KPKP independent release 48502868409 completed successfully (including live), superseding the earlier artifact failure. Defer KPPK and all other new courses until this gate passes. Long-term target remains 2,000 original pawn-endgame exercises.
 
 ## Product thesis
 

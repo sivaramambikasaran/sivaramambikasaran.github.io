@@ -36,6 +36,7 @@ def main():
         paths.append("v02/style.css")
         if (ROOT/"kpkp/release-identity.json").exists():paths.append("kpkp/release-identity.json")
     if args.course in ("all","kpk","kpkp"):
+        paths.append("difficulty.js")
         paths += ["v02/pieces/"+color+piece+".svg" for color in "wb" for piece in "KQRBNP"]
     routes += [(p,p) for p in sorted(set(paths))]
     for attempt in range(1, args.attempts+1):

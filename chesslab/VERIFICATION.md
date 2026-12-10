@@ -63,3 +63,9 @@ Added real-Git regression suite test_course_release.py; checks scoped dependency
 ## Actual played-line review regression
 
 Added KPK win/draw and KPKP actual off-reference Qe1 branch replay tests, matching every displayed FEN, SAN/history, board pieces, legal move outcomes and best-move classes to the current local table or history-specific analyzed outcomes. Verify forward/backward/first/last, terminal clearing, read-only board, completed result/storage unchanged, unfinished review assistance, restoration of live state and demonstration, reset, and blocked external tablebase requests. JS source syntax checked; full browser CI and live verification pending. Independent KPK release 48501445898 succeeded, catalogue 48501446043 and live matrix 48501445884 succeeded; KPKP release 48501445879 interrupted by contact shard upload, audit skipped.
+
+
+## Difficulty version 1
+
+Author approved prioritising harder existing courses before any new course. See [DIFFICULTY.md](docs/DIFFICULTY.md) for the expansion gate, version-1 reference-path precision metric, provisional five-level thresholds, challenge filters, measured counts, and ordered remaining Policy 7, Examination, harder-content and calibration work. Phase 1 reclassifies all 440 existing roots in the trainers without changing corpus IDs, legacy PGN metadata, opponent policy or saved progress. CI/browser/live validation of this change is pending. KPKP independent release 48502868409 completed successfully (including live), superseding the earlier artifact failure.
+Direct JS evaluation on all 200 KPK and 240 KPKP roots: levels F/I/A/E/M = 108/42/38/11/1 and 40/68/91/35/6. Only Move 54/119; Precision Marathon 15/41; necessary underpromotion 0/0. This is reference-path heuristic evidence, not human calibration. Regression tests added and workflow dependency/live scopes updated.

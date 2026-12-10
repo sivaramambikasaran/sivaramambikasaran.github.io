@@ -13,7 +13,8 @@ import shutil
 import subprocess
 import tempfile
 
-COMMON = ("chesslab/course_release.py", "chesslab/test_course_release.py")
+COMMON = ("chesslab/course_release.py", "chesslab/test_course_release.py",
+          "chesslab/difficulty.js", "chesslab/test_difficulty.cjs")
 COURSES = {
     "kpk": {
         "directory": "chesslab/v02",

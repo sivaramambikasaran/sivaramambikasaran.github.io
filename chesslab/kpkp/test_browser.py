@@ -37,6 +37,27 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator(".sq").count()==64
         assert page.locator("#board img.piece-art").count()==4
         page.wait_for_function("Array.from(document.querySelectorAll('#board img')).every(i=>i.complete && i.naturalWidth>0)")
+
+        # Five-level reference-path difficulty and independently filtered challenge collections.
+        assert page.evaluate("difficultyProfiles.size")==manifest["count"]
+        assert page.locator('#difficulty option[value="expert"]').count()==1
+        assert page.locator('#difficulty option[value="master"]').count()==1
+        page.locator("#difficulty").select_option("master")
+        page.wait_for_function("!!choices && !busy")
+        assert page.evaluate("list.length>0 && list.every(a=>difficultyProfiles.get(a.id).level==='master')")
+        assert "reference-line estimate" in page.locator("#difficultyEvidence").inner_text()
+        page.locator("#difficulty").select_option("all")
+        page.wait_for_function("!!choices && !busy")
+        page.locator("#collection").select_option("only-move")
+        page.wait_for_function("!!choices && !busy")
+        assert page.evaluate("list.length>0 && list.every(a=>difficultyProfiles.get(a.id).critical>=3)")
+        page.locator("#collection").select_option("precision")
+        page.wait_for_function("!!choices && !busy")
+        assert page.evaluate("list.length>0 && list.every(a=>{let d=difficultyProfiles.get(a.id);return d.critical>=5&&d.longest>=2})")
+        page.locator("#collection").select_option("all")
+        page.wait_for_function("!!choices && !busy")
+        assert page.evaluate("list.length")==manifest["count"]
+
         assert page.locator("#next").is_disabled()
         page.evaluate("""() => {let m=choices[0].m;click(m.f);click(m.to);if(pending.length)choosePromotion(m.promo)}""")
         page.wait_for_function("!busy && !!choices")

@@ -17,9 +17,25 @@ function note(t,bad=false){$("feedback").textContent=t;$("feedback").classList.t
 function review(success){if(recorded||!p)return;recorded=true;let old=store.reviews[p.id]||{streak:0};let streak=success?old.streak+1:0,days=success?[1,3,7,14,30,60,120][Math.min(streak-1,6)]:0;
 store.reviews[p.id]={streak,due:Date.now()+(success?days*DAY:10*60000),last:Date.now(),success};
 let c=store.cycle;if($("mode").value==="cycle"&&c&&!c.complete&&c.ids.includes(p.id)&&!Object.hasOwn(c.results,p.id)){c.results[p.id]=success;if(Object.keys(c.results).length===c.ids.length){c.elapsed=elapsed(c);c.running=false;c.complete=true;note("Cycle complete. Time: "+format(c.elapsed)+". First-pass accuracy: "+Math.round(100*Object.values(c.results).filter(Boolean).length/c.ids.length)+"%.")}}save();stats()}
-function filters(){return POSITIONS.filter(a=>($("theme").value==="all"||a.theme===$("theme").value)&&($("difficulty").value==="all"||a.difficulty===$("difficulty").value))}
+
+let difficultyProfiles=new Map();
+function classifyDifficulty(rows){
+ difficultyProfiles=new Map(rows.map(a=>[a.id,Difficulty.fromKpk(a,C,T)]));
+ for(const option of $("collection").options){
+  const available=rows.some(a=>matchesCollection(a,option.value));
+  option.disabled=!available;
+  if(!available&&option.value!=="all")option.textContent+=" (no verified positions)";
+ }
+}
+function matchesCollection(a,collection=$("collection").value){
+ 
+ return Difficulty.matches(difficultyProfiles.get(a.id),collection,!!a.t);
+}
+function matchesDifficulty(a){return ($("difficulty").value==="all"||difficultyProfiles.get(a.id)?.level===$("difficulty").value)&&matchesCollection(a)}
+
+function filters(){return POSITIONS.filter(a=>($("theme").value==="all"||a.theme===$("theme").value)&&matchesDifficulty(a))}
 function refresh(){let mode=$("mode").value;list=mode==="cycle"&&store.cycle?store.cycle.ids.map(id=>POSITIONS.find(a=>a.id===id)).filter(Boolean):filters().filter(a=>mode!=="due"||due(a));idx=0;reset()}
-function reset(){playedFrames=[];replayAt=-1;flipped=false;p=list[idx]||null;s=p?{w:p.w,b:p.b,p:p.p,t:p.t,kind:p.kind}:null;selected=-1;ended=!p;assisted=false;mistake=false;recorded=false;history=[];seen=new Map();half=0;demo=false;pending=[];outcome=null;playerMoves=0;$("promotions").hidden=true;$("step").hidden=true;$("alternatives").replaceChildren();$("history").textContent="";if(p){seen.set(key(s),1);let l=LESSONS[p.theme];$("category").textContent=p.theme+" · "+p.difficulty+" · "+(idx+1)+"/"+list.length;$("objective").textContent=p.t?"White to move — hold the draw":"White to move — play to checkmate";$("instruction").textContent="You play White. The computer plays Black. The exercise is complete only at "+(p.t?"a drawn ending":"checkmate")+". All outcome-preserving moves are accepted. "+p.tags.join(" · ");let article=$("lesson");article.replaceChildren();let h=document.createElement("h3");h.textContent=l[0];article.append(h);for(let t of l.slice(1)){let a=document.createElement("p");a.textContent=t;article.append(a)}note("Your turn. Select a piece and play the first move.")}else{$("category").textContent="No exercises";$("objective").textContent="No positions match this selection";$("instruction").textContent="Change filters or return to study mode.";$("lesson").replaceChildren();note("Nothing due or no matching difficulty.")}render();stats()}
+function reset(){playedFrames=[];replayAt=-1;flipped=false;p=list[idx]||null;$("difficultyEvidence").textContent=p?Difficulty.description(difficultyProfiles.get(p.id)):"";s=p?{w:p.w,b:p.b,p:p.p,t:p.t,kind:p.kind}:null;selected=-1;ended=!p;assisted=false;mistake=false;recorded=false;history=[];seen=new Map();half=0;demo=false;pending=[];outcome=null;playerMoves=0;$("promotions").hidden=true;$("step").hidden=true;$("alternatives").replaceChildren();$("history").textContent="";if(p){seen.set(key(s),1);let l=LESSONS[p.theme];$("category").textContent=p.theme+" · "+difficultyProfiles.get(p.id).level+" · "+(idx+1)+"/"+list.length;$("objective").textContent=p.t?"White to move — hold the draw":"White to move — play to checkmate";$("instruction").textContent="You play White. The computer plays Black. The exercise is complete only at "+(p.t?"a drawn ending":"checkmate")+". All outcome-preserving moves are accepted. "+p.tags.join(" · ");let article=$("lesson");article.replaceChildren();let h=document.createElement("h3");h.textContent=l[0];article.append(h);for(let t of l.slice(1)){let a=document.createElement("p");a.textContent=t;article.append(a)}note("Your turn. Select a piece and play the first move.")}else{$("category").textContent="No exercises";$("objective").textContent="No positions match this selection";$("instruction").textContent="Change filters or return to study mode.";$("lesson").replaceChildren();note("Nothing due or no matching difficulty.")}render();stats()}
 // Internally the pawn always belongs to canonical White. For defensive lessons, mirror ranks and exchange colours; the learner is always actual White.
 function displaySquare(a){return p&&p.t?(a^56):a}
 function displaySAN(m){return p&&p.t?m.replace(/([a-h])([1-8])/g,(_,f,r)=>f+(9-Number(r))):m}
@@ -45,7 +61,7 @@ $("solution").onclick=()=>{if(!p||replayAt>=0)return;let wasRecorded=recorded,ac
 $("step").onclick=()=>{if(!demo||ended)return;let m=s.t===p.t?C.best(s,T):C.challenge(s,T,seen);if(m){let label=displaySAN(C.san(s,m));play(m);showAlternatives();if(!ended)note("Demonstration: "+label)}};
 $("reset").onclick=()=>{let a=assisted,m=mistake,r=recorded;reset();assisted=a;mistake=m;recorded=r};
 $("flip").onclick=()=>{flipped=!flipped;render()};function abandon(){if(p&&!ended&&!recorded&&(history.length||assisted||mistake))review(false)}$("prev").onclick=()=>{if(idx>0){if(!ended&&history.length&&!confirm("Leave this unfinished exercise? It will not count as solved."))return;abandon();idx--;reset()}};$("next").onclick=()=>{if(!list.length||!ended)return;idx=(idx+1)%list.length;reset()};$("skip").onclick=()=>{if(!p||ended||!confirm("Skip this exercise? It will count as an unsuccessful attempt, not a solution."))return;review(false);idx=(idx+1)%list.length;reset()};
-for(let id of ["theme","difficulty","mode"])$(id).onchange=()=>{abandon();refresh()};
+for(let id of ["theme","difficulty","collection","mode"])$(id).onchange=()=>{abandon();refresh()};
 $("startCycle").onclick=()=>{let ids=filters().map(a=>a.id);if(store.cycle&&!store.cycle.complete&&!confirm("Archive this unfinished cycle and start a new one?"))return;if(!ids.length)return;if(store.cycle){let c=store.cycle;c.elapsed=elapsed(c);c.running=false;store.archive.push(c)}let old=store.cycle;let same=old&&JSON.stringify(old.ids)===JSON.stringify(ids);store.cycle={ids,results:{},started:Date.now(),elapsed:0,running:true,complete:false,number:same?old.number+1:1,target:same&&old.complete?Math.max(1000,Math.round(old.elapsed*.75)):null};$("mode").value="cycle";save();refresh();note("Cycle "+store.cycle.number+" started."+(store.cycle.target?" Target: "+format(store.cycle.target):""));};
 $("pause").onclick=()=>{let c=store.cycle;if(!c||c.complete)return;if(c.running){c.elapsed=elapsed(c);c.running=false}else{c.started=Date.now();c.running=true}save();stats()};
 $("clear").onclick=()=>{if(confirm("Clear all ChessLab v0.2 progress in this browser?")){store=blank();$("mode").value="all";save();refresh()}};
@@ -71,7 +87,7 @@ function refreshReplayUI(){
  $("replayStatus").textContent="Your played line · "+replayAt+" / "+(playedFrames.length-1)+" half-moves"+(frame.ended?" · "+(frame.outcome==="draw"?"Draw":p.t?"Black wins":"White wins"):frame.label?" · "+frame.label:" · Initial position")+(replayAt+1<playedFrames.length?" · Next played: "+playedFrames[replayAt+1].label:"")+(replayAssisted?" · Live attempt marked assisted.":"");
  showAlternatives(frame.state,frame.ended);
 }
-const replayLocks=["reset","hint","solution","prev","next","skip","step","theme","difficulty","mode","startCycle","clear"];
+const replayLocks=["reset","hint","solution","prev","next","skip","step","theme","difficulty","collection","mode","startCycle","clear"];
 let replaySaved=null,replayAssisted=false;
 function openReplay(){
  if(replayAt>=0||!replayAvailable())return;
@@ -93,4 +109,4 @@ $("replayForward").onclick=()=>seekReplay(replayAt+1);
 $("replayLast").onclick=()=>seekReplay(playedFrames.length-1);
 $("replayExit").onclick=exitReplay;
 
-setInterval(stats,1000);save();openCourse();
+classifyDifficulty(POSITIONS);setInterval(stats,1000);save();openCourse();

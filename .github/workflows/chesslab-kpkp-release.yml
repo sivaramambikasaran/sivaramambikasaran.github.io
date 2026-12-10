@@ -2,7 +2,7 @@ name: ChessLab verified KPKP release
 on:
   push:
     branches: [master]
-    paths: ['chesslab/kpkp/*.py', 'chesslab/kpkp/*.js', 'chesslab/kpkp/*.cjs', 'chesslab/kpkp/index.html', 'chesslab/kpkp/style.css', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab-kpkp-release.yml']
+    paths: ['chesslab/kpkp/*.py', 'chesslab/kpkp/*.js', 'chesslab/kpkp/*.cjs', 'chesslab/kpkp/index.html', 'chesslab/kpkp/style.css', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab-kpkp-release.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -95,6 +95,7 @@ jobs:
           node chesslab/kpkp/test_rules.cjs
           node chesslab/kpkp/test_challenge.cjs
           node chesslab/kpkp/test_tactical.cjs
+          node chesslab/test_difficulty.cjs kpkp
       - name: Browser integration with external requests blocked
         run: |
           python -m playwright install --with-deps chromium

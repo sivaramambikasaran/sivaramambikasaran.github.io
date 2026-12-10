@@ -2,9 +2,9 @@ name: ChessLab KPK verification and release
 on:
   push:
     branches: [master]
-    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
+    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
   pull_request:
-    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
+    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
   workflow_dispatch:
     inputs:
       rebuild:
@@ -39,6 +39,8 @@ jobs:
           if [ "${{ inputs.rebuild }}" != 'true' ]; then
             git diff --exit-code -- table-P.js table-Q.js table-R.js positions.js positions.json solver-report.json
           fi
+      - name: Reference-path difficulty and collections regression
+        run: node ../test_difficulty.cjs kpk
       - name: Challenge policy regression
         run: node test_challenge.cjs
       - name: Install independent chess library
