@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
 manifest=json.loads((ROOT/"manifest.json").read_text())
-strong_cache=manifest.get("replyPolicy")==2
+strong_cache=manifest.get("replyPolicy",0)>=2
 # Legacy-corpus tests use the actual locally downloaded Syzygy data as a mock HTTP service.
 tb=chess.syzygy.open_tablebase(sys.argv[1]) if len(sys.argv)>1 else None
 Handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT.parent))

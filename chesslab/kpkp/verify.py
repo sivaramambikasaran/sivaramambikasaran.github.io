@@ -3,7 +3,8 @@ import collections, json, sys
 from pathlib import Path
 import chess, chess.pgn, chess.syzygy
 from generate import analyze, value, terminal, fen, THEMES
-from challenge import ranked
+from challenge import ranked as ranked_v2
+from human import ranked as ranked_v3
 ROOT=Path(__file__).resolve().parent
 manifest=json.loads((ROOT/"manifest.json").read_text())
 data=[r for f in manifest["files"] for r in json.loads((ROOT/f).read_text())]
@@ -22,7 +23,8 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
             actual={m.uci():(san,v) for m,san,v,*_ in analyze(b,tb)}
             assert actual=={m[0]:(m[1],m[2]) for m in moves},(r["id"],i,"move outcomes")
             assert best==r["pv"][i] and best in actual
-            if manifest.get("replyPolicy")==2 and not b.turn:
+            if manifest.get("replyPolicy",0)>=2 and not b.turn:
+                ranked=ranked_v3 if manifest["replyPolicy"]>=3 else ranked_v2
                 ordering=ranked(b,tb,analyze(b,tb))
                 assert best==ordering[0][0][0].uci(),(r["id"],i,"challenge ranking")
                 expected_meta={x[0].uci():meta for x,meta in ordering}

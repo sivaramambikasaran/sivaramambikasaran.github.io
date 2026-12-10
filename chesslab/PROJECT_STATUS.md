@@ -41,3 +41,5 @@ Original race audit: 21/40 Black promotions and 17/40 both sides promoted (any p
 
 ## Critical race corpus publication
 Published 40 new exact-tablebase exercises from successful generation run 48470612525: 20 both queen, 20 wrong White move permits Black queen; 14 wins, 26 draws. Total 240 KPKP / 440 ChessLab; 55 critical-labelled positions. Direct JS checks passed 14872 legal alternatives and terminal outcomes for all 40. All roots preserved. New full-corpus CI pending.
+
+Human-specific browser ranking is implemented behind manifest replyPolicy=3 so the currently verified v2 reference cache remains intact until the complete replacement corpus is audited. The new runtime and Python generator use the same promotion priority and king-support metric. No hardcoded fixture moves in runtime. Workflow 48475446922 is rebuilding all roots.

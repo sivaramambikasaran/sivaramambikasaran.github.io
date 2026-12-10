@@ -5,5 +5,7 @@ assert.equal(C.order([m("a",0,[1,0,1,2,1,0]),m("b",1,[1,0,2,2,1,0])])[0].uci,"b"
 assert.equal(C.order([m("a",-1,[1,0,1,5,1,0]),m("b",-1,[9,0,5,5,1,0])])[0].uci,"b");
 assert.equal(C.order([m("a",0,[1,1,0,0,1,0]),m("b",0,[1,0,5,5,1,0])])[0].uci,"b");
 assert.equal(C.order([m("a",0,[1,0,4,5,1,0]),m("b",0,[1,0,1,5,1,0])])[0].uci,"b");
-let n=0;if(manifest.replyPolicy===2)for(let r of manifest.files.flatMap(read))for(let [f,best,moves] of r.states)if(f.split(" ")[1]==="b"){let order=C.order(moves.map(x=>m(x[0],x[2],x[3])));assert.equal(order[0].uci,best,r.id+" "+f);n++}
+assert.equal(C.order([m("passive",-1,[40,0,1,6,1,0,0,0]),m("advance",-1,[1,0,3,6,1,0,2,0])])[0].uci,"advance");
+assert.equal(C.order([m("bad-push",-1,[1,0,1,6,1,0,3,0]),m("draw",0,[1,0,3,6,1,0,0,0])])[0].uci,"draw");
+let n=0;if(manifest.replyPolicy>=2)for(let r of manifest.files.flatMap(read))for(let [f,best,moves] of r.states)if(f.split(" ")[1]==="b"){let order=C.order(moves.map(x=>m(x[0],x[2],x[3])));assert.equal(order[0].uci,best,r.id+" "+f);n++}
 console.log("PASS: result priority, loss delay, continued resistance, scarce correct replies; audited Black states:",n);
