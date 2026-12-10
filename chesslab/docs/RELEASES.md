@@ -1,5 +1,16 @@
 # Independently verifiable and releasable courses
 
+## Accepted 473-exercise release — 10 December 2026
+
+Published and independently verified live at commit [f389e0e](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/commit/f389e0e62b9d4c26822770261b3b4682fe34c732). Active inventory: KPK 218 (139 wins, 79 draws); KPKP 255 (144 wins, 111 draws); total 473 (283 wins, 190 draws). All 33 additions admitted (24 Expert, 9 Master); existing ordered roots and full records retained, local storage keys unchanged. Difficulty labels remain computational heuristics, not human-calibrated ratings.
+
+- [Migration audit 48536275436](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48536275436), job 149116343555: all 473 reference games, independent Syzygy, legal alternatives/SAN, PGNs, Policy 7, completion/examination, full Chromium play, mobile layout, progress persistence, catalogue and release guard passed. Sealed artifact 16403891129; patch SHA-256 a7849d8a73f983fbc03a74027770d7cef335dfefc90591a395b8433ad20b254f. Initial publish job 149134759579 failed only because Actions token cannot change workflow files; live job skipped.
+- [Recovery 48543890697](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48543890697) independently checked the patch digest, original source, byte-identical non-workflow diff, and counts; recovered branch commit 354975d990869045f11d7460d1d472c064cd5ba0. Authorized connector applied only the exact audited workflow matrix change (SHA-256 b613bd56f60e329246b99a4a91a97984e717765d4c33bbbfe71dc888cfa6eee1) and fast-forwarded master to the publication commit. No audit bypass, no force push, no token permission escalation.
+- [Pages deployment 48544115116](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48544115116) build/deploy passed; [independent live run 48544118263](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48544118263) passed catalogue 5, KPK 36 and KPKP 53 exact file checks (scope overlaps possible). KPKP has 7990 reference plies, 91575 cache entries in seven shards, 135 critical-race filter matches; KPK has 4382 reference plies. PGN splits 9 and 11 respectively. Ordinary post-publication workflows triggered automatically; their separate results must be checked rather than inferred from the migration audit.
+- Expanded Policy 7 benchmarks: KPK 218 roots, 821/1059 complete contests, 238 fallbacks, 240 changed replies, pressure 145641→164904 and critical decisions 732→909. KPKP 255 roots, 245/1080 complete contests, 835 fallbacks, 45 changed replies, pressure 40893→43974. Educational completion: 138 KPK + 184 KPKP = 322/473 checkpoints; total 12372→7394 halfmoves, 4978 saved. Full lines remain available.
+
+Next: opening repertoire studio (Three Knights pilot, top-three Stockfish MultiPV union top-three Lichess Masters moves, any legal custom move) is author-approved but implementation not yet started. Human calibration, accessibility/cross-browser and other previously identified quality work remain open. Earlier checkpoints below are historical, not current inventory or release status.
+
 Author request, 10 December 2026. A course is a unit of chess correctness, training verification, generated-data publication and deployment identity. Shared catalogue integration is a distinct gate. GitHub Pages is still a single static website; independent course publication does not mean separate hosting or that arbitrary source-code merges are hidden from Pages.
 
 ## Workflow map
@@ -7,12 +18,12 @@ Author request, 10 December 2026. A course is a unit of chess correctness, train
 | Scope | Workflow | Gate |
 |---|---|---|
 | KPK (v02) | .github/workflows/chesslab.yml | Reproducibility (or explicit rebuild), exhaustive independent Syzygy, PGNs, challenge and browser tests, seal, guarded course publication, live identity |
-| KPKP | .github/workflows/chesslab-kpkp-release.yml | Six-theme regeneration, independent tablebase/clock/PGN/rules/tactics checks, full offline browser test, seal, guarded course publication, live identity |
+| KPKP | .github/workflows/chesslab-kpkp-release.yml | Seven-shard regeneration, independent tablebase/clock/PGN/rules/tactics checks, full offline browser test, seal, guarded course publication, live identity |
 | KPKP existing corpus | .github/workflows/chesslab-kpkp.yml | Read-only verification, including PR checks; does not publish or use obsolete manual regeneration |
 | Catalogue | .github/workflows/chesslab-catalogue.yml | Corpus IDs, progress, filters, deep links, navigation, mobile layout |
 | Live | .github/workflows/chesslab-live.yml | Independently reported catalogue/KPK/KPKP exact-byte checks (manual scope selector) |
 
-Workflow permissions default to read-only; only the course publication job gets contents:write. Publication is limited to master workflows and runs only after the corresponding audit passes. The KPK workflow's manual rebuild option regenerates tables and PGNs in its isolated checkout; normal pushes require reproduction of the committed generated tables. KPKP uses its existing six-way staging pipeline.
+Workflow permissions default to read-only; only the course publication job gets contents:write. Publication is limited to master workflows and runs only after the corresponding audit passes. The KPK workflow's manual rebuild option regenerates tables and PGNs in its isolated checkout; normal pushes require reproduction of the committed generated tables. KPKP now uses seven shards, including the advanced shard; workflow changes must be applied through authorized repository access, not the ordinary Actions publication token.
 
 ## Course dependencies and publication algorithm
 
