@@ -29,7 +29,7 @@ def main():
         manifest=json.loads((ROOT/"kpkp/manifest.json").read_text())
         assert manifest["replyPolicy"] == manifest["runtimeReplyPolicy"] and manifest["replyPolicy"] >= 5
         routes.append(("kpkp/","kpkp/index.html"))
-        paths += ["kpkp/"+p for p in ("app.js","rules.js","challenge.js","tactical.js","adjudication.js",
+        paths += ["kpkp/"+p for p in ("app.js","rules.js","challenge.js","tactical.js","adjudication.js","precision.js",
                     "style.css","manifest.json","training.pgn","release-report.json")]
         paths += [f"kpkp/training-{n}.pgn" for n in range(1,11)]
         paths += ["kpkp/"+p for p in manifest["files"]+list(manifest["cacheFiles"].values())]
