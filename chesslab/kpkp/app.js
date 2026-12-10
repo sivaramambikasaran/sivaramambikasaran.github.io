@@ -12,11 +12,27 @@ function stats(){$("total").textContent=positions.length||"—";$("due").textCon
 function note(msg,bad=false){$("feedback").textContent=msg;$("feedback").classList.toggle("bad",bad)}
 function review(ok){if(recorded||!p)return;recorded=true;let n=ok?(store.reviews[p.id]?.streak||0)+1:0;store.reviews[p.id]={streak:n,due:Date.now()+(ok?[1,3,7,14,30,60,120][Math.min(n-1,6)]*DAY:600000),success:ok};let c=store.cycle;if($("mode").value==="cycle"&&c&&!c.complete&&c.ids.includes(p.id)&&!Object.hasOwn(c.results,p.id)){c.results[p.id]=ok;if(Object.keys(c.results).length===c.ids.length){c.elapsed=elapsed(c);c.running=false;c.complete=true;note("Cycle complete. "+fmt(c.elapsed)+" · "+Math.round(100*Object.values(c.results).filter(Boolean).length/c.ids.length)+"% unassisted accuracy.")}}save();stats()}
 function matchesTheme(a,t){if(t==="all")return true;let ev=a.humanEvidence,kind=a.raceEvidence?.kind;if(t==="critical")return !!a.raceEvidence||!!ev?.bothQueen||!!ev?.blackThreatPlies?.length;if(t==="both-queen")return ev?!!ev.bothQueen:kind==="both-queen";if(t==="stop-promotion")return kind==="stop-promotion";if(t==="black-threat")return !!ev?.blackThreatPlies?.length;if(t==="mixed-resources")return !!ev?.mixed;return a.theme===t}
-function filtered(){return positions.filter(a=>matchesTheme(a,$("theme").value)&&($("difficulty").value==="all"||$("difficulty").value===a.difficulty))}
+
+let difficultyProfiles=new Map();
+function classifyDifficulty(rows){
+ difficultyProfiles=new Map(rows.map(a=>[a.id,Difficulty.fromKpkp(a)]));
+ for(const option of $("collection").options){
+  const available=rows.some(a=>matchesCollection(a,option.value));
+  option.disabled=!available;
+  if(!available&&option.value!=="all")option.textContent+=" (no verified positions)";
+ }
+}
+function matchesCollection(a,collection=$("collection").value){
+ if(collection==="race")return !!a.humanEvidence?.bothQueen||!!a.humanEvidence?.blackThreatPlies?.length||a.raceEvidence?.kind==="both-queen"||a.raceEvidence?.kind==="stop-promotion";
+ return Difficulty.matches(difficultyProfiles.get(a.id),collection,a.objective===0);
+}
+function matchesDifficulty(a){return ($("difficulty").value==="all"||difficultyProfiles.get(a.id)?.level===$("difficulty").value)&&matchesCollection(a)}
+
+function filtered(){return positions.filter(a=>matchesTheme(a,$("theme").value)&&matchesDifficulty(a))}
 function refresh(){let mode=$("mode").value;list=mode==="cycle"&&store.cycle?store.cycle.ids.map(id=>positions.find(a=>a.id===id)).filter(Boolean):filtered().filter(a=>mode!=="due"||due(a));idx=0;reset()}
 function stop(){epoch++;if(request)request.abort();request=null;busy=false;retryAction=null;$("retry").hidden=true}
-function reset(preserve=false,prepareNow=true){playedFrames=[];replayAt=-1;let a=assisted,m=mistake,r=recorded;stop();p=list[idx]||null;s=p?R.parse(p.fen):null;states=s?[s]:[];history=[];selected=-1;pending=[];choices=null;ended=!p;demo=false;stepIndex=0;assisted=preserve?a:false;mistake=preserve?m:false;recorded=preserve?r:false;cache=new Map(p?p.states.map(x=>[x[0],x]):[]);liveCache=new Map();closePromotion();$("alternatives").replaceChildren();$("lesson").replaceChildren();if(!p){$("category").textContent="No exercises";$("objective").textContent="No matching exercises";note("Change filters or review mode.");render();return}
-$("category").textContent=(p.humanEvidence?.bothQueen?"Critical race · Both sides queen":p.humanEvidence?.blackThreatPlies?.length?"Critical race · Black promotion threat":p.raceEvidence?"Critical race · "+(p.raceEvidence.kind==="both-queen"?"Competing promotions":"Avoid losing promotion"):LESSONS[p.theme][0])+" · "+p.difficulty+" · "+(idx+1)+"/"+list.length;$("objective").textContent=p.objective?"White to move — win":"White to move — draw";let h=document.createElement("h3"),q=document.createElement("p");let lesson=p.raceEvidence?LESSONS.critical:LESSONS[p.theme];h.textContent=lesson[0];q.textContent=lesson[1];$("lesson").append(h,q);note("Your turn. Find a move that preserves the objective.");render();if(prepareNow)prepare(epoch)}
+function reset(preserve=false,prepareNow=true){playedFrames=[];replayAt=-1;let a=assisted,m=mistake,r=recorded;stop();p=list[idx]||null;$("difficultyEvidence").textContent=p?Difficulty.description(difficultyProfiles.get(p.id)):"";s=p?R.parse(p.fen):null;states=s?[s]:[];history=[];selected=-1;pending=[];choices=null;ended=!p;demo=false;stepIndex=0;assisted=preserve?a:false;mistake=preserve?m:false;recorded=preserve?r:false;cache=new Map(p?p.states.map(x=>[x[0],x]):[]);liveCache=new Map();closePromotion();$("alternatives").replaceChildren();$("lesson").replaceChildren();if(!p){$("category").textContent="No exercises";$("objective").textContent="No matching exercises";note("Change filters or review mode.");render();return}
+$("category").textContent=(p.humanEvidence?.bothQueen?"Critical race · Both sides queen":p.humanEvidence?.blackThreatPlies?.length?"Critical race · Black promotion threat":p.raceEvidence?"Critical race · "+(p.raceEvidence.kind==="both-queen"?"Competing promotions":"Avoid losing promotion"):LESSONS[p.theme][0])+" · "+difficultyProfiles.get(p.id).level+" · "+(idx+1)+"/"+list.length;$("objective").textContent=p.objective?"White to move — win":"White to move — draw";let h=document.createElement("h3"),q=document.createElement("p");let lesson=p.raceEvidence?LESSONS.critical:LESSONS[p.theme];h.textContent=lesson[0];q.textContent=lesson[1];$("lesson").append(h,q);note("Your turn. Find a move that preserves the objective.");render();if(prepareNow)prepare(epoch)}
 function render(){
  if(s&&!demo&&replayAt<0){let prior=playedFrames[history.length],same=prior&&R.fen(prior.state)===R.fen(s);
  playedFrames[history.length]={state:s,ended,label:history.at(-1)||"",options:ended?[]:choices?choices.map(a=>({uci:a.uci,san:a.san,v:a.v})):same?prior.options:null}}
@@ -127,7 +143,7 @@ $("step").onclick=()=>{if(!demo||ended||stepIndex>=p.pv.length)return;let m=R.le
 $("retry").onclick=()=>{if(retryAction)retryAction()};$("reset").onclick=()=>reset(true);
 function abandon(){if(p&&!ended&&!recorded&&(history.length||assisted||mistake))review(false)}
 $("prev").onclick=()=>{if(idx>0){abandon();idx--;reset()}};$("next").onclick=()=>{if(p&&ended){idx=(idx+1)%list.length;reset()}};$("skip").onclick=()=>{if(p&&!ended&&confirm("Skip and record an unsuccessful attempt?")){review(false);idx=(idx+1)%list.length;reset()}};
-for(let id of ["theme","difficulty","mode"])$(id).onchange=()=>{abandon();refresh()};
+for(let id of ["theme","difficulty","collection","mode"])$(id).onchange=()=>{abandon();refresh()};
 $("cycle").onclick=()=>{let ids=filtered().map(a=>a.id);if(!ids.length)return;if(store.cycle&&!store.cycle.complete&&!confirm("Archive the unfinished cycle?"))return;abandon();let c=store.cycle;if(c){c.elapsed=elapsed(c);c.running=false;store.archive.push(c)}let same=c&&JSON.stringify(c.ids)===JSON.stringify(ids);store.cycle={ids,results:{},started:Date.now(),elapsed:0,running:true,complete:false,number:same?c.number+1:1,target:same&&c.complete?Math.round(c.elapsed*.75):null};$("mode").value="cycle";save();refresh()};
 $("pause").onclick=()=>{let c=store.cycle;if(!c||c.complete)return;if(c.running){c.elapsed=elapsed(c);c.running=false}else{c.started=Date.now();c.running=true}save();stats()};$("clear").onclick=()=>{if(confirm("Clear this module's local progress?")){store={reviews:{},cycle:null,archive:[]};save();$("mode").value="all";refresh()}};
 // Catalogue links choose the next root, never resume a partial game or alter review records.
@@ -154,7 +170,7 @@ function refreshReplayUI(){
  if(!frame.ended&&frame.options?.length)showAlternatives(frame.options,Math.max(...frame.options.map(a=>a.v)),frame.state,false);
  else if(!frame.ended){let message=document.createElement("p");message.textContent="Verified tablebase outcomes unavailable for this position. Return to the exercise and retry the lookup."; $("alternatives").append(message)}
 }
-const replayLocks=["reset","hint","demo","prev","next","skip","step","retry","theme","difficulty","mode","cycle","clear"];
+const replayLocks=["reset","hint","demo","prev","next","skip","step","retry","theme","difficulty","collection","mode","cycle","clear"];
 let replaySaved=null,replayAssisted=false;
 function openReplay(){
  if(replayAt>=0||!replayAvailable())return;
@@ -177,4 +193,4 @@ $("replayLast").onclick=()=>seekReplay(playedFrames.length-1);
 $("replayExit").onclick=exitReplay;
 
 setInterval(stats,1000);save();
-fetch("manifest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Verified corpus not yet published");return r.json()}).then(async m=>{let a=(await Promise.all(m.files.map(async f=>{let r=await fetch(f);if(!r.ok)throw Error("Missing verified corpus file");return r.json()}))).flat();if(a.length!==m.count||a.some(x=>R.parse(x.fen).t!=="w"))throw Error("Invalid training corpus");referencePolicy=m.replyPolicy||2;cacheFiles=m.cacheFiles||{};replyPolicy=m.runtimeReplyPolicy||m.replyPolicy||2;for(let id of ["black-threat","mixed-resources"])$("theme").querySelector('option[value="'+id+'"]').hidden=!a.some(x=>x.humanEvidence);positions=a;openCourse()}).catch(e=>{note(e.message+". This module will not offer unverified positions.",true);render()});
+fetch("manifest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Verified corpus not yet published");return r.json()}).then(async m=>{let a=(await Promise.all(m.files.map(async f=>{let r=await fetch(f);if(!r.ok)throw Error("Missing verified corpus file");return r.json()}))).flat();if(a.length!==m.count||a.some(x=>R.parse(x.fen).t!=="w"))throw Error("Invalid training corpus");referencePolicy=m.replyPolicy||2;cacheFiles=m.cacheFiles||{};replyPolicy=m.runtimeReplyPolicy||m.replyPolicy||2;for(let id of ["black-threat","mixed-resources"])$("theme").querySelector('option[value="'+id+'"]').hidden=!a.some(x=>x.humanEvidence);positions=a;classifyDifficulty(positions);openCourse()}).catch(e=>{note(e.message+". This module will not offer unverified positions.",true);render()});
