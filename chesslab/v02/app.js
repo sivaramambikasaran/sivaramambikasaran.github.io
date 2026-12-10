@@ -38,8 +38,8 @@ function move(m){if(replayAt>=0||ended||!s)return;$("alternatives").replaceChild
 if(!good){mistake=true;selected=-1;note(displaySAN(C.san(s,m))+" fails the objective. Try another move.",true);render();return}
 let label=displaySAN(C.san(s,m));playerMoves++;play(m);if(!ended){let reply=C.challenge(s,T,seen);if(reply){let name=displaySAN(C.san(s,reply));play(reply);if(!ended)note("Correct: "+label+". Computer replies "+name+". Your turn again — continue until "+(p.t?"the draw is reached":"checkmate")+". ")}}
 }
-function click(a){if(replayAt>=0||!s||ended||demo||pending.length||s.t!==p.t)return;let own=s.t?a===s.b:a===s.w||a===s.p;if(own){selected=selected===a?-1:a;render();return}let choices=C.legal(s).filter(m=>m.f===selected&&m.to===a);if(choices.length>1){pending=choices;$("promotions").hidden=false;return}if(choices.length===1)move(choices[0]);else note("Select a highlighted legal move.",true)}
-document.querySelectorAll("[data-promo]").forEach(b=>b.onclick=()=>{let m=pending.find(m=>m.promo===b.dataset.promo);pending=[];$("promotions").hidden=true;if(m)move(m)});$("cancelPromotion").onclick=()=>{pending=[];$("promotions").hidden=true};
+function click(a){if(replayAt>=0||!s||ended||demo||pending.length||s.t!==p.t)return;let own=s.t?a===s.b:a===s.w||a===s.p;if(own){selected=selected===a?-1:a;render();return}let choices=C.legal(s).filter(m=>m.f===selected&&m.to===a);if(choices.length>1){pending=choices;$("promotions").hidden=false;refreshReplayUI();return}if(choices.length===1)move(choices[0]);else note("Select a highlighted legal move.",true)}
+document.querySelectorAll("[data-promo]").forEach(b=>b.onclick=()=>{let m=pending.find(m=>m.promo===b.dataset.promo);pending=[];$("promotions").hidden=true;if(m)move(m)});$("cancelPromotion").onclick=()=>{pending=[];$("promotions").hidden=true;refreshReplayUI()};
 $("hint").onclick=()=>{if(!s||ended)return;assisted=true;let m=C.best(s,T);if(m)note("Consider moving the "+(m.f===s.p?(s.kind==="P"?"pawn":"promoted piece"):"king")+". Compare the outcome of alternatives.");showAlternatives()};
 $("solution").onclick=()=>{if(!p||replayAt>=0)return;let wasRecorded=recorded,actual=playedFrames;reset();playedFrames=actual;assisted=true;recorded=wasRecorded;if(!recorded)review(false);demo=true;note("Demonstration: advance through an optimal line to its conclusion.");showAlternatives();render()};
 $("step").onclick=()=>{if(!demo||ended)return;let m=s.t===p.t?C.best(s,T):C.challenge(s,T,seen);if(m){let label=displaySAN(C.san(s,m));play(m);showAlternatives();if(!ended)note("Demonstration: "+label)}};
@@ -57,17 +57,18 @@ function openCourse(){
  refresh()
 }
 
-function replayAvailable(){return playedFrames.length>1&&playedFrames.every(Boolean)&&(!pending.length)}
+function replayAvailable(){return playedFrames.length>1&&Array.from(playedFrames).every(Boolean)&&(!pending.length)}
 function refreshReplayUI(){
  $("reviewLine").disabled=replayAt>=0||!replayAvailable();
  $("replayControls").hidden=replayAt<0;
+ $("feedback").hidden=replayAt>=0;
  if(replayAt<0)return;
  for(const id of replayLocks)$(id).disabled=true;
  $("step").hidden=true;
  $("replayFirst").disabled=$("replayBack").disabled=replayAt===0;
  $("replayForward").disabled=$("replayLast").disabled=replayAt===playedFrames.length-1;
  let frame=playedFrames[replayAt];
- $("replayStatus").textContent="Your played line · "+replayAt+" / "+(playedFrames.length-1)+" half-moves"+(frame.ended?" · Ending reached":frame.label?" · "+frame.label:" · Initial position")+(replayAssisted?" · Live attempt marked assisted.":"");
+ $("replayStatus").textContent="Your played line · "+replayAt+" / "+(playedFrames.length-1)+" half-moves"+(frame.ended?" · Ending reached":frame.label?" · "+frame.label:" · Initial position")+(replayAt+1<playedFrames.length?" · Next played: "+playedFrames[replayAt+1].label:"")+(replayAssisted?" · Live attempt marked assisted.":"");
  showAlternatives(frame.state,frame.ended);
 }
 const replayLocks=["reset","hint","solution","prev","next","skip","step","theme","difficulty","mode","startCycle","clear"];
