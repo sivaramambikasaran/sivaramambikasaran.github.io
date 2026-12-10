@@ -1,0 +1,64 @@
+name: ChessLab recover audited 473 migration
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/chesslab-recover-473.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: chesslab-recover-473
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: audited-473-migration
+          run-id: 48536275436
+          github-token: ${{ github.token }}
+          path: /tmp/migration
+      - name: Validate audited artifact and source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'a7849d8a73f983fbc03a74027770d7cef335dfefc90591a395b8433ad20b254f  /tmp/migration/migration.patch' | sha256sum -c -
+          source=073c2722e7a6235e73f446380d8a087d4f7d7e6b
+          git fetch origin master
+          test "$(git rev-parse origin/master)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$source" "$GITHUB_SHA"
+          test "$(git diff --name-only "$source" "$GITHUB_SHA")" = ".github/workflows/chesslab-recover-473.yml"
+          git worktree add --detach /tmp/audited-source "$source"
+          git -C /tmp/audited-source apply --index --whitespace=nowarn /tmp/migration/migration.patch
+          test "$(git -C /tmp/audited-source diff --cached --name-only | grep '^.github/workflows/')" = ".github/workflows/chesslab-kpkp-release.yml"
+          git -C /tmp/audited-source show :.github/workflows/chesslab-kpkp-release.yml | sha256sum
+          git apply --index --whitespace=nowarn --exclude='.github/workflows/chesslab-kpkp-release.yml' /tmp/migration/migration.patch
+          git -C /tmp/audited-source diff --cached --binary -- . ':!.github/workflows/chesslab-kpkp-release.yml' > /tmp/expected.patch
+          git diff --cached --binary > /tmp/recovered.patch
+          cmp /tmp/expected.patch /tmp/recovered.patch
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("chesslab")
+          receipt=json.loads((p/"inventory-migration-473.json").read_text())
+          index=json.loads((p/"course-index.json").read_text())
+          assert receipt["newCounts"]==[218,255] and receipt["oldCounts"]==[200,240]
+          assert len(index["kpk"])==218 and len(index["kpkp"])==255
+          assert len(receipt["addedIds"]["kpk"])==18 and len(receipt["addedIds"]["kpkp"])==15
+          assert len(json.loads((p/"v02/positions.json").read_text()))==218
+          assert json.loads((p/"kpkp/manifest.json").read_text())["count"]==255
+          print("RECOVERED_EXACT_AUDITED_CORPUS",json.dumps(receipt))
+          PY
+      - name: Push exact audited non-workflow payload to isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -c user.name='ChessLab verification' -c user.email='github-actions[bot]@users.noreply.github.com' commit -m 'Recover exact audited 473-exercise migration payload'
+          git push origin HEAD:refs/heads/chesslab/migration-473-audited
+          echo "RECOVERED_BRANCH_COMMIT $(git rev-parse HEAD)"
