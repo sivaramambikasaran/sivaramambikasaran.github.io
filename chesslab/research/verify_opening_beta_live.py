@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     page.locator("#depth").select_option("12")
     page.locator("#analyze").click()
     page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && /Masters: [0-9]+ games/.test(document.querySelector('#sources').textContent)",timeout=120000)
-    page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+    page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
     count=page.locator("#recommendations article").count()
     assert 3<=count<=6,count
     report=page.locator("#sources").inner_text()
@@ -56,9 +56,12 @@ with sync_playwright() as pw:
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not errors,errors
     print("OPENING_LIVE_BROWSER_PASS",report,"union",count,flush=True)
+    assert page.locator("#depth").input_value()=="12"
+    started=time.monotonic()
     page.locator("#auto").check()
     page.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
-    page.wait_for_function("document.querySelectorAll('#recommendations article').length>=3 && !document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+    print("LIVE_OPPONENT_REPLY_SECONDS",round(time.monotonic()-started,3),flush=True)
+    page.wait_for_function("document.querySelectorAll('#recommendations article').length>=3 && !document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
     first=page.locator("#history").inner_text()
     page.locator("#another").click()
     page.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move') && document.querySelector('#history').textContent!=="+repr(first),timeout=120000)

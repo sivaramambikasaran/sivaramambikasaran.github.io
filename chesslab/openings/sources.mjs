@@ -1,15 +1,22 @@
 import {makeGame,legal,validatePV,parseInfo,parseMasters} from "./model.mjs";
 const workerUrl=new URL("./vendor/stockfish-19-lite-single.js",import.meta.url);
-export function analyze(path,{depth=18,restrict=[],signal,timeout=90000}={}){
+// Keep one completed worker warm; cancel a busy worker by terminating it.
+// Cache exact requested depth + full move history + ordered searchmoves, never mix clocks or ranks.
+let idleWorker=null;
+const engineCache=new Map(),CACHE_LIMIT=256;
+function putCache(key,rows){engineCache.delete(key);engineCache.set(key,rows);if(engineCache.size>CACHE_LIMIT)engineCache.delete(engineCache.keys().next().value)}
+export function analyze(path,{depth=12,restrict=[],signal,timeout=90000}={}){
  return new Promise((resolve,reject)=>{
   const g=makeGame(path),moves=legal(g);
   if(!Number.isInteger(depth)||depth<1||depth>30||restrict.some(u=>!moves.has(u))||new Set(restrict).size!==restrict.length){reject(Error("Invalid analysis settings"));return}
   const n=Math.min(restrict.length||3,moves.size);
   if(!n){resolve([]);return}
   if(signal?.aborted){reject(new DOMException("Cancelled","AbortError"));return}
-  let w;try{w=new Worker(workerUrl)}catch(e){reject(e);return}
+  const key=JSON.stringify([path,depth,restrict]);
+  if(engineCache.has(key)){const value=engineCache.get(key);putCache(key,value);resolve(value);return}
+  let w;try{w=idleWorker||new Worker(workerUrl);idleWorker=null}catch(e){reject(e);return}
   let done=false,phase="uci",version="",byDepth=new Map();
-  const end=(error,value)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",abort);w.terminate();error?reject(error):resolve(value)};
+  const end=(error,value)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",abort);w.onmessage=null;w.onerror=null;if(error){w.terminate();reject(error)}else{idleWorker?.terminate();idleWorker=w;putCache(key,value);resolve(value)}};
   const abort=()=>end(new DOMException("Cancelled","AbortError"));
   const timer=setTimeout(()=>end(Error("Engine timed out; choose a lower depth")),timeout);
   signal?.addEventListener("abort",abort,{once:true});
@@ -36,15 +43,19 @@ export function analyze(path,{depth=18,restrict=[],signal,timeout=90000}={}){
   w.postMessage("uci");
  });
 }
-let lastRequest=0,blockedUntil=0,inFlight=false;
+let lastRequest=0,blockedUntil=0,requestQueue=Promise.resolve();
 const cache=new Map();
 export async function masters(path,{signal,token=""}={}){
  const g=makeGame(path),key=g.fen().split(" ").slice(0,4).join(" ");
  if(cache.has(key))return cache.get(key);
- if(Date.now()<blockedUntil)throw Error("Masters rate limited; retry after one minute");
- if(inFlight)throw Error("Previous Masters request still finishing; retry");
- inFlight=true;
+ // Serialize requests, including a cancelled request's cleanup, without rejecting the next position.
+ const previous=requestQueue;let release;
+ requestQueue=new Promise(resolve=>{release=resolve});
  try{
+  await previous;
+  if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
+  if(cache.has(key))return cache.get(key);
+  if(Date.now()<blockedUntil)throw Error("Masters rate limited; retry after one minute");
   const delay=Math.max(0,lastRequest+1100-Date.now());
   if(delay)await new Promise(r=>setTimeout(r,delay));
   if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
@@ -60,5 +71,5 @@ export async function masters(path,{signal,token=""}={}){
    if(!response.ok)throw Error("Masters HTTP "+response.status);
    const result=parseMasters(await response.json(),g);cache.set(key,result);return result;
   }finally{clearTimeout(timer);signal?.removeEventListener("abort",abort)}
- }finally{inFlight=false}
+ }finally{release()}
 }

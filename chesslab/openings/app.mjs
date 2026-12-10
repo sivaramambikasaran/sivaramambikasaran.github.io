@@ -1,5 +1,5 @@
 import {PILOT,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
-import {analyze,masters} from "./sources.mjs";
+import {analyze,masters} from "./sources.mjs?v=fast4";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
@@ -68,13 +68,13 @@ function renderRows(){
   const evaluation=document.createElement("div");evaluation.className="move-eval";
   const v=row.evaluation;const value=document.createElement("strong");
   value.textContent=v?(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue>0?"+":"")+(v.whiteValue/100).toFixed(2)):"—";
-  const meta=document.createElement("span");meta.textContent=v?"White · depth "+v.depth:"Engine unavailable";if(v)meta.title=v.version;
+  const meta=document.createElement("span");meta.textContent=v?"White · depth "+v.depth:(controller?"Engine pending":"Engine unavailable");if(v)meta.title=v.version;
   evaluation.append(value,meta);
   const stats=document.createElement("div");stats.className="move-stats";
   const freq=document.createElement("strong");
   freq.textContent=row.database&&db?.total?(100*row.database.games/db.total).toFixed(2)+"%":"—";
   const detail=document.createElement("span");
-  detail.textContent=row.database?row.database.games.toLocaleString()+" games · W/D/L "+row.database.white+"/"+row.database.draws+"/"+row.database.black:"Masters unavailable";
+  detail.textContent=row.database?row.database.games.toLocaleString()+" games · W/D/L "+row.database.white+"/"+row.database.draws+"/"+row.database.black:(controller&&!db?"Masters pending":"Masters unavailable");
   stats.append(freq,detail);
   const button=makeButton((ownerTurn()?"Choose ":"Override with ")+row.san,()=>choose(row.uci));button.className="move-select";
   a.append(heading,evaluation,stats,button);target.append(a)
@@ -85,17 +85,40 @@ async function run(custom=null,{autoPlay=false}={}){
  const c=new AbortController();controller=c;const opts={depth,signal:c.signal};
  $("sources").textContent="Engine and Masters loading…";notice("");
  if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective, centipawns or mate), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped; analyse for recommendations."}}return}
- const [er,mr]=await Promise.allSettled([analyze(p,opts),masters(p,{signal:c.signal,token:$("token").value.trim()})]);
+ // Show completed providers independently; automatic replies require the full union.
+ let er=null,mr=null;
+ const status=()=> "Engine: "+(!er?"loading…":er.status==="fulfilled"?er.value.length+" moves":"unavailable — "+er.reason.message)+" · Masters: "+(!mr?"loading…":mr.status==="fulfilled"?mr.value.total+" games":"unavailable — "+mr.reason.message);
+ const publish=()=>{
+  if(epoch!==at)return;
+  const eng=er?.status==="fulfilled"?er.value:[];db=mr?.status==="fulfilled"?mr.value:null;
+  rows=combine(g,eng,db);
+  completeUnion=er?.status==="fulfilled"&&mr?.status==="fulfilled";
+  $("sources").textContent=status()+(er&&mr?"":" · partial results");
+  renderRows();
+ };
+ const settle=(promise,fn)=>promise.then(value=>{fn({status:"fulfilled",value})},reason=>{fn({status:"rejected",reason})});
+ await Promise.all([settle(analyze(p,opts),v=>{er=v;publish()}),settle(masters(p,{signal:c.signal,token:$("token").value.trim()}),v=>{mr=v;publish()})]);
  if(epoch!==at)return;
- const eng=er.status==="fulfilled"?er.value:[];db=mr.status==="fulfilled"?mr.value:null;
- const summary="Engine: "+(er.status==="fulfilled"?eng.length+" moves":"unavailable — "+er.reason.message)+" · Masters: "+(db?db.total+" games":"unavailable — "+mr.reason.message);
- $("sources").textContent=summary;rows=combine(g,eng,db);completeUnion=er.status==="fulfilled"&&mr.status==="fulfilled";
- if(completeUnion&&!ownerTurn()){study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();renderTree()}
- renderRows();
+ const eng=er.status==="fulfilled"?er.value:[],summary=status();
+ if(completeUnion&&!ownerTurn()){
+  study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();renderTree()
+ }
+ // Opponent selection uses source ranks, never cross-evaluation: do not block on it.
+ if(autoPlay&&side===color()&&!ownerTurn()){
+  controller=null;
+  if(!completeUnion){renderRows();notice("Automatic reply paused: both sources must succeed. Retry or manually override.");return}
+  playOpponent();return
+ }
+ // On the owner's turn the choices are already clickable; fill optional scores asynchronously.
  const missing=rows.filter(x=>!x.evaluation).map(x=>x.uci);
- if(missing.length){$("sources").textContent=summary+" · cross-evaluating Masters-only moves…";try{const x=await analyze(p,{...opts,restrict:missing});if(epoch!==at)return;rows=combine(g,eng,db,x);renderRows();$("sources").textContent=summary+" · cross-evaluation complete"}catch(e){if(epoch===at)$("sources").textContent=summary+" · cross-evaluation unavailable: "+e.message}}
- if(epoch===at){controller=null;if(autoPlay&&side===color()&&!ownerTurn()){if(!completeUnion){notice("Automatic reply paused: both sources must succeed. Retry or manually override.");return}playOpponent()}}
+ if(missing.length&&er.status==="fulfilled"){
+  $("sources").textContent=summary+" · cross-evaluating Masters-only moves…";
+  try{const x=await analyze(p,{...opts,restrict:missing});if(epoch!==at)return;rows=combine(g,eng,db,x);$("sources").textContent=summary+" · cross-evaluation complete"}
+  catch(e){if(epoch===at)$("sources").textContent=summary+" · cross-evaluation unavailable: "+e.message}
+ }
+ if(epoch===at){controller=null;renderRows()}
 }
+
 function playOpponent(){
  if(ownerTurn()||game.isGameOver())return;
  if(!completeUnion){if(!controller)run(null,{autoPlay:true});return}

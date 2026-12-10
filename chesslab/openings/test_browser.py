@@ -20,9 +20,15 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(240, 217, 181)"
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
         print("OPENING_DARK_THEME_PASS",flush=True)
+        assert page.locator("#depth").input_value()=="12"
+        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=fast4');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
+        assert timings["fast"]["count"]==timings["detailed"]["count"]==3
+        assert timings["fast"]["depth"]==12 and timings["detailed"]["depth"]==18
+        assert timings["cached"]["ms"]<100,timings
+        print("ENGINE_LATENCY_BENCHMARK",json.dumps(timings),flush=True)
         page.locator("#depth").select_option("12");page.locator("#analyze").click()
-        page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves')",timeout=120000)
-        page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+        page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
+        page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
         assert 3<=page.locator("#recommendations article").count()<=6
         assert page.locator("#recommendations").inner_text().count("depth 12")>=3
         assert page.locator("#recommendations .move-name").count()==page.locator("#recommendations article").count()
@@ -48,7 +54,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         auto.goto(url+"?manual=1");auto.wait_for_function("document.querySelectorAll('#board button').length===64")
         auto.locator("#depth").select_option("12");auto.locator("#auto").check()
         auto.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
-        auto.wait_for_function("document.querySelectorAll('#recommendations article').length>=3 && !document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+        auto.wait_for_function("document.querySelectorAll('#recommendations article').length>=3 && !document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
         first=auto.locator("#history").inner_text()
         auto.locator("#another").click()
         auto.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move') && document.querySelector('#history').textContent!=="+json.dumps(first),timeout=120000)
