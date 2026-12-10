@@ -1,0 +1,12 @@
+"use strict";
+const assert=require("node:assert/strict"),E=require("./examination.js").Examination;
+const a=[{uci:"a",san:"a7",v:1},{uci:"b",san:"Kh5",v:0},{uci:"c",san:"Kh7",v:-1},{uci:"d",san:"Kg6",v:1}];
+const loss=E.decision(1,"Kh5",a,"b");
+assert.deepEqual(loss,{ply:1,san:"Kh5",before:1,after:0,alternatives:["a7","Kg6"]});
+const later=E.decision(3,"Kh7",a.map(x=>({...x,v:-1})),"c");
+assert.equal(later.before,-1);assert.equal(later.after,-1);
+let r=E.summarize(1,0,[loss,later],1200);assert.equal(r.success,false);assert.equal(r.errors,1);assert.deepEqual(r.first,loss);
+r=E.summarize(0,1,[E.decision(1,"a7",a,"a")],1);assert(r.success&&r.perfect);
+r=E.summarize(0,0,[loss],1);assert(r.success&&!r.perfect);
+assert.throws(()=>E.decision(1,"?",a,"unknown"));assert.throws(()=>E.decision(1,"?",[{uci:"a",v:null}],"a"));
+console.log("EXAMINATION_LEDGER_PASS");
