@@ -26,7 +26,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.locator("#history").inner_text().startswith("1.")
         assert page.locator("#fen").inner_text().split()[1]=="w"
         # Run all reference lines through the actual training interface, with network blocked.
-        result=page.evaluate("""async () => {let n=0;for(let i=0;i<positions.length;i++){idx=i;reset(false,false);await prepare(epoch);for(let j=0;j<180&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+' no cached choice');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+' unexpected remote branch')}if(!ended||!recorded||!store.reviews[p.id].success)throw Error(p.id+' incomplete');n++}return n}""")
+        result=page.evaluate("""async () => {let n=0;for(let i=0;i<positions.length;i++){idx=i;reset(false,false);await prepare(epoch);for(let j=0;j<500&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+' no cached choice');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+' unexpected remote branch')}if(!ended||!recorded||!store.reviews[p.id].success)throw Error(p.id+' incomplete');n++}return n}""")
         assert result==200 and not unexpected
         assert page.locator("#due").inner_text()=="0"
         page.reload();page.wait_for_function("positions.length===200 && !!choices && !busy")

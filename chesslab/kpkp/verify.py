@@ -3,6 +3,7 @@ import collections, json, sys
 from pathlib import Path
 import chess, chess.pgn, chess.syzygy
 from generate import analyze, value, terminal, fen, THEMES
+from challenge import ranked
 ROOT=Path(__file__).resolve().parent
 manifest=json.loads((ROOT/"manifest.json").read_text())
 data=[r for f in manifest["files"] for r in json.loads((ROOT/f).read_text())]
@@ -19,8 +20,13 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
         for i,(f,best,moves) in enumerate(r["states"]):
             assert fen(b)==f,(r["id"],i)
             actual={m.uci():(san,v) for m,san,v,*_ in analyze(b,tb)}
-            assert actual=={u:(san,v) for u,san,v in moves},(r["id"],i,"move outcomes")
+            assert actual=={m[0]:(m[1],m[2]) for m in moves},(r["id"],i,"move outcomes")
             assert best==r["pv"][i] and best in actual
+            if manifest.get("replyPolicy")==2 and not b.turn:
+                ordering=ranked(b,tb,analyze(b,tb))
+                assert best==ordering[0][0][0].uci(),(r["id"],i,"challenge ranking")
+                expected_meta={x[0].uci():meta for x,meta in ordering}
+                assert all(m[3]==expected_meta[m[0]] for m in moves),(r["id"],i,"pressure metrics")
             expected=r["objective"] if b.turn else -r["objective"]
             assert actual[best][1]==expected
             if i==0:assert sum(v==expected for _,v in actual.values())==1
