@@ -1,13 +1,13 @@
 # ChessLab — project handover and continuity
 
-**Last checked:** 10 December 2026 (IST). **Code baseline:** `0d834a037ebf739a845ab6536bec99db8e4b852e` on master. This document is the entry point for a new developer or ChatGPT conversation; GitHub and verified artifacts, not chat history, are authoritative. Status below is a dated snapshot, not a live guarantee.
+**Last checked:** 10 December 2026 (IST). **Audited code baseline:** `0d834a037ebf739a845ab6536bec99db8e4b852e`. **Published corpus commit:** `481b5eff9674bc917a58af4841c93793073df310` on master. This document is the entry point for a new developer or ChatGPT conversation; GitHub and verified artifacts, not chat history, are authoritative. Status below is a dated snapshot, not a live guarantee.
 
 ## 1. Start here in every new chat
 
 1. Open [repository](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io) and locate `chesslab/`. Default branch: master. This is also a personal academic website; keep changes scoped to ChessLab and its dedicated workflows.
 2. Read this file in full, then [PROJECT_STATUS.md](../PROJECT_STATUS.md), [README.md](../README.md), [ROADMAP.md](../ROADMAP.md), [VERIFICATION.md](../VERIFICATION.md) and [KPKP README](../kpkp/README.md). Older entries are historical; the latest dated evidence and actual source supersede them.
 3. Inspect master HEAD, manifest, relevant source and GitHub Actions jobs/steps/artifacts. Report what is implemented, tested, staged, published and deployed separately. Never infer successful release from a green unit test or generation job.
-4. If this document is still on branch `chesslab/project-handover`, do **not** merge that documentation branch while the policy-5 release publish gate is active: it requires unchanged master HEAD. Check release status first. After the gate terminates, refresh this document from actual evidence, reconcile status, and merge the docs-only PR without overwriting code or published data. Work on current master (or a feature branch based on it), not the historical handover branch.
+4. Work on current master (or a feature branch based on it), not an old handover branch. During a release with an unchanged-master publication guard, stage documentation on a separate branch and merge only after that release terminates.
 5. Continue from the first unfinished task in Section 4; preserve all previously verified functionality, identifiers and progress. At each milestone, update continuity, status and verification records in GitHub; include commit, run/artifact IDs, exact test scope, failures and next actions. Do not claim work was performed unless there is evidence.
 
 ## 2. Product vision and non-negotiables
@@ -28,10 +28,10 @@ ChessLab is an original, computationally rigorous training platform. The long-te
 |---|---:|---|
 | v0.1 archive | 48 | Single-decision original KPK prototype, retained in legacy.html; not additional active curriculum |
 | Module I KPK | 200 | Full endgame play, independent all-state KPK/KQK/KRK Syzygy checks, PGN/SAN validation, browser regression, local spaced review and timed cycles |
-| Module II KPKP | 240 | Six themes × 40; 137 wins and 103 draws; published reference policy 2, runtime policy 5 as of this snapshot |
+| Module II KPKP | 240 | Six themes × 40; 137 wins and 103 draws; published reference and runtime policy 5; deployment verification pending |
 | Total active | 440 | Beta, not a claim of independent expert review or exhaustive history-perfect play |
 
-KPK v0.2 uses original retrograde tables, 200 full demonstrations (133 mate, 67 draw), and all accepted alternatives. Previous verification runs 48331879120, 48338275866 and 48340151690 passed their documented scopes. KPK stronger-opposition simulation terminated all 200 roots (1659 Black replies, 726 changed). KPKP baseline 200 roots generated in run 48339197897, stronger policy-2 references in 48468951893; 40 critical roots added in 48470612525. Critical race evidence includes both queens within the stated horizon or a specific wrong White move enabling Black promotion. Published manifest at this snapshot: 240 roots, 6119 reference plies, 55 critical-labelled positions, replyPolicy=2, runtimeReplyPolicy=5. Do not confuse the 55 filter matches with the 40 dedicated critical-theme roots.
+KPK v0.2 uses original retrograde tables, 200 full demonstrations (133 mate, 67 draw), and all accepted alternatives. Previous verification runs 48331879120, 48338275866 and 48340151690 passed their documented scopes. KPK stronger-opposition simulation terminated all 200 roots (1659 Black replies, 726 changed). KPKP baseline 200 roots generated in run 48339197897, stronger policy-2 references in 48468951893; 40 critical roots added in 48470612525. Critical race evidence includes both queens within the stated horizon or a specific wrong White move enabling Black promotion. Published policy-5 manifest: 240 roots, 7367 reference plies, 126 critical-labelled positions, replyPolicy=5, runtimeReplyPolicy=5, 57794 cache entries across six shards. Do not confuse the 126 filter matches with the 40 dedicated critical-theme roots. The previous policy-2 manifest had 6119 plies and 55 critical filter matches.
 
 ### Opponent evolution
 
@@ -47,23 +47,22 @@ Raw WDL/DTZ cache keyed by legal board position (including side, legal en passan
 
 ## 4. Immediate next tasks — release consolidation (P0)
 
-As of 10 December 2026:
-- [Release run 48490398187](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398187), baseline above: all six regeneration jobs passed (240/240); six shard artifacts exist. Candidate assembly passed. Independent clock, tablebase, PGN and JS rules/tactical verification step passed. Browser integration with external requests blocked was still in progress; publish not yet verified.
-- [General verification 48490398222](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398222): success.
-- [KPKP generation 48490398180](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398180): browser stage was still in progress at last check.
-- Published manifest remains policy 2; do not describe policy 5 as published merely because runtime code or staged candidates exist.
+**Latest evidence, 10 December 2026:** [Release run 48490398187](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398187) completed all six regeneration jobs, candidate assembly, independent clock/tablebase/PGN/JS rules verification, offline browser integration and publication successfully. Master contains [publication commit 481b5eff](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/commit/481b5eff9674bc917a58af4841c93793073df310), policy-5 manifest and release-report.json. The report records all 240 roots passed, 166 reference lines changed, 7367 plies, 57794 cache entries (sum over shards, not deduplicated across shards), zero unresolved roots and a 21-ply reference for the previously failing KPKP-d27a24481549. General verification [48490398222](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48490398222) succeeded. The separate generation run 48490398180 was last observed in browser testing; refresh if relevant. No Pages run was returned for the publication commit by the push-run lookup; actual live deployment is not certified.
 
-Work in this order:
+Completed:
+- [x] Regenerate all 240 references under policy 5, preserving root IDs/FEN/objectives.
+- [x] Independently verify candidate clocks, tablebase, PGNs, JS rules and tactical tests through release gate.
+- [x] Complete offline browser integration gate, resolving the previous full-suite blocker at the release level.
+- [x] Publish audited policy-5 corpus and six raw cache shards to master. Confirmed manifest and release report.
+- [x] Record the handover with current source and CI evidence.
 
-- [ ] Recheck release run/job steps and actual logs. Confirm all 240 exercises terminate in browser, with live tablebase calls blocked on reference play, no JS exceptions and correct terminal outcome/progress accounting. Inspect the precise regression `KPKP-d27a24481549` (FEN `8/8/2P5/8/5p2/K4k2/8/8 w - - 0 1`, White win, unique first move c6c7). Previous browser run 48488132027 failed; progress-aware ordering is the candidate correction, not yet certified by end-to-end evidence. Obtain complete move history/FEN for any failure; fix root causes, never suppress assertions or hardcode a successful line.
-- [ ] Reconfirm the fifty-move boundary and repetition fixtures, mate priority, legal en passant keys, clock resets and history-dependent draw handling. The independent verification step has passed; arbitrary off-reference histories remain outside its exhaustive scope. Expand counterexamples if uncovered.
-- [ ] Verify the final artifact named `audited-kpkp-release`, release-report.json, all 240 stable IDs/FEN/objectives, six caches, manifest and master/split PGNs. Check exact counts, hashes/identity and audit logs; distinguish verified cache entries from unique positions and do not invent cache-hit rate. Independent PGN/clock/tablebase step passed on the staged data; publication identity is still open.
-- [ ] Confirm publish job succeeds and master contains the audited policy-5 corpus (`replyPolicy=5`, `runtimeReplyPolicy=5`). The workflow rejects any changed master SHA, including docs-only commits. If publish fails on stale head, keep old published corpus and rerun the full gate on current source; do not bypass the guard or manually import unaudited shards.
-- [ ] Confirm GitHub Pages deployment and actual served manifest, PGNs, browser assets and critical fixtures. GitHub Actions token pushes may not trigger Pages; use an authorised deployment path if needed. Compare artifact with served data; record deployment run and verify live page.
-- [ ] Measure local branch cache coverage, online requests per exercise, misses and latency; sample meaningful off-reference lines, including underpromotion, both-queen and repetition/clock boundaries. Add high-value cached branches if needed; confirm online failure pauses safely. Offline reference coverage does not imply every off-reference game is playable offline.
-- [ ] Update PROJECT_STATUS.md, VERIFICATION.md and this handover with run IDs, actual final metrics, residual issues and release identity. Merge docs-only handover PR only once active publication is no longer jeopardised.
+Remaining (in order):
+- [ ] **Verify live deployment first.** Confirm GitHub Pages build and actual served manifest (replyPolicy=5, runtimeReplyPolicy=5, 240 roots, 7367 plies), PGNs, cache shards and browser assets. GitHub Actions token pushes may not trigger Pages; use an authorised deployment path if needed. Compare published data with served data and audited release artifact, record run/artifact IDs and identity/digests. Do not conflate master publication with live delivery.
+- [ ] Inspect final browser logs for exact per-root outcomes and regression KPKP-d27a24481549 (FEN `8/8/2P5/8/5p2/K4k2/8/8 w - - 0 1`, White win, unique first move c6c7). Earlier run 48488132027 failed. Release browser gate passed; retain a specific live smoke test and complete history/FEN trace for future failures. Confirm mate priority, legal en passant keys, clock resets and history-dependent draw fixtures; expand coverage if new counterexamples arise.
+- [ ] Measure cache coverage, online requests per exercise, cache misses and latency; sample meaningful off-reference lines, including underpromotion, both-queen and repetition/clock boundaries. Add high-value cached branches if needed; confirm online failure pauses safely. The 57794 entries are not a measured cache-hit rate or proof of offline coverage of every possible learner history.
+- [ ] Update PROJECT_STATUS.md, VERIFICATION.md and this handover with actual deployment, measured cache metrics and residual issues. Independent expert review, difficulty calibration and broader accessibility/cross-browser validation remain open.
 
-**Do not start a new curriculum module before the policy-5 consolidation gates pass.** If a failure blocks release, report its logs and precise reproducer; keep old corpus intact.
+**Do not start the next curriculum module before consolidation and deployment checks pass.** Never bypass the unchanged-source guard, import unaudited shards, suppress assertions or hardcode successful lines. If a failure is found, retain the last verified corpus, provide logs and precise reproducer, and rerun affected gates.
 
 ## 5. Next development after P0
 
@@ -100,4 +99,4 @@ Later: game imports (consent, API terms, privacy), mistake detection, curriculum
 
 ## 7. Copy-paste prompt for a new chat
 
-> Take over my ChessLab chess training project from https://github.com/sivaramambikasaran/sivaramambikasaran.github.io. Read chesslab/docs/PROJECT-CONTINUITY.md in full, then all governing documents it lists. If the updated handover is still on branch chesslab/project-handover, read it there and compare against current master. Inspect current source, GitHub Actions, manifest and artifacts before making changes. Continue the first unfinished priority task, preserve verified data and IDs, independently validate results, and commit the work and updated handover/status/verification records. Do not repeat completed work or claim pending tasks passed. Keep unrelated personal website content untouched.
+> Take over my ChessLab chess training project from https://github.com/sivaramambikasaran/sivaramambikasaran.github.io. Read chesslab/docs/PROJECT-CONTINUITY.md in full, then all governing documents it lists. Inspect current source, GitHub Actions, manifest and artifacts before making changes. Continue the first unfinished priority task, preserve verified data and IDs, independently validate results, and commit the work and updated handover/status/verification records. Do not repeat completed work or claim pending tasks passed. Keep unrelated personal website content untouched.
