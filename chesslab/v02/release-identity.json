@@ -1,0 +1,24 @@
+{
+  "auditRun": "48501445898",
+  "course": "kpk",
+  "outputs": {
+    "chesslab/v02/positions.js": "7469df9f38d876e0cc50422391bf8dae4ed8a72815bafcc2383ff7e0ef114fc4",
+    "chesslab/v02/positions.json": "9eb2605c6ef989749fd4906c095a36d5bdd2d6f0b7a537169cae11d006b4d746",
+    "chesslab/v02/solver-report.json": "92e4a23ae0365b813867c43259cbd59033879d2ae8d0eec5610ffae9255e5b6b",
+    "chesslab/v02/table-P.js": "e6ff7f03b1dcd7f180685bf1f18c00b3f9be1812eb192919080024cb54d92fdf",
+    "chesslab/v02/table-Q.js": "660f4a78a85d7db99326b71b95c12e18259c26713c39059ed04891e20c73616c",
+    "chesslab/v02/table-R.js": "35185a861c8e04f812fc6ea0ce8e15716644dac08a6aa59f10e00e1f007cc188",
+    "chesslab/v02/training-1.pgn": "4350e8de9c2b200f7ff88231da5178a97a57c56fab58e924f3fd85cc74a9c40c",
+    "chesslab/v02/training-2.pgn": "14ab6f7a81a1604f6574f2e4ea54d9903d61f2349bcccdb9299a2ed7f5f69502",
+    "chesslab/v02/training-3.pgn": "743eb071cd1578e7453e7cba860f9ffdf5cd3b603ef1844bdd9a1e5e286d0ca6",
+    "chesslab/v02/training-4.pgn": "f8074998b1a04d2336de09a9534dc7164e1581578b34f3148e2074d446977253",
+    "chesslab/v02/training-5.pgn": "5fde5c9b971f242840e8d3e0bb15438a89e98b26db4551722961cc8d40d81dd9",
+    "chesslab/v02/training-6.pgn": "2e069eb4c532c0029ce2514ae0bf70af31b194089a9c067f940c7d30991de15c",
+    "chesslab/v02/training-7.pgn": "44a8623a53b5b4b6558664cfa5d430c5653ddd722170482377b3372aaded85d9",
+    "chesslab/v02/training-8.pgn": "e0364b9b72e5f2e0a7b3aad85cb22cdc4c83a714ef536480715b6eedd05d74bc",
+    "chesslab/v02/training.pgn": "61f4dab9b45d9ae2bc9f0eaa1069e6c181ab3736ade8e53b1a599820f919ceda"
+  },
+  "schema": 1,
+  "sourceCommit": "cfd67e504aa5c01d599cd083be051553c17abe99",
+  "sourceFingerprint": "f8533f8bf5c5c45aeda24afc2ee946a450f42eb0ca71b68eb1bdf798f1f1fb01"
+}
