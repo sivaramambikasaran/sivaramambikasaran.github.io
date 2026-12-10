@@ -7,7 +7,7 @@ from release_rebuild import defended_retention
 ROOT=Path(__file__).resolve().parent
 def main():
     a=argparse.ArgumentParser();a.add_argument("tables");a.add_argument("--theme");args=a.parse_args()
-    m=json.loads((ROOT/"manifest.json").read_text());assert m["replyPolicy"] in (5,6)
+    m=json.loads((ROOT/"manifest.json").read_text());assert m["replyPolicy"] in (5,6,7)
     rows=[r for f in m["files"] for r in json.loads((ROOT/f).read_text())]
     assert len(rows)==240 and len({r["id"] for r in rows})==240
     counts=collections.Counter();plies=alternatives=raw_count=0
@@ -42,7 +42,7 @@ def main():
                 if m["replyPolicy"]>=6 and not b.turn:
                     for u,san,v,meta in opts:
                         b.push_uci(u)
-                        assert len(meta)==12 and meta[11]==defended_retention(b,terminal(b)),(r["id"],i,u,"defended retention")
+                        assert len(meta)==(13 if m["replyPolicy"]>=7 else 12) and meta[11]==defended_retention(b,terminal(b)),(r["id"],i,u,"defended retention")
                         b.pop()
                 assert best==r["pv"][i] and best in actual
                 assert actual[best][1]==(r["objective"] if b.turn else -r["objective"])
