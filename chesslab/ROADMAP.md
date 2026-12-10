@@ -6,6 +6,8 @@
 Play → Analyse → Identify → Learn → Practise → Repeat → Master. The core product connects independently developed conceptual curricula with positions from a player's own games. Exact chess verification and pedagogical quality are distinct requirements.
 
 ## Architecture (proposed)
+
+Course catalogue implemented as a registry-driven landing page: academy → course → trainer/chapters, with original and verified public-domain classic source categories. Current two original courses are available; planned courses remain visibly unavailable. Future courses must register stable IDs, progress adapter, source metadata, course art, and verified content before publication. See [docs/COURSES.md](docs/COURSES.md).
 1. Content lab: procedural generation, open-data mining, legality and provenance checks, engine/tablebase verification, annotation review, deduplication.
 2. Curriculum: concept IDs, prerequisite graph, original lessons, counterexamples, varied practice, mastery tests on unseen positions.
 3. Training: interactive chessboard, solution trees, hints, engine sparring, spaced repetition and timed Woodpecker cycles.
@@ -33,4 +35,4 @@ Position ID and FEN, side and objective, all accepted moves, solution tree, outc
 Evaluate with held-out game and position families; avoid train/test leakage through mirror positions. Separate rating improvement from conceptual transfer and control for time spent practicing. Do not infer causation from observational data alone.
 
 ## Content/IP policy
-No copying books' text, collections, ordering, annotations or curated exercise selections. Use original explanations and independently generated positions or sources with verified permissions. Record licences and source URLs for external inputs. Review third-party code licensing, data API terms, privacy, project name and AI-content ownership before public release. Working name ChessLab is unverified and provisional. Hosted under the existing personal GitHub Pages repository. v0.2 is an experimental beta; stable promotion requires independent checks and expert review.
+No copying protected books' text, collections, ordering, annotations or curated exercise selections. Separately permit attributed editions of verified public-domain classics under the source and edition policy in [docs/COURSES.md](docs/COURSES.md). Use original explanations and independently generated positions or sources with verified permissions. Record licences and source URLs for external inputs. Review third-party code licensing, data API terms, privacy, project name and AI-content ownership before public release. Working name ChessLab is unverified and provisional. Hosted under the existing personal GitHub Pages repository. v0.2 is an experimental beta; stable promotion requires independent checks and expert review.
