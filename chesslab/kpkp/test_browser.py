@@ -71,6 +71,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.set_viewport_size({"width":1280,"height":900})
         page.evaluate("prepare(epoch)")
         page.wait_for_function("!busy && !!choices")
+        if manifest.get("replyPolicy",0)>=3:
+            # The exact screenshot regression must be reached through the actual computer reply path.
+            fixture=page.evaluate("""async () => {idx=list.findIndex(x=>x.id==='KPKP-e1049d10402a');reset(false,false);await prepare(epoch);for(let u of ['e6e7','e7e8q']){let m=choices.find(a=>a.uci===u)?.m;if(!m)throw Error('fixture move unavailable');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error('fixture lookup failed')}return {history,fen:R.fen(s)}}""")
+            assert fixture["history"]==["e7","b3","e8=Q","b2"],fixture
+            assert fixture["fen"]=="3KQ3/8/8/8/8/k7/1p6/8 w - - 0 3"
+            page.evaluate("idx=0;reset(false,false)");page.evaluate("prepare(epoch)")
+            page.wait_for_function("!busy && !!choices")
         # Run all games through the actual training interface; strong-cache runs must not require the network.
         result=page.evaluate("""async () => {let n=0;for(let i=0;i<positions.length;i++){idx=i;reset(false,false);await prepare(epoch);for(let j=0;j<500&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+' no cached choice');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+' unexpected remote branch')}if(!ended||!recorded||!store.reviews[p.id].success)throw Error(p.id+' incomplete');n++}return n}""")
         assert result==manifest["count"]

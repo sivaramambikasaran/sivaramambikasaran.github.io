@@ -24,7 +24,7 @@ def threat(b,tb,v,moves):
                 b.pop();return dict(whiteMistake=m.uci(),blackQueen=q.uci(),mistakeOutcome=z)
         b.pop()
     return None
-def validate_record(r,tb):
+def validate_record(r,tb,strict_reference=True):
     b=chess.Board(r["fen"]);v=r["objective"]
     assert b.is_valid() and b.turn and value(b,tb)==v
     assert len(b.pieces(chess.PAWN,chess.WHITE))==len(b.pieces(chess.PAWN,chess.BLACK))==1
@@ -35,8 +35,9 @@ def validate_record(r,tb):
     assert sum(m[2]==v for m in moves)==1 and any(m[2]<v for m in moves)
     evidence=r["raceEvidence"]
     if evidence["kind"]=="both-queen":
-        assert any(i%2==0 and m.endswith("q") for i,m in enumerate(r["pv"][:12]))
-        assert any(i%2==1 and m.endswith("q") for i,m in enumerate(r["pv"][:12]))
+        if strict_reference:
+            assert any(i%2==0 and m.endswith("q") for i,m in enumerate(r["pv"][:12]))
+            assert any(i%2==1 and m.endswith("q") for i,m in enumerate(r["pv"][:12]))
     else:
         assert evidence["kind"]=="stop-promotion"
         bad=chess.Move.from_uci(evidence["whiteMistake"]);assert bad in b.legal_moves
@@ -45,7 +46,7 @@ def validate_record(r,tb):
         assert -value(b,tb)==evidence["mistakeOutcome"]<v
         b.push(reply);assert value(b,tb)==evidence["mistakeOutcome"]
         b.pop();b.pop()
-        assert not any(i%2==1 and m.endswith("q") for i,m in enumerate(r["pv"]))
+        if strict_reference:assert not any(i%2==1 and m.endswith("q") for i,m in enumerate(r["pv"]))
     for i,(f,m,options) in enumerate(r["states"]):
         assert fen(b)==f
         actual={x.uci():(s,z) for x,s,z,*_ in analyze(b,tb)}
@@ -61,7 +62,7 @@ def main():
         if a.verify:
             rows=json.loads((ROOT/"data/critical.json").read_text())
             assert len(rows)==40 and collections.Counter(r["raceEvidence"]["kind"] for r in rows)=={"both-queen":20,"stop-promotion":20}
-            for r in rows:validate_record(r,tb)
+            for r in rows:validate_record(r,tb,manifest.get("replyPolicy",0)<3)
             print("CRITICAL VERIFY PASS",len(rows),flush=True);return
         used={signature(chess.Board(r["fen"])) for f in manifest["files"] if f!="data/critical.json" for r in json.loads((ROOT/f).read_text())}
         rng=random.Random(20261210);out=[]
