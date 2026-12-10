@@ -1,5 +1,7 @@
 import {Chess} from "./vendor/chess.mjs";
 export const PILOT=["e2e4","e7e5","g1f3","b8c6","b1c3"];
+export const MAX_REPERTOIRE_PLY=30;
+export const withinHorizon=path=>path.length<MAX_REPERTOIRE_PLY;
 export const STORAGE="chesslab-opening-studio-v1";
 export const uci=m=>m.from+m.to+(m.promotion||"");
 export function makeGame(path=[]){const g=new Chess();for(const m of path)play(g,m);return g}
@@ -104,12 +106,12 @@ export function loadStudy(raw){
 const samePath=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 export function marked(study,color,path){return study[color].prepared.some(p=>samePath(p,path))}
 export function togglePrepared(study,color,path){if(marked(study,color,path))study[color].prepared=study[color].prepared.filter(p=>!samePath(p,path));else study[color].prepared.push([...path])}
-export function walkRepertoire(graph,study,color,root,{limit=400,maxPly=100}={}){
+export function walkRepertoire(graph,study,color,root,{limit=400,maxPly=MAX_REPERTOIRE_PLY}={}){
  const queue=[{path:[...root],ancestors:[]}],lines=[],gaps=[];let inspected=0;
  while(queue.length&&inspected<limit){
   const item=queue.shift(),p=item.path,g=makeGame(p),key=identity(g);inspected++;
-  const edges=graph[color][key]||[],done=marked(study,color,p),cycle=item.ancestors.includes(key),terminal=g.isGameOver(),bounded=p.length>=maxPly;
-  lines.push({path:p,san:g.history().join(" "),prepared:done,terminal,cycle});
+  const edges=graph[color][key]||[],done=marked(study,color,p),cycle=item.ancestors.includes(key),terminal=g.isGameOver(),bounded=p.length>=Math.min(maxPly,MAX_REPERTOIRE_PLY);
+  lines.push({path:p,san:g.history().join(" "),prepared:done,terminal,cycle,bounded});
   if(done||cycle||terminal||bounded)continue;
   const owner=g.turn()===(color==="white"?"w":"b");
   if(owner&&!edges.length)gaps.push({path:p,kind:"owner"});

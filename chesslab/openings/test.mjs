@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {PILOT,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,loadGraph,combine,parseMasters,parseInfo,validatePV,normalizeMastersMove,opponentMove,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
+import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,loadGraph,combine,parseMasters,parseInfo,validatePV,normalizeMastersMove,opponentMove,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
 test("Three Knights root, legal moves, SAN and transpositions",()=>{
  const g=makeGame(PILOT);assert.equal(g.turn(),"b");assert.equal(g.fen(),"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3");
  assert(legal(g).has("g8f6"));assert.equal(identity(g),identity(makeGame(["e2e4","e7e5","b1c3","b8c6","g1f3"])));
@@ -44,4 +44,17 @@ test("reported Three Knights castling position, aliases and duplicates",()=>{
  const db=parseMasters(raw,g);assert.equal(db.rows.length,3);assert.equal(db.rows.find(x=>x.uci==="e8g8").games,6);
  assert.equal(combine(g,[{uci:"e8g8"}],db).length,3);
  assert.throws(()=>parseMasters({...raw,moves:[m("e8h8"),m("e8g8",5)]},g),/Conflicting/);
+});
+
+test("absolute 30-ply horizon, legacy graph preserved, no beyond-horizon gaps",()=>{
+ assert.equal(MAX_REPERTOIRE_PLY,30);
+ const p=[...PILOT],g=makeGame(p),graph=emptyGraph(),study=emptyStudy();
+ while(p.length<31&&!g.isGameOver()){
+  const u=[...legal(g).keys()].find(u=>{const next=makeGame([...p,u]);return !next.isGameOver()});
+  assert(u);addEdge(graph,"white",g,u);p.push(u);g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
+ }
+ assert.equal(p.length,31);assert(withinHorizon(p.slice(0,29)));assert(!withinHorizon(p.slice(0,30)));assert(!withinHorizon(p));
+ const before=JSON.stringify(graph),walk=walkRepertoire(graph,study,"white",PILOT,{maxPly:100});
+ assert(walk.lines.every(x=>x.path.length<=30));assert(walk.gaps.every(x=>x.path.length<=30));
+ assert.equal(JSON.stringify(loadGraph(before)),before);
 });

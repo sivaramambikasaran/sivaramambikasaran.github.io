@@ -21,17 +21,17 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
         print("OPENING_DARK_THEME_PASS",flush=True)
         assert page.locator("#depth").input_value()=="12"
-        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=realtime6');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
+        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=horizon7');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
         assert timings["fast"]["count"]==timings["detailed"]["count"]==3
         assert timings["fast"]["depth"]==12 and timings["detailed"]["depth"]==18
         assert timings["cached"]["ms"]<100,timings
         print("ENGINE_LATENCY_BENCHMARK",json.dumps(timings),flush=True)
         page.wait_for_function("""async()=>{const {readEngine}=await import('./analysis-cache.mjs?v=realtime6');return !!await readEngine(JSON.stringify(['stockfish-19-lite-single-19.0.1',['e2e4','e7e5','g1f3','b8c6','b1c3'],12,[]]))}""")
         page.reload();page.wait_for_function("document.querySelectorAll('#board button').length===64")
-        persisted=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=realtime6');const Original=window.Worker;window.Worker=function(){throw Error('Worker must not start on cache hit')};try{const t=performance.now(),r=await analyze(['e2e4','e7e5','g1f3','b8c6','b1c3'],{depth:12});return {ms:performance.now()-t,count:r.length}}finally{window.Worker=Original}}""")
+        persisted=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=horizon7');const Original=window.Worker;window.Worker=function(){throw Error('Worker must not start on cache hit')};try{const t=performance.now(),r=await analyze(['e2e4','e7e5','g1f3','b8c6','b1c3'],{depth:12});return {ms:performance.now()-t,count:r.length}}finally{window.Worker=Original}}""")
         assert persisted["count"]==3,persisted
         print("PERSISTENT_ENGINE_CACHE_PASS",json.dumps(persisted),flush=True)
-        page.locator("#depth").select_option("12");page.locator("#analyze").click()
+        page.locator(".settings summary").click();page.locator("#depth").select_option("12");page.locator("#analyze").click()
         page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
         page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
         assert 3<=page.locator("#recommendations article").count()<=6
@@ -57,7 +57,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             route.fulfill(json={"white":50,"draws":40,"black":30,"moves":[{"uci":u,"white":10-i,"draws":8-i,"black":6-i} for i,u in enumerate(moves)]},headers={"Access-Control-Allow-Origin":"*"})
         auto.route("https://explorer.lichess.ovh/**",fixture)
         auto.goto(url+"?manual=1");auto.wait_for_function("document.querySelectorAll('#board button').length===64")
-        auto.locator("#depth").select_option("12");auto.locator("#auto").check()
+        auto.locator(".settings summary").click();auto.locator("#depth").select_option("12");auto.locator("#auto").check()
         auto.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
         auto.wait_for_function("document.querySelectorAll('#recommendations article').length>=3 && !document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
         first=auto.locator("#history").inner_text()
@@ -82,7 +82,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             incident.locator("#custom").fill(san);incident.locator("#add").click()
         assert incident.locator("#fen").inner_text()=="r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8"
         incident.route("https://explorer.lichess.ovh/**",lambda route:route.fulfill(json={"white":20,"draws":20,"black":20,"moves":[{"uci":"e8h8","white":8,"draws":8,"black":8},{"uci":"d7d6","white":3,"draws":3,"black":3}]},headers={"Access-Control-Allow-Origin":"*"}))
-        incident.locator("#opponent-mode").select_option("masters")
+        incident.locator(".settings summary").click();incident.locator("#opponent-mode").select_option("masters")
         incident.locator("#opponent-play").click()
         incident.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
         assert "O-O" in incident.locator("#last-reply").inner_text() and "Engine + Masters union" in incident.locator("#last-reply").inner_text()
@@ -111,6 +111,27 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert "Engine-only fallback" in slow.locator("#last-reply").inner_text()
         print("MASTERS_TIMEOUT_AUTO_FALLBACK_PASS",round(elapsed,3),flush=True)
         slow.close()
+        boundary=browser.new_page(viewport={"width":390,"height":844})
+        boundary.goto(url+"?manual=1");boundary.wait_for_function("document.querySelectorAll('#board button').length===64")
+        assert boundary.locator("#board").bounding_box()["y"]<240
+        b=chess.Board()
+        for u in ["e2e4","e7e5","g1f3","b8c6","b1c3"]:b.push_uci(u)
+        for i in range(25):
+            m=None
+            # Avoid terminal states and repetitions when selecting fixture moves.
+            for candidate in sorted(b.legal_moves,key=lambda m:m.uci()):
+                t=b.copy();t.push(candidate)
+                if not t.is_game_over() and not t.is_repetition(2):m=candidate;break
+            assert m is not None
+            boundary.locator("#custom").fill(m.uci());boundary.locator("#add").click();b.push(m)
+        assert len(b.move_stack)==30
+        assert "15-move horizon reached" in boundary.locator("#role").inner_text()
+        assert boundary.locator("#add").is_disabled() and boundary.locator("#opponent-play").is_disabled() and boundary.locator("#analyze").is_disabled()
+        assert boundary.locator("#board button:disabled").count()==64
+        boundary.locator("#back").click()
+        assert not boundary.locator("#add").is_disabled()
+        boundary.close()
+        print("HORIZON_MOBILE_BOUNDARY_PASS",flush=True)
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)

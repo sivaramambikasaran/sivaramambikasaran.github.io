@@ -1,11 +1,12 @@
-import {PILOT,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=realtime6";
-import {analyze,masters} from "./sources.mjs?v=realtime6";
+import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=horizon7";
+import {analyze,masters} from "./sources.mjs?v=horizon7";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
 let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
 let prefetchTimer=null,prefetchController=null;
 try{study=loadStudy(localStorage.getItem(STUDY_STORAGE))}catch(e){$("notice").textContent="Study metadata not loaded: "+e.message}
+function atHorizon(){return !withinHorizon(path)}
 function ownerTurn(){return game.turn()===(color()==="white"?"w":"b")}
 function automatic(){return $("auto").checked}
 function saveStudy(){try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study));return true}catch(e){notice("Study metadata not saved: "+e.message);return false}}
@@ -13,15 +14,15 @@ function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
 function invalidate(){clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
-function go(p,{follow=false,skip=[]}={}){invalidate();path=[...p];game=makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
-function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(game.isGameOver())throw Error("Game over — go back to continue");if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();const san=legal(game).get(u).san;go([...path,u],{follow});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation.");if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
+function go(p,{follow=false,skip=[]}={}){invalidate();path=[...p];game=makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
+function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();const san=legal(game).get(u).san;go([...path,u],{follow});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
 function render(){
- const board=$("board");board.replaceChildren();const targets=[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
+ const board=$("board");board.replaceChildren();const targets=atHorizon()?[]:[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
  for(let r=8;r>=1;r--)for(let f=0;f<8;f++){
   const sq="abcdefgh"[f]+r,p=game.get(sq),b=makeButton("",()=>click(sq));b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"");
-  b.dataset.square=sq;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
+  b.disabled=atHorizon();b.dataset.square=sq;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
   if(p){const img=document.createElement("img");img.src="../v02/pieces/"+p.color+p.type.toUpperCase()+".svg";img.alt="";b.append(img)}
   if(r===1||f===0){const l=document.createElement("small");l.textContent=sq;b.append(l)}board.append(b);
  }
@@ -31,10 +32,10 @@ function render(){
  const saved=$("saved");saved.replaceChildren();
  for(const e of graph[color()][identity(game)]||[]){const line=document.createElement("div");line.append(makeButton(e.san,()=>go([...path,e.uci])),makeButton("Remove "+e.san,()=>{removeEdge(graph,color(),game,e.uci);persist();render()}));saved.append(line)}
  $("stats").textContent=Object.keys(graph[color()]).length+" saved positions · "+Object.values(graph[color()]).flat().length+" continuations";
- $("analyze").disabled=game.isGameOver();$("opponent-play").disabled=ownerTurn()||game.isGameOver();
- $("role").textContent=ownerTurn()?"Your turn — choose a repertoire move.":"Opponent's turn — ChessLab selects a reply, or you may override.";
+ $("analyze").disabled=atHorizon()||game.isGameOver();$("opponent-play").disabled=atHorizon()||ownerTurn()||game.isGameOver();$("add").disabled=atHorizon()||game.isGameOver();$("eval-custom").disabled=atHorizon()||game.isGameOver();$("horizon").textContent=Math.min(path.length,MAX_REPERTOIRE_PLY)+" / 30 plies"+(path.length>MAX_REPERTOIRE_PLY?" · legacy branch beyond scope":"");
+ $("role").textContent=atHorizon()?"15-move horizon reached — mark prepared or explore another branch.":ownerTurn()?"Your turn — choose a repertoire move.":"Opponent's turn — ChessLab selects a reply, or you may override.";
  $("mark").textContent=marked(study,color(),path)?"Unmark prepared endpoint":"Mark variation prepared";
- $("another").disabled=!lastOpponent();
+ $("another").disabled=!lastOpponent()||!withinHorizon(lastOpponent().parent);
  renderTree();renderRows();
 }
 function lastOpponent(){
@@ -45,14 +46,20 @@ function renderTree(){
  const tree=$("tree"),info=walkRepertoire(graph,study,color(),root);
  tree.replaceChildren();
  $("coverage").textContent=info.gaps.length+" known preparation gaps · "+study[color()].prepared.length+" marked endpoints"+(info.truncated?" · traversal capped":"")+" (not exhaustive coverage)";
- for(const entry of info.lines.slice(0,100)){
-  const b=makeButton((entry.prepared?"✓ ":"")+(entry.san||"Starting position"),()=>go(entry.path));
-  b.className="tree-line";b.style.setProperty("--indent",Math.min(entry.path.length-root.length,8));tree.append(b)
+ const visible=info.lines.slice(0,100),nodes=new Map();
+ for(const entry of visible){
+  const key=entry.path.join(" "),parent=entry.path.slice(0,-1).join(" "),g=makeGame(entry.path),h=g.history(),last=h.at(-1)||"Starting position";
+  const label=(entry.prepared?"✓ ":"")+(entry.path.length===root.length?(entry.san||"Starting position"):Math.ceil(entry.path.length/2)+(entry.path.length%2?". ":"... ")+last)+(entry.bounded?" · horizon":"");
+  const branch=document.createElement("details"),summary=document.createElement("summary"),children=document.createElement("div");
+  branch.className="variation-node";branch.open=entry.path.every((u,i)=>u===path[i])||entry.path.length===root.length;
+  const b=makeButton(label,()=>go(entry.path));b.className="tree-line";
+  summary.append(b);branch.append(summary,children);nodes.set(key,children);
+  (nodes.get(parent)||tree).append(branch)
  }
  $("next-gap").disabled=!info.gaps.length;
 }
 function click(sq){
- if(pending.length||game.isGameOver())return;
+ if(atHorizon()||pending.length||game.isGameOver())return;
  const piece=game.get(sq);
  if(piece?.color===game.turn()){selected=selected===sq?"":sq;render();return}
  const options=[...legal(game)].filter(([,m])=>m.from===selected&&m.to===sq);
@@ -82,6 +89,7 @@ function renderRows(){
  }
 }
 async function run(custom=null,{autoPlay=false}={}){
+ if(atHorizon()||game.isGameOver()){notice(atHorizon()?"15-move repertoire horizon reached":"Game over");return}
  invalidate();const at=epoch,p=[...path],g=makeGame(p),depth=+$("depth").value,side=color();
  const c=new AbortController();controller=c;const opts={depth,signal:c.signal};
  $("sources").textContent="Engine and Masters loading…";notice("");
@@ -131,7 +139,7 @@ async function run(custom=null,{autoPlay=false}={}){
 }
 // Only one low-priority local engine search at a time, never speculative external API calls.
 function schedulePrefetch(){
- if(!automatic()||!ownerTurn()||!rows.length||game.isGameOver()||document.hidden||!$("prefetch").checked)return;
+ if(path.length+1>=MAX_REPERTOIRE_PLY||!automatic()||!ownerTurn()||!rows.length||game.isGameOver()||document.hidden||!$("prefetch").checked)return;
  const at=epoch,p=[...path],depth=+$("depth").value;
  const next=rows.find(r=>r.engineRank===1)||rows[0];
  prefetchTimer=setTimeout(async()=>{
@@ -143,7 +151,7 @@ function schedulePrefetch(){
 
 
 function playOpponent(){
- if(ownerTurn()||game.isGameOver())return;
+ if(atHorizon()||ownerTurn()||game.isGameOver())return;
  if(!providersSettled&&!completeUnion){if(!controller)run(null,{autoPlay:true});return}
  const mode=$("opponent-mode").value;
  let row=opponentMove(game,graph,color(),rows,mode,excluded);
@@ -156,9 +164,9 @@ $("pilot").onclick=()=>{root=[...PILOT];go(root,{follow:true})};
 $("start").onclick=()=>{root=[];go(root,{follow:true})};
 $("back").onclick=()=>go(path.slice(0,-1));
 $("color").onchange=()=>go(root,{follow:true});
-$("auto").onchange=()=>{invalidate();render();if(automatic()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})};
+$("auto").onchange=()=>{invalidate();render();if(automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})};
 $("opponent-play").onclick=()=>playOpponent();
-$("another").onclick=()=>{const prev=lastOpponent();if(!prev)return;go(prev.parent,{skip:[prev.move]});run(null,{autoPlay:true})};
+$("another").onclick=()=>{const prev=lastOpponent();if(!prev||!withinHorizon(prev.parent))return;go(prev.parent,{skip:[prev.move]});run(null,{autoPlay:true})};
 $("mark").onclick=()=>{invalidate();togglePrepared(study,color(),path);saveStudy();render();notice(marked(study,color(),path)?"Variation endpoint marked prepared.":"Prepared marker removed.")};
 $("next-gap").onclick=()=>{const gap=walkRepertoire(graph,study,color(),root).gaps[0];if(!gap)return;if(gap.kind==="reply"){go(gap.path.slice(0,-1));choose(gap.path.at(-1),{computer:true})}else go(gap.path,{follow:true})};
 $("analyze").onclick=()=>run();$("cancel").onclick=()=>{invalidate();notice("Analysis cancelled.")};
