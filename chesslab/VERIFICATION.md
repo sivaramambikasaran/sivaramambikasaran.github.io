@@ -31,3 +31,8 @@ Previous KPK/KPKP full verification succeeded (48340151690, 48340151746). Direct
 ## Solution playback regression — 10 December 2026
 
 Added browser checks for initial and every subsequent solution-table row, both sides to move, winning and drawing demonstrations, terminal clearing and reset. KPKP checks current verified reference data and asserts no external requests in strong-cache mode. These are UI consistency checks against local audited chess data, not new tablebase-generation proofs. CI results and live deployment must be confirmed separately.
+
+
+## Course catalogue QA — 10 December 2026
+
+New test_catalogue.py checks generated ID index against both published corpora, fresh and seeded existing local storage, obsolete ID exclusion, latest-result progress, due/new counts, deep links to actual roots/queues, planned course non-navigation, source/search filters, local artwork, mobile overflow, corrupt storage and absence of external tablebase requests. Landing reads but does not write progress. The prior redirect assertion is replaced by direct trainer entry and catalogue integration. Browser screenshots are CI artifacts; execution/deployment not yet verified at implementation checkpoint. Prior solution-table general verification run 48494020150 passed.

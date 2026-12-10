@@ -1,0 +1,85 @@
+"""Catalogue browser checks with genuine corpus IDs and seeded existing review schemas."""
+import functools, http.server, json, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from build_course_index import index
+ROOT = Path(__file__).resolve().parent
+ids = json.loads((ROOT / "course-index.json").read_text())
+assert ids == index()
+assert len(ids["kpk"]) == 200 and len(ids["kpkp"]) == 240
+Handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}/"
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(viewport={"width":1280,"height":900})
+        errors=[]; external=[]
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("https://tablebase.lichess.ovh/**",lambda route:(external.append(route.request.url),route.abort()))
+        page.goto(url)
+        page.wait_for_function("document.querySelectorAll('progress').length===2")
+        assert page.url==url
+        assert page.locator(".course-card").count()==4
+        assert page.locator(".cover-board span").count()==256
+        page.wait_for_function("Array.from(document.querySelectorAll('.cover-board img')).every(i=>i.complete&&i.naturalWidth>0)")
+        assert page.locator("#course-total").inner_text()=="2"
+        assert page.locator("#exercise-total").inner_text()=="440"
+        for course,count in (("kpk",200),("kpkp",240)):
+            card=page.locator('[data-course="'+course+'"]')
+            assert card.locator("progress").get_attribute("max")==str(count)
+            assert card.locator("progress").get_attribute("value")=="0"
+            assert card.get_by_role("link",name="Start course").count()==1
+            assert card.get_by_role("link",name=f"Review due / new ({count})").count()==1
+        assert page.locator('[data-course="kppk"] a').count()==0
+        assert page.locator('[data-course="kppkp"] a').count()==0
+        assert page.evaluate("localStorage.length")==0
+        # Store exactly the schema previously used by both trainers, including an obsolete ID.
+        seed=page.evaluate("""ids=>{let now=Date.now(),out={};for(let [course,key] of [['kpk','chesslab-v2'],['kpkp','chesslab-kpkp-v1']]){
+          let [a,b,c]=ids[course],reviews={[a]:{streak:1,due:now+86400000,success:true},[b]:{streak:0,due:now-1000,success:false},[c]:{streak:2,due:now-1000,success:true},obsolete:{streak:1,due:now-1000,success:true}};
+          out[key]=JSON.stringify({reviews,cycle:null,archive:[]});localStorage.setItem(key,out[key]);}return out}""",ids)
+        page.reload();page.wait_for_function("document.querySelectorAll('progress').length===2")
+        for course,count in (("kpk",200),("kpkp",240)):
+            card=page.locator('[data-course="'+course+'"]')
+            assert card.locator("progress").get_attribute("value")=="2"
+            assert card.locator(".metric strong").all_inner_texts()==["3","2",str(count-3)]
+            assert card.get_by_role("link",name=f"Review due / new ({count-1})").count()==1
+            assert "67%" in card.locator(".accuracy").inner_text()
+        assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
+        page.locator("#origin-filter").select_option("classic")
+        assert page.locator(".course-card").count()==0
+        page.locator("#origin-filter").select_option("all")
+        page.locator("#course-search").fill("two pawns")
+        assert page.locator(".course-card").count()==2
+        page.locator("#course-search").fill("")
+        page.screenshot(path=str(ROOT/"catalogue-desktop-qa.png"),full_page=True)
+        page.set_viewport_size({"width":375,"height":812})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.screenshot(path=str(ROOT/"catalogue-mobile-qa.png"),full_page=True)
+        # The deep links select the actual next root/queue; no progress is recorded by navigation.
+        for course in ("kpk","kpkp"):
+            card=page.locator('[data-course="'+course+'"]')
+            card.get_by_role("link",name="Continue learning").click()
+            page.wait_for_function("typeof p!=='undefined' && !!p")
+            assert page.evaluate("p.id")==ids[course][1]
+            assert page.locator("#mode").input_value()=="all"
+            page.get_by_role("link",name="All courses").click()
+            page.wait_for_function("document.querySelectorAll('progress').length===2")
+            card=page.locator('[data-course="'+course+'"]')
+            card.get_by_role("link",name="Review due / new",exact=False).click()
+            page.wait_for_function("typeof p!=='undefined' && !!p")
+            assert page.evaluate("p.id")==ids[course][1]
+            assert page.locator("#mode").input_value()=="due"
+            assert page.evaluate("list.length")==len(ids[course])-1
+            page.get_by_role("link",name="All courses").click()
+            page.wait_for_function("document.querySelectorAll('progress').length===2")
+        assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
+        # Storage denied/corrupt must not be confused with zero progress or block opening.
+        page.evaluate("localStorage.setItem('chesslab-v2','broken json')")
+        page.reload();page.wait_for_function("document.querySelectorAll('progress').length===1")
+        assert "Progress unavailable" in page.locator('[data-course="kpk"]').inner_text()
+        assert page.locator('[data-course="kpk"] a').count()==2
+        assert not errors,errors
+        assert not external,external
+        browser.close()
+print("PASS: course catalogue, corpus IDs, read-only real progress, filters, artwork, direct links, review queue, responsive layout, invalid storage and no external tablebase requests")

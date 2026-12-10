@@ -2,7 +2,7 @@
 
 **Developer handover / new chat:** start with [Project continuity and handover](docs/PROJECT-CONTINUITY.md), then [current project status](PROJECT_STATUS.md). The historical v0.1 material below is not the current active release or verification procedure.
 
-**Current entry point:** `index.html` redirects to `v02/`, where all 200 exercises require full endgame play. The historical v0.1 prototype described below is now `legacy.html`; the v0.1 generator writes that file. Run a local HTTP server to use the current app.
+**Current entry point:** `index.html` is the course catalogue; `v02/` (200 KPK) and `kpkp/` (240 KPKP) remain directly accessible. The historical v0.1 prototype described below is now `legacy.html`; the v0.1 generator writes that file. Run a local HTTP server to use the current app. See [course architecture](docs/COURSES.md) for new original or public-domain courses, progress semantics and catalogue verification.
 
 Working title, v0.1. A first vertical slice: independently generate endgame exercises, solve them exactly under an explicit rule model, and deliver interactive training with repetition cycles. No book or puzzle collection was transcribed.
 

@@ -11,7 +11,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         browser=pw.chromium.launch()
         page=browser.new_page(viewport={"width":1280,"height":900})
         errors=[];page.on("pageerror",lambda err:errors.append(str(err)))
-        page.goto(url);page.wait_for_url("**/v02/");assert page.locator(".sq").count()==64
+        page.goto(url+"v02/");assert page.locator(".sq").count()==64
         assert page.locator("#board img.piece-art").count()==3
         page.wait_for_function("Array.from(document.querySelectorAll('#board img.piece-art')).every(i=>i.complete && i.naturalWidth>0)")
         assert page.locator("#board img.piece-art").first.get_attribute("alt")==""
@@ -75,4 +75,4 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page.set_viewport_size({"width":1280,"height":900});page.screenshot(path=str(ROOT/"desktop-qa.png"),full_page=True)
         assert not errors,errors
         browser.close()
-print("PASS: main URL redirect, first-move completion guard, 200 full games, local persistence, due review, fixed-set timer, demonstration, flip, responsive layout and no page errors.")
+print("PASS: direct course URL, first-move completion guard, 200 full games, local persistence, due review, fixed-set timer, demonstration, flip, responsive layout and no page errors.")
