@@ -2,9 +2,9 @@ name: ChessLab KPK verification and release
 on:
   push:
     branches: [master]
-    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
+    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/examination.js', 'chesslab/test_examination.cjs', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
   pull_request:
-    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
+    paths: ['chesslab/v02/**', 'chesslab/positions.json', 'chesslab/examination.js', 'chesslab/test_examination.cjs', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/course_release.py', 'chesslab/test_course_release.py', '.github/workflows/chesslab.yml', '!chesslab/v02/**/*.md', '!chesslab/v02/release-identity.json']
   workflow_dispatch:
     inputs:
       rebuild:
@@ -47,7 +47,9 @@ jobs:
       - name: Reference-path difficulty and collections regression
         run: node ../test_difficulty.cjs kpk
       - name: Educational completion regression
-        run: node ../test_completion.cjs kpk
+        run: |
+          node ../test_completion.cjs kpk
+          node ../test_examination.cjs kpk
       - name: Challenge policy regression
         run: node test_challenge.cjs
       - name: Policy 7 benchmark and reference/runtime agreement

@@ -151,6 +151,35 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.evaluate("Array.from(document.querySelectorAll(\".controls select\")).every(e=>e.getBoundingClientRect().right<=innerWidth)")
         page.screenshot(path=str(ROOT/"mobile-qa.png"),full_page=True)
         page.set_viewport_size({"width":1280,"height":900});page.screenshot(path=str(ROOT/"desktop-qa.png"),full_page=True)
+        # Examination is a separate, no-feedback mode; accept losing legal moves.
+        exam=page.evaluate("""() => {
+          const before=localStorage.getItem("chesslab-v2");$("mode").value="exam";$("fullEnding").checked=false;list=POSITIONS;
+          let summary=[];
+          for(const spec of [{t:0,bad:false},{t:0,bad:true},{t:1,bad:true}]){
+            idx=list.findIndex(a=>a.t===spec.t&&a.pv.length>=5&&C.legal({w:a.w,b:a.b,p:a.p,t:a.t,kind:a.kind}).some(m=>(C.score(m.s,T)>1)!==(a.t===0)));reset();
+            if(!examActive||$("hint").hidden!==true||$("solution").hidden!==true||!$("reviewLine").disabled||!$("reset").disabled||!$("examReport").hidden||!$("lesson").hidden)throw Error("exam controls leak");
+            $("hint").onclick();$("solution").onclick();openReplay();
+            if(demo||assisted||replayAt!==-1||$("alternatives").children.length)throw Error("exam assistance leak");
+            for(let i=0;i<220&&!ended;i++){
+              let a=examOptions(),best=Math.max(...a.map(x=>x.v)),m=i===0&&spec.bad?a.find(x=>x.v<best):a.find(x=>x.v===best);
+              // For successful play use the reference learner policy to ensure progress.
+              move(i===0&&spec.bad?m.m:(C.best(s,T)||m.m));
+              if(!ended&&($("feedback").textContent.includes("Correct:")||$("alternatives").children.length||!$("examReport").hidden||!$("reviewLine").disabled))throw Error("feedback leaked");
+            }
+            if(!ended||checkpoint||!recorded||!examReport||$("examReport").hidden)throw Error("exam did not finish formally");
+            if(spec.bad&&(!examReport.first||examReport.first.ply!==1||examReport.success))throw Error("wrong exam error/result");
+            if(!spec.bad&&(!examReport.success||!examReport.perfect))throw Error("good exam failed");
+            const archive=localStorage.getItem(EXAM_KEY);
+            $("reviewLine").click();$("replayFirst").click();if(!$("alternatives").children.length)throw Error("missing exam replay alternatives");
+            $("replayExit").click();if(archive!==localStorage.getItem(EXAM_KEY))throw Error("review regraded exam");
+            if(spec.bad){let b=Array.from($("examReport").querySelectorAll("button")).find(b=>b.textContent==="Review first error");if(!b)throw Error("missing first error action");b.click();if(replayAt!==0)throw Error("wrong first error position");$("replayExit").click()}
+            summary.push({goal:examReport.goal,result:examReport.result,errors:examReport.errors});
+          }
+          if(before!==localStorage.getItem("chesslab-v2"))throw Error("exam modified practice progress");
+          $("mode").value="all";idx=0;reset();if(examActive||$("hint").hidden||$("solution").hidden||!$("examReport").hidden)throw Error("practice controls not restored");
+          return summary
+        }""")
+        assert [x["result"] for x in exam]==[1,0,-1],exam
         assert not errors,errors
         browser.close()
 print("PASS: direct course URL, first-move completion guard, 200 full games, local persistence, due review, fixed-set timer, demonstration, flip, responsive layout and no page errors.")

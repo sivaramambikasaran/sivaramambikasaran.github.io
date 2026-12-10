@@ -4,13 +4,62 @@ const R=Rules,$=id=>document.getElementById(id),LESSONS={"critical":["Critical p
 let referencePolicy=2,cacheFiles={},rawShards=new Map(),rawFacts=new Map(),replyPolicy=2,positions=[],list=[],idx=0,p=null,s=null,states=[],history=[],choices=null,selected=-1,pending=[],ended=false,busy=false,demo=false,stepIndex=0,assisted=false,mistake=false,recorded=false,epoch=0,cache=new Map(),liveCache=new Map(),request=null,retryAction=null;
 let playedFrames=[],replayAt=-1,checkpoint=null,fullOverride=false;
 let store={reviews:{},cycle:null,archive:[]},persist=true;try{let x=JSON.parse(localStorage.getItem(KEY)||"null");if(x&&x.reviews&&Array.isArray(x.archive))store=x}catch{persist=false}
+
+const EXAM_KEY="chesslab-kpkp-exams-v1";
+let examActive=false,examMoves=[],examStarted=0,examReport=null,examArchive=[];
+try{let a=JSON.parse(localStorage.getItem(EXAM_KEY)||"[]");if(Array.isArray(a))examArchive=a.filter(x=>x&&typeof x.id==="string"&&["finished","abandoned"].includes(x.status)).slice(-200)}catch{}
+function startExamState(){
+ examActive=$("mode").value==="exam";examMoves=[];examStarted=Date.now();examReport=null;
+ if(examActive&&store.cycle?.running){let c=store.cycle;c.elapsed=elapsed(c);c.running=false;save()}
+}
+function recordExam(status,result=null){
+ if(!examActive||!p||recorded)return;
+ recorded=true;
+ if(status==="finished")examReport=Examination.summarize(p.objective,result,examMoves,Date.now()-examStarted);
+ examArchive.push({id:p.id,status,date:Date.now(),...(examReport||{goal:p.objective,moves:examMoves.length,elapsed:Math.max(0,Date.now()-examStarted)})});
+ examArchive=examArchive.slice(-200);
+ try{localStorage.setItem(EXAM_KEY,JSON.stringify(examArchive))}catch{}
+}
+function examUI(){
+ const locked=examActive&&!ended;
+ $("examReport").hidden=!examActive||!examReport;
+ Examination.render($("examReport"),examActive?examReport:null);
+ if(examActive&&examReport?.first&&replayAt<0&&replayAvailable()){
+  const b=document.createElement("button");b.textContent="Review first error";
+  b.onclick=()=>{openReplay();seekReplay(examReport.first.ply-1)};
+  $("examReport").append(b)
+ }
+ $("examStats").hidden=!examActive;
+ if(examActive){
+  const completed=examArchive.filter(x=>x.status==="finished"),wins=completed.filter(x=>x.success).length,perfect=completed.filter(x=>x.perfect).length;
+  $("examStats").textContent="Local examination history (last 200 attempts): "+completed.length+" finished · "+wins+" objectives achieved · "+perfect+" error-free · "+examArchive.filter(x=>x.status==="abandoned").length+" abandoned.";
+ }
+ $("lesson").hidden=examActive;$("difficultyEvidence").hidden=examActive;
+ $("hint").hidden=examActive;$("demo").hidden=examActive;
+ $("hint").disabled=examActive||$("hint").disabled;$("demo").disabled=examActive||$("demo").disabled;
+ for(const e of document.querySelectorAll(".completion-note"))e.hidden=examActive;
+ $("fullEnding").disabled=examActive||$("fullEnding").disabled;
+ $("cycle").hidden=examActive;
+ $("pause").hidden=examActive;
+ $("clear").hidden=examActive;
+ for(const id of ["theme","difficulty","collection"]){$(id).disabled=locked}
+ if(examActive&&p){
+  $("category").textContent="Examination · "+(idx+1)+"/"+list.length;
+  $("objective").textContent=p.objective===1?"White to move — win":"White to move — hold at least a draw";
+  $("instruction").textContent="All legal moves are accepted. Play to a formal training game result. No hints or evaluation during play. Review your actual line after completion. A third occurrence or 100 half-moves is treated as a draw (checkmate takes precedence).";
+  $("reset").disabled=locked;$("prev").disabled=locked||idx===0;
+  $("skip").textContent="Abandon exam";
+  if(locked)$("alternatives").replaceChildren();
+ }else{$("skip").textContent="Skip"}
+}
+
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch{persist=false}$("storage").textContent=persist?"Progress saved on this device.":"Local storage unavailable; session-only progress."}
 function due(a){return !store.reviews[a.id]||store.reviews[a.id].due<=Date.now()}
 function elapsed(c){return c?c.elapsed+(c.running?Math.max(0,Date.now()-c.started):0):0}
 function fmt(ms){let sec=Math.floor(ms/1000);return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(v=>String(v).padStart(2,"0")).join(":")}
 function stats(){$("total").textContent=positions.length||"—";$("due").textContent=positions.filter(due).length;let c=store.cycle,n=c?Object.keys(c.results).length:0;$("progress").textContent=c?n+" / "+c.ids.length+" · "+(n?Math.round(100*Object.values(c.results).filter(Boolean).length/n)+"%":"—"):"—";$("timer").textContent=fmt(elapsed(c));$("pause").disabled=!c||c.complete;$("pause").textContent=c&&c.running?"Pause cycle":"Resume cycle";$("cycle").disabled=!positions.length}
 function note(msg,bad=false){$("feedback").textContent=msg;$("feedback").classList.toggle("bad",bad)}
-function review(ok){if(recorded||!p)return;recorded=true;let n=ok?(store.reviews[p.id]?.streak||0)+1:0;store.reviews[p.id]={streak:n,due:Date.now()+(ok?[1,3,7,14,30,60,120][Math.min(n-1,6)]*DAY:600000),success:ok};let c=store.cycle;if($("mode").value==="cycle"&&c&&!c.complete&&c.ids.includes(p.id)&&!Object.hasOwn(c.results,p.id)){c.results[p.id]=ok;if(Object.keys(c.results).length===c.ids.length){c.elapsed=elapsed(c);c.running=false;c.complete=true;note("Cycle complete. "+fmt(c.elapsed)+" · "+Math.round(100*Object.values(c.results).filter(Boolean).length/c.ids.length)+"% unassisted accuracy.")}}save();stats()}
+function review(ok){if(examActive){recordExam('abandoned');return}if(recorded||!p)return;recorded=true;let n=ok?(store.reviews[p.id]?.streak||0)+1:0;store.reviews[p.id]={streak:n,due:Date.now()+(ok?[1,3,7,14,30,60,120][Math.min(n-1,6)]*DAY:600000),success:ok};let c=store.cycle;if($("mode").value==="cycle"&&c&&!c.complete&&c.ids.includes(p.id)&&!Object.hasOwn(c.results,p.id)){c.results[p.id]=ok;if(Object.keys(c.results).length===c.ids.length){c.elapsed=elapsed(c);c.running=false;c.complete=true;note("Cycle complete. "+fmt(c.elapsed)+" · "+Math.round(100*Object.values(c.results).filter(Boolean).length/c.ids.length)+"% unassisted accuracy.")}}save();stats()}
 function matchesTheme(a,t){if(t==="all")return true;let ev=a.humanEvidence,kind=a.raceEvidence?.kind;if(t==="critical")return !!a.raceEvidence||!!ev?.bothQueen||!!ev?.blackThreatPlies?.length;if(t==="both-queen")return ev?!!ev.bothQueen:kind==="both-queen";if(t==="stop-promotion")return kind==="stop-promotion";if(t==="black-threat")return !!ev?.blackThreatPlies?.length;if(t==="mixed-resources")return !!ev?.mixed;return a.theme===t}
 
 let difficultyProfiles=new Map();
@@ -31,14 +80,14 @@ function matchesDifficulty(a){return ($("difficulty").value==="all"||difficultyP
 function filtered(){return positions.filter(a=>matchesTheme(a,$("theme").value)&&matchesDifficulty(a))}
 function refresh(){let mode=$("mode").value;list=mode==="cycle"&&store.cycle?store.cycle.ids.map(id=>positions.find(a=>a.id===id)).filter(Boolean):filtered().filter(a=>mode!=="due"||due(a));idx=0;reset()}
 function stop(){epoch++;if(request)request.abort();request=null;busy=false;retryAction=null;$("retry").hidden=true}
-function reset(preserve=false,prepareNow=true){playedFrames=[];replayAt=-1;checkpoint=null;fullOverride=false;let a=assisted,m=mistake,r=recorded;stop();p=list[idx]||null;$("difficultyEvidence").textContent=p?Difficulty.description(difficultyProfiles.get(p.id)):"";s=p?R.parse(p.fen):null;states=s?[s]:[];history=[];selected=-1;pending=[];choices=null;ended=!p;demo=false;stepIndex=0;assisted=preserve?a:false;mistake=preserve?m:false;recorded=preserve?r:false;cache=new Map(p?p.states.map(x=>[x[0],x]):[]);liveCache=new Map();closePromotion();$("alternatives").replaceChildren();$("lesson").replaceChildren();if(!p){$("category").textContent="No exercises";$("objective").textContent="No matching exercises";note("Change filters or review mode.");render();return}
+function reset(preserve=false,prepareNow=true){playedFrames=[];replayAt=-1;checkpoint=null;fullOverride=false;startExamState();let a=assisted,m=mistake,r=recorded;stop();p=list[idx]||null;$("difficultyEvidence").textContent=p?Difficulty.description(difficultyProfiles.get(p.id)):"";s=p?R.parse(p.fen):null;states=s?[s]:[];history=[];selected=-1;pending=[];choices=null;ended=!p;demo=false;stepIndex=0;assisted=preserve?a:false;mistake=preserve?m:false;recorded=preserve?r:false;cache=new Map(p?p.states.map(x=>[x[0],x]):[]);liveCache=new Map();closePromotion();$("alternatives").replaceChildren();$("lesson").replaceChildren();if(!p){$("category").textContent="No exercises";$("objective").textContent="No matching exercises";note("Change filters or review mode.");render();return}
 $("category").textContent=(p.humanEvidence?.bothQueen?"Critical race · Both sides queen":p.humanEvidence?.blackThreatPlies?.length?"Critical race · Black promotion threat":p.raceEvidence?"Critical race · "+(p.raceEvidence.kind==="both-queen"?"Competing promotions":"Avoid losing promotion"):LESSONS[p.theme][0])+" · "+difficultyProfiles.get(p.id).level+" · "+(idx+1)+"/"+list.length;$("objective").textContent=p.objective?"White to move — win":"White to move — draw";let h=document.createElement("h3"),q=document.createElement("p");let lesson=p.raceEvidence?LESSONS.critical:LESSONS[p.theme];h.textContent=lesson[0];q.textContent=lesson[1];$("lesson").append(h,q);note("Your turn. Find a move that preserves the objective.");render();if(prepareNow)prepare(epoch)}
 function render(){
  if(s&&!demo&&replayAt<0){let prior=playedFrames[history.length],same=prior&&R.fen(prior.state)===R.fen(s);
  playedFrames[history.length]={state:s,ended,checkpoint,label:history.at(-1)||"",options:ended&&!checkpoint?[]:choices?choices.map(a=>({uci:a.uci,san:a.san,v:a.v})):same?prior.options:null}}
  const frame=replayAt>=0?playedFrames[replayAt]:null,view=frame?.state||s,viewHistory=frame?playedFrames.slice(1,replayAt+1).map(x=>x.label):history;
  let b=$("board");b.replaceChildren();let playable=!frame&&s&&!ended&&!busy&&!demo&&s.t==="w"&&!!choices;let ms=playable?R.legal(s):[];for(let j=0;j<64;j++){let i=(7-(j>>3))*8+j%8,pc=view?view.b[i]:".",btn=document.createElement("button");btn.className="sq "+((i%8+(i>>3))%2?"light":"dark")+(!frame&&selected===i?" selected":"")+(ms.some(m=>m.f===selected&&m.to===i)?" target":"");btn.setAttribute("aria-label",R.sq(i)+(pc!=="."?" "+pc:""));if(pc!=="."){let img=document.createElement("img");img.src="../v02/pieces/"+R.color(pc)+pc.toUpperCase()+".svg";img.className="piece-art";img.alt="";img.draggable=false;btn.append(img)}if(j%8===0){let x=document.createElement("span");x.className="coord";x.textContent=(i>>3)+1;btn.append(x)}if(j>=56){let x=document.createElement("span");x.className="coord file";x.textContent=R.sq(i)[0];btn.append(x)}btn.disabled=!playable;btn.onclick=()=>click(i);b.append(btn)}
-$("fen").textContent=view?R.fen(view):"";$("history").textContent=viewHistory.map((m,i)=>(i%2===0?(1+Math.floor(i/2))+". ":"")+m).join(" ");$("moveCount").textContent=frame?replayAt+" / "+(playedFrames.length-1)+" half-moves":Math.ceil(history.length/2)+" White moves · "+history.length+" half-moves";$("turnState").textContent=frame?"Reviewing your line · "+(frame.checkpoint?"Training checkpoint":frame.ended?"Ending reached":view.t==="w"?"White to move":"Black to move"):!p?"No exercise":ended?(checkpoint?"Training objective completed":"Ending reached"):demo?"Solution demonstration":busy?"Checking tablebase…":retryAction?"Lookup paused":s.t==="w"?"Your turn — White":"Computer — Black";$("next").disabled=!p||!ended;$("prev").disabled=idx===0||busy;$("skip").disabled=!p||ended;$("reset").disabled=!p;$("hint").disabled=!playable;$("demo").disabled=!p;$("step").hidden=!demo||ended;$("continueEnding").hidden=!checkpoint||replayAt>=0||($("mode").value==="cycle"&&!!store.cycle&&!store.cycle.complete);$("fullEnding").disabled=replayAt>=0||($("mode").value==="cycle"&&!!store.cycle&&!store.cycle.complete);$("fullEnding").title=$("mode").value==="cycle"&&store.cycle&&!store.cycle.complete?"Cycle completion mode is fixed: "+(store.cycle.completionMode||"full"):"Choose full endings for practice and future cycles.";$("retry").hidden=!retryAction;stats();refreshReplayUI()}
+$("fen").textContent=view?R.fen(view):"";$("history").textContent=viewHistory.map((m,i)=>(i%2===0?(1+Math.floor(i/2))+". ":"")+m).join(" ");$("moveCount").textContent=frame?replayAt+" / "+(playedFrames.length-1)+" half-moves":Math.ceil(history.length/2)+" White moves · "+history.length+" half-moves";$("turnState").textContent=frame?"Reviewing your line · "+(frame.checkpoint?"Training checkpoint":frame.ended?"Ending reached":view.t==="w"?"White to move":"Black to move"):!p?"No exercise":ended?(checkpoint?"Training objective completed":"Ending reached"):demo?"Solution demonstration":busy?"Checking tablebase…":retryAction?"Lookup paused":s.t==="w"?"Your turn — White":"Computer — Black";$("next").disabled=!p||!ended;$("prev").disabled=idx===0||busy;$("skip").disabled=!p||ended;$("reset").disabled=!p;$("hint").disabled=!playable;$("demo").disabled=!p;$("step").hidden=!demo||ended;$("continueEnding").hidden=!checkpoint||replayAt>=0||($("mode").value==="cycle"&&!!store.cycle&&!store.cycle.complete);$("fullEnding").disabled=replayAt>=0||($("mode").value==="cycle"&&!!store.cycle&&!store.cycle.complete);$("fullEnding").title=$("mode").value==="cycle"&&store.cycle&&!store.cycle.complete?"Cycle completion mode is fixed: "+(store.cycle.completionMode||"full"):"Choose full endings for practice and future cycles.";$("retry").hidden=!retryAction;stats();examUI();refreshReplayUI()}
 function referenceRow(s,h=states){
  if(!p||h.length>p.states.length)return null;
  for(let i=0;i<h.length;i++)if(R.fen(h[i])!==p.states[i][0])return null;
@@ -94,6 +143,14 @@ async function analyze(s,e,h=states,forceLive=false){
 }
 async function challengingBlack(s,options,e){
  let best=Math.max(...options.map(a=>a.v)), candidates=options.filter(a=>a.v===best);
+ if(examActive&&best===1){
+  // After a learner error, Black must convert its actual win.
+  const metric=a=>{const n=R.apply(s,a.m),end=R.terminal(n,[...states,n]);
+   return [end?.v===-1?0:1,n.half===0?0:1,Math.abs(a.dtz??0),Number(states.some(x=>R.positionKey(x)===R.positionKey(n)))]};
+  const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
+  candidates.sort((a,b)=>cmp(metric(a),metric(b))||a.uci.localeCompare(b.uci));
+  const tier=metric(candidates[0]);candidates=candidates.filter(a=>cmp(metric(a),tier)===0);
+ }
  if(candidates.length===1)return candidates[0];
  let verified=referencePolicy>=5&&referenceRow(s,states);if(verified){let best=candidates.find(a=>a.uci===verified[1]);if(!best)throw Error("Reference Black move not outcome-preserving");return best}
  // Published reference positions have all successor pressure metrics computed offline.
@@ -135,10 +192,10 @@ async function challengingBlack(s,options,e){
  for(const a of tied){if(a.end)continue;let child=await analyze(a.next,e,[...states,a.next]);if(e!==epoch||!child)return null;let v=Math.max(...child.map(x=>x.v));a.meta[2]=child.filter(x=>x.v===v).length;a.meta[3]=child.length}
  return Challenge.order(tied)[0]
 }
-function finish(end){checkpoint=null;ended=true;busy=false;choices=null;selected=-1;pending=[];closePromotion();let ok=end.v===p.objective;note((demo?"Demonstration finished. ":ok?"Exercise complete! ":"Objective not reached. ")+end.text+(demo?"":ok?(assisted||mistake?" Scheduled for review.":" All moves played successfully."):" Try again."),!ok&&!demo);if(!demo)review(ok&&!assisted&&!mistake);render()}
+function finish(end){checkpoint=null;ended=true;busy=false;choices=null;selected=-1;pending=[];closePromotion();if(examActive){recordExam("finished",end.v);note(end.text+" Examination complete. See the report.");render();return}let ok=end.v===p.objective;note((demo?"Demonstration finished. ":ok?"Exercise complete! ":"Objective not reached. ")+end.text+(demo?"":ok?(assisted||mistake?" Scheduled for review.":" All moves played successfully."):" Try again."),!ok&&!demo);if(!demo)review(ok&&!assisted&&!mistake);render()}
 function fullEndingRequired(){
  const c=store.cycle;
- return fullOverride||($("mode").value==="cycle"&&c&&!c.complete?c.completionMode!=="checkpoint":$("fullEnding").checked)
+ return examActive||fullOverride||($("mode").value==="cycle"&&c&&!c.complete?c.completionMode!=="checkpoint":$("fullEnding").checked)
 }
 function maybeCheckpoint(options){
  const c=Completion.fromKpkp(R,s,p.objective,options,{played:history.length,terminal:ended,full:fullEndingRequired()});
@@ -153,8 +210,8 @@ $("continueEnding").onclick=()=>{
  if(demo){showDemoAlternatives();render()}else prepare(epoch)
 };
 function play(m){history.push(R.san(s,m));s=R.apply(s,m);states.push(s);selected=-1;pending=[];choices=null;closePromotion();let end=R.terminal(s,states);if(end){finish(end);return true}render();return false}
-async function prepare(e){if(e!==epoch||!s||ended||demo)return;busy=true;retryAction=null;render();try{let a=await analyze(s,e);if(e!==epoch||!a)return;choices=a;busy=false;if(!choices.length)throw Error("No legal options");if(s.t==="b"){busy=true;render();let best=await challengingBlack(s,choices,e);if(e!==epoch||!best)return;busy=false;let label=best.san;if(play(best.m))return;note("Black played "+label+". Your turn again.");await prepare(e)}else{if(maybeCheckpoint(choices))return;note(history.length?"Your turn. Continue to the training objective.":"Your turn — White.");render()}}catch(err){if(e!==epoch)return;busy=false;choices=null;retryAction=()=>prepare(e);note("Tablebase lookup unavailable. Retry to continue; no move has been guessed. "+err.message,true);render()}}
-function submit(m){if(replayAt>=0||busy||ended||demo||!choices)return;let a=choices.find(x=>x.uci===m.uci);if(!a)return;if(a.v!==p.objective){mistake=true;selected=-1;let ev=p.raceEvidence;if(history.length===0&&ev?.whiteMistake===m.uci){let after=R.apply(s,m),reply=R.legal(after).find(x=>x.uci===ev.blackQueen);note(a.san+" allows "+(reply?R.san(after,reply):"Black to promote")+" and "+(ev.mistakeOutcome<0?"loses":"throws away the win")+". Find a better move.",true)}else note(a.san+" changes the theoretical result. Try another move.",true);render();return}$("alternatives").replaceChildren();if(!play(m))prepare(epoch)}
+async function prepare(e){if(e!==epoch||!s||ended||demo)return;busy=true;retryAction=null;render();try{let a=await analyze(s,e);if(e!==epoch||!a)return;choices=a;busy=false;if(!choices.length)throw Error("No legal options");if(s.t==="b"){busy=true;render();let best=await challengingBlack(s,choices,e);if(e!==epoch||!best)return;busy=false;let label=best.san;if(play(best.m))return;note("Black played "+label+". Your turn again.");await prepare(e)}else{if(maybeCheckpoint(choices))return;note(examActive?"Your turn — White.":history.length?"Your turn. Continue to the training objective.":"Your turn — White.");render()}}catch(err){if(e!==epoch)return;busy=false;choices=null;retryAction=()=>prepare(e);note("Tablebase lookup unavailable. Retry to continue; no move has been guessed. "+err.message,true);render()}}
+function submit(m){if(replayAt>=0||busy||ended||demo||!choices)return;let a=choices.find(x=>x.uci===m.uci);if(!a)return;if(examActive){examMoves.push(Examination.decision(history.length+1,a.san,choices,a.uci));}else if(a.v!==p.objective){mistake=true;selected=-1;let ev=p.raceEvidence;if(history.length===0&&ev?.whiteMistake===m.uci){let after=R.apply(s,m),reply=R.legal(after).find(x=>x.uci===ev.blackQueen);note(a.san+" allows "+(reply?R.san(after,reply):"Black to promote")+" and "+(ev.mistakeOutcome<0?"loses":"throws away the win")+". Find a better move.",true)}else note(a.san+" changes the theoretical result. Try another move.",true);render();return}$("alternatives").replaceChildren();if(!play(m))prepare(epoch)}
 function closePromotion(){pending=[];let d=$("promotion");if(d.open)d.close()}
 function openPromotion(ms){pending=ms;let d=$("promotion");d.querySelectorAll("[data-promo]").forEach(b=>{b.disabled=!ms.some(m=>m.promo===b.dataset.promo)});$("promotion-help").textContent="Promote on "+R.sq(ms[0].to)+". Choose a piece (Q, R, B or N).";note("Choose a promotion piece to complete your move.");if(!d.open)d.showModal();let first=d.querySelector("[data-promo=q]:not(:disabled)")||d.querySelector("[data-promo]:not(:disabled)");if(first)first.focus()}
 function choosePromotion(kind){let m=pending.find(m=>m.promo===kind);if(!m)return;closePromotion();submit(m)}
@@ -177,24 +234,25 @@ function showDemoAlternatives(){
  if(maybeCheckpoint(options))return true;
  showAlternatives(options,Math.max(...options.map(a=>a.v)));return true
 }
-$("hint").onclick=()=>{if(!choices||!s||ended)return;assisted=true;showAlternatives(choices,p.objective);note("Compare the outcomes of candidate moves.")};
-$("demo").onclick=()=>{if(!p||replayAt>=0)return;let actual=playedFrames;reset(true,false);playedFrames=actual;stop();assisted=true;review(false);demo=true;note("Step through the verified reference variation.");showDemoAlternatives();render()};
+$("hint").onclick=()=>{if(examActive||!choices||!s||ended)return;assisted=true;showAlternatives(choices,p.objective);note("Compare the outcomes of candidate moves.")};
+$("demo").onclick=()=>{if(examActive||!p||replayAt>=0)return;let actual=playedFrames;reset(true,false);playedFrames=actual;stop();assisted=true;review(false);demo=true;note("Step through the verified reference variation.");showDemoAlternatives();render()};
 $("step").onclick=()=>{if(!demo||ended||stepIndex>=p.pv.length)return;let m=R.legal(s).find(m=>m.uci===p.pv[stepIndex]);if(!m){$("alternatives").replaceChildren();note("Reference line does not match local rules.",true);return}stepIndex++;let terminal=play(m);if(!showDemoAlternatives()||terminal||checkpoint)return;if(stepIndex>=p.pv.length){note("Reference line did not reach a terminal result.",true);return}note("Demonstration: "+history.at(-1))};
-$("retry").onclick=()=>{if(retryAction)retryAction()};$("reset").onclick=()=>reset(true);
-function abandon(){if(p&&!ended&&!recorded&&(history.length||assisted||mistake))review(false)}
-$("prev").onclick=()=>{if(idx>0){abandon();idx--;reset()}};$("next").onclick=()=>{if(p&&ended){idx=(idx+1)%list.length;reset()}};$("skip").onclick=()=>{if(p&&!ended&&confirm("Skip and record an unsuccessful attempt?")){review(false);idx=(idx+1)%list.length;reset()}};
-for(let id of ["theme","difficulty","collection","mode"])$(id).onchange=()=>{abandon();refresh()};
-$("cycle").onclick=()=>{let ids=filtered().map(a=>a.id);if(!ids.length)return;if(store.cycle&&!store.cycle.complete&&!confirm("Archive the unfinished cycle?"))return;abandon();let c=store.cycle;if(c){c.elapsed=elapsed(c);c.running=false;store.archive.push(c)}let completionMode=$("fullEnding").checked?"full":"checkpoint";let same=c&&JSON.stringify(c.ids)===JSON.stringify(ids)&&(c.completionMode||"full")===completionMode;store.cycle={ids,completionMode,results:{},started:Date.now(),elapsed:0,running:true,complete:false,number:same?c.number+1:1,target:same&&c.complete?Math.round(c.elapsed*.75):null};$("mode").value="cycle";save();refresh()};
-$("pause").onclick=()=>{let c=store.cycle;if(!c||c.complete)return;if(c.running){c.elapsed=elapsed(c);c.running=false}else{c.started=Date.now();c.running=true}save();stats()};$("clear").onclick=()=>{if(confirm("Clear this module's local progress?")){store={reviews:{},cycle:null,archive:[]};save();$("mode").value="all";refresh()}};
+$("retry").onclick=()=>{if(retryAction)retryAction()};$("reset").onclick=()=>{if(examActive){if(ended)reset(false);return}reset(true)};
+function abandon(){if(p&&!ended&&!recorded&&(examActive||history.length||assisted||mistake))review(false)}
+$("prev").onclick=()=>{if(examActive&&!ended)return;if(idx>0){abandon();idx--;reset()}};$("next").onclick=()=>{if(p&&ended){idx=(idx+1)%list.length;reset()}};$("skip").onclick=()=>{if(p&&!ended&&confirm(examActive?"Abandon this examination?":"Skip and record an unsuccessful attempt?")){review(false);idx=(idx+1)%list.length;reset()}};
+for(let id of ["theme","difficulty","collection","mode"])$(id).onchange=()=>{if(examActive&&!ended&&p){if(id!=="mode")return;if(!confirm("Leave this unfinished examination? It will be recorded as abandoned.")){$("mode").value="exam";return}}abandon();refresh()};
+$("cycle").onclick=()=>{if(examActive)return;let ids=filtered().map(a=>a.id);if(!ids.length)return;if(store.cycle&&!store.cycle.complete&&!confirm("Archive the unfinished cycle?"))return;abandon();let c=store.cycle;if(c){c.elapsed=elapsed(c);c.running=false;store.archive.push(c)}let completionMode=$("fullEnding").checked?"full":"checkpoint";let same=c&&JSON.stringify(c.ids)===JSON.stringify(ids)&&(c.completionMode||"full")===completionMode;store.cycle={ids,completionMode,results:{},started:Date.now(),elapsed:0,running:true,complete:false,number:same?c.number+1:1,target:same&&c.complete?Math.round(c.elapsed*.75):null};$("mode").value="cycle";save();refresh()};
+$("pause").onclick=()=>{if(examActive)return;let c=store.cycle;if(!c||c.complete)return;if(c.running){c.elapsed=elapsed(c);c.running=false}else{c.started=Date.now();c.running=true}save();stats()};$("clear").onclick=()=>{if(examActive)return;if(confirm("Clear this module's local progress?")){store={reviews:{},cycle:null,archive:[]};save();$("mode").value="all";refresh()}};
 // Catalogue links choose the next root, never resume a partial game or alter review records.
 function openCourse(){
  const mode=new URLSearchParams(location.search).get("mode");
+ if(mode==="exam"){$("mode").value="exam";refresh();return}
  if(mode==="due"){$("mode").value="due";list=filtered().filter(due).sort((a,b)=>Number(!!store.reviews[b.id])-Number(!!store.reviews[a.id]));idx=0;reset();return}
  if(mode==="continue"){list=filtered();idx=list.findIndex(a=>store.reviews[a.id]?.success!==true);if(idx<0)idx=list.findIndex(due);if(idx<0)idx=0;reset();return}
  refresh()
 }
 
-function replayAvailable(){return playedFrames.length>1&&Array.from(playedFrames).every(Boolean)&&(!busy&&!pending.length)}
+function replayAvailable(){return (!examActive||ended)&&playedFrames.length>1&&Array.from(playedFrames).every(Boolean)&&(!busy&&!pending.length)}
 function refreshReplayUI(){
  $("reviewLine").disabled=replayAt>=0||!replayAvailable();
  $("replayControls").hidden=replayAt<0;

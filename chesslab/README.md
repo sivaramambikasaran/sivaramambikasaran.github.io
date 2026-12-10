@@ -35,3 +35,6 @@ White has one pawn on ranks 2–7 plus a king; Black has a king. The solver enum
 
 
 **Educational completion:** [Completion policy](docs/COMPLETION.md) — finish the intended technique at a verified checkpoint or formal result, with optional full play.
+
+
+**Examination:** [assessment contract](docs/EXAMINATION.md) — no feedback until the formal result, separate local assessment history.
