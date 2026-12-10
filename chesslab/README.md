@@ -32,3 +32,6 @@ White has one pawn on ranks 2–7 plus a king; Black has a king. The solver enum
 
 
 **Current priority:** [Difficulty and challenge upgrade](docs/DIFFICULTY.md) before adding new courses.
+
+
+**Educational completion:** [Completion policy](docs/COMPLETION.md) — finish the intended technique at a verified checkpoint or formal result, with optional full play.
