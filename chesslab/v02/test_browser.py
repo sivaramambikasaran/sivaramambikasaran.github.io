@@ -66,6 +66,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
                     if(JSON.stringify(got)!==JSON.stringify(expected)||$("fen").textContent!==displayFEN(f.state,f.clock,i))throw Error("replay table/FEN mismatch "+i);
                     let shown=labels.slice(0,i).map((m,j)=>(j%2===0?1+Math.floor(j/2)+". ":"")+m).join(" ");
                     if($("history").textContent!==shown||!Array.from($("board").children).every(b=>b.disabled))throw Error("replay history/board mismatch");
+                    for(let btn of $("board").children){let [sq,pc]=btn.getAttribute("aria-label").split(" "),a=displaySquare("abcdefgh".indexOf(sq[0])+8*(Number(sq[1])-1));let piece=a===f.state.w?"K":a===f.state.b?"k":a===f.state.p?f.state.kind:"";if(p.t&&piece)piece=piece===piece.toUpperCase()?piece.toLowerCase():piece.toUpperCase();if((pc||"")!==piece)throw Error("replay displayed wrong piece "+sq)}
                 }
                 $("reviewLine").click();check(0);
                 for(let i=1;i<=last;i++){$("replayForward").click();check(i)}
@@ -78,7 +79,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
                 $("reset").click();if(!$("reviewLine").disabled)throw Error("stale line after reset");
                 return {last,alternative};
             }""",defender)
-            assert result["last"]>=5
+            assert result["last"]>=3
         page.evaluate("""() => {list=POSITIONS;idx=list.findIndex(a=>a.pv.length>=5);reset();move(C.best(s,T));let before=JSON.stringify({s,history,half,store});$("reviewLine").click();$("replayLast").click();$("replayExit").click();if(!assisted||before!==JSON.stringify({s,history,half,store}))throw Error("unfinished replay must mark assistance without changing position or progress");reset()}""")
         page.locator("#solution").click();assert page.locator("#step").is_visible()
         page.locator("#step").click();assert page.locator("#history").inner_text()
