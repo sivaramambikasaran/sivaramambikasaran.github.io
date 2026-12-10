@@ -83,6 +83,7 @@ jobs:
           name: chesslab-verification
           path: |
             chesslab/v02/independent-report.json
+            chesslab/v02/precision-benchmark.json
             chesslab/v02/mobile-qa.png
             chesslab/v02/desktop-qa.png
   publish:
