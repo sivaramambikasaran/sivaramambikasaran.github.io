@@ -2,7 +2,7 @@ name: ChessLab verified KPKP release
 on:
   push:
     branches: [master]
-    paths: ['chesslab/kpkp/release_rebuild.py', 'chesslab/kpkp/adjudication.py', 'chesslab/kpkp/adjudication.js', 'chesslab/kpkp/assemble_release.py', 'chesslab/kpkp/verify_release.py', 'chesslab/kpkp/test_draw_rules.py', 'chesslab/kpkp/test_adjudication.cjs', '.github/workflows/chesslab-kpkp-release.yml']
+    paths: ['chesslab/kpkp/release_rebuild.py', 'chesslab/kpkp/challenge.js', 'chesslab/kpkp/test_defence.py', 'chesslab/kpkp/adjudication.py', 'chesslab/kpkp/adjudication.js', 'chesslab/kpkp/assemble_release.py', 'chesslab/kpkp/verify_release.py', 'chesslab/kpkp/test_draw_rules.py', 'chesslab/kpkp/test_adjudication.cjs', '.github/workflows/chesslab-kpkp-release.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -87,6 +87,7 @@ jobs:
       - name: Independent clock, tablebase, PGN and rules verification
         run: |
           python chesslab/kpkp/test_draw_rules.py /tmp/kpkp-syzygy
+          python chesslab/kpkp/test_defence.py /tmp/kpkp-syzygy
           python chesslab/kpkp/verify_release.py /tmp/kpkp-syzygy
           node chesslab/kpkp/test_adjudication.cjs
           node chesslab/kpkp/test_rules.cjs
@@ -131,5 +132,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add chesslab/kpkp/data/*.json chesslab/kpkp/manifest.json chesslab/kpkp/release-report.json chesslab/kpkp/training*.pgn
           git diff --cached --quiet && exit 0
-          git commit -m "Publish audited policy-5 KPKP corpus and offline branch cache"
+          git commit -m "Publish audited policy-6 KPKP corpus and offline branch cache"
           git push origin HEAD:master

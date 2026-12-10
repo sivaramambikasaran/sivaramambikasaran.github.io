@@ -9,7 +9,7 @@ def export(rows,file):
             b=chess.Board(r["fen"]);g=chess.pgn.Game();g.setup(b)
             g.headers["Event"]=r["id"]+" | "+r["theme"]
             g.headers["Site"]="ChessLab original";g.headers["Result"]="1-0" if r["objective"] else "1/2-1/2"
-            g.comment="White to move and "+("win" if r["objective"] else "draw")+". Full ending; tactical opponent policy 5."
+            g.comment="White to move and "+("win" if r["objective"] else "draw")+". Full ending; tactical opponent policy 6."
             node=g
             for i,(f0,u,opts) in enumerate(r["states"]):
                 assert b.fen(en_passant="legal")==f0
@@ -36,13 +36,13 @@ def main():
         shutil.copyfile(folder/f"cache-{theme}.json",ROOT/cache[theme])
     assert len(rows)==240 and len({r["id"] for r in rows})==240
     assert [(r["id"],r["fen"],r["objective"]) for r in old]==[(r["id"],r["fen"],r["objective"]) for r in rows]
-    m.update(replyPolicy=5,runtimeReplyPolicy=5,cacheFiles=cache,referencePlies=sum(len(r["pv"]) for r in rows),
+    m.update(replyPolicy=6,runtimeReplyPolicy=6,cacheFiles=cache,referencePlies=sum(len(r["pv"]) for r in rows),
              cachePositions=sum(r["cachePositions"] for r in reports),
              criticalRaceCount=sum(bool(r.get("raceEvidence") or r["humanEvidence"]["bothQueen"] or r["humanEvidence"]["blackThreatPlies"]) for r in rows))
     (ROOT/"manifest.json").write_text(json.dumps(m,indent=2)+"\n")
     export(rows,ROOT/"training.pgn")
     for i in range(0,len(rows),25):export(rows[i:i+25],ROOT/f"training-{i//25+1}.pgn")
-    report={"policy":5,"positions":len(rows),"referencePlies":m["referencePlies"],"cacheEntries":m["cachePositions"],"shards":reports,"changedLines":sum(a["pv"]!=b["pv"] for a,b in zip(old,rows)),"fixture":next(r["pv"] for r in rows if r["id"]=="KPKP-d27a24481549")}
+    report={"policy":6,"positions":len(rows),"referencePlies":m["referencePlies"],"cacheEntries":m["cachePositions"],"shards":reports,"changedLines":sum(a["pv"]!=b["pv"] for a,b in zip(old,rows)),"fixture":next(r["pv"] for r in rows if r["id"]=="KPKP-d27a24481549")}
     (ROOT/"release-report.json").write_text(json.dumps(report,indent=2)+"\n")
     print("ASSEMBLED",json.dumps(report),flush=True)
 if __name__=="__main__":main()

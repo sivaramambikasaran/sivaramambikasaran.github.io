@@ -20,3 +20,17 @@ assert.equal(C.order([passive,{...sacrificed,v:-1}])[0].uci,"pass");
 let mate=R.parse("7k/6Q1/6K1/8/8/8/8/8 b - - 0 1");assert.equal(T.search(R,mate).score,-100000);
 let stalemate=R.parse("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1");assert.equal(T.search(R,stalemate).score,0);
 console.log(JSON.stringify({fixture:scores,recapture:T.search(R,capture,1,0),tests:"PASS"}));
+
+// User's later Qb3 position, plus the analogous published reference with Kc7.
+// Root WDL is independently verified by test_defence.py.
+for(const f of ["8/3K4/8/8/8/1Q6/1p1k4/8 b - - 11 8","8/2K5/8/8/8/1Q6/1p1k4/8 b - - 9 7"]){
+ let b=R.parse(f),ranked=C.order(options(b).map(x=>{let m=R.legal(b).find(y=>y.uci===x.uci),n=R.apply(b,m),end=R.terminal(n,[b,n]);return {uci:x.uci,v:-1,meta:[1,Number(!!end),1,1,1,0,...C.raceMetrics(R,b,m,n,end),...C.retention(R,n,end),x.score,C.defendedRetention(R,n,end)]}}));
+ assert.equal(ranked[0].uci,"d2c1",JSON.stringify(ranked));
+ assert.equal(ranked[0].meta[11],1);
+ assert.equal(ranked.find(x=>x.uci==="b2b1q").meta[11],0);
+ let n=play(b,"d2c1");assert.equal(R.san(n,R.legal(n).find(x=>x.uci==="b3b2")),"Qxb2+");
+ let capture=play(n,"b3b2"),recapture=play(capture,"c1b2");
+ assert.equal(R.terminal(recapture,[b,n,capture,recapture]).v,0);
+ assert.equal(C.order([ranked[0],{...ranked.find(x=>x.uci==="b2b1q"),v:0}])[0].uci,"b2b1q","WDL always takes precedence");
+}
+console.log("PASS: recapture-aware retention prefers Kc1 on both Qb3 fixtures");

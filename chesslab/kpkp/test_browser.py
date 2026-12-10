@@ -80,6 +80,17 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
                 response=page.evaluate("""async () => {let m=choices.find(a=>a.uci==='e8e1')?.m;if(!m)throw Error('Qe1 unavailable');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error('Qe1 lookup failed');return {history,retained:s.b.some(x=>x==='p'),fen:R.fen(s)}}""")
                 assert response["history"][4]=="Qe1" and response["retained"],response
                 assert not response["history"][5].startswith("b1="),response
+            if manifest.get("runtimeReplyPolicy",0)>=6:
+                defence=page.evaluate("""async () => {
+                    idx=list.findIndex(x=>x.id==='KPKP-e1049d10402a');reset(false,false);
+                    for(let u of 'e6e7 b4b3 e7e8q b3b2 e8e1 a3a2 e1a5 a2b1 d8d7 b1c2 a5a2 c2c1 a2c4 c1d2 c4b3'.split(' ')){
+                        let m=R.legal(s).find(x=>x.uci===u);if(!m||play(m))throw Error('invalid supplied history '+u)}
+                    let before=R.fen(s);await prepare(epoch);
+                    if(retryAction)throw Error('defended pawn lookup failed');
+                    return {before,history,fen:R.fen(s),retained:s.b[R.ix('b2')]==='p'};
+                }""")
+                assert defence["before"]=="8/3K4/8/8/8/1Q6/1p1k4/8 b - - 11 8",defence
+                assert defence["history"][-1]=="Kc1" and defence["retained"],defence
             page.evaluate("idx=0;reset(false,false)");page.evaluate("prepare(epoch)")
             page.wait_for_function("!busy && !!choices")
         # Run all games through the actual training interface; strong-cache runs must not require the network.
