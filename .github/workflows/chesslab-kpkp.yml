@@ -46,7 +46,7 @@ jobs:
           node chesslab/kpkp/test_rules.cjs
           node chesslab/kpkp/test_challenge.cjs
           node chesslab/kpkp/test_tactical.cjs
-          if python -c 'import json; exit(json.load(open("chesslab/kpkp/manifest.json")).get("replyPolicy",0)<3)'; then python chesslab/kpkp/human.py /tmp/kpkp-syzygy --verify; fi
+          if python -c 'import json; exit(json.load(open("chesslab/kpkp/manifest.json")).get("replyPolicy",0) not in (3,4))'; then python chesslab/kpkp/human.py /tmp/kpkp-syzygy --verify; fi
       - name: Install browser test dependencies
         if: hashFiles('chesslab/kpkp/manifest.json') != ''
         run: |

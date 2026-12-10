@@ -1,0 +1,134 @@
+name: ChessLab verified KPKP release
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/kpkp/release_rebuild.py', 'chesslab/kpkp/adjudication.py', 'chesslab/kpkp/adjudication.js', 'chesslab/kpkp/assemble_release.py', 'chesslab/kpkp/verify_release.py', 'chesslab/kpkp/test_draw_rules.py', '.github/workflows/chesslab-kpkp-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chesslab-kpkp-release
+  cancel-in-progress: true
+jobs:
+  regenerate:
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [races, contact, blockade, king, tempo, critical]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install python-chess==1.999
+      - name: Download Syzygy WDL and DTZ
+        shell: bash
+        run: |
+          mkdir -p /tmp/kpkp-syzygy
+          pieces=(Q R B N P)
+          names=(KQvK KRvK KBvK KNvK KPvK)
+          for ((i=0;i<5;i++)); do
+            for ((j=i;j<5;j++)); do names+=("K${pieces[i]}vK${pieces[j]}"); done
+          done
+          for name in "${names[@]}"; do
+            for ext in rtbw rtbz; do
+              suffix=wdl; [[ "$ext" == rtbz ]] && suffix=dtz
+              curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-$suffix/$name.$ext" -o "/tmp/kpkp-syzygy/$name.$ext"
+            done
+          done
+      - name: Regenerate theme
+        run: python chesslab/kpkp/release_rebuild.py /tmp/kpkp-syzygy ${{ matrix.theme }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.theme }}
+          path: release-stage/
+  audit:
+    needs: regenerate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install python-chess==1.999 playwright==1.51.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: release-stage
+      - name: Assemble candidate (not published)
+        run: |
+          for d in release-stage/shard-*; do mv "$d" "release-stage/${d##*shard-}"; done
+          python chesslab/kpkp/assemble_release.py release-stage
+      - name: Download Syzygy WDL and DTZ
+        shell: bash
+        run: |
+          mkdir -p /tmp/kpkp-syzygy
+          pieces=(Q R B N P)
+          names=(KQvK KRvK KBvK KNvK KPvK)
+          for ((i=0;i<5;i++)); do
+            for ((j=i;j<5;j++)); do names+=("K${pieces[i]}vK${pieces[j]}"); done
+          done
+          for name in "${names[@]}"; do
+            for ext in rtbw rtbz; do
+              suffix=wdl; [[ "$ext" == rtbz ]] && suffix=dtz
+              curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-$suffix/$name.$ext" -o "/tmp/kpkp-syzygy/$name.$ext"
+            done
+          done
+      - name: Independent clock, tablebase, PGN and rules verification
+        run: |
+          python chesslab/kpkp/test_draw_rules.py /tmp/kpkp-syzygy
+          python chesslab/kpkp/verify_release.py /tmp/kpkp-syzygy
+          node chesslab/kpkp/test_rules.cjs
+          node chesslab/kpkp/test_challenge.cjs
+          node chesslab/kpkp/test_tactical.cjs
+      - name: Browser integration with external requests blocked
+        run: |
+          python -m playwright install --with-deps chromium
+          python chesslab/kpkp/test_browser.py /tmp/kpkp-syzygy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audited-kpkp-release
+          path: |
+            chesslab/kpkp/data/*.json
+            chesslab/kpkp/manifest.json
+            chesslab/kpkp/release-report.json
+            chesslab/kpkp/training*.pgn
+            chesslab/kpkp/*-qa.png
+  publish:
+    needs: audit
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: audited-kpkp-release
+          path: chesslab/kpkp
+      - name: Publish only the audited corpus if source head is unchanged
+        env:
+          EXPECTED: ${{ github.sha }}
+        run: |
+          git fetch origin master
+          test "$(git rev-parse origin/master)" = "$EXPECTED" || { echo "Source changed; do not publish stale corpus"; exit 1; }
+          test -f chesslab/kpkp/release-report.json
+          git config user.name "ChessLab verification"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add chesslab/kpkp/data/*.json chesslab/kpkp/manifest.json chesslab/kpkp/release-report.json chesslab/kpkp/training*.pgn
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish audited policy-5 KPKP corpus and offline branch cache"
+          git push origin HEAD:master
