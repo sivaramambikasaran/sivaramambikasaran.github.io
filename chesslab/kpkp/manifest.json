@@ -1,41 +1,41 @@
 {
- "count": 255,
- "files": [
-  "data/races.json",
-  "data/contact.json",
-  "data/blockade.json",
-  "data/king.json",
-  "data/tempo.json",
-  "data/critical.json",
-  "data/advanced.json"
- ],
- "sourceRun": 48339197897,
- "objectives": {
-  "win": 144,
-  "draw": 111
- },
- "difficulty": {
-  "intermediate": 173,
-  "advanced": 43,
-  "foundation": 24,
-  "master": 3,
-  "expert": 12
- },
- "referencePlies": 7990,
- "replyPolicy": 7,
- "challengeSourceRun": 48468951893,
- "criticalRaceCount": 135,
- "criticalSourceRun": 48470612525,
- "runtimeReplyPolicy": 7,
- "cacheFiles": {
-  "races": "data/cache-races.json",
-  "contact": "data/cache-contact.json",
-  "blockade": "data/cache-blockade.json",
-  "king": "data/cache-king.json",
-  "tempo": "data/cache-tempo.json",
-  "critical": "data/cache-critical.json",
-  "advanced": "data/cache-advanced.json"
- },
- "cachePositions": 91575,
- "candidateSourceRun": 48532364238
+  "count": 255,
+  "files": [
+    "data/races.json",
+    "data/contact.json",
+    "data/blockade.json",
+    "data/king.json",
+    "data/tempo.json",
+    "data/critical.json",
+    "data/advanced.json"
+  ],
+  "sourceRun": 48339197897,
+  "objectives": {
+    "win": 144,
+    "draw": 111
+  },
+  "difficulty": {
+    "intermediate": 173,
+    "advanced": 43,
+    "foundation": 24,
+    "master": 3,
+    "expert": 12
+  },
+  "referencePlies": 7990,
+  "replyPolicy": 7,
+  "challengeSourceRun": 48468951893,
+  "criticalRaceCount": 135,
+  "criticalSourceRun": 48470612525,
+  "runtimeReplyPolicy": 7,
+  "cacheFiles": {
+    "races": "data/cache-races.json",
+    "contact": "data/cache-contact.json",
+    "blockade": "data/cache-blockade.json",
+    "king": "data/cache-king.json",
+    "tempo": "data/cache-tempo.json",
+    "critical": "data/cache-critical.json",
+    "advanced": "data/cache-advanced.json"
+  },
+  "cachePositions": 91549,
+  "candidateSourceRun": 48532364238
 }
