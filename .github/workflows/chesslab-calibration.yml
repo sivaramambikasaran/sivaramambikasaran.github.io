@@ -1,0 +1,19 @@
+name: ChessLab human calibration tooling tests
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/research/calibration.py', 'chesslab/research/test_calibration.py', 'chesslab/research/calibration-template.csv', '.github/workflows/chesslab-calibration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s chesslab/research -p test_calibration.py
+      - run: python chesslab/research/calibration.py chesslab/research/calibration-template.csv --output /tmp/calibration-empty.json
+      - run: python -c 'import json; r=json.load(open("/tmp/calibration-empty.json")); assert r["status"]=="no-human-data" and not r["calibratedLabels"]'
