@@ -104,3 +104,10 @@ button.danger:hover,.delete-branch:hover {background:#703d34;color:#fff}
 .variation-node .delete-branch {margin:0 0 0 5px;font-size:.72rem;min-height:28px;padding:3px 6px}
 .manage-repertoire p {font-size:.82rem;color:var(--muted)}
 #recommendations[hidden] {display:none}
+
+.database-selectors{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:5px}
+.database-selectors label,.database-settings p{font-size:.82rem}
+.database-group{padding:6px 0;background:none;border:0}
+.database-group h3{margin:8px 0 4px;font-size:.95rem;color:var(--accent)}
+.database-status{font-size:.78rem;color:var(--muted);margin:3px 0 6px}
+.database-group .move-option{margin:4px 0!important}

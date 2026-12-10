@@ -97,7 +97,7 @@ export function loadStudy(raw){
   for(const p of d.prepared){if(!Array.isArray(p)||p.length>160)throw Error("Invalid prepared path");makeGame(p);result[color].prepared.push(p)}
   for(const [fen,rows] of Object.entries(d.known)){
    const g=new Chess(fen+" 0 1"),moves=legal(g);
-   if(identity(g)!==fen||!Array.isArray(rows)||rows.length>6)throw Error("Invalid observed union");
+   if(identity(g)!==fen||!Array.isArray(rows)||rows.length>24)throw Error("Invalid observed union");
    const seen=new Set();result[color].known[fen]=rows.map(x=>{if(!moves.has(x.uci)||seen.has(x.uci)||!(x.engineRank||x.mastersRank)||[x.engineRank,x.mastersRank].some(n=>n!==undefined&&(!Number.isInteger(n)||n<1||n>3)))throw Error("Invalid observed move");seen.add(x.uci);return {uci:x.uci,engineRank:x.engineRank,mastersRank:x.mastersRank}});
   }
  }

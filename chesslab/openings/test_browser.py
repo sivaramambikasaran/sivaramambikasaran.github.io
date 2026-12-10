@@ -9,6 +9,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
         page=browser.new_page(viewport={"width":1100,"height":900})
+        page.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         url=f"http://127.0.0.1:{server.server_port}/openings/"
         mock={"white":50,"draws":40,"black":30,"moves":[{"uci":"g8f6","white":20,"draws":20,"black":20},{"uci":"f8c5","white":10,"draws":10,"black":10},{"uci":"f8b4","white":5,"draws":5,"black":5}]}
@@ -21,14 +22,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
         print("OPENING_DARK_THEME_PASS",flush=True)
         assert page.locator("#depth").input_value()=="12"
-        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=horizon7');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
+        timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=multi14');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")
         assert timings["fast"]["count"]==timings["detailed"]["count"]==3
         assert timings["fast"]["depth"]==12 and timings["detailed"]["depth"]==18
         assert timings["cached"]["ms"]<100,timings
         print("ENGINE_LATENCY_BENCHMARK",json.dumps(timings),flush=True)
         page.wait_for_function("""async()=>{const {readEngine}=await import('./analysis-cache.mjs?v=realtime6');return !!await readEngine(JSON.stringify(['stockfish-19-lite-single-19.0.1',['e2e4','e7e5','g1f3','b8c6','b1c3'],12,[]]))}""")
         page.reload();page.wait_for_function("document.querySelectorAll('#board button').length===64")
-        persisted=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=horizon7');const Original=window.Worker;window.Worker=function(){throw Error('Worker must not start on cache hit')};try{const t=performance.now(),r=await analyze(['e2e4','e7e5','g1f3','b8c6','b1c3'],{depth:12});return {ms:performance.now()-t,count:r.length}}finally{window.Worker=Original}}""")
+        persisted=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=multi14');const Original=window.Worker;window.Worker=function(){throw Error('Worker must not start on cache hit')};try{const t=performance.now(),r=await analyze(['e2e4','e7e5','g1f3','b8c6','b1c3'],{depth:12});return {ms:performance.now()-t,count:r.length}}finally{window.Worker=Original}}""")
         assert persisted["count"]==3,persisted
         print("PERSISTENT_ENGINE_CACHE_PASS",json.dumps(persisted),flush=True)
         page.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
@@ -37,7 +38,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.locator(".settings summary").click();page.locator("#depth").select_option("12");page.locator("#analyze").click()
         page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
         page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
-        assert 3<=page.locator("#recommendations article").count()<=6
+        assert page.locator("#recommendations article").count()==6
         assert page.locator("#recommendations").inner_text().count("depth 12")>=3
         assert page.locator("#recommendations .move-name").count()==page.locator("#recommendations article").count()
         assert "PV:" not in page.locator("#recommendations").inner_text()
@@ -59,6 +60,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         # Use a fresh context and dynamic legal Masters fixtures for both colours.
         import chess
         auto=browser.new_page(viewport={"width":1100,"height":900})
+        auto.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         auto_errors=[];auto.on("pageerror",lambda e:auto_errors.append(str(e)))
         from urllib.parse import urlparse,parse_qs
         def fixture(route):
@@ -90,6 +92,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         # Reproduce the reported 8.O-O position; use real Stockfish with
         # Lichess-style castling alias and verify the actual automatic reply.
         incident=browser.new_page()
+        incident.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         incident.goto(url+"?manual=1");incident.wait_for_function("document.querySelectorAll('#board button').length===64")
         for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
             incident.locator("#custom").fill(san);incident.locator("#add").click()
@@ -103,6 +106,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         print("REPORTED_CASTLING_AUTO_REPLY_PASS",flush=True)
         # A failed provider must never leave the opponent turn stalled.
         fail=browser.new_page()
+        fail.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         fail.route("https://explorer.lichess.ovh/**",lambda route:route.fulfill(status=503,body="unavailable",headers={"Access-Control-Allow-Origin":"*"}))
         fail.goto(url+"?manual=1");fail.wait_for_function("document.querySelectorAll('#board button').length===64")
         fail.locator("#opponent-play").click()
@@ -114,6 +118,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         print("MASTERS_FAILURE_AUTO_FALLBACK_PASS",flush=True)
         # A never-resolving provider is cut off by the opponent lookup budget.
         slow=browser.new_page()
+        slow.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         slow.add_init_script("""const original=window.fetch;window.fetch=(url,opts)=>String(url).includes('explorer.lichess.ovh')?new Promise((resolve,reject)=>opts.signal.addEventListener('abort',()=>reject(new DOMException('Cancelled','AbortError')),{once:true})):original(url,opts);""")
         slow.goto(url+"?manual=1");slow.wait_for_function("document.querySelectorAll('#board button').length===64")
         import time
@@ -128,6 +133,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         print("MASTERS_TIMEOUT_AUTO_FALLBACK_PASS",round(elapsed,3),flush=True)
         slow.close()
         boundary=browser.new_page(viewport={"width":390,"height":844})
+        boundary.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         boundary.goto(url+"?manual=1");boundary.wait_for_function("document.querySelectorAll('#board button').length===64")
         assert boundary.locator("#board").bounding_box()["y"]<240
         b=chess.Board()
@@ -150,9 +156,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         print("HORIZON_MOBILE_BOUNDARY_PASS",flush=True)
         # Synthetic pack fixture tests plumbing only; actual generated pack requires separate audit.
         packpage=browser.new_page()
+        packpage.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         packpage.goto(url+"?manual=1")
         packpage.wait_for_function("document.querySelectorAll('#board button').length===64")
-        packpage.evaluate("""async()=>{const {installPack}=await import('./knowledge-pack.mjs?v=pack9');const {makeGame,identity,PILOT}=await import('./model.mjs?v=horizon7');const engine=['g8f6','f8c5','f8b4'].map((uci,i)=>({uci,rank:i+1,depth:24,kind:'cp',value:0,pv:[uci],version:'Stockfish 17.1'}));await installPack({schema:1,opening:'Three Knights',root:PILOT,maxPly:30,depth:24,count:1,source:'Lichess Broadcast',license:'CC BY-SA 4.0',ratingFilter:'Both recorded Elo >= 2200',engineSha256:'a'.repeat(64),months:[{url:'https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst',sha256:'b'.repeat(64)}],entries:[{key:identity(makeGame(PILOT)),path:PILOT,engine,broadcast:[{uci:'g8f6',white:1,draws:2,black:1}]}]});document.querySelector('#local-broadcast').checked=true}""")
+        packpage.evaluate("""async()=>{const {installPack}=await import('./knowledge-pack.mjs?v=pack9');const {makeGame,identity,PILOT}=await import('./model.mjs?v=horizon7');const engine=['g8f6','f8c5','f8b4'].map((uci,i)=>({uci,rank:i+1,depth:24,kind:'cp',value:0,pv:[uci],version:'Stockfish 17.1'}));await installPack({schema:1,opening:'Three Knights',root:PILOT,maxPly:30,depth:24,count:1,source:'Lichess Broadcast',license:'CC BY-SA 4.0',ratingFilter:'Both recorded Elo >= 2200',engineSha256:'a'.repeat(64),months:[{url:'https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst',sha256:'b'.repeat(64)}],entries:[{key:identity(makeGame(PILOT)),path:PILOT,engine,broadcast:[{uci:'g8f6',white:1,draws:2,black:1}]}]});document.querySelector('#db-masters').checked=false;document.querySelector('#db-broadcast').checked=true;document.querySelector('#db-broadcast').dispatchEvent(new Event('change'))}""")
         external=[];packpage.route("https://explorer.lichess.ovh/**",lambda route:(external.append(route.request.url),route.abort()))
         duration=packpage.evaluate("""async()=>{const t=performance.now();document.querySelector('#opponent-play').click();while(!document.querySelector('#turn').textContent.startsWith('White to move'))await new Promise(r=>setTimeout(r,1));return performance.now()-t}""")
         assert "Engine + Broadcast 2200+ union" in packpage.locator("#last-reply").inner_text()
@@ -163,6 +170,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         packpage.wait_for_function("document.querySelector('#pack-status').textContent.includes('saved locally')")
         packpage.close()
         manage=browser.new_page(viewport={"width":390,"height":844})
+        manage.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         manage.goto(url+"?manual=1");manage.wait_for_function("document.querySelectorAll('#board button').length===64")
         def move(s):
             manage.locator("#custom").fill(s);manage.locator("#add").click()
@@ -199,6 +207,25 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert manage.evaluate("document.documentElement.scrollWidth<=innerWidth")
         manage.close()
         print("REPERTOIRE_DELETE_RESET_UNDO_PASS",flush=True)
+        # Default Masters-only with two independent mocked databases; forbid engine workers.
+        multi=browser.new_page()
+        multi.add_init_script("""window.Worker=function(){throw Error('Stockfish must not run in Masters-only')};localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['masters','classic'],verify:false}))""")
+        multi.route("https://explorer.lichess.ovh/**",fixture)
+        def classic_fixture(route):
+            b=chess.Board(parse_qs(urlparse(route.request.url).query)["fen"][0])
+            moves=sorted(m.uci() for m in b.legal_moves)[3:6]
+            route.fulfill(json={"white":50,"draws":40,"black":30,"moves":[{"uci":u,"white":10-i,"draws":8-i,"black":6-i} for i,u in enumerate(moves)]},headers={"Access-Control-Allow-Origin":"*"})
+        multi.route("https://classicchess.com/api/v1/opening-explorer/**",classic_fixture)
+        multi.goto(url+"?manual=1");multi.wait_for_function("document.querySelectorAll('#board button').length===64")
+        multi.locator("#color").select_option("black");multi.locator(".settings summary").click();multi.locator("#analyze").click()
+        multi.wait_for_function("document.querySelectorAll('#recommendations .move-option').length===6")
+        assert multi.locator(".database-group").count()==2
+        assert multi.locator("#analysis-mode").input_value()=="masters"
+        multi.locator("#color").select_option("white");multi.locator("#opponent-play").click()
+        multi.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')")
+        assert "Masters + Classic Chess union" in multi.locator("#last-reply").inner_text()
+        multi.close()
+        print("MULTI_DATABASE_MASTERS_ONLY_PASS",flush=True)
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)

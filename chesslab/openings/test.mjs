@@ -87,3 +87,16 @@ test("branch deletion prunes exclusive descendants and preserves shared transpos
  resetRepertoire(graph,study,"white");assert.deepEqual(graph.white,{});assert.deepEqual(study.white,emptyStudy().white);assert.equal(JSON.stringify(graph.black),other);
  resetRepertoire(graph,study,"both");assert.deepEqual(graph,emptyGraph());assert.deepEqual(study,emptyStudy());
 });
+
+test("multi-database union retains every source top three without pooled counts",async()=>{
+ const {union,settings}=await import("./multi-db.mjs");
+ const g=makeGame(PILOT);
+ const moves=[...legal(g).keys()].slice(0,9);
+ const db=arr=>parseMasters({white:30,draws:0,black:0,moves:arr.map((uci,i)=>({uci,white:10-i,draws:0,black:0}))},g);
+ const one=db(moves.slice(0,3)),two=db(moves.slice(3,6)),three=db(moves.slice(6,9));
+ const rows=union(g,[],new Map([["masters",one],["classic",two],["elite",three]]));
+ assert.equal(rows.length,9);assert.equal(rows[3].sourceRanks.classic,1);assert(!rows[0].engineRank);
+ const s=emptyStudy();s.white.known[identity(g)]=rows.map(({uci,mastersRank})=>({uci,mastersRank}));
+ assert.equal(loadStudy(JSON.stringify(s)).white.known[identity(g)].length,9);
+ assert.equal(settings(null).mode,"masters");
+});

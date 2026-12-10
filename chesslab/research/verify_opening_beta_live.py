@@ -26,6 +26,7 @@ print("OPENING_LIVE_BYTES_PASS",len(paths),"exact matches",flush=True)
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page(viewport={"width":1100,"height":900})
+    page.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(BASE+"openings/?beta=2&manual=1",wait_until="networkidle")
     page.wait_for_function("document.querySelectorAll('#board button').length===64")
@@ -43,7 +44,7 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && /Masters: [0-9]+ games/.test(document.querySelector('#sources').textContent)",timeout=120000)
     page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
     count=page.locator("#recommendations article").count()
-    assert 3<=count<=6,count
+    assert count==6,count
     report=page.locator("#sources").inner_text()
     assert "unavailable" not in report,report
     assert page.locator("#recommendations").inner_text().count("depth 12")==count
@@ -80,6 +81,7 @@ with sync_playwright() as pw:
     # Exact reported position: inspect actual upstream castling UCI and
     # validate the normalized response independently of the UI.
     incident=browser.new_page()
+    incident.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
     incident.goto(BASE+"openings/?manual=1",wait_until="networkidle")
     incident.wait_for_function("document.querySelectorAll('#board button').length===64")
     for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
@@ -96,6 +98,7 @@ with sync_playwright() as pw:
     assert "Engine + Masters union" in incident.locator("#last-reply").inner_text()
     # Disposable fresh browser context: do not touch any real user's saved data.
     manage=browser.new_page()
+    manage.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
     manage.goto(BASE+"openings/?manual=1")
     manage.wait_for_function("document.querySelectorAll('#board button').length===64")
     for san in ["Nf6","Bb5"]:

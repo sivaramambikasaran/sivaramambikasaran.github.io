@@ -1,4 +1,4 @@
-import {makeGame,legal,validatePV,parseInfo,parseMasters} from "./model.mjs?v=horizon7";
+import {makeGame,legal,validatePV,parseInfo,parseMasters} from "./model.mjs?v=multi14";
 import {readEngine,writeEngine} from "./analysis-cache.mjs?v=realtime6";
 const workerUrl=new URL("./vendor/stockfish-19-lite-single.js",import.meta.url);
 // Keep one completed worker warm; cancel a busy worker by terminating it.
@@ -67,8 +67,9 @@ export async function analyze(path,opts={}){
 
 let lastRequest=0,blockedUntil=0,requestQueue=Promise.resolve();
 const cache=new Map();
-export async function masters(path,{signal,token=""}={}){
- const g=makeGame(path),key=g.fen().split(" ").slice(0,4).join(" ");
+export async function masters(path,{signal,token="",kind="masters"}={}){
+ if(!["masters","online"].includes(kind))throw Error("Invalid Lichess source");
+ const g=makeGame(path),key=kind+"|"+g.fen().split(" ").slice(0,4).join(" ");
  if(cache.has(key))return cache.get(key);
  // Serialize requests, including a cancelled request's cleanup, without rejecting the next position.
  const previous=requestQueue;let release;
@@ -82,7 +83,8 @@ export async function masters(path,{signal,token=""}={}){
   if(delay)await new Promise(r=>setTimeout(r,delay));
   if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
   lastRequest=Date.now();
-  const url=new URL("https://explorer.lichess.ovh/masters");
+  const url=new URL("https://explorer.lichess.ovh/"+(kind==="online"?"lichess":"masters"));
+  if(kind==="online"){url.searchParams.set("ratings","2500");url.searchParams.set("speeds","blitz,rapid,classical");url.searchParams.set("recentGames","0")}
   url.searchParams.set("fen",g.fen());url.searchParams.set("moves","256");url.searchParams.set("topGames","0");
   const local=new AbortController(),abort=()=>local.abort(),timer=setTimeout(abort,20000);
   signal?.addEventListener("abort",abort,{once:true});
