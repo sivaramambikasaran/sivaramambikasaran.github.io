@@ -1,7 +1,7 @@
 /* Exact outcome first; practical pressure is a secondary training heuristic. */
 (function(root){
 "use strict";
-function rank(a){let [distance,end,good,total,repeats,check,active=0,support=0,retained=0,material=0]=a.meta;return [-a.v,-retained,-active,-material,a.v<0?-distance:a.v>0?distance:0,end,total?good/total:1,good,repeats,-support,-check]}
+function rank(a){let [distance,end,good,total,repeats,check,active=0,support=0,retained=0,material=0,tactical=0]=a.meta;return [-a.v,-tactical,-retained,-active,-material,a.v<0?-distance:a.v>0?distance:0,end,total?good/total:1,good,repeats,-support,-check]}
 // Conservative one-ply material floor, including legal White captures.
 function retention(R,next,end){
  const values={p:1,n:3,b:3,r:5,q:9};

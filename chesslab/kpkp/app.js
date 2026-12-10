@@ -28,13 +28,14 @@ async function challengingBlack(s,options,e){
  const cached=candidates.every(a=>Array.isArray(a.meta));
  // Older reference data has WDL but no DTZ / pressure metadata. Obtain actual tablebase values instead of silently using the old arbitrary tie-break.
  if(!cached&&candidates.some(a=>a.dtz===undefined)){let exact=await analyze(s,e,states,true);if(e!==epoch||!exact)return null;best=Math.max(...exact.map(a=>a.v));candidates=exact.filter(a=>a.v===best);if(candidates.length===1)return candidates[0]}
- if(cached)return Challenge.order(candidates.map(a=>{let next=R.apply(s,a.m),end=R.terminal(next,[...states,next]),repeats=states.filter(h=>R.positionKey(h)===R.positionKey(next)).length+1,meta=a.meta.slice();meta[1]=Number(!!end);meta[4]=Math.min(2,repeats);if(replyPolicy>=3){let [active,support]=Challenge.raceMetrics(R,s,a.m,next,end);meta[6]=active;meta[7]=support}if(replyPolicy>=4){let [count,value]=Challenge.retention(R,next,end);meta[8]=count;meta[9]=value}return {...a,meta}}))[0];
+ const tactics=replyPolicy>=5?new Map(Tactical.batch(R,s,candidates.map(a=>a.m)).map(x=>[x.uci,x.score])):new Map();
+ if(cached)return Challenge.order(candidates.map(a=>{let next=R.apply(s,a.m),end=R.terminal(next,[...states,next]),repeats=states.filter(h=>R.positionKey(h)===R.positionKey(next)).length+1,meta=a.meta.slice();meta[1]=Number(!!end);meta[4]=Math.min(2,repeats);if(replyPolicy>=3){let [active,support]=Challenge.raceMetrics(R,s,a.m,next,end);meta[6]=active;meta[7]=support}if(replyPolicy>=4){let [count,value]=Challenge.retention(R,next,end);meta[8]=count;meta[9]=value}if(replyPolicy>=5)meta[10]=tactics.get(a.uci);return {...a,meta}}))[0];
  // Live branch: exact WDL first, next-zeroing distance for decisive outcomes.
  // Never query inferior moves. Use local pressure only to shortlist equally
  // valued replies when there are many, then probe up to four successors.
  for(const a of candidates){let n=R.apply(s,a.m),terminal=R.terminal(n,[...states,n]);a.next=n;a.end=terminal;let d=n.half===0||terminal?1:Number.isFinite(a.dtz)?1+Math.abs(a.dtz):0;
- a.meta=[d,Number(!!terminal),terminal?0:R.legal(n).length,terminal?0:R.legal(n).length,Math.min(2,1+states.filter(h=>R.positionKey(h)===R.positionKey(n)).length),Number(R.checked(n))];if(replyPolicy>=3)a.meta.push(...Challenge.raceMetrics(R,s,a.m,n,terminal));if(replyPolicy>=4)a.meta.push(...Challenge.retention(R,n,terminal))}
- let sorted=Challenge.order(candidates),top=sorted[0],primary=a=>Challenge.rank(a).slice(0,6).join("|");
+ a.meta=[d,Number(!!terminal),terminal?0:R.legal(n).length,terminal?0:R.legal(n).length,Math.min(2,1+states.filter(h=>R.positionKey(h)===R.positionKey(n)).length),Number(R.checked(n))];if(replyPolicy>=3)a.meta.push(...Challenge.raceMetrics(R,s,a.m,n,terminal));if(replyPolicy>=4)a.meta.push(...Challenge.retention(R,n,terminal));if(replyPolicy>=5)a.meta.push(tactics.get(a.uci))}
+ let sorted=Challenge.order(candidates),top=sorted[0],primary=a=>Challenge.rank(a).slice(0,7).join("|");
  let tied=sorted.filter(a=>primary(a)===primary(top)).slice(0,4);
  // A unique WDL/DTZ choice already gives the strongest primary defence.
  if(tied.length===1)return tied[0];
