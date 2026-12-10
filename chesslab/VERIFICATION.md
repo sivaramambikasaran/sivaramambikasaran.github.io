@@ -18,3 +18,6 @@ Run 48331879120 passed all-state independent Syzygy and all exercise, SAN, demon
 
 ## KPKP generation
 GitHub Actions 48339197897 completed successfully with local Syzygy WDL/DTZ and python-chess. Generated 200 unique White-to-move positions, 123 wins / 77 draws, 4595 reference plies, all legal alternatives at each reference state and terminal demonstrations. Candidate classes are geometric/first-move/tempo criteria, not claims of specific named theoretical patterns. Independent published-file/JS/browser tests added, results pending. Live off-reference API, rule-50 boundary and pedagogical review remain separate QA gates.
+
+## Stronger opponent policy
+Previous KPK/KPKP full verification succeeded (48340151690, 48340151746). Direct KPK simulation: all 200 terminated under stronger policy, 1,659 Black replies, 726 changed; selection compared with all optimal moves. KPKP policy unit checks passed for WDL precedence, delaying forced loss, avoiding immediate draws, scarce correct replies and avoiding repeated positions. KPKP reference rebuild and end-to-end regression remain separate gates.

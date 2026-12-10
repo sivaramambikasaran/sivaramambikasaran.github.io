@@ -51,7 +51,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Browser integration
         if: hashFiles('chesslab/kpkp/manifest.json') != ''
-        run: python chesslab/kpkp/test_browser.py
+        run: python chesslab/kpkp/test_browser.py /tmp/kpkp-syzygy
       - uses: actions/upload-artifact@v4
         if: always()
         with:

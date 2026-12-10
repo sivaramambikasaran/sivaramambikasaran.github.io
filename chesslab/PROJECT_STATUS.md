@@ -30,3 +30,5 @@ Run 48339197897 succeeded: 200 original positions, 40 in each of five classes; 1
 
 ## Challenging Black replies — 10 December 2026
 Previous KPK and KPKP published verification runs 48340151690 and 48340151746 succeeded. New KPK challenge policy implemented and executed across all 200 roots: 1659 computer replies, 726 differed from the previous selection; all 200 reached a terminal state. KPKP stronger reference-line rebuild uses identical roots, exact WDL first, DTZ in decisive positions and White correct-reply scarcity in draws. Generation and publication are tracked separately.
+
+KPKP runtime challenge ranking is implemented for both cached and live branches. Older caches without pressure metrics now require exact live lookup for tied Black replies; failure pauses training. New reference cache rebuild is running in Actions 48468784114; no claim that the refreshed lines are published until they are imported and audited. Added five direct policy tests and bounded live successor lookahead; the most difficult practical line is heuristic, not uniquely defined by tablebase WDL.

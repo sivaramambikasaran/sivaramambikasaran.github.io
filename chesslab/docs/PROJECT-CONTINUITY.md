@@ -28,3 +28,6 @@ All active learner-facing exercises and PGN exports must start with White to mov
 
 ## KPKP module
 New module at chesslab/kpkp/ with deterministic python-chess/Syzygy generation, original conceptual lessons, browser rules and full-variation practice. Manifest and five theme JSON files contain the 200 published records. Full reference states cached; alternative branches use public Lichess tablebase lookup and fail closed if unavailable. Maintain the always-White convention, local SVG pieces, terminal-only completion, stable IDs, independent legality and PGN checks. Existing KPK remains at v02/. The module-specific workflow is .github/workflows/chesslab-kpkp.yml.
+
+## Computer opposition policy
+Always play the most testing tablebase-optimal move as Black: preserve the best WDL, use distance-to-mate/promotion (KPK) or next zeroing move (KPKP) to prolong forced losses, avoid gratuitous immediate draws, and prefer fewer correct learner replies. Use deterministic UCI only as final tie-break. KPKP precomputes full pressure metrics for reference states; novel states use exact WDL/DTZ plus a bounded lookahead of up to four tied replies. Do not silently fall back to arbitrary moves if a lookup fails. Never label heuristic practical difficulty as a mathematical maximum. Keep original root IDs and spaced-review records.
