@@ -38,7 +38,7 @@ function render(){
  playedFrames[history.length]={state:s,ended,checkpoint,label:history.at(-1)||"",options:ended&&!checkpoint?[]:choices?choices.map(a=>({uci:a.uci,san:a.san,v:a.v})):same?prior.options:null}}
  const frame=replayAt>=0?playedFrames[replayAt]:null,view=frame?.state||s,viewHistory=frame?playedFrames.slice(1,replayAt+1).map(x=>x.label):history;
  let b=$("board");b.replaceChildren();let playable=!frame&&s&&!ended&&!busy&&!demo&&s.t==="w"&&!!choices;let ms=playable?R.legal(s):[];for(let j=0;j<64;j++){let i=(7-(j>>3))*8+j%8,pc=view?view.b[i]:".",btn=document.createElement("button");btn.className="sq "+((i%8+(i>>3))%2?"light":"dark")+(!frame&&selected===i?" selected":"")+(ms.some(m=>m.f===selected&&m.to===i)?" target":"");btn.setAttribute("aria-label",R.sq(i)+(pc!=="."?" "+pc:""));if(pc!=="."){let img=document.createElement("img");img.src="../v02/pieces/"+R.color(pc)+pc.toUpperCase()+".svg";img.className="piece-art";img.alt="";img.draggable=false;btn.append(img)}if(j%8===0){let x=document.createElement("span");x.className="coord";x.textContent=(i>>3)+1;btn.append(x)}if(j>=56){let x=document.createElement("span");x.className="coord file";x.textContent=R.sq(i)[0];btn.append(x)}btn.disabled=!playable;btn.onclick=()=>click(i);b.append(btn)}
-$("fen").textContent=view?R.fen(view):"";$("history").textContent=viewHistory.map((m,i)=>(i%2===0?(1+Math.floor(i/2))+". ":"")+m).join(" ");$("moveCount").textContent=frame?replayAt+" / "+(playedFrames.length-1)+" half-moves":Math.ceil(history.length/2)+" White moves · "+history.length+" half-moves";$("turnState").textContent=frame?"Reviewing your line · "+(frame.checkpoint?"Training checkpoint":frame.ended?"Ending reached":view.t==="w"?"White to move":"Black to move"):!p?"No exercise":ended?(checkpoint?"Training objective completed":"Ending reached"):demo?"Solution demonstration":busy?"Checking tablebase…":retryAction?"Lookup paused":s.t==="w"?"Your turn — White":"Computer — Black";$("next").disabled=!p||!ended;$("prev").disabled=idx===0||busy;$("skip").disabled=!p||ended;$("reset").disabled=!p;$("hint").disabled=!playable;$("demo").disabled=!p;$("step").hidden=!demo||ended;$("continueEnding").hidden=!checkpoint||replayAt>=0;$("fullEnding").disabled=replayAt>=0;$("retry").hidden=!retryAction;stats();refreshReplayUI()}
+$("fen").textContent=view?R.fen(view):"";$("history").textContent=viewHistory.map((m,i)=>(i%2===0?(1+Math.floor(i/2))+". ":"")+m).join(" ");$("moveCount").textContent=frame?replayAt+" / "+(playedFrames.length-1)+" half-moves":Math.ceil(history.length/2)+" White moves · "+history.length+" half-moves";$("turnState").textContent=frame?"Reviewing your line · "+(frame.checkpoint?"Training checkpoint":frame.ended?"Ending reached":view.t==="w"?"White to move":"Black to move"):!p?"No exercise":ended?(checkpoint?"Training objective completed":"Ending reached"):demo?"Solution demonstration":busy?"Checking tablebase…":retryAction?"Lookup paused":s.t==="w"?"Your turn — White":"Computer — Black";$("next").disabled=!p||!ended;$("prev").disabled=idx===0||busy;$("skip").disabled=!p||ended;$("reset").disabled=!p;$("hint").disabled=!playable;$("demo").disabled=!p;$("step").hidden=!demo||ended;$("continueEnding").hidden=!checkpoint||replayAt>=0||($("mode").value==="cycle"&&!!store.cycle&&!store.cycle.complete);$("fullEnding").disabled=replayAt>=0||($("mode").value==="cycle"&&!!store.cycle&&!store.cycle.complete);$("fullEnding").title=$("mode").value==="cycle"&&store.cycle&&!store.cycle.complete?"Cycle completion mode is fixed: "+(store.cycle.completionMode||"full"):"Choose full endings for practice and future cycles.";$("retry").hidden=!retryAction;stats();refreshReplayUI()}
 function referenceRow(s,h=states){
  if(!p||h.length>p.states.length)return null;
  for(let i=0;i<h.length;i++)if(R.fen(h[i])!==p.states[i][0])return null;
@@ -136,15 +136,18 @@ async function challengingBlack(s,options,e){
  return Challenge.order(tied)[0]
 }
 function finish(end){checkpoint=null;ended=true;busy=false;choices=null;selected=-1;pending=[];closePromotion();let ok=end.v===p.objective;note((demo?"Demonstration finished. ":ok?"Exercise complete! ":"Objective not reached. ")+end.text+(demo?"":ok?(assisted||mistake?" Scheduled for review.":" All moves played successfully."):" Try again."),!ok&&!demo);if(!demo)review(ok&&!assisted&&!mistake);render()}
+function fullEndingRequired(){
+ const c=store.cycle;
+ return fullOverride||($("mode").value==="cycle"&&c&&!c.complete?c.completionMode!=="checkpoint":$("fullEnding").checked)
+}
 function maybeCheckpoint(options){
- const c=Completion.fromKpkp(R,s,p.objective,options,{played:history.length,terminal:ended,full:fullOverride||$("fullEnding").checked});
+ const c=Completion.fromKpkp(R,s,p.objective,options,{played:history.length,terminal:ended,full:fullEndingRequired()});
  if(!c)return false;
  checkpoint=c;ended=true;busy=false;selected=-1;pending=[];closePromotion();
- if(!demo)review(!assisted&&!mistake);
- showAlternatives(options,p.objective,s,false);note(Completion.describe(c)+(demo?"":assisted||mistake?" Scheduled for review.":" Exercise complete!"));render();return true
+ showAlternatives(options,p.objective,s,false);note(Completion.describe(c).replace($("mode").value==="cycle"&&store.cycle&&!store.cycle.complete?" You may continue the full ending.":"\u0000",$("mode").value==="cycle"?" Full continuation is available outside the active timed cycle.":"")+(demo?"":assisted||mistake?" Scheduled for review.":" Exercise complete!"));if(!demo)review(!assisted&&!mistake);render();return true
 }
 $("continueEnding").onclick=()=>{
- if(!checkpoint||replayAt>=0)return;
+ if(!checkpoint||replayAt>=0||($("mode").value==="cycle"&&store.cycle&&!store.cycle.complete))return;
  checkpoint=null;fullOverride=true;ended=false;
  $("alternatives").replaceChildren();note("Continuing to the formal game result. Your recorded exercise result is unchanged.");
  if(demo){showDemoAlternatives();render()}else prepare(epoch)
@@ -181,7 +184,7 @@ $("retry").onclick=()=>{if(retryAction)retryAction()};$("reset").onclick=()=>res
 function abandon(){if(p&&!ended&&!recorded&&(history.length||assisted||mistake))review(false)}
 $("prev").onclick=()=>{if(idx>0){abandon();idx--;reset()}};$("next").onclick=()=>{if(p&&ended){idx=(idx+1)%list.length;reset()}};$("skip").onclick=()=>{if(p&&!ended&&confirm("Skip and record an unsuccessful attempt?")){review(false);idx=(idx+1)%list.length;reset()}};
 for(let id of ["theme","difficulty","collection","mode"])$(id).onchange=()=>{abandon();refresh()};
-$("cycle").onclick=()=>{let ids=filtered().map(a=>a.id);if(!ids.length)return;if(store.cycle&&!store.cycle.complete&&!confirm("Archive the unfinished cycle?"))return;abandon();let c=store.cycle;if(c){c.elapsed=elapsed(c);c.running=false;store.archive.push(c)}let same=c&&JSON.stringify(c.ids)===JSON.stringify(ids);store.cycle={ids,results:{},started:Date.now(),elapsed:0,running:true,complete:false,number:same?c.number+1:1,target:same&&c.complete?Math.round(c.elapsed*.75):null};$("mode").value="cycle";save();refresh()};
+$("cycle").onclick=()=>{let ids=filtered().map(a=>a.id);if(!ids.length)return;if(store.cycle&&!store.cycle.complete&&!confirm("Archive the unfinished cycle?"))return;abandon();let c=store.cycle;if(c){c.elapsed=elapsed(c);c.running=false;store.archive.push(c)}let completionMode=$("fullEnding").checked?"full":"checkpoint";let same=c&&JSON.stringify(c.ids)===JSON.stringify(ids)&&(c.completionMode||"full")===completionMode;store.cycle={ids,completionMode,results:{},started:Date.now(),elapsed:0,running:true,complete:false,number:same?c.number+1:1,target:same&&c.complete?Math.round(c.elapsed*.75):null};$("mode").value="cycle";save();refresh()};
 $("pause").onclick=()=>{let c=store.cycle;if(!c||c.complete)return;if(c.running){c.elapsed=elapsed(c);c.running=false}else{c.started=Date.now();c.running=true}save();stats()};$("clear").onclick=()=>{if(confirm("Clear this module's local progress?")){store={reviews:{},cycle:null,archive:[]};save();$("mode").value="all";refresh()}};
 // Catalogue links choose the next root, never resume a partial game or alter review records.
 function openCourse(){
