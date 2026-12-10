@@ -40,3 +40,8 @@ Each available course is an independently verifiable and releasable unit. Regist
 2. Verify all course counts and real progress semantics, direct URLs, deep links, mobile layout and keyboard navigation; no network dependence for landing statistics beyond the small local index.
 3. Verify trainer chess logic and practical-resistance acceptance tests independently; keep course-specific QA separate from catalogue checks. Confirm deployment and actual live assets.
 4. Update handover, status, verification and roadmap documents with evidence, limitations and next tasks. Never advertise planned material as available.
+
+
+## Played-line review standard
+
+Added Review my line beside Show line in both KPK and KPKP trainers. Capture the actual accepted White moves and Black replies with their exact position/clock history, including off-reference branches; replay Start/Previous/Next/End and return to the original exercise or solution demonstration. Display legal alternatives and absolute outcomes with side-to-move best-move highlighting after each half-move, clearing at terminal positions. KPK uses the existing local table convention; KPKP reuses validated history-specific outcomes obtained during play, never guesses or queries during replay. If a lookup was unavailable, say so and allow return to retry. Review is read-only apart from marking an unfinished unrecorded attempt assisted; completed results and persistence are untouched. Preserve the actual line when showing the solution, clear on reset/new exercise; no new persistent move-history schema. Rejected incorrect attempts do not enter the played line. Future courses should provide equivalent replay; examination must restrict tablebase review until completion.
