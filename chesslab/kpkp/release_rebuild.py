@@ -9,8 +9,22 @@ from test_tactical import call
 ROOT=Path(__file__).resolve().parent
 def rank(x,meta):
     m,san,v,d,z=x
-    dist,end,good,total,repeats,check,active,support,retained,material,tactics=meta
-    return (-v,-tactics,-retained,-active,-material,-dist if v<0 else dist if v>0 else 0,end,Fraction(good,total) if total else Fraction(1),good,repeats,-support,-check,m.uci())
+    dist,end,good,total,repeats,check,active,support,retained,material,tactics,defended=meta
+    return (-v,-tactics,-defended,-retained,-active,-material,-dist if v<0 else dist if v>0 else 0,end,Fraction(good,total) if total else Fraction(1),good,repeats,-support,-check,m.uci())
+def defended_retention(b,end):
+    # Independent python-chess implementation of immediate recapture safety.
+    weights={chess.PAWN:100,chess.KNIGHT:320,chess.BISHOP:330,chess.ROOK:500,chess.QUEEN:900,chess.KING:100000}
+    count=sum(p.color==chess.BLACK and p.piece_type!=chess.KING for p in b.piece_map().values())
+    if end:return count
+    best=count
+    for m in list(b.legal_moves):
+        if not b.is_capture(m):continue
+        victim=chess.PAWN if b.is_en_passant(m) else b.piece_type_at(m.to_square)
+        b.push(m);capturer=b.piece_type_at(m.to_square)
+        recaptured=any((r.to_square==m.to_square or b.is_en_passant(r) and r.to_square+8==m.to_square) and weights[capturer]>=weights[victim] for r in b.legal_moves)
+        b.pop()
+        if not recaptured:best=min(best,count-1)
+    return best
 def pressure(b,o,x):
     m,san,v,d,zero=x;race=race_active(b);pawn=b.piece_type_at(m.from_square)==chess.PAWN
     oldp=next(iter(b.pieces(chess.PAWN,chess.BLACK)),None);oldk=b.king(chess.BLACK)
@@ -25,13 +39,17 @@ def pressure(b,o,x):
     support=chess.square_distance(oldk,oldp)-chess.square_distance(b.king(chess.BLACK),bp) if race and bp is not None and oldp is not None and not pawn else 0
     retained,material=retention(b,end)
     meta=[1 if zero or end else 1+d,int(bool(end)),good,len(replies),2 if b.is_repetition(2) else 1,int(b.is_check()),active,support,retained,material]
-    b.pop();return meta
+    defended=defended_retention(b,end)
+    b.pop();return meta,defended
 def ranked(b,o,proc):
     opts=o.analyze(b)
     if b.turn:return [(x,None) for x in opts]
     v=max(x[2] for x in opts);eligible=[x[0].uci() for x in opts if x[2]==v]
     scores={x["uci"]:x["score"] for x in call(proc,fen=fen(b),moves=eligible)} if len(eligible)>1 else {}
-    out=[(x,pressure(b,o,x)+[scores.get(x[0].uci(),0)]) for x in opts]
+    out=[]
+    for x in opts:
+        meta,defended=pressure(b,o,x)
+        out.append((x,meta+[scores.get(x[0].uci(),0),defended]))
     return sorted(out,key=lambda a:rank(*a))
 def rebuild(r,o,proc):
     b=chess.Board(r["fen"]);goal=r["objective"];states=[];pv=[]
@@ -77,8 +95,13 @@ def main():
         # Exact user's Qe1 branch and the two preceding race moves are also cached.
         if args.theme=="races":
             b=chess.Board("3K4/8/4P3/8/1p6/k7/8/8 w - - 0 1")
-            for u in ("e6e7","b4b3","e7e8q","b3b2","e8e1"):
-                o.row(b);b.push_uci(u)
+            for u in ("e6e7","b4b3","e7e8q","b3b2","e8e1","a3a2","e1a5","a2b1","d8d7","b1c2","a5a2","c2c1","a2c4","c1d2","c4b3"):
+                o.row(b)
+                for m in list(b.legal_moves):
+                    b.push(m)
+                    if not terminal(b):o.row(b)
+                    b.pop()
+                b.push_uci(u)
             o.row(b)
             for m in list(b.legal_moves):
                 b.push(m);o.row(b);b.pop()
