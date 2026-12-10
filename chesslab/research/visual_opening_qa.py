@@ -20,13 +20,16 @@ with sync_playwright() as pw:
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(BASE,wait_until="networkidle");wait_ready(page)
     print("DESKTOP_METRICS",json.dumps(metrics(page)),flush=True)
+    assert page.locator("#board").bounding_box()["y"]<240
     capture(page,"DESKTOP",True)
-    page.locator("details").filter(has_text="Repertoire paths").locator("summary").click()
+    page.locator("#tree").evaluate("(e)=>e.closest('details').open=true")
     page.locator("#tree").scroll_into_view_if_needed()
     capture(page,"TREE")
     page.set_viewport_size({"width":390,"height":844})
     page.evaluate("scrollTo(0,0)")
     print("MOBILE_METRICS",json.dumps(metrics(page)),flush=True)
+    assert page.locator("#board").bounding_box()["y"]<240
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     capture(page,"MOBILE_TOP")
     page.locator("#board").scroll_into_view_if_needed();capture(page,"MOBILE_BOARD")
     page.locator("#recommendations").locator("article").first.scroll_into_view_if_needed()
