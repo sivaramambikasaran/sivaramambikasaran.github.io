@@ -80,6 +80,35 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
                 response=page.evaluate("""async () => {let m=choices.find(a=>a.uci==='e8e1')?.m;if(!m)throw Error('Qe1 unavailable');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error('Qe1 lookup failed');return {history,retained:s.b.some(x=>x==='p'),fen:R.fen(s)}}""")
                 assert response["history"][4]=="Qe1" and response["retained"],response
                 assert not response["history"][5].startswith("b1="),response
+                # The actual Qe1 branch is different from the stored reference.
+                replay=page.evaluate("""async () => {
+                    let before=JSON.stringify({s,states,history,choices,ended,recorded,store}),raw=localStorage.getItem(KEY);
+                    let last=playedFrames.length-1,labels=history.slice(),frames=playedFrames.slice();
+                    if(last!==history.length||frames.some(f=>!f.ended&&!f.options?.length))throw Error("missing actual tablebase frame");
+                    let expected=[];
+                    for(let i=0;i<=last;i++){
+                        let f=frames[i],opts=f.ended?[]:await analyze(f.state,epoch,frames.slice(0,i+1).map(x=>x.state));
+                        let best=Math.max(...opts.map(a=>a.v));
+                        expected.push(opts.map(a=>{let v=f.state.t==="w"?a.v:-a.v;return [a.san,v===1?"White wins":v===0?"Draw":"Black wins",a.v===best?"correct":"incorrect"]}).sort((a,b)=>a[0].localeCompare(b[0])));
+                    }
+                    function check(i){
+                        let got=Array.from($("alternatives").children,r=>[r.children[0].textContent,r.children[1].textContent,r.children[1].className]).sort((a,b)=>a[0].localeCompare(b[0]));
+                        if(JSON.stringify(got)!==JSON.stringify(expected[i])||$("fen").textContent!==R.fen(frames[i].state))throw Error("wrong replay table/FEN "+i);
+                        let shown=labels.slice(0,i).map((m,j)=>(j%2===0?1+Math.floor(j/2)+". ":"")+m).join(" ");
+                        if($("history").textContent!==shown||!Array.from($("board").children).every(b=>b.disabled))throw Error("wrong replay history or interactive board");
+                    }
+                    $("reviewLine").click();check(0);
+                    for(let i=1;i<=last;i++){$("replayForward").click();check(i)}
+                    for(let i=last-1;i>=0;i--){$("replayBack").click();check(i)}
+                    $("replayLast").click();check(last);$("replayExit").click();
+                    if(!assisted||before!==JSON.stringify({s,states,history,choices,ended,recorded,store})||raw!==localStorage.getItem(KEY))throw Error("review mutated live attempt or progress");
+                    $("demo").click();$("step").click();let solutionFen=$("fen").textContent;
+                    $("reviewLine").click();$("replayLast").click();check(last);$("replayExit").click();
+                    if($("fen").textContent!==solutionFen)throw Error("did not restore demonstration");
+                    return last;
+                }""")
+                assert replay==6,replay
+
             if manifest.get("runtimeReplyPolicy",0)>=6:
                 defence=page.evaluate("""async () => {
                     idx=list.findIndex(x=>x.id==='KPKP-e1049d10402a');reset(false,false);
@@ -96,6 +125,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         # Run all games through the actual training interface; strong-cache runs must not require the network.
         result=page.evaluate("""async () => {let n=0;for(let i=0;i<positions.length;i++){idx=i;reset(false,false);await prepare(epoch);for(let j=0;j<500&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+' no cached choice');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+' unexpected remote branch')}if(!ended||!recorded||!store.reviews[p.id].success)throw Error(p.id+' incomplete '+JSON.stringify({fen:R.fen(s),history,ended,recorded,assisted,mistake,feedback:$("feedback").textContent,review:store.reviews[p.id]}));n++}return n}""")
         assert result==manifest["count"]
+        # Review a completed real game, including the terminal frame, without regrading.
+        completed=page.evaluate("""() => {
+            const before=JSON.stringify({s,states,history,ended,assisted,mistake,recorded,store}),raw=localStorage.getItem(KEY),last=playedFrames.length-1;
+            if(!ended||!recorded||last!==history.length)throw Error("missing completed line");
+            $("reviewLine").click();$("replayLast").click();
+            if($("alternatives").children.length||$("fen").textContent!==R.fen(s))throw Error("terminal replay shows stale alternatives");
+            $("replayFirst").click();
+            if(!$("alternatives").children.length||$("fen").textContent!==p.fen)throw Error("missing initial replay table");
+            $("replayExit").click();
+            if(before!==JSON.stringify({s,states,history,ended,assisted,mistake,recorded,store})||raw!==localStorage.getItem(KEY))throw Error("completed review regraded attempt");
+            return last;
+        }""")
+        assert completed>0
+
         if strong_cache:assert not unexpected,unexpected[:5]
         page.locator("#theme").select_option("critical");page.wait_for_function("!!choices && !busy")
         assert page.evaluate("list.length")==manifest["criticalRaceCount"]
