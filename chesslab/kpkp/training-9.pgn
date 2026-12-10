@@ -8,7 +8,7 @@
 [FEN "8/1k6/4P3/8/8/7p/8/K7 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. e7 ( 1. Ka2 { White loses } ) ( 1. Kb2 { White loses } ) ( 1. Kb1 { White loses } ) 1... h2 2. Ka2 h1=Q 3. e8=Q Qh7 4. Ka1 Qf5 5. Ka2 Kc7 6. Ka1 Qd5 7. Kb1 Qc4 8. Ka1 Qd5 9. Kb1 Qc4 10. Ka1 Kd6 11. Kb1 Qg4 12. Ka1 Qf5 13. Ka2 Kc7 14. Ka1 Kb7 15. Ka2 Qf6 16. Ka3 Kc7 17. Ka2 Qf3 18. Ka1 Qf5 19. Ka2 Kb7 20. Ka1 Qd5 21. Kb1 Kc7 22. Ka1 Kb7 23. Kb1 Kc7 24. Ka1 Qf5 25. Ka2 Kb7 26. Ka1 Ka7 27. Ka2 Qf6 28. Ka3 Kb7 29. Ka2 Kc7 30. Ka3 Qg7 31. Ka2 Kb7 32. Ka3 Kc7 33. Ka2 Kb7 34. Ka3 Qf6 35. Ka2 Kc7 36. Ka3 Qf5 37. Ka2 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. e7 ( 1. Ka2 { White loses } ) ( 1. Kb2 { White loses } ) ( 1. Kb1 { White loses } ) 1... h2 2. Ka2 h1=Q 3. e8=Q Qh7 4. Ka1 Qf5 5. Ka2 Kc7 6. Ka1 Qd5 7. Kb1 Qc4 8. Ka1 Qd5 9. Kb1 Qc4 10. Ka1 Kd6 11. Kb1 Qg4 12. Ka1 Qf5 13. Ka2 Kc7 14. Ka1 Kb7 15. Ka2 Qf6 16. Ka3 Kc7 17. Ka2 Qf3 18. Ka1 Qf5 19. Ka2 Kb7 20. Ka1 Qd5 21. Kb1 Kc7 22. Ka1 Kb7 23. Kb1 Kc7 24. Ka1 Qf5 25. Ka2 Kb7 26. Ka1 Ka7 27. Ka2 Qf6 28. Ka3 Kb7 29. Ka2 Kc7 30. Ka3 Qg7 31. Ka2 Kb7 32. Ka3 Kc7 33. Ka2 Kb7 34. Ka3 Qf6 35. Ka2 Kc7 36. Ka3 Qf5 37. Ka2 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-633552492189 | critical"]
 [Site "ChessLab original"]
@@ -20,7 +20,7 @@
 [FEN "8/3k4/PK6/8/8/5p2/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. a7 ( 1. Kc5 { White loses } ) ( 1. Ka5 { White loses } ) ( 1. Ka7 { White loses } ) ( 1. Kb5 { White loses } ) ( 1. Kb7 { White loses } ) 1... f2 2. a8=Q f1=Q 3. Qa2 Qf3 4. Qa1 Qc6+ 5. Ka7 Kc7 6. Qa5+ Kc8 7. Qa6+ Kc7 8. Qa5+ Kc8 9. Qa6+ Kc7 10. Qa5+ { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. a7 ( 1. Kc5 { White loses } ) ( 1. Ka5 { White loses } ) ( 1. Ka7 { White loses } ) ( 1. Kb5 { White loses } ) ( 1. Kb7 { White loses } ) 1... f2 2. a8=Q f1=Q 3. Qa2 Qf3 4. Qa1 Qc6+ 5. Ka7 Kc7 6. Qa5+ Kc8 7. Qa6+ Kc7 8. Qa5+ Kc8 9. Qa6+ Kc7 10. Qa5+ { threefold repetition } 1/2-1/2
 
 [Event "KPKP-811633a8a864 | critical"]
 [Site "ChessLab original"]
@@ -32,7 +32,7 @@
 [FEN "8/K7/8/1P6/4k3/3p4/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. b6 ( 1. Ka6 { White loses } ) ( 1. Ka8 { White loses } ) ( 1. Kb6 { White loses } ) ( 1. Kb7 { White loses } ) ( 1. Kb8 { White loses } ) 1... d2 2. b7 d1=Q 3. b8=Q Qd3 4. Ka8 Qc3 5. Ka7 Kd5 6. Ka6 Ke4 7. Ka7 Kf3 8. Ka6 Kg2 9. Ka7 Qf6 10. Ka8 Qd4 11. Kb7 Qf6 12. Ka8 Qd4 13. Kb7 Qf6 14. Ka8 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. b6 ( 1. Ka6 { White loses } ) ( 1. Ka8 { White loses } ) ( 1. Kb6 { White loses } ) ( 1. Kb7 { White loses } ) ( 1. Kb8 { White loses } ) 1... d2 2. b7 d1=Q 3. b8=Q Qd3 4. Ka8 Qc3 5. Ka7 Kd5 6. Ka6 Ke4 7. Ka7 Kf3 8. Ka6 Kg2 9. Ka7 Qf6 10. Ka8 Qd4 11. Kb7 Qf6 12. Ka8 Qd4 13. Kb7 Qf6 14. Ka8 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-0bad4714b8f6 | critical"]
 [Site "ChessLab original"]
@@ -44,7 +44,7 @@
 [FEN "8/8/8/P4K2/8/3p1k2/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. a6 ( 1. Ke5 { White loses } ) ( 1. Ke6 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kg5 { White loses } ) ( 1. Kg6 { White loses } ) 1... d2 2. a7 d1=Q 3. a8=Q+ Kg3 4. Qa2 Qd4 5. Qa3+ Kg2 6. Qa2+ Kf1 7. Qa3 Kg2 8. Qa2+ Kf3 9. Qa3+ Ke2 10. Qa2+ Kd1 11. Qa3 Kc2 12. Qa2+ Kc1 13. Qa3+ Kb1 14. Qa5 Kb2 15. Qa6 Qb4 16. Qa7 Qd6 17. Qa4 Qd8 18. Qa6 Qc7 19. Qa4 Qd8 20. Qa6 Qc7 21. Qa4 Qb6 22. Qa8 Qh6 23. Qa4 Qh5+ 24. Ke6 Qc5 25. Qa6 Kb1 26. Qa4 Kb2 27. Qa6 Kb3 28. Qa1 Qf8 29. Qa5 Qe8+ 30. Kd6 Kb2 31. Qa7 Qg6+ 32. Kc7 Qf7+ 33. Kb6 Qf2+ 34. Ka6 Qf8 35. Ka5 Qa3+ 36. Kb6 Qe3+ 37. Ka6 Qe5 38. Kb6 Qd4+ 39. Ka6 Qe5 40. Kb6 Qd4+ 41. Ka6 Qd8 42. Kb5 Qg8 43. Qa4 Qe8+ 44. Ka5 Qe6 45. Qb4+ Kc2 46. Ka4 Qd5 47. Ka3 Qd3+ 48. Ka4 Qd5 49. Ka3 Qd3+ 50. Ka4 Qe3 51. Ka5 Kc1 52. Ka4 Qa7+ 53. Kb3 { fifty-move claim } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. a6 ( 1. Ke5 { White loses } ) ( 1. Ke6 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kg5 { White loses } ) ( 1. Kg6 { White loses } ) 1... d2 2. a7 d1=Q 3. a8=Q+ Kg3 4. Qa2 Qd4 5. Qa3+ Kg2 6. Qa2+ Kf1 7. Qa3 Kg2 8. Qa2+ Kf3 9. Qa3+ Ke2 10. Qa2+ Kd1 11. Qa3 Kc2 12. Qa2+ Kc1 13. Qa3+ Kb1 14. Qa5 Kb2 15. Qa6 Qb4 16. Qa7 Qd6 17. Qa4 Qd8 18. Qa6 Qc7 19. Qa4 Qd8 20. Qa6 Qc7 21. Qa4 Qb6 22. Qa8 Qh6 23. Qa4 Qh5+ 24. Ke6 Qc5 25. Qa6 Kb1 26. Qa4 Kb2 27. Qa6 Kb3 28. Qa1 Qf8 29. Qa5 Qe8+ 30. Kd6 Kb2 31. Qa7 Qg6+ 32. Kc7 Qf7+ 33. Kb6 Qf2+ 34. Ka6 Qf8 35. Ka5 Qa3+ 36. Kb6 Qe3+ 37. Ka6 Qe5 38. Kb6 Qd4+ 39. Ka6 Qe5 40. Kb6 Qd4+ 41. Ka6 Qd8 42. Kb5 Qg8 43. Qa4 Qe8+ 44. Ka5 Qe6 45. Qb4+ Kc2 46. Ka4 Qd5 47. Ka3 Qd3+ 48. Ka4 Qd5 49. Ka3 Qd3+ 50. Ka4 Qe3 51. Ka5 Kc1 52. Ka4 Qa7+ 53. Kb3 { fifty-move claim } 1/2-1/2
 
 [Event "KPKP-38c7871401ee | critical"]
 [Site "ChessLab original"]
@@ -56,7 +56,7 @@
 [FEN "8/8/P7/8/K7/8/2p3k1/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. a7 ( 1. Ka3 { White loses } ) ( 1. Ka5 { White loses } ) ( 1. Kb3 { White loses } ) ( 1. Kb4 { White loses } ) ( 1. Kb5 { White loses } ) 1... c1=Q 2. a8=Q+ Kf2 3. Kb3 Qb1+ 4. Kc3 Ke3 5. Qa3 Qb6 6. Qa2 Qb7 7. Qa3 Qb6 8. Qa2 Qb7 9. Qa3 Qd5 10. Qa4 Kf3 11. Qa3 Ke2 12. Qa4 Ke3 13. Qa3 Ke4 14. Qa4+ Ke5 15. Qa3 Qf3+ 16. Kb2 Qf4 17. Qa1 Qd4+ 18. Ka2 Qxa1+ 19. Kxa1 { insufficient material } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. a7 ( 1. Ka3 { White loses } ) ( 1. Ka5 { White loses } ) ( 1. Kb3 { White loses } ) ( 1. Kb4 { White loses } ) ( 1. Kb5 { White loses } ) 1... c1=Q 2. a8=Q+ Kf2 3. Kb3 Qb1+ 4. Kc3 Ke3 5. Qa3 Qb6 6. Qa2 Qb7 7. Qa3 Qb6 8. Qa2 Qb7 9. Qa3 Qd5 10. Qa4 Kf3 11. Qa3 Ke2 12. Qa4 Ke3 13. Qa3 Ke4 14. Qa4+ Ke5 15. Qa3 Qf3+ 16. Kb2 Qf4 17. Qa1 Qd4+ 18. Ka2 Kd5 19. Qb1 Kc6 20. Ka3 Kc5 21. Ka2 Qe3 22. Ka1 Qf3 23. Ka2 Kc4 24. Ka1 Kc3 25. Qa2 Qh5 26. Qa3+ Kc2 27. Qa2+ Kc1 28. Qa3+ Kc2 29. Qa2+ Kc1 30. Qa3+ Kd2 31. Ka2 Kc2 32. Qa4+ Kc3 33. Qa3+ Kc2 34. Qa4+ Kc3 35. Qa3+ Kd2 36. Ka1 Qb5 37. Qa2+ Kc1 38. Qa3+ Kc2 39. Qa2+ Kc1 40. Qa3+ Kc2 41. Qa2+ Kc3 42. Qa3+ Kd2 43. Qa2+ Kc3 44. Qa3+ Kc4 45. Ka2 Qd5 46. Ka1 Qb7 47. Ka2 Qd5 48. Ka1 Qb7 49. Ka2 Qb6 50. Ka1 Qh6 51. Ka2 Qd2+ 52. Ka1 { fifty-move claim } 1/2-1/2
 
 [Event "KPKP-80f5ef2ff979 | critical"]
 [Site "ChessLab original"]
@@ -68,7 +68,7 @@
 [FEN "8/8/8/2P3k1/8/3K3p/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. c6 ( 1. Kc2 { White loses } ) ( 1. Kc3 { White loses } ) ( 1. Kc4 { White loses } ) ( 1. Kd2 { White loses } ) ( 1. Kd4 { White loses } ) ( 1. Ke2 { White loses } ) ( 1. Ke3 { White loses } ) ( 1. Ke4 { White loses } ) 1... h2 2. c7 h1=Q 3. c8=Q Kf4 4. Qb8+ Kg4 5. Qa7 Kg3 6. Qa2 Qb7 7. Qa1 Kf2 8. Qa2+ Kg1 9. Qa1+ Kf2 10. Qa2+ Kg1 11. Qa1+ Kg2 12. Qa2+ Kg3 13. Qa1 Kh2 14. Qa2+ Kh1 15. Qa1+ Kg2 16. Qa2+ Kh3 17. Qa1 Kh2 18. Qa2+ Kh1 19. Qa1+ Kg2 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. c6 ( 1. Kc2 { White loses } ) ( 1. Kc3 { White loses } ) ( 1. Kc4 { White loses } ) ( 1. Kd2 { White loses } ) ( 1. Kd4 { White loses } ) ( 1. Ke2 { White loses } ) ( 1. Ke3 { White loses } ) ( 1. Ke4 { White loses } ) 1... h2 2. c7 h1=Q 3. c8=Q Kf4 4. Qb8+ Kg4 5. Qa7 Kg3 6. Qa2 Qb7 7. Qa1 Kf2 8. Qa2+ Kg1 9. Qa1+ Kf2 10. Qa2+ Kg1 11. Qa1+ Kg2 12. Qa2+ Kg3 13. Qa1 Kh2 14. Qa2+ Kh1 15. Qa1+ Kg2 16. Qa2+ Kh3 17. Qa1 Kh2 18. Qa2+ Kh1 19. Qa1+ Kg2 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-dbc9748c5a5b | critical"]
 [Site "ChessLab original"]
@@ -80,7 +80,7 @@
 [FEN "8/7K/4P3/8/8/8/1kp5/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. e7 ( 1. Kg6 { White loses } ) ( 1. Kg7 { White loses } ) ( 1. Kg8 { White loses } ) ( 1. Kh6 { White loses } ) ( 1. Kh8 { White loses } ) 1... c1=Q 2. e8=Q Qc7+ 3. Kg6 Ka3 4. Qa8+ Kb2 5. Qe8 Kb3 6. Qa8 Qe5 7. Qa6 Qd5 8. Qa1 Kc2 9. Qa3 Qe5 10. Qa2+ Kc1 11. Qa3+ Kc2 12. Qa2+ Kd3 13. Qa3+ Kc4 14. Qa2+ Kb4 15. Qa6 Qd5 16. Qa1 Kb3 17. Qa6 Kb2 18. Qa4 Kb1 19. Qa3 Kc2 20. Qa1 Kb3 21. Qa6 Qd7 22. Qa1 Qd8 23. Qa6 Qd5 24. Qa1 Kc2 25. Qa3 Kb1 26. Qa4 Kb2 27. Qa6 Qd7 28. Qa5 Qd4 29. Qa6 Qd5 30. Qa4 Kc3 31. Qa1+ Kb4 32. Qa6 Qd7 33. Qa1 Qd5 34. Qa6 Qd7 35. Qa1 Qd2 36. Qa6 Qd5 37. Qa1 Kb5 38. Qa3 Qe5 39. Qa2 Kb4 40. Qa6 Qc7 41. Qa1 Qh2 42. Qa6 Qh1 43. Qa2 Qh8 44. Qa6 Qh1 45. Qa2 Qh8 46. Qa6 Qh3 47. Qa1 Qh2 48. Qa6 Qc7 49. Qa1 Qc4 50. Qa7 Qf4 51. Qa1 Qg4+ 52. Kf6 { fifty-move claim } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. e7 ( 1. Kg6 { White loses } ) ( 1. Kg7 { White loses } ) ( 1. Kg8 { White loses } ) ( 1. Kh6 { White loses } ) ( 1. Kh8 { White loses } ) 1... c1=Q 2. e8=Q Qc7+ 3. Kg6 Ka3 4. Qa8+ Kb2 5. Qe8 Kb3 6. Qa8 Qe5 7. Qa6 Qd5 8. Qa1 Kc2 9. Qa3 Qe5 10. Qa2+ Kc1 11. Qa3+ Kc2 12. Qa2+ Kd3 13. Qa3+ Kc4 14. Qa2+ Kb4 15. Qa6 Qd5 16. Qa1 Kb3 17. Qa6 Kb2 18. Qa4 Kb1 19. Qa3 Kc2 20. Qa1 Kb3 21. Qa6 Qd7 22. Qa1 Qd8 23. Qa6 Qd5 24. Qa1 Kc2 25. Qa3 Kb1 26. Qa4 Kb2 27. Qa6 Qd7 28. Qa5 Qd4 29. Qa6 Qd5 30. Qa4 Kc3 31. Qa1+ Kb4 32. Qa6 Qd7 33. Qa1 Qd5 34. Qa6 Qd7 35. Qa1 Qd2 36. Qa6 Qd5 37. Qa1 Kb5 38. Qa3 Qe5 39. Qa2 Kb4 40. Qa6 Qc7 41. Qa1 Qh2 42. Qa6 Qh1 43. Qa2 Qh8 44. Qa6 Qh1 45. Qa2 Qh8 46. Qa6 Qh3 47. Qa1 Qh2 48. Qa6 Qc7 49. Qa1 Qc4 50. Qa7 Qf4 51. Qa1 Qg4+ 52. Kf6 { fifty-move claim } 1/2-1/2
 
 [Event "KPKP-2f32fbc77945 | critical"]
 [Site "ChessLab original"]
@@ -92,7 +92,7 @@
 [FEN "8/5K2/2P5/1k6/8/7p/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. c7 ( 1. Ke6 { White loses } ) ( 1. Ke7 { White loses } ) ( 1. Ke8 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kf8 { White loses } ) ( 1. Kg6 { White loses } ) ( 1. Kg7 { White loses } ) ( 1. Kg8 { White loses } ) 1... h2 2. c8=Q h1=Q 3. Qb8+ Ka4 4. Qa7+ Kb5 5. Qb8+ Ka6 6. Qb2 Qe1 7. Qa2+ Kb5 8. Qa3 Qe5 9. Qa2 Qe4 10. Qa1 Kb4 11. Qa2 Kc3 12. Qa1+ Kb3 13. Qa5 Kb2 14. Qa6 Qh7+ 15. Ke8 Qc7 16. Qa4 Qb7 17. Qa5 Kb3 18. Qa1 Qd5 19. Qa6 Kb2 20. Qa4 Kb1 21. Qa3 Qd4 22. Qa5 Kb2 23. Qa6 Qd5 24. Qa4 Kc3 25. Qa1+ Kc2 26. Qa3 Qd4 27. Qa2+ Kc1 28. Qa3+ Kb1 29. Qa5 Kb2 30. Qa6 Kb3 31. Qa5 Qf6 32. Qb5+ Kc3 33. Qa4 Kb2 34. Qa5 Kb3 35. Qb5+ Kc3 36. Qa4 Kb2 37. Qa5 Qd6 38. Qa4 Qd5 39. Qa6 Kb3 40. Qa1 Kc2 41. Qa3 Qd4 42. Qa2+ Kd1 43. Qa3 Kd2 44. Qa2+ Kd3 45. Qa3+ Ke2 46. Qa2+ Kf1 47. Qa3 Kf2 48. Qa2+ Kg1 49. Qa3 Kg2 50. Qa2+ Kg3 51. Qa3+ Kg4 52. Qa2 Qa4+ { fifty-move claim } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. c7 ( 1. Ke6 { White loses } ) ( 1. Ke7 { White loses } ) ( 1. Ke8 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kf8 { White loses } ) ( 1. Kg6 { White loses } ) ( 1. Kg7 { White loses } ) ( 1. Kg8 { White loses } ) 1... h2 2. c8=Q h1=Q 3. Qb8+ Ka4 4. Qa7+ Kb5 5. Qb8+ Ka6 6. Qb2 Qe1 7. Qa2+ Kb5 8. Qa3 Qe5 9. Qa2 Qe4 10. Qa1 Kb4 11. Qa2 Kc3 12. Qa1+ Kb3 13. Qa5 Kb2 14. Qa6 Qh7+ 15. Ke8 Qc7 16. Qa4 Qb7 17. Qa5 Kb3 18. Qa1 Qd5 19. Qa6 Kb2 20. Qa4 Kb1 21. Qa3 Qd4 22. Qa5 Kb2 23. Qa6 Qd5 24. Qa4 Kc3 25. Qa1+ Kc2 26. Qa3 Qd4 27. Qa2+ Kc1 28. Qa3+ Kb1 29. Qa5 Kb2 30. Qa6 Kb3 31. Qa5 Qf6 32. Qb5+ Kc3 33. Qa4 Kb2 34. Qa5 Kb3 35. Qb5+ Kc3 36. Qa4 Kb2 37. Qa5 Qd6 38. Qa4 Qd5 39. Qa6 Kb3 40. Qa1 Kc2 41. Qa3 Qd4 42. Qa2+ Kd1 43. Qa3 Kd2 44. Qa2+ Kd3 45. Qa3+ Ke2 46. Qa2+ Kf1 47. Qa3 Kf2 48. Qa2+ Kg1 49. Qa3 Kg2 50. Qa2+ Kg3 51. Qa3+ Kg4 52. Qa2 Qa4+ { fifty-move claim } 1/2-1/2
 
 [Event "KPKP-ccd38f16087a | critical"]
 [Site "ChessLab original"]
@@ -104,7 +104,7 @@
 [FEN "8/8/8/5KP1/8/3p4/2k5/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. g6 ( 1. Ke4 { White loses } ) ( 1. Ke5 { White loses } ) ( 1. Ke6 { White loses } ) ( 1. Kf4 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kg4 { White loses } ) ( 1. Kg6 { White loses } ) 1... d2 2. g7 d1=Q 3. g8=Q Qf3+ 4. Ke5 Kb1 5. Kd4 Kb2 6. Kc5 Qb7 7. Kd4 Qc6 8. Kd3 Qb7 9. Kd4 Qe7 10. Kc4 Qa7 11. Kb4 Qa3+ 12. Kb5 Qf3 13. Kc5 Qb7 14. Kd4 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. g6 ( 1. Ke4 { White loses } ) ( 1. Ke5 { White loses } ) ( 1. Ke6 { White loses } ) ( 1. Kf4 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kg4 { White loses } ) ( 1. Kg6 { White loses } ) 1... d2 2. g7 d1=Q 3. g8=Q Qf3+ 4. Ke5 Kb1 5. Kd4 Kb2 6. Kc5 Qb7 7. Kd4 Qc6 8. Kd3 Qb7 9. Kd4 Qe7 10. Kc4 Qa7 11. Kb4 Qa3+ 12. Kb5 Qf3 13. Kc5 Qb7 14. Kd4 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-61ca9249e0b3 | critical"]
 [Site "ChessLab original"]
@@ -116,7 +116,7 @@
 [FEN "8/6K1/1P6/k7/8/5p2/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. b7 ( 1. Kf6 { White loses } ) ( 1. Kf7 { White loses } ) ( 1. Kf8 { White loses } ) ( 1. Kg6 { White loses } ) ( 1. Kg8 { White loses } ) ( 1. Kh6 { White loses } ) ( 1. Kh7 { White loses } ) ( 1. Kh8 { White loses } ) 1... f2 2. b8=Q f1=Q 3. Qa7+ Kb4 4. Qa2 Kc3 5. Qa3+ Kc2 6. Qa2+ Kc3 7. Qa3+ Kd4 8. Qa2 Ke5 9. Qa3 Qc4 10. Qa1+ Kf5 11. Qa3 Ke6 12. Qa1 Qb4 13. Qa2+ Ke5 14. Qa1+ Kf5 15. Qa2 Qb5 16. Qa1 Qb6 17. Qa2 Qb5 18. Qa1 Qb4 19. Qa2 Qe4 20. Qa1 Qc4 21. Qa3 Kf4 22. Qa1 Qb4 23. Qa2 Kf3 24. Qa1 Kg2 25. Qa2+ Kf1 26. Qa1+ Kg2 27. Qa2+ Kg1 28. Qa1+ Kf2 29. Qa2+ Kg3 30. Qa1 Kh2 31. Qa2+ Kg1 32. Qa1+ Kf2 33. Qa2+ Kf1 34. Qa1+ Ke2 35. Qa2+ Kf3 36. Qa1 Ke2 37. Qa2+ Kd1 38. Qa1+ Kc2 39. Qa2+ Kd3 40. Qa1 Kd2 41. Qa2+ Ke1 42. Qa1+ Kd2 43. Qa2+ Ke3 44. Qa1 Ke4 45. Qa2 Ke5 46. Qa1+ Ke6 47. Qa2+ Ke7 48. Qa1 Qb6 49. Qa2 Qb5 50. Qa1 Qb6 51. Qa2 Qb5 52. Qa1 Qb2+ { fifty-move claim } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. b7 ( 1. Kf6 { White loses } ) ( 1. Kf7 { White loses } ) ( 1. Kf8 { White loses } ) ( 1. Kg6 { White loses } ) ( 1. Kg8 { White loses } ) ( 1. Kh6 { White loses } ) ( 1. Kh7 { White loses } ) ( 1. Kh8 { White loses } ) 1... f2 2. b8=Q f1=Q 3. Qa7+ Kb4 4. Qa2 Kc3 5. Qa3+ Kc2 6. Qa2+ Kc3 7. Qa3+ Kd4 8. Qa2 Ke5 9. Qa3 Qc4 10. Qa1+ Kf5 11. Qa3 Ke6 12. Qa1 Qb4 13. Qa2+ Ke5 14. Qa1+ Kf5 15. Qa2 Qb5 16. Qa1 Qb6 17. Qa2 Qb5 18. Qa1 Qb4 19. Qa2 Qe4 20. Qa1 Qc4 21. Qa3 Kf4 22. Qa1 Qb4 23. Qa2 Kf3 24. Qa1 Kg2 25. Qa2+ Kf1 26. Qa1+ Kg2 27. Qa2+ Kg1 28. Qa1+ Kf2 29. Qa2+ Kg3 30. Qa1 Kh2 31. Qa2+ Kg1 32. Qa1+ Kf2 33. Qa2+ Kf1 34. Qa1+ Ke2 35. Qa2+ Kf3 36. Qa1 Ke2 37. Qa2+ Kd1 38. Qa1+ Kc2 39. Qa2+ Kd3 40. Qa1 Kd2 41. Qa2+ Ke1 42. Qa1+ Kd2 43. Qa2+ Ke3 44. Qa1 Ke4 45. Qa2 Ke5 46. Qa1+ Ke6 47. Qa2+ Ke7 48. Qa1 Qb6 49. Qa2 Qb5 50. Qa1 Qb6 51. Qa2 Qb5 52. Qa1 Qb2+ { fifty-move claim } 1/2-1/2
 
 [Event "KPKP-6eeccd5cce99 | critical"]
 [Site "ChessLab original"]
@@ -128,7 +128,7 @@
 [FEN "8/8/4K3/3P4/8/6p1/k7/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. d6 ( 1. Kd6 { White loses } ) ( 1. Kd7 { White loses } ) ( 1. Ke5 { White loses } ) ( 1. Ke7 { White loses } ) ( 1. Kf5 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kf7 { White loses } ) 1... g2 2. d7 g1=Q 3. d8=Q Qg3 4. Qa5+ Kb3 5. Qa1 Qg2 6. Qa5 Qg6+ 7. Kd7 Qf6 8. Qa8 Qf7+ 9. Kc8 Qf8+ 10. Kb7 Qf3+ 11. Ka7 Qf6 12. Kb7 Qf3+ 13. Ka7 Qf6 14. Kb7 Qe5 15. Qa6 Qf5 16. Qa1 Qc5 17. Qa6 Qe5 18. Qa7 Qc3 19. Qa6 Qe5 20. Qa7 Qc3 21. Qa6 Kb4 22. Qa2 Kb5 23. Qa6+ Kc5 24. Qa2 Kd6 25. Qa4 Qb2+ 26. Ka6 Kc5 27. Qa5+ Kc6 28. Qa4+ Kc5 29. Qa5+ Kc6 30. Qa4+ Kc7 31. Qa5+ Kc8 32. Qa4 Kc7 33. Qa5+ Kd6 34. Qa4 Kd5 35. Qa5+ Kc4 36. Qa4+ Kd5 37. Qa5+ Kc4 38. Qa4+ Kd3 39. Qa5 Kd4 40. Qa4+ Ke3 41. Qa5 Ke4 42. Qa4+ Kf3 43. Qa5 Kg4 44. Qa4+ Kf5 45. Qa5+ Kg6 46. Qa4 Kg5 47. Qa5+ Kg4 48. Qa4+ Kg3 49. Qa5 Kf4 50. Qa4+ Kf3 51. Qa5 Ke4 52. Qa4+ Ke5 53. Qa1 { fifty-move claim } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. d6 ( 1. Kd6 { White loses } ) ( 1. Kd7 { White loses } ) ( 1. Ke5 { White loses } ) ( 1. Ke7 { White loses } ) ( 1. Kf5 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kf7 { White loses } ) 1... g2 2. d7 g1=Q 3. d8=Q Qg3 4. Qa5+ Kb3 5. Qa1 Qg2 6. Qa5 Qg6+ 7. Kd7 Qf6 8. Qa8 Qf7+ 9. Kc8 Qf8+ 10. Kb7 Qf3+ 11. Ka7 Qf6 12. Kb7 Qf3+ 13. Ka7 Qf6 14. Kb7 Qe5 15. Qa6 Qf5 16. Qa1 Qc5 17. Qa6 Qe5 18. Qa7 Qc3 19. Qa6 Qe5 20. Qa7 Qc3 21. Qa6 Kb4 22. Qa2 Kb5 23. Qa6+ Kc5 24. Qa2 Kd6 25. Qa4 Qb2+ 26. Ka6 Kc5 27. Qa5+ Kc6 28. Qa4+ Kc5 29. Qa5+ Kc6 30. Qa4+ Kc7 31. Qa5+ Kc8 32. Qa4 Kc7 33. Qa5+ Kd6 34. Qa4 Kd5 35. Qa5+ Kc4 36. Qa4+ Kd5 37. Qa5+ Kc4 38. Qa4+ Kd3 39. Qa5 Kd4 40. Qa4+ Ke3 41. Qa5 Ke4 42. Qa4+ Kf3 43. Qa5 Kg4 44. Qa4+ Kf5 45. Qa5+ Kg6 46. Qa4 Kg5 47. Qa5+ Kg4 48. Qa4+ Kg3 49. Qa5 Kf4 50. Qa4+ Kf3 51. Qa5 Ke4 52. Qa4+ Ke5 53. Qa1 { fifty-move claim } 1/2-1/2
 
 [Event "KPKP-82aeb34cb581 | critical"]
 [Site "ChessLab original"]
@@ -140,7 +140,7 @@
 [FEN "8/8/8/7P/K3k3/5p2/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. h6 ( 1. Ka3 { White loses } ) ( 1. Ka5 { White loses } ) ( 1. Kb3 { White loses } ) ( 1. Kb4 { White loses } ) ( 1. Kb5 { White loses } ) 1... f2 2. h7 f1=Q 3. h8=Q Qf7 4. Ka3 Kd3 5. Ka4 Kc4 6. Ka3 Qb7 7. Ka2 Qf7 8. Ka3 Qb7 9. Ka2 Qf7 10. Ka3 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. h6 ( 1. Ka3 { White loses } ) ( 1. Ka5 { White loses } ) ( 1. Kb3 { White loses } ) ( 1. Kb4 { White loses } ) ( 1. Kb5 { White loses } ) 1... f2 2. h7 f1=Q 3. h8=Q Qf7 4. Ka3 Kd3 5. Ka4 Kc4 6. Ka3 Qb7 7. Ka2 Qf7 8. Ka3 Qb7 9. Ka2 Qf7 10. Ka3 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-b76f4627a1cf | critical"]
 [Site "ChessLab original"]
@@ -152,7 +152,7 @@
 [FEN "6K1/8/8/3P4/2k5/7p/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. d6 ( 1. Kf7 { White loses } ) ( 1. Kf8 { White loses } ) ( 1. Kg7 { White loses } ) ( 1. Kh7 { White loses } ) ( 1. Kh8 { White loses } ) 1... h2 2. d7 h1=Q 3. d8=Q Qb7 4. Qa5 Qe7 5. Qa1 Kb3 6. Qa5 Kb2 7. Qa4 Qb7 8. Qa5 Qe7 9. Qa4 Qb7 10. Qa5 Kb3 11. Qa1 Qe4 12. Qa5 Qe7 13. Qa1 Kc2 14. Qa2+ Kc3 15. Qa1+ Kc2 16. Qa2+ Kc3 17. Qa1+ Kb3 18. Qa5 Qf6 19. Qa7 Qe5 20. Qa6 Qf5 21. Qa1 Qf2 22. Qa5 Qf6 23. Qa7 Qe5 24. Qa6 Qf5 25. Qa1 Qf2 26. Qa5 Qd4 27. Qa6 Qd7 28. Qa1 Qf5 29. Qa6 Qd7 30. Qa1 Qf5 31. Qa6 Kb2 32. Qa4 Qc5 33. Qa6 Qc7 34. Qa4 Qe7 35. Qa5 Kb3 36. Qa1 Qc5 37. Qa6 Qc7 38. Qa1 Qc5 39. Qa6 Qc7 40. Qa1 Qf4 41. Qa5 Qd4 42. Qa6 Kb4 43. Qa2 Qe4 44. Qa1 Kb3 45. Qa5 Qb7 46. Qa1 Qf3 47. Qa5 Qc6 48. Qa1 Qf3 49. Qa5 Qe3 50. Qa1 Kc2 51. Qa2+ Kc1 52. Qa1+ Kd2 53. Qa2+ { fifty-move claim } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. d6 ( 1. Kf7 { White loses } ) ( 1. Kf8 { White loses } ) ( 1. Kg7 { White loses } ) ( 1. Kh7 { White loses } ) ( 1. Kh8 { White loses } ) 1... h2 2. d7 h1=Q 3. d8=Q Qb7 4. Qa5 Qe7 5. Qa1 Kb3 6. Qa5 Kb2 7. Qa4 Qb7 8. Qa5 Qe7 9. Qa4 Qb7 10. Qa5 Kb3 11. Qa1 Qe4 12. Qa5 Qe7 13. Qa1 Kc2 14. Qa2+ Kc3 15. Qa1+ Kc2 16. Qa2+ Kc3 17. Qa1+ Kb3 18. Qa5 Qf6 19. Qa7 Qe5 20. Qa6 Qf5 21. Qa1 Qf2 22. Qa5 Qf6 23. Qa7 Qe5 24. Qa6 Qf5 25. Qa1 Qf2 26. Qa5 Qd4 27. Qa6 Qd7 28. Qa1 Qf5 29. Qa6 Qd7 30. Qa1 Qf5 31. Qa6 Kb2 32. Qa4 Qc5 33. Qa6 Qc7 34. Qa4 Qe7 35. Qa5 Kb3 36. Qa1 Qc5 37. Qa6 Qc7 38. Qa1 Qc5 39. Qa6 Qc7 40. Qa1 Qf4 41. Qa5 Qd4 42. Qa6 Kb4 43. Qa2 Qe4 44. Qa1 Kb3 45. Qa5 Qb7 46. Qa1 Qf3 47. Qa5 Qc6 48. Qa1 Qf3 49. Qa5 Qe3 50. Qa1 Kc2 51. Qa2+ Kc1 52. Qa1+ Kd2 53. Qa2+ { fifty-move claim } 1/2-1/2
 
 [Event "KPKP-844155331327 | critical"]
 [Site "ChessLab original"]
@@ -164,7 +164,7 @@
 [FEN "8/5K2/8/6P1/8/1p6/3k4/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. g6 ( 1. Ke6 { White loses } ) ( 1. Ke7 { White loses } ) ( 1. Ke8 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kf8 { White loses } ) ( 1. Kg6 { White loses } ) ( 1. Kg7 { White loses } ) ( 1. Kg8 { White loses } ) 1... b2 2. g7 b1=Q 3. g8=Q Qa2+ 4. Kf8 Qa8+ 5. Kf7 Qd5+ 6. Kf8 Qe4 7. Kf7 Qc4+ 8. Kf8 Qe4 9. Kf7 Qc4+ 10. Kf8 Qc8+ 11. Kf7 Qh3 12. Ke7 Qf3 13. Kd6 Qb7 14. Kc5 Kc3 15. Kd6 Kd4 16. Qa2 Kd3 17. Qa1 Kd2 18. Qa2+ Kd3 19. Qa1 Kd2 20. Qa2+ Kc3 21. Qg8 Kd4 22. Qa2 Ke3 23. Qa1 Ke2 24. Qa2+ Kd1 25. Qa1+ Kc2 26. Qa2+ Kc3 27. Qg8 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. g6 ( 1. Ke6 { White loses } ) ( 1. Ke7 { White loses } ) ( 1. Ke8 { White loses } ) ( 1. Kf6 { White loses } ) ( 1. Kf8 { White loses } ) ( 1. Kg6 { White loses } ) ( 1. Kg7 { White loses } ) ( 1. Kg8 { White loses } ) 1... b2 2. g7 b1=Q 3. g8=Q Qa2+ 4. Kf8 Qa8+ 5. Kf7 Qd5+ 6. Kf8 Qe4 7. Kf7 Qc4+ 8. Kf8 Qe4 9. Kf7 Qc4+ 10. Kf8 Qc8+ 11. Kf7 Qh3 12. Ke7 Qf3 13. Kd6 Qb7 14. Kc5 Kc3 15. Kd6 Kd4 16. Qa2 Kd3 17. Qa1 Kd2 18. Qa2+ Kd3 19. Qa1 Kd2 20. Qa2+ Kc3 21. Qg8 Kd4 22. Qa2 Ke3 23. Qa1 Ke2 24. Qa2+ Kd1 25. Qa1+ Kc2 26. Qa2+ Kc3 27. Qg8 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-f685e724c964 | critical"]
 [Site "ChessLab original"]
@@ -176,7 +176,7 @@
 [FEN "8/8/P7/8/7K/8/5p2/k7 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. a7 ( 1. Kg3 { White loses } ) ( 1. Kg4 { White loses } ) ( 1. Kg5 { White loses } ) ( 1. Kh3 { White loses } ) ( 1. Kh5 { White loses } ) 1... f1=Q 2. a8=Q+ Kb1 3. Qa3 Qb5 4. Qa7 Kb2 5. Qa8 Qd7 6. Qa5 Qd6 7. Qa4 Qd5 8. Qa6 Qf5 9. Qa4 Qd5 10. Qa6 Qf5 11. Qa4 Qc5 12. Qa6 Qd5 13. Qa4 Kb1 14. Qa3 Kc2 15. Qa1 Qf3 16. Qa2+ Kc1 17. Qa1+ Kc2 18. Qa2+ Kc1 19. Qa1+ Kd2 20. Qa2+ Kd1 21. Qa1+ Kd2 22. Qa2+ Kd1 23. Qa1+ Ke2 24. Qa2+ Kd3 25. Qa1 Qg2 26. Qa3+ Kc4 27. Qa1 Kb4 28. Qa6 Qf3 29. Qa1 Qg2 30. Qa6 Qf3 31. Qa1 Kb3 32. Qa5 Qe3 33. Qa1 Kc2 34. Qa2+ Kc1 35. Qa1+ Kc2 36. Qa2+ Kc1 37. Qa1+ Kd2 38. Qa2+ Kc3 39. Qa1+ Kb3 40. Qa5 Kc4 41. Qa1 Kb5 42. Qa2 Qf3 43. Qa1 Qe3 44. Qa2 Qf3 45. Qa1 Kb6 46. Qa2 Kb7 47. Qa1 Kb6 48. Qa2 Kb7 49. Qa1 Qg2 50. Qa3 Qd2 51. Qa1 Qf4+ 52. Kh3 { fifty-move claim } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. a7 ( 1. Kg3 { White loses } ) ( 1. Kg4 { White loses } ) ( 1. Kg5 { White loses } ) ( 1. Kh3 { White loses } ) ( 1. Kh5 { White loses } ) 1... f1=Q 2. a8=Q+ Kb1 3. Qa3 Qb5 4. Qa7 Kb2 5. Qa8 Qd7 6. Qa5 Qd6 7. Qa4 Qd5 8. Qa6 Qf5 9. Qa4 Qd5 10. Qa6 Qf5 11. Qa4 Qc5 12. Qa6 Qd5 13. Qa4 Kb1 14. Qa3 Kc2 15. Qa1 Qf3 16. Qa2+ Kc1 17. Qa1+ Kc2 18. Qa2+ Kc1 19. Qa1+ Kd2 20. Qa2+ Kd1 21. Qa1+ Kd2 22. Qa2+ Kd1 23. Qa1+ Ke2 24. Qa2+ Kd3 25. Qa1 Qg2 26. Qa3+ Kc4 27. Qa1 Kb4 28. Qa6 Qf3 29. Qa1 Qg2 30. Qa6 Qf3 31. Qa1 Kb3 32. Qa5 Qe3 33. Qa1 Kc2 34. Qa2+ Kc1 35. Qa1+ Kc2 36. Qa2+ Kc1 37. Qa1+ Kd2 38. Qa2+ Kc3 39. Qa1+ Kb3 40. Qa5 Kc4 41. Qa1 Kb5 42. Qa2 Qf3 43. Qa1 Qe3 44. Qa2 Qf3 45. Qa1 Kb6 46. Qa2 Kb7 47. Qa1 Kb6 48. Qa2 Kb7 49. Qa1 Qg2 50. Qa3 Qd2 51. Qa1 Qf4+ 52. Kh3 { fifty-move claim } 1/2-1/2
 
 [Event "KPKP-bec01d8886e7 | critical"]
 [Site "ChessLab original"]
@@ -188,7 +188,7 @@
 [FEN "3K4/8/8/7P/8/5p2/7k/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. h6 ( 1. Kc7 { White loses } ) ( 1. Kc8 { White loses } ) ( 1. Kd7 { White loses } ) ( 1. Ke7 { White loses } ) ( 1. Ke8 { White loses } ) 1... f2 2. h7 f1=Q 3. h8=Q+ Kg3 4. Kc7 Qf3 5. Kb6 Qd5 6. Ka6 Kg4 7. Ka7 Qd6 8. Ka8 Qe7 9. Kb8 Kg3 10. Ka8 Kg2 11. Kb8 Qf7 12. Ka8 Qe7 13. Kb8 Kg1 14. Ka8 Qg5 15. Ka7 Kg2 16. Ka6 Qe7 17. Ka5 Kg3 18. Ka4 Kg2 19. Ka5 Kg3 20. Ka4 Kg2 21. Ka5 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. h6 ( 1. Kc7 { White loses } ) ( 1. Kc8 { White loses } ) ( 1. Kd7 { White loses } ) ( 1. Ke7 { White loses } ) ( 1. Ke8 { White loses } ) 1... f2 2. h7 f1=Q 3. h8=Q+ Kg3 4. Kc7 Qf3 5. Kb6 Qd5 6. Ka6 Kg4 7. Ka7 Qd6 8. Ka8 Qe7 9. Kb8 Kg3 10. Ka8 Kg2 11. Kb8 Qf7 12. Ka8 Qe7 13. Kb8 Kg1 14. Ka8 Qg5 15. Ka7 Kg2 16. Ka6 Qe7 17. Ka5 Kg3 18. Ka4 Kg2 19. Ka5 Kg3 20. Ka4 Kg2 21. Ka5 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-05b0948db797 | critical"]
 [Site "ChessLab original"]
@@ -200,7 +200,7 @@
 [FEN "8/8/7P/8/8/1K6/4p3/1k6 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. h7 ( 1. Ka3 { White loses } ) ( 1. Ka4 { White loses } ) ( 1. Kb4 { White loses } ) ( 1. Kc3 { White loses } ) ( 1. Kc4 { White loses } ) 1... e1=Q 2. h8=Q Qd1+ 3. Ka3 Qd2 4. Ka4 Qd6 5. Ka5 Ka2 6. Ka4 Qe7 7. Ka5 Kb3 8. Ka6 Kc4 9. Kb6 Qf7 10. Ka6 Qe7 11. Kb6 Qf7 12. Ka6 Kc5 13. Qa1 Qb3 14. Qc1+ Kd6 15. Ka5 Kd7 16. Ka6 Qd5 17. Ka7 Qf7 18. Ka6 Qd5 19. Ka7 Qf7 20. Ka6 Qf3 21. Ka5 Qf2 22. Ka4 Qe2 23. Ka3 Qf2 24. Ka4 Qe2 25. Ka3 Qf2 26. Ka4 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. h7 ( 1. Ka3 { White loses } ) ( 1. Ka4 { White loses } ) ( 1. Kb4 { White loses } ) ( 1. Kc3 { White loses } ) ( 1. Kc4 { White loses } ) 1... e1=Q 2. h8=Q Qd1+ 3. Ka3 Qd2 4. Ka4 Qd6 5. Ka5 Ka2 6. Ka4 Qe7 7. Ka5 Kb3 8. Ka6 Kc4 9. Kb6 Qf7 10. Ka6 Qe7 11. Kb6 Qf7 12. Ka6 Kc5 13. Qa1 Qb3 14. Qc1+ Kd6 15. Ka5 Kd7 16. Ka6 Qd5 17. Ka7 Qf7 18. Ka6 Qd5 19. Ka7 Qf7 20. Ka6 Qf3 21. Ka5 Qf2 22. Ka4 Qe2 23. Ka3 Qf2 24. Ka4 Qe2 25. Ka3 Qf2 26. Ka4 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-ee7c2a27e72d | critical"]
 [Site "ChessLab original"]
@@ -212,7 +212,7 @@
 [FEN "8/K7/8/4P3/3k2p1/8/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. e6 ( 1. Ka6 { White loses } ) ( 1. Ka8 { White loses } ) ( 1. Kb6 { White loses } ) ( 1. Kb7 { White loses } ) ( 1. Kb8 { White loses } ) 1... g3 2. Ka6 g2 3. e7 g1=Q 4. e8=Q Qg7 5. Ka5 Kc5 6. Ka4 Qb2 7. Qc8+ Kd6 8. Ka5 Qb3 9. Ka6 Qb2 10. Ka5 Qb3 11. Ka6 Ke7 12. Ka5 Qb2 13. Ka4 Kd6 14. Ka5 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. e6 ( 1. Ka6 { White loses } ) ( 1. Ka8 { White loses } ) ( 1. Kb6 { White loses } ) ( 1. Kb7 { White loses } ) ( 1. Kb8 { White loses } ) 1... g3 2. Ka6 g2 3. e7 g1=Q 4. e8=Q Qg7 5. Ka5 Kc5 6. Ka4 Qb2 7. Qc8+ Kd6 8. Ka5 Qb3 9. Ka6 Qb2 10. Ka5 Qb3 11. Ka6 Ke7 12. Ka5 Qb2 13. Ka4 Kd6 14. Ka5 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-3bd543e6ca53 | critical"]
 [Site "ChessLab original"]
@@ -224,7 +224,7 @@
 [FEN "5k1K/8/8/6P1/8/1p6/8/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. g6 ( 1. Kh7 { White loses } ) 1... b2 2. g7+ Ke7 3. g8=Q b1=Q 4. Qa8 Kf7 5. Qa7+ Kf8 6. Qa3+ Kf7 7. Qa7+ Kf8 8. Qa3+ Kf7 9. Qa7+ { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. g6 ( 1. Kh7 { White loses } ) 1... b2 2. g7+ Ke7 3. g8=Q b1=Q 4. Qa8 Kf7 5. Qa7+ Kf8 6. Qa3+ Kf7 7. Qa7+ Kf8 8. Qa3+ Kf7 9. Qa7+ { threefold repetition } 1/2-1/2
 
 [Event "KPKP-83da0fccc752 | critical"]
 [Site "ChessLab original"]
@@ -236,7 +236,7 @@
 [FEN "8/8/1P6/7K/5k2/8/6p1/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. b7 ( 1. Kg6 { White loses } ) ( 1. Kh4 { White loses } ) ( 1. Kh6 { White loses } ) 1... g1=Q 2. b8=Q+ Kf5 3. Qb5+ Kf6 4. Qa5 Qg3 5. Qa1+ Kf5 6. Qa5+ Kf6 7. Qa1+ Kf5 8. Qa5+ Ke4 9. Qa1 Kf4 10. Qa4+ Kf5 11. Qa5+ { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. b7 ( 1. Kg6 { White loses } ) ( 1. Kh4 { White loses } ) ( 1. Kh6 { White loses } ) 1... g1=Q 2. b8=Q+ Kf5 3. Qb5+ Kf6 4. Qa5 Qg3 5. Qa1+ Kf5 6. Qa5+ Kf6 7. Qa1+ Kf5 8. Qa5+ Ke4 9. Qa1 Kf4 10. Qa4+ Kf5 11. Qa5+ { threefold repetition } 1/2-1/2
 
 [Event "KPKP-923aa8970bf4 | critical"]
 [Site "ChessLab original"]
@@ -248,7 +248,7 @@
 [FEN "8/8/4P3/1k6/3K4/8/1p6/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and win. Full ending; tactical opponent policy 5. } 1. e7 ( 1. Kc3 { White loses } ) ( 1. Kd3 { White loses } ) ( 1. Kd5 { White loses } ) ( 1. Ke3 { White loses } ) ( 1. Ke4 { White loses } ) ( 1. Ke5 { White loses } ) 1... b1=Q 2. e8=Q+ Ka5 3. Qa8+ Kb6 4. Qb8+ Kc6 5. Qxb1 Kd6 6. Qa2 Ke7 7. Ke5 Kd7 8. Qc2 Ke7 9. Qc7+ Ke8 10. Ke6 Kf8 11. Qf7# { checkmate } 1-0
+{ White to move and win. Full ending; tactical opponent policy 6. } 1. e7 ( 1. Kc3 { White loses } ) ( 1. Kd3 { White loses } ) ( 1. Kd5 { White loses } ) ( 1. Ke3 { White loses } ) ( 1. Ke4 { White loses } ) ( 1. Ke5 { White loses } ) 1... b1=Q 2. e8=Q+ Ka5 3. Qa8+ Kb6 4. Qb8+ Kc6 5. Qxb1 Kd6 6. Qa2 Ke7 7. Ke5 Kd7 8. Qc2 Ke7 9. Qc7+ Ke8 10. Ke6 Kf8 11. Qf7# { checkmate } 1-0
 
 [Event "KPKP-05905be9c222 | critical"]
 [Site "ChessLab original"]
@@ -260,7 +260,7 @@
 [FEN "8/6P1/8/6K1/2k5/8/1p6/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and win. Full ending; tactical opponent policy 5. } 1. g8=Q+ ( 1. Kf4 { Draw } ) ( 1. Kf6 { Draw } ) ( 1. Kg4 { Draw } ) ( 1. Kh4 { Draw } ) ( 1. Kh5 { Draw } ) ( 1. Kh6 { Draw } ) ( 1. g8=B+ { Draw } ) ( 1. Kf5 { White loses } ) ( 1. Kg6 { White loses } ) ( 1. g8=N { White loses } ) ( 1. g8=R { White loses } ) 1... Kb4 2. Qa2 Kc3 3. Qb1 Kb3 4. Kf4 Ka3 5. Ke3 Kb3 6. Kd2 Ka3 7. Kc2 Kb4 8. Qxb2+ Kc5 9. Qf6 Kd5 10. Kc3 Ke4 11. Qg5 Kf3 12. Kd3 Kf2 13. Qg4 Kf1 14. Ke3 Ke1 15. Qe2# { checkmate } 1-0
+{ White to move and win. Full ending; tactical opponent policy 6. } 1. g8=Q+ ( 1. Kf4 { Draw } ) ( 1. Kf6 { Draw } ) ( 1. Kg4 { Draw } ) ( 1. Kh4 { Draw } ) ( 1. Kh5 { Draw } ) ( 1. Kh6 { Draw } ) ( 1. g8=B+ { Draw } ) ( 1. Kf5 { White loses } ) ( 1. Kg6 { White loses } ) ( 1. g8=N { White loses } ) ( 1. g8=R { White loses } ) 1... Kb4 2. Qa2 Kc3 3. Qb1 Kb3 4. Kf4 Ka3 5. Ke3 Kb3 6. Kd2 Ka3 7. Kc2 Kb4 8. Qxb2+ Kc5 9. Qf6 Kd5 10. Kc3 Ke4 11. Qg5 Kf3 12. Kd3 Kf2 13. Qg4 Kf1 14. Ke3 Ke1 15. Qe2# { checkmate } 1-0
 
 [Event "KPKP-5f939984f84b | critical"]
 [Site "ChessLab original"]
@@ -272,7 +272,7 @@
 [FEN "8/8/k7/3P4/8/8/1p1K4/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. Kc2 ( 1. Kc3 { White loses } ) ( 1. Kd1 { White loses } ) ( 1. Kd3 { White loses } ) ( 1. Ke1 { White loses } ) ( 1. Ke2 { White loses } ) ( 1. Ke3 { White loses } ) ( 1. d6 { White loses } ) 1... Kb5 2. Kb1 Kc5 3. Ka2 b1=Q+ 4. Kxb1 Kd6 5. Ka1 Kc5 6. Kb1 Kd6 7. Ka1 Ke5 8. Ka2 Kd6 9. Ka1 { threefold repetition } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. Kc2 ( 1. Kc3 { White loses } ) ( 1. Kd1 { White loses } ) ( 1. Kd3 { White loses } ) ( 1. Ke1 { White loses } ) ( 1. Ke2 { White loses } ) ( 1. Ke3 { White loses } ) ( 1. d6 { White loses } ) 1... Kb5 2. Kb1 Kc5 3. Ka2 b1=Q+ 4. Kxb1 Kd6 5. Ka1 Kc5 6. Kb1 Kd6 7. Ka1 Ke5 8. Ka2 Kd6 9. Ka1 { threefold repetition } 1/2-1/2
 
 [Event "KPKP-9df2c84b578e | critical"]
 [Site "ChessLab original"]
@@ -284,7 +284,7 @@
 [FEN "8/8/8/3P3k/8/8/5p2/3K4 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and draw. Full ending; tactical opponent policy 5. } 1. Ke2 ( 1. Kc1 { White loses } ) ( 1. Kc2 { White loses } ) ( 1. Kd2 { White loses } ) ( 1. d6 { White loses } ) 1... f1=Q+ 2. Kxf1 Kg5 3. d6 Kf6 4. d7 Ke7 5. d8=B+ { insufficient material } 1/2-1/2
+{ White to move and draw. Full ending; tactical opponent policy 6. } 1. Ke2 ( 1. Kc1 { White loses } ) ( 1. Kc2 { White loses } ) ( 1. Kd2 { White loses } ) ( 1. d6 { White loses } ) 1... f1=Q+ 2. Kxf1 Kg5 3. d6 Kf6 4. d7 Ke7 5. d8=B+ { insufficient material } 1/2-1/2
 
 [Event "KPKP-d7d5d0838b40 | critical"]
 [Site "ChessLab original"]
@@ -296,5 +296,5 @@
 [FEN "8/2P5/4k3/8/8/8/p3K3/8 w - - 0 1"]
 [SetUp "1"]
 
-{ White to move and win. Full ending; tactical opponent policy 5. } 1. c8=Q+ ( 1. c8=B+ { White loses } ) ( 1. Kd2 { White loses } ) ( 1. Kd3 { White loses } ) ( 1. Ke3 { White loses } ) ( 1. Kf2 { White loses } ) ( 1. Kf3 { White loses } ) ( 1. c8=N { White loses } ) ( 1. c8=R { White loses } ) ( 1. Kd1 { White loses } ) ( 1. Ke1 { White loses } ) ( 1. Kf1 { White loses } ) 1... Kd6 2. Qa6+ Ke7 3. Qxa2 Kd6 4. Qa4 Ke5 5. Qc6 Kd4 6. Qd6+ Ke4 7. Kf2 Kf5 8. Kf3 Kg5 9. Qe6 Kh5 10. Kf4 Kh4 11. Qg4# { checkmate } 1-0
+{ White to move and win. Full ending; tactical opponent policy 6. } 1. c8=Q+ ( 1. c8=B+ { White loses } ) ( 1. Kd2 { White loses } ) ( 1. Kd3 { White loses } ) ( 1. Ke3 { White loses } ) ( 1. Kf2 { White loses } ) ( 1. Kf3 { White loses } ) ( 1. c8=N { White loses } ) ( 1. c8=R { White loses } ) ( 1. Kd1 { White loses } ) ( 1. Ke1 { White loses } ) ( 1. Kf1 { White loses } ) 1... Kd6 2. Qa6+ Ke7 3. Qxa2 Kd6 4. Qa4 Ke5 5. Qc6 Kd4 6. Qd6+ Ke4 7. Kf2 Kf5 8. Kf3 Kg5 9. Qe6 Kh5 10. Kf4 Kh4 11. Qg4# { checkmate } 1-0
 

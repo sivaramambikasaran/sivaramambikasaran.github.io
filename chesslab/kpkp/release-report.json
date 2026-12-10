@@ -1,14 +1,14 @@
 {
-  "policy": 5,
+  "policy": 6,
   "positions": 240,
-  "referencePlies": 7367,
-  "cacheEntries": 57794,
+  "referencePlies": 7479,
+  "cacheEntries": 58461,
   "shards": [
     {
       "theme": "races",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 13296,
+      "cachePositions": 13553,
       "unresolved": []
     },
     {
@@ -29,25 +29,25 @@
       "theme": "king",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 4659,
+      "cachePositions": 4698,
       "unresolved": []
     },
     {
       "theme": "tempo",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 10622,
+      "cachePositions": 10615,
       "unresolved": []
     },
     {
       "theme": "critical",
       "expected": 40,
       "passed": 40,
-      "cachePositions": 19124,
+      "cachePositions": 19502,
       "unresolved": []
     }
   ],
-  "changedLines": 166,
+  "changedLines": 8,
   "fixture": [
     "c6c7",
     "f3g3",
