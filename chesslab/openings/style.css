@@ -51,3 +51,5 @@ details { margin-top: 14px; padding: 12px; border: 1px solid var(--edge); border
 summary { cursor: pointer; color: var(--accent); }
 #promote { padding: 10px; margin-top: 10px; border: 1px solid var(--edge); border-radius: 8px; background: var(--deep); }
 @media(max-width:760px) { main { padding: 10px; } .layout { grid-template-columns: 1fr; gap: 12px; } .layout>section { padding: 10px; } }
+
+#auto { min-height: 0; width: auto; accent-color: var(--accent); } #role { color: var(--accent); } #tree { display:grid; gap:4px; max-height:360px; overflow:auto; margin-top:10px; } .tree-line { text-align:left; margin-left:calc(var(--indent)*8px); overflow-wrap:anywhere; min-width:0; } #coverage { color:var(--muted); }

@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {PILOT,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,loadGraph,combine,parseMasters,parseInfo,validatePV} from "./model.mjs";
+import {PILOT,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,loadGraph,combine,parseMasters,parseInfo,validatePV,opponentMove,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs";
 test("Three Knights root, legal moves, SAN and transpositions",()=>{
  const g=makeGame(PILOT);assert.equal(g.turn(),"b");assert.equal(g.fen(),"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3");
  assert(legal(g).has("g8f6"));assert.equal(identity(g),identity(makeGame(["e2e4","e7e5","b1c3","b8c6","g1f3"])));
@@ -18,3 +18,18 @@ test("local graph, transposed edge reuse, color separation, invalid import",()=>
  assert.deepEqual(loadGraph(JSON.stringify(r)),r);assert.throws(()=>addEdge(r,"white",g,"a8a1"));removeEdge(r,"white",g,"g8f6");assert.deepEqual(r,emptyGraph());
 });
 test("UCI exact score parsing",()=>{assert.deepEqual(parseInfo("info depth 18 multipv 2 score cp -23 nodes 100 pv g8f6 f1b5"),{depth:18,rank:2,kind:"cp",value:-23,uci:"g8f6",pv:["g8f6","f1b5"]});assert.equal(parseInfo("info depth 18 multipv 1 score cp 20 lowerbound pv g8f6"),null)});
+
+test("opponent modes, exclusion, explore and known gap traversal",()=>{
+ const g=makeGame(PILOT),graph=emptyGraph(),study=emptyStudy();
+ const rows=[{uci:"g8f6",engineRank:1,mastersRank:2},{uci:"f8c5",engineRank:2},{uci:"f8b4",mastersRank:1}];
+ assert.equal(opponentMove(g,graph,"white",rows,"engine").uci,"g8f6");
+ assert.equal(opponentMove(g,graph,"white",rows,"masters").uci,"f8b4");
+ assert.equal(opponentMove(g,graph,"white",rows,"random",[],()=>.99).uci,"f8b4");
+ addEdge(graph,"white",g,"g8f6");assert.notEqual(opponentMove(g,graph,"white",rows).uci,"g8f6");
+ assert.equal(opponentMove(g,graph,"white",rows,"engine",["g8f6"]).uci,"f8c5");
+ study.white.known[identity(g)]=rows;
+ assert.equal(walkRepertoire(graph,study,"white",PILOT).gaps.filter(x=>x.kind==="reply").length,2);
+ const p=[...PILOT,"g8f6"];togglePrepared(study,"white",p);assert(marked(study,"white",p));assert(!walkRepertoire(graph,study,"white",PILOT).gaps.some(x=>x.kind==="owner"));
+ assert.deepEqual(JSON.parse(JSON.stringify(loadStudy(JSON.stringify(study)))),JSON.parse(JSON.stringify(study)));
+ assert.equal(walkRepertoire(graph,study,"black",PILOT).gaps[0].kind,"owner");
+});

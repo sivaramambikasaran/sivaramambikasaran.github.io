@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page(viewport={"width":1100,"height":900})
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(BASE+"openings/?beta=1",wait_until="networkidle")
+    page.goto(BASE+"openings/?beta=2&manual=1",wait_until="networkidle")
     page.wait_for_function("document.querySelectorAll('#board button').length===64")
     assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")== "dark"
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 28, 27)"
@@ -52,4 +52,13 @@ with sync_playwright() as pw:
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not errors,errors
     print("OPENING_LIVE_BROWSER_PASS",report,"union",count,flush=True)
+    page.locator("#auto").check()
+    page.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
+    page.wait_for_function("document.querySelectorAll('#recommendations article').length>=3 && !document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+    first=page.locator("#history").inner_text()
+    page.locator("#another").click()
+    page.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move') && document.querySelector('#history').textContent!=="+repr(first),timeout=120000)
+    page.locator("#cancel").click()
+    assert not errors,errors
+    print("OPENING_LIVE_SEMI_AUTO_PASS",flush=True)
     browser.close()

@@ -58,3 +58,52 @@ export function parseInfo(line){
  if(!depth||!score||!pv)return null;
  const moves=pv[1].trim().split(/\s+/);return {depth:+depth[1],rank:rank?+rank[1]:1,kind:score[1],value:+score[2],uci:moves[0],pv:moves};
 }
+
+/** Deterministic explore prioritizes unsaved replies, then saved replies with no owner's answer. */
+export function opponentMove(g,graph,color,rows,mode="explore",exclude=[],random=Math.random){
+ const legalMoves=legal(g),saved=graph[color][identity(g)]||[];
+ let pool=rows.filter(x=>legalMoves.has(x.uci)&&!exclude.includes(x.uci)&&(x.engineRank||x.mastersRank));
+ if(!pool.length)return null;
+ if(mode==="engine")return pool.filter(x=>x.engineRank).sort((a,b)=>a.engineRank-b.engineRank)[0]||null;
+ if(mode==="masters")return pool.filter(x=>x.mastersRank).sort((a,b)=>a.mastersRank-b.mastersRank)[0]||null;
+ if(mode==="random")return pool[Math.min(pool.length-1,Math.floor(random()*pool.length))];
+ const priority=x=>{const e=saved.find(e=>e.uci===x.uci);return !e?0:!(graph[color][e.to]||[]).length?1:2};
+ return pool.sort((a,b)=>priority(a)-priority(b)||Math.min(a.engineRank||99,a.mastersRank||99)-Math.min(b.engineRank||99,b.mastersRank||99)||(a.engineRank||99)-(b.engineRank||99)||a.uci.localeCompare(b.uci))[0];
+}
+export const STUDY_STORAGE="chesslab-opening-study-v1";
+export function emptyStudy(){return {white:{known:{},prepared:[]},black:{known:{},prepared:[]}}}
+export function loadStudy(raw){
+ const result=emptyStudy();if(!raw)return result;
+ const data=JSON.parse(raw);
+ for(const color of ["white","black"]){
+  const d=data[color];if(!d||!Array.isArray(d.prepared)||!d.known||typeof d.known!=="object")throw Error("Invalid study metadata");
+  for(const p of d.prepared){if(!Array.isArray(p)||p.length>160)throw Error("Invalid prepared path");makeGame(p);result[color].prepared.push(p)}
+  for(const [fen,rows] of Object.entries(d.known)){
+   const g=new Chess(fen+" 0 1"),moves=legal(g);
+   if(identity(g)!==fen||!Array.isArray(rows)||rows.length>6)throw Error("Invalid observed union");
+   const seen=new Set();result[color].known[fen]=rows.map(x=>{if(!moves.has(x.uci)||seen.has(x.uci)||!(x.engineRank||x.mastersRank)||[x.engineRank,x.mastersRank].some(n=>n!==undefined&&(!Number.isInteger(n)||n<1||n>3)))throw Error("Invalid observed move");seen.add(x.uci);return {uci:x.uci,engineRank:x.engineRank,mastersRank:x.mastersRank}});
+  }
+ }
+ return result;
+}
+const samePath=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+export function marked(study,color,path){return study[color].prepared.some(p=>samePath(p,path))}
+export function togglePrepared(study,color,path){if(marked(study,color,path))study[color].prepared=study[color].prepared.filter(p=>!samePath(p,path));else study[color].prepared.push([...path])}
+export function walkRepertoire(graph,study,color,root,{limit=400,maxPly=100}={}){
+ const queue=[{path:[...root],ancestors:[]}],lines=[],gaps=[];let inspected=0;
+ while(queue.length&&inspected<limit){
+  const item=queue.shift(),p=item.path,g=makeGame(p),key=identity(g);inspected++;
+  const edges=graph[color][key]||[],done=marked(study,color,p),cycle=item.ancestors.includes(key),terminal=g.isGameOver(),bounded=p.length>=maxPly;
+  lines.push({path:p,san:g.history().join(" "),prepared:done,terminal,cycle});
+  if(done||cycle||terminal||bounded)continue;
+  const owner=g.turn()===(color==="white"?"w":"b");
+  if(owner&&!edges.length)gaps.push({path:p,kind:"owner"});
+  if(!owner){
+   const known=study[color].known[key];
+   if(!known)gaps.push({path:p,kind:"unknown"});
+   else for(const row of known)if(!edges.some(e=>e.uci===row.uci))gaps.push({path:[...p,row.uci],kind:"reply"});
+  }
+  for(const e of edges)queue.push({path:[...p,e.uci],ancestors:[...item.ancestors,key]});
+ }
+ return {lines,gaps,truncated:queue.length>0};
+}
