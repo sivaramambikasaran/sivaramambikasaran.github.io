@@ -61,6 +61,7 @@ with sync_playwright() as pw:
  page.reload(wait_until="networkidle")
  page.wait_for_function("document.querySelector('#pack-status').textContent.includes('saved locally')",timeout=120000)
  assert page.locator("#local-broadcast").is_checked()
+ page.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
  # Stratify over all available ply levels and both sides, using actual pack paths.
  candidates=collections.defaultdict(list)
  for e in raw["entries"]:
@@ -85,6 +86,8 @@ with sync_playwright() as pw:
   assert result["fen"].split()[:4]==e["key"].split(),result
   assert result["after"]!=result["before"] and "Engine + Broadcast 2200+ union" in result["reply"],result
   times.append(result["ms"]);paints.append(result["paintMs"]);bycolor[color].append(result["ms"])
+ assert page.evaluate("window.opponentOptionInsertions")==0
+ print("ACTUAL_PACK_OPPONENT_OPTIONS_NEVER_INSERTED_PASS",flush=True)
  assert not external,external
  assert not errors,errors
  print("ACTUAL_PACK_BROWSER_LATENCY",json.dumps({"live":a.live,"all":quant(times),"paint_proxy":quant(paints),"by_color":{k:quant(v) for k,v in bycolor.items()},"external_requests":len(external)}),flush=True)

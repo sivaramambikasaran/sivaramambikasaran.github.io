@@ -31,6 +31,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         persisted=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=horizon7');const Original=window.Worker;window.Worker=function(){throw Error('Worker must not start on cache hit')};try{const t=performance.now(),r=await analyze(['e2e4','e7e5','g1f3','b8c6','b1c3'],{depth:12});return {ms:performance.now()-t,count:r.length}}finally{window.Worker=Original}}""")
         assert persisted["count"]==3,persisted
         print("PERSISTENT_ENGINE_CACHE_PASS",json.dumps(persisted),flush=True)
+        page.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
+        # The pilot starts on Black's turn. Test recommendation cards as Black's own choices.
+        page.locator("#color").select_option("black")
         page.locator(".settings summary").click();page.locator("#depth").select_option("12");page.locator("#analyze").click()
         page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
         page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
@@ -40,6 +43,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert "PV:" not in page.locator("#recommendations").inner_text()
         assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
         print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
+        page.locator("#color").select_option("white")
+        page.locator("#analyze").click()
+        page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
+        assert page.locator("#recommendations article").count()==0
+        assert page.locator("#recommendations").is_hidden()
+        assert page.evaluate("window.opponentOptionInsertions")==0
+        print("OPPONENT_MANUAL_ANALYSIS_HIDDEN_PASS",flush=True)
         page.locator("#custom").fill("a8a1");page.locator("#add").click();assert "Illegal" in page.locator("#notice").inner_text() or "Invalid" in page.locator("#notice").inner_text()
         page.locator("#custom").fill("Nf6");page.locator("#add").click();assert "White to move" in page.locator("#turn").inner_text()
         page.locator("#back").click();assert page.get_by_role("button",name="Remove Nf6",exact=True).count()==1
@@ -57,6 +67,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             route.fulfill(json={"white":50,"draws":40,"black":30,"moves":[{"uci":u,"white":10-i,"draws":8-i,"black":6-i} for i,u in enumerate(moves)]},headers={"Access-Control-Allow-Origin":"*"})
         auto.route("https://explorer.lichess.ovh/**",fixture)
         auto.goto(url+"?manual=1");auto.wait_for_function("document.querySelectorAll('#board button').length===64")
+        auto.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
         auto.locator(".settings summary").click();auto.locator("#depth").select_option("12");auto.locator("#auto").check()
         auto.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
         auto.wait_for_function("document.querySelectorAll('#recommendations article').length>=3 && !document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
@@ -71,7 +82,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert "Opponent's turn" in auto.locator("#role").inner_text()
         auto.locator("#opponent-play").click()
         auto.wait_for_function("document.querySelector('#turn').textContent.startsWith('Black to move')",timeout=120000)
+        assert auto.evaluate("window.opponentOptionInsertions")==0
         assert not auto_errors,auto_errors
+        print("OPPONENT_OPTIONS_NEVER_INSERTED_BOTH_COLORS_PASS",flush=True)
         auto.close()
         print("SEMI_AUTO_BOTH_COLORS_PASS",flush=True)
         # Reproduce the reported 8.O-O position; use real Stockfish with
@@ -104,11 +117,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         slow.add_init_script("""const original=window.fetch;window.fetch=(url,opts)=>String(url).includes('explorer.lichess.ovh')?new Promise((resolve,reject)=>opts.signal.addEventListener('abort',()=>reject(new DOMException('Cancelled','AbortError')),{once:true})):original(url,opts);""")
         slow.goto(url+"?manual=1");slow.wait_for_function("document.querySelectorAll('#board button').length===64")
         import time
+        slow.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
         started=time.monotonic();slow.locator("#opponent-play").click()
         slow.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
         elapsed=time.monotonic()-started
         assert elapsed<8,elapsed
         assert "Engine-only fallback" in slow.locator("#last-reply").inner_text()
+        assert slow.evaluate("window.opponentOptionInsertions")==0
+        print("OPPONENT_OPTIONS_HIDDEN_ON_TIMEOUT_PASS",flush=True)
         print("MASTERS_TIMEOUT_AUTO_FALLBACK_PASS",round(elapsed,3),flush=True)
         slow.close()
         boundary=browser.new_page(viewport={"width":390,"height":844})

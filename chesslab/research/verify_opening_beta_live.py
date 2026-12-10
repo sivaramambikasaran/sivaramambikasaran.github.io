@@ -35,6 +35,8 @@ with sync_playwright() as pw:
     assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(240, 217, 181)"
     assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
     print("OPENING_DARK_THEME_PASS",flush=True)
+    page.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
+    page.locator("#color").select_option("black")
     page.locator(".settings summary").click()
     page.locator("#depth").select_option("12")
     page.locator("#analyze").click()
@@ -49,6 +51,7 @@ with sync_playwright() as pw:
     assert "PV:" not in page.locator("#recommendations").inner_text()
     assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
     print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
+    page.locator("#color").select_option("white")
     page.locator("#custom").fill("Nf6");page.locator("#add").click()
     assert "White to move" in page.locator("#turn").inner_text()
     page.locator("#back").click()
@@ -59,6 +62,7 @@ with sync_playwright() as pw:
     assert not errors,errors
     print("OPENING_LIVE_BROWSER_PASS",report,"union",count,flush=True)
     assert page.locator("#depth").input_value()=="12"
+    page.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
     started=time.monotonic()
     page.locator("#auto").check()
     page.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')",timeout=120000)
@@ -70,6 +74,8 @@ with sync_playwright() as pw:
     page.locator(".settings").evaluate("(e)=>e.open=true")
     page.locator("#cancel").click()
     assert not errors,errors
+    assert page.evaluate("window.opponentOptionInsertions")==0
+    print("LIVE_OPPONENT_OPTIONS_NEVER_INSERTED_PASS",flush=True)
     print("OPENING_LIVE_SEMI_AUTO_PASS",flush=True)
     # Exact reported position: inspect actual upstream castling UCI and
     # validate the normalized response independently of the UI.

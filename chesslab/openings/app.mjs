@@ -77,6 +77,11 @@ function click(sq){
 function dataName(){return db?.source||"Masters"}
 function renderRows(){
  const target=$("recommendations");target.replaceChildren();
+ // Opponent candidates are internal only, even during manual analysis or a partial provider response.
+ const show=ownerTurn()&&!atHorizon()&&!game.isGameOver();
+ $("recommendation-heading").textContent=show?"Choose your move":atHorizon()||game.isGameOver()?"Repertoire endpoint":"Opponent's turn";
+ $("recommendation-help").hidden=!show;target.hidden=!show;
+ if(!show)return;
  for(const row of rows){
   const a=document.createElement("article"),label=document.createElement("strong");
   a.className="move-option";label.className="move-name";label.textContent=row.san;
@@ -94,7 +99,7 @@ function renderRows(){
   const detail=document.createElement("span");
   detail.textContent=row.database?row.database.games.toLocaleString()+" games · W/D/L "+row.database.white+"/"+row.database.draws+"/"+row.database.black:(controller&&!db?"Masters pending":"Masters unavailable");
   stats.append(freq,detail);
-  const button=makeButton((ownerTurn()?"Choose ":"Override with ")+row.san,()=>choose(row.uci));button.className="move-select";
+  const button=makeButton("Choose "+row.san,()=>choose(row.uci));button.className="move-select";
   a.append(heading,evaluation,stats,button);target.append(a)
  }
 }
@@ -108,7 +113,7 @@ async function run(custom=null,{autoPlay=false}={}){
   study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();
   playOpponent();return;
  }
- $("sources").textContent="Engine and Masters loading…";notice("");
+ $("sources").textContent=ownerTurn()?"Engine and Masters loading…":"Selecting opponent reply…";notice("");
  if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective, centipawns or mate), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped; analyse for recommendations."}}return}
  // Show completed providers independently; automatic replies require the full union.
  let er=null,mr=null;
@@ -119,7 +124,7 @@ async function run(custom=null,{autoPlay=false}={}){
   rows=combine(g,eng,db);
   completeUnion=er?.status==="fulfilled"&&mr?.status==="fulfilled";
   $("sources").textContent=status()+(er&&mr?"":" · partial results");
-  renderRows();
+  if(ownerTurn())renderRows();
  };
  const settle=(promise,fn)=>promise.then(value=>{fn({status:"fulfilled",value})},reason=>{fn({status:"rejected",reason})});
  // Bound the opponent's database wait (including queue time). The owner's
@@ -140,9 +145,10 @@ async function run(custom=null,{autoPlay=false}={}){
   study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();scheduleTree()
  }
  // Opponent selection uses source ranks, never cross-evaluation: do not block on it.
- if(autoPlay&&side===color()&&!ownerTurn()){
+ if(!ownerTurn()){
   controller=null;
-  playOpponent();return
+  if(autoPlay&&side===color())playOpponent();
+  return
  }
  // On the owner's turn the choices are already clickable; fill optional scores asynchronously.
  const missing=rows.filter(x=>!x.evaluation).map(x=>x.uci);
