@@ -37,3 +37,6 @@ Use an explicit, immediately visible promotion chooser for all legal promotions.
 
 ## Critical position selection
 Do not infer a useful race merely from separated passed pawns. Require concrete tablebase-verified tactical evidence: both sides queen promptly on a reference line, or a wrong White decision permits a specific outcome-worsening Black promotion. Critical labels must be supported by stored evidence. Keep unique roots and preserve outcome-optimal opposition, full variation play and stable IDs. Distinguish a verified counterfactual from a heuristic human-difficulty claim.
+
+## Human-critical opposition
+During a genuine advanced-pawn race (including White queen versus an advancing Black pawn), exact WDL is the primary constraint; viable counter-promotion advances outrank DTZ delays. Do not equate DTZ maximisation with human difficulty. Track mixed Black king/pawn play as evidence, not an arbitrary constraint that could degrade defence. Regression fixture: 3K4/8/4P3/8/1p6/k7/8/8 w - - 0 1, expected 1.e7 b3 2.e8=Q b2 if WDL verified. A near-promotion pawn with a clear path is a geometric threat, not necessarily a forced promotion. Preserve all correct learner moves and full ending play.
