@@ -2,9 +2,9 @@ name: ChessLab KPKP published-corpus verification
 on:
   push:
     branches: [master]
-    paths: ['chesslab/kpkp/**', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', '.github/workflows/chesslab-kpkp.yml', '!chesslab/kpkp/**/*.md', '!chesslab/kpkp/release-identity.json']
+    paths: ['chesslab/kpkp/**', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', '.github/workflows/chesslab-kpkp.yml', '!chesslab/kpkp/**/*.md', '!chesslab/kpkp/release-identity.json']
   pull_request:
-    paths: ['chesslab/kpkp/**', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', '.github/workflows/chesslab-kpkp.yml', '!chesslab/kpkp/**/*.md', '!chesslab/kpkp/release-identity.json']
+    paths: ['chesslab/kpkp/**', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', '.github/workflows/chesslab-kpkp.yml', '!chesslab/kpkp/**/*.md', '!chesslab/kpkp/release-identity.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,6 +48,7 @@ jobs:
           node chesslab/kpkp/test_tactical.cjs
           node chesslab/kpkp/test_precision.cjs
           node chesslab/test_difficulty.cjs kpkp
+          node chesslab/test_completion.cjs kpkp
           if python -c 'import json; exit(json.load(open("chesslab/kpkp/manifest.json")).get("replyPolicy",0) not in (3,4))'; then python chesslab/kpkp/human.py /tmp/kpkp-syzygy --verify; fi
       - name: Install browser test dependencies
         if: hashFiles('chesslab/kpkp/manifest.json') != ''

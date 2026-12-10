@@ -10,6 +10,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
         page=browser.new_page(viewport={"width":1280,"height":900})
+        page.add_init_script("sessionStorage.setItem('chesslab-full-ending','true')")
         errors=[];page.on("pageerror",lambda err:errors.append(str(err)))
         page.goto(url+"v02/");assert page.locator(".sq").count()==64
         assert page.locator("#board img.piece-art").count()==3
@@ -117,6 +118,31 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
             assert result>=5
             page.locator("#reset").click()
             assert page.locator("#alternatives > div").count()==0
+        # Check default educational completion on every root, without changing full-game regressions.
+        checkpoint_report=page.evaluate("""() => {
+          $("mode").value="all";$("theme").value="all";$("difficulty").value="all";$("collection").value="all";
+          $("fullEnding").checked=false;list=POSITIONS;let count=0,resumed=false;
+          for(let i=0;i<list.length;i++){
+            idx=i;reset();let expected=null;
+            for(let j=0;j<220&&!ended;j++){move(C.best(s,T))}
+            if(!ended||!recorded||!store.reviews[p.id].success)throw Error("educational ending incomplete "+p.id);
+            if(checkpoint){
+              count++;if(checkpoint.kind!=="conversion"||p.t||s.kind==="P"||C.checked(s)||!C.legal(s).length||$("next").disabled||$("continueEnding").hidden)throw Error("invalid conversion checkpoint");
+              if(p.replyPolicy===7&&JSON.stringify(history)!==JSON.stringify(p.pv.slice(0,history.length).map(m=>displaySAN(m.san))))throw Error("not a reference prefix");
+              if(!resumed){
+                const raw=localStorage.getItem("chesslab-v2"),n=history.length;
+                $("reviewLine").click();$("replayLast").click();if(!$("alternatives").children.length||!$("replayStatus").textContent.includes("training checkpoint"))throw Error("checkpoint review lost alternatives");
+                $("replayExit").click();$("continueEnding").click();
+                if(ended||!fullOverride||!recorded||history.length!==n)throw Error("resume changed state");
+                for(let j=0;j<220&&!ended;j++)move(C.best(s,T));
+                if(!ended||checkpoint||!C.checked(s)||C.legal(s).length||raw!==localStorage.getItem("chesslab-v2"))throw Error("resume did not mate or regraded");
+                resumed=true
+              }
+            }
+          }
+          $("fullEnding").checked=true;idx=0;reset();return {count,resumed};
+        }""")
+        assert checkpoint_report["count"]>0 and checkpoint_report["resumed"]
         page.locator("#solution").click()
         page.locator("#step").click()
         page.locator("#flip").click();assert page.locator(".sq").first.get_attribute("aria-label").startswith("h1")

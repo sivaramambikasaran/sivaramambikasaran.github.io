@@ -38,3 +38,6 @@ Policy 6 was published successfully by the previous guard, before this migration
 
 
 The shared `difficulty.js` and `test_difficulty.cjs` are now declared common release dependencies. Both course audit triggers and live checks include the applicable difficulty module; see [DIFFICULTY.md](DIFFICULTY.md).
+
+
+Shared `completion.js` and `test_completion.cjs` are common course dependencies; both independent releases and live identity checks include them. See [COMPLETION.md](COMPLETION.md).

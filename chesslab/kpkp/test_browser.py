@@ -16,6 +16,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
         page=browser.new_page(viewport={"width":1280,"height":900})
+        page.add_init_script("sessionStorage.setItem('chesslab-full-ending','true')")
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         unexpected=[]
         def tablebase(route):
@@ -191,6 +192,38 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
             page.locator("#reset").click()
             assert page.locator("#alternatives > div").count()==0
             page.wait_for_function("!!choices && !busy")
+        # All 240 roots also complete in educational mode, at a valid
+        # checkpoint or a formal terminal position. Test the user's race exactly.
+        checkpoint_report=page.evaluate("""async () => {
+          $("mode").value="all";$("theme").value="all";$("difficulty").value="all";$("collection").value="all";
+          $("fullEnding").checked=false;list=positions;let count=0,race=null;
+          for(let i=0;i<list.length;i++){
+            idx=i;reset(false,false);await prepare(epoch);
+            for(let j=0;j<500&&!ended;j++){let m=choices?.[0]?.m;if(!m)throw Error(p.id+" no choice");submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error(p.id+" unexpected lookup")}
+            if(!ended||!recorded||!store.reviews[p.id].success)throw Error("educational ending incomplete "+p.id);
+            if(checkpoint){
+              count++;if(R.terminal(s,states)||R.checked(s)||s.b.some(x=>x==="P"||x==="p")||$("next").disabled||$("continueEnding").hidden)throw Error("invalid checkpoint");
+              if(replyPolicy>=7&&p.states.slice(0,history.length+1).some((r,j)=>R.fen(states[j])!==r[0]))throw Error("not reference prefix");
+            }
+            if(p.id==="KPKP-4bc420130d75"){
+              if(!checkpoint||checkpoint.good!==14||checkpoint.total!==23||history.length!==4)throw Error("user race checkpoint mismatch");
+              const raw=localStorage.getItem(KEY),before=R.fen(s);race=history.slice();
+              $("reviewLine").click();$("replayLast").click();
+              if($("alternatives").children.length!==23||!$("replayStatus").textContent.includes("training checkpoint"))throw Error("checkpoint review missing alternatives");
+              $("replayExit").click();$("continueEnding").click();while(busy)await new Promise(r=>setTimeout(r,0));
+              if(ended||!fullOverride||!recorded||R.fen(s)!==before)throw Error("resume changed position");
+              for(let j=0;j<500&&!ended;j++){submit(choices[0].m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error("resume lookup failed")}
+              if(!ended||checkpoint||R.terminal(s,states)?.v!==0||raw!==localStorage.getItem(KEY))throw Error("resume did not draw or regraded");
+              $("demo").click();for(let j=0;j<4;j++)$("step").click();
+              if(!checkpoint||history.length!==4||$("alternatives").children.length!==23)throw Error("demonstration checkpoint mismatch");
+              $("continueEnding").click();if(ended||!fullOverride||$("step").hidden)throw Error("demonstration did not resume");
+              while(!ended&&stepIndex<p.pv.length)$("step").click();
+              if(!ended||checkpoint||R.terminal(s,states)?.v!==0||raw!==localStorage.getItem(KEY))throw Error("demonstration terminal mismatch")
+            }
+          }
+          $("fullEnding").checked=true;idx=0;reset(false,false);await prepare(epoch);return {count,race};
+        }""")
+        assert checkpoint_report["count"]>0 and checkpoint_report["race"]==["a7","g2","a8=Q","g1=Q"]
         if strong_cache:assert not unexpected,unexpected[:5]
         page.set_viewport_size({"width":375,"height":812});assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),page.evaluate("Array.from(document.querySelectorAll(\".controls, .controls label, .controls select, .layout, .panel\")).map(e=>[e.id||e.tagName,e.getBoundingClientRect().right,innerWidth])")
         assert page.evaluate("Array.from(document.querySelectorAll(\".controls select\")).every(e=>e.getBoundingClientRect().right<=innerWidth)")
