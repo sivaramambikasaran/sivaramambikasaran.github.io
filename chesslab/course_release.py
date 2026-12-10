@@ -14,7 +14,8 @@ import subprocess
 import tempfile
 
 COMMON = ("chesslab/course_release.py", "chesslab/test_course_release.py",
-          "chesslab/difficulty.js", "chesslab/test_difficulty.cjs")
+          "chesslab/difficulty.js", "chesslab/test_difficulty.cjs",
+          "chesslab/completion.js", "chesslab/test_completion.cjs")
 COURSES = {
     "kpk": {
         "directory": "chesslab/v02",
