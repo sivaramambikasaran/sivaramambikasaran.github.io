@@ -1,0 +1,28 @@
+name: ChessLab catalogue integration
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/index.html', 'chesslab/catalogue.*', 'chesslab/course-index.json', 'chesslab/build_course_index.py', 'chesslab/test_catalogue.py', 'chesslab/v02/**', 'chesslab/kpkp/**', '.github/workflows/chesslab-catalogue.yml', '!chesslab/**/*.md', '!chesslab/**/release-identity.json']
+  pull_request:
+    paths: ['chesslab/index.html', 'chesslab/catalogue.*', 'chesslab/course-index.json', 'chesslab/build_course_index.py', 'chesslab/test_catalogue.py', 'chesslab/v02/**', 'chesslab/kpkp/**', '.github/workflows/chesslab-catalogue.yml', '!chesslab/**/*.md', '!chesslab/**/release-identity.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - run: python chesslab/test_catalogue.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogue-qa
+          path: chesslab/catalogue-*-qa.png
