@@ -1,0 +1,81 @@
+name: ChessLab Three Knights knowledge pack
+on:
+  push:
+    branches: [chesslab/three-knights-knowledge-pack]
+  workflow_dispatch:
+    inputs:
+      seed_only:
+        description: "Select positions and verify corpus, without starting deep analysis"
+        type: boolean
+        default: false
+      count:
+        description: "Position budget (1000 or 10000)"
+        default: '1000'
+      depth:
+        description: "Stockfish depth"
+        default: '24'
+permissions:
+  contents: read
+env:
+  STOCKFISH: ${{ github.workspace }}/engine/stockfish/stockfish-ubuntu-x86-64-avx2
+  COUNT: ${{ inputs.count || '1000' }}
+  DEPTH: ${{ inputs.depth || '24' }}
+jobs:
+  seed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install python-chess==1.999 zstandard==0.23.0
+      - run: |
+          mkdir engine
+          curl -fsSL --retry 3 https://github.com/official-stockfish/Stockfish/releases/download/sf_17.1/stockfish-ubuntu-x86-64-avx2.tar | tar -x -C engine
+          test -x "$STOCKFISH"
+          python chesslab/research/build_three_knights_pack.py seed --count "$COUNT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three-knights-seed
+          path: pack-build/seed.json
+  analyse:
+    if: ${{ inputs.seed_only != true }}
+    needs: seed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: three-knights-seed
+          path: pack-build
+      - run: pip install python-chess==1.999 zstandard==0.23.0
+      - run: |
+          mkdir engine
+          curl -fsSL --retry 3 https://github.com/official-stockfish/Stockfish/releases/download/sf_17.1/stockfish-ubuntu-x86-64-avx2.tar | tar -x -C engine
+          test -x "$STOCKFISH"
+          python chesslab/research/build_three_knights_pack.py analyze --shard ${{ matrix.shard }} --depth "$DEPTH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three-knights-shard-${{ matrix.shard }}
+          path: pack-build/shard-*.json
+  verify:
+    needs: analyse
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: three-knights-*
+          merge-multiple: true
+          path: pack-build
+      - run: pip install python-chess==1.999 zstandard==0.23.0
+      - run: python chesslab/research/build_three_knights_pack.py merge --depth "$DEPTH"
+      - run: node chesslab/research/verify_three_knights_pack.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three-knights-verified-pack
+          path: pack-build/three-knights.json
