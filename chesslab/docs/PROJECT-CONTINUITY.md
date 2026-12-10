@@ -115,3 +115,8 @@ The main `/chesslab/` landing page is now a catalogue rather than a redirect. Pr
 ## Catalogue QA correction
 
 Initial catalogue CI 48495583009 and 48495533990 failed the KPK review-due deep-link check after preceding catalogue checks passed. Fixed Array.filter callback passing index into due(a, now) by using a unary wrapper. Preserve the test, including due-before-new ordering and future-due exclusion. Recheck corrected run and live smoke workflow before declaring catalogue release verified.
+
+
+## New immediate blocker — defended pawn policy 6
+
+Prioritize the newly reported 8.Qb3 hanging-promotion regression before curriculum expansion. User's exact FEN is 8/3K4/8/8/8/1Q6/1p1k4/8 b - - 11 8. On equal tactical scores, a legal recapture of equal or greater material means the White capture is not free. Policy 6 adds a defended-retention count ahead of raw retention and promotion pressure, after exact root WDL and tactical minimax; no move is hardcoded. Direct JS result selects Kc1, with Qxb2+ Kxb2 a draw. Rebuild all 240 roots with policy 6, independently verify WDL and new metrics and run both previous and new browser fixtures; publish only via existing guarded release, then confirm live deployment. Keep policy 5 active until successful audited publication. Check latest runs and manifest; verify_live.py accepts matched policy versions >=5. This supersedes the older P0 checklist only where policy version changed.
