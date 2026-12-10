@@ -50,3 +50,8 @@ Added Review my line beside Show line in both KPK and KPKP trainers. Capture the
 ## Difficulty and expansion gate
 
 All courses must follow [DIFFICULTY.md](DIFFICULTY.md). Display explicitly provisional difficulty evidence, separate theoretical correctness from human difficulty and never force quotas or remove stable roots simply to raise difficulty. Current new-course expansion is deferred until existing-course upgrade gates pass.
+
+
+## Educational completion
+
+Each future course must specify objective-specific stopping predicates, separate from WDL and formal game adjudication; see [COMPLETION.md](COMPLETION.md). A routine conversion is sufficient for a pawn technique exercise but not for a dedicated mating-technique exercise. Preserve full reference evidence, optionally continue, and keep timed-cycle conventions comparable.
