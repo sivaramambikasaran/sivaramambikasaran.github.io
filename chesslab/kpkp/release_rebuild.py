@@ -6,11 +6,14 @@ import chess, chess.syzygy, chess.pgn
 from adjudication import Oracle, terminal, fen, key
 from human import retention, race_active, evidence
 from test_tactical import call
+from precision import evaluate as precision_evaluate
+import hashlib
 ROOT=Path(__file__).resolve().parent
 def rank(x,meta):
     m,san,v,d,z=x
-    dist,end,good,total,repeats,check,active,support,retained,material,tactics,defended=meta
-    return (-v,-tactics,-defended,-retained,-active,-material,-dist if v<0 else dist if v>0 else 0,end,Fraction(good,total) if total else Fraction(1),good,repeats,-support,-check,m.uci())
+    dist,end,good,total,repeats,check,active,support,retained,material,tactics,defended=meta[:12]
+    precision=meta[12] if len(meta)>12 else 0
+    return (-v,-tactics,-defended,-retained,-active,-material,-dist if v<0 else dist if v>0 else 0,end,-precision,Fraction(good,total) if total else Fraction(1),good,repeats,-support,-check,m.uci())
 def defended_retention(b,end):
     # Independent python-chess implementation of immediate recapture safety.
     weights={chess.PAWN:100,chess.KNIGHT:320,chess.BISHOP:330,chess.ROOK:500,chess.QUEEN:900,chess.KING:100000}
@@ -41,7 +44,7 @@ def pressure(b,o,x):
     meta=[1 if zero or end else 1+d,int(bool(end)),good,len(replies),2 if b.is_repetition(2) else 1,int(b.is_check()),active,support,retained,material]
     defended=defended_retention(b,end)
     b.pop();return meta,defended
-def ranked(b,o,proc):
+def ranked(b,o,proc,policy=7,benchmark=None):
     opts=o.analyze(b)
     if b.turn:return [(x,None) for x in opts]
     v=max(x[2] for x in opts);eligible=[x[0].uci() for x in opts if x[2]==v]
@@ -50,13 +53,30 @@ def ranked(b,o,proc):
     for x in opts:
         meta,defended=pressure(b,o,x)
         out.append((x,meta+[scores.get(x[0].uci(),0),defended]))
-    return sorted(out,key=lambda a:rank(*a))
-def rebuild(r,o,proc):
+    baseline=sorted(out,key=lambda a:rank(*a))
+    if policy<7:return baseline
+    tier=rank(*baseline[0])[:8]
+    eligible=[x for x,meta in baseline if rank(x,meta)[:8]==tier]
+    scores=precision_evaluate(b,o,eligible) if len(eligible)>1 else {}
+    for x,meta in out:meta.append(0 if scores is None else scores.get(x[0].uci(),0))
+    result=sorted(out,key=lambda a:rank(*a))
+    if benchmark is not None and len(eligible)>1:
+        benchmark["contests"]+=1
+        if scores is None:benchmark["budgetFallback"]+=1
+        else:
+            benchmark["scored"]+=1
+            old=baseline[0][0][0].uci();new=result[0][0][0].uci()
+            benchmark["baselinePressure"]+=scores[old]
+            benchmark["policy7Pressure"]+=scores[new]
+            benchmark["changedReplies"]+=int(old!=new)
+            assert scores[new]>=scores[old]
+    return result
+def rebuild(r,o,proc,benchmark=None):
     b=chess.Board(r["fen"]);goal=r["objective"];states=[];pv=[]
     for i in range(500):
         end=terminal(b)
         if end:break
-        choices=ranked(b,o,proc)
+        choices=ranked(b,o,proc,benchmark=benchmark)
         if not choices:raise ValueError("no moves")
         m,san,v,d,z=choices[0][0]
         if v!=(goal if b.turn else -goal):raise ValueError(f"outcome mismatch {fen(b)}: {v} expected {goal if b.turn else -goal}")
@@ -82,12 +102,15 @@ def rebuild(r,o,proc):
 def main():
     a=argparse.ArgumentParser();a.add_argument("tables");a.add_argument("theme");a.add_argument("--output",default="release-stage");args=a.parse_args()
     rows=json.loads((ROOT/f"data/{args.theme}.json").read_text());out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
-    success=[];failed=[]
+    success=[];failed=[];bench=collections.Counter();heldout=collections.Counter()
     with chess.syzygy.open_tablebase(args.tables) as tb, subprocess.Popen(["node",str(ROOT/"tactical_cli.cjs")],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1) as proc:
         o=Oracle(tb)
         for r in rows:
             try:
-                n=rebuild(r,o,proc);success.append(n)
+                local=collections.Counter()
+                n=rebuild(r,o,proc,local);success.append(n)
+                bench.update(local)
+                if int(hashlib.sha256(r["id"].encode()).hexdigest(),16)%5==0:heldout.update(local);heldout["roots"]+=1
                 print("STAGED",r["id"],len(n["pv"]),n["end"],flush=True)
             except ValueError as exc:
                 failed.append({"id":r["id"],"reason":str(exc)})
@@ -108,7 +131,7 @@ def main():
         proc.stdin.close()
         (out/f"{args.theme}.json").write_text(json.dumps(success,separators=(",",":"))+"\n")
         (out/f"cache-{args.theme}.json").write_text(json.dumps(o.raw,separators=(",",":"))+"\n")
-        report={"theme":args.theme,"expected":len(rows),"passed":len(success),"cachePositions":len(o.raw),"unresolved":failed}
+        report={"theme":args.theme,"expected":len(rows),"passed":len(success),"cachePositions":len(o.raw),"unresolved":failed,"policy":7,"benchmark":dict(bench),"heldout":dict(heldout)}
         (out/f"report-{args.theme}.json").write_text(json.dumps(report,indent=2)+"\n")
         print("RELEASE_SUMMARY",json.dumps(report),flush=True)
     if failed:raise SystemExit(1)
