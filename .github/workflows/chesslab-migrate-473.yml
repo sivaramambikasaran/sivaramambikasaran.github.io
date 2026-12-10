@@ -1,0 +1,118 @@
+name: ChessLab audited 473-exercise migration
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/research/migrate_473.py', '.github/workflows/chesslab-migrate-473.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: chesslab-migrate-473
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: staged-kpk-candidates
+          run-id: 48532364238
+          github-token: ${{ github.token }}
+          path: /tmp/candidates/kpk
+      - uses: actions/download-artifact@v4
+        with:
+          name: staged-kpkp-candidates
+          run-id: 48532364238
+          github-token: ${{ github.token }}
+          path: /tmp/candidates/kpkp
+      - run: python -m pip install python-chess==1.999 playwright==1.51.0
+      - run: python chesslab/research/migrate_473.py /tmp/candidates
+      - name: Download independent Syzygy tables
+        shell: bash
+        run: |
+          mkdir -p /tmp/tb
+          pieces=(Q R B N P)
+          names=(KQvK KRvK KBvK KNvK KPvK)
+          for ((i=0;i<5;i++)); do for ((j=i;j<5;j++)); do names+=("K${pieces[i]}vK${pieces[j]}"); done; done
+          for name in "${names[@]}"; do
+            for ext in rtbw rtbz; do
+              suffix=wdl; [[ "$ext" == rtbz ]] && suffix=dtz
+              curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-$suffix/$name.$ext" -o "/tmp/tb/$name.$ext"
+            done
+          done
+      - name: Expanded KPK exact reproduction and regression
+        run: |
+          python chesslab/test_course_release.py
+          node chesslab/v02/test_challenge.cjs
+          node chesslab/v02/test_precision.cjs
+          node chesslab/test_difficulty.cjs kpk
+          node chesslab/test_completion.cjs kpk
+          node chesslab/test_examination.cjs kpk
+          python chesslab/v02/verify.py /tmp/tb
+      - name: Expanded KPKP exact and policy regression
+        run: |
+          python chesslab/kpkp/test_draw_rules.py /tmp/tb
+          python chesslab/kpkp/test_defence.py /tmp/tb
+          python chesslab/kpkp/verify_release.py /tmp/tb
+          for t in adjudication rules challenge tactical precision; do node chesslab/kpkp/test_$t.cjs; done
+          node chesslab/test_difficulty.cjs kpkp
+          node chesslab/test_completion.cjs kpkp
+          node chesslab/test_examination.cjs
+      - run: python -m playwright install --with-deps chromium
+      - name: Expanded browser and catalogue integration
+        run: |
+          python chesslab/v02/test_browser.py
+          python chesslab/kpkp/test_browser.py /tmp/tb
+          python chesslab/test_catalogue.py
+      - name: Seal exact migration patch
+        run: |
+          git add -u
+          git add chesslab/v02/advanced-roots.json chesslab/v02/training-9.pgn chesslab/kpkp/data/advanced.json chesslab/kpkp/data/cache-advanced.json chesslab/kpkp/training-11.pgn chesslab/inventory-migration-473.json
+          git diff --cached --binary > /tmp/migration.patch
+          sha256sum /tmp/migration.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audited-473-migration
+          path: /tmp/migration.patch
+  publish:
+    needs: audit
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.publish.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: audited-473-migration
+          path: /tmp/migration
+      - id: publish
+        run: |
+          git fetch origin master
+          test "$(git rev-parse origin/master)" = "$GITHUB_SHA"
+          git apply --index /tmp/migration/migration.patch
+          git diff --cached --stat
+          git -c user.name='ChessLab verification' -c user.email='github-actions[bot]@users.noreply.github.com' commit -m 'Publish independently audited 473-exercise ChessLab inventory'
+          git push origin HEAD:master
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  live:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.commit }}
+      - run: python chesslab/verify_live.py --attempts 12 --interval 30
