@@ -1,0 +1,92 @@
+name: ChessLab Opening Studio beta packaging
+on:
+  push:
+    branches: [chesslab/opening-studio-pilot]
+    paths: ['.github/workflows/chesslab-opening-beta.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/chesslab/opening-studio-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: opening-studio-pilot-test-assets
+          run-id: 48545565135
+          github-token: ${{ github.token }}
+          path: /tmp/verified-pilot
+      - name: Reproduce exact audited dependencies
+        working-directory: chesslab/openings
+        run: |
+          set -euo pipefail
+          cp /tmp/verified-pilot/package-lock.json .
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run prepareAssets
+          diff -qr /tmp/verified-pilot/vendor vendor
+          for f in stockfish-19-lite-single.js stockfish-19-lite-single.wasm; do
+            curl --fail --location --retry 3 --max-time 120 -sS "https://github.com/nmrugg/stockfish.js/releases/download/v19.0.1/$f" -o "/tmp/$f"
+            cmp "vendor/$f" "/tmp/$f"
+          done
+          npm test
+      - name: Package matching engine source and NNUE
+        working-directory: chesslab/openings
+        run: |
+          set -euo pipefail
+          src=0d5dd7944f88c817c07a26bc4fb1905d5f9c46d6
+          git clone --depth 1 --branch v19.0.1 https://github.com/nmrugg/stockfish.js.git /tmp/stockfish-source
+          test "$(git -C /tmp/stockfish-source rev-parse HEAD)" = "$src"
+          test -z "$(git -C /tmp/stockfish-source submodule status)"
+          grep -F 'nn-61e7af4bb97d.nnue' /tmp/stockfish-source/src/evaluate.h
+          git -C /tmp/stockfish-source archive --format=tar.gz --prefix=stockfish.js-19.0.1/ HEAD > vendor/stockfish-source.tar.gz
+          curl --fail --location --retry 3 --max-time 120 -sS https://tests.stockfishchess.org/api/nn/nn-61e7af4bb97d.nnue -o vendor/nn-61e7af4bb97d.nnue
+          test "$(sha256sum vendor/nn-61e7af4bb97d.nnue | cut -c1-12)" = 61e7af4bb97d
+          (cd vendor && sha256sum * > /tmp/opening-sha256 && cp /tmp/opening-sha256 SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - name: Browser acceptance
+        working-directory: chesslab/openings
+        run: |
+          python -m pip install playwright==1.51.0 python-chess==1.999
+          python -m playwright install --with-deps chromium
+          python test_browser.py
+      - name: Seal beta package
+        run: |
+          git add -f chesslab/openings/vendor chesslab/openings/package-lock.json
+          git diff --cached --binary > /tmp/beta-assets.patch
+          sha256sum /tmp/beta-assets.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audited-opening-beta-assets
+          path: /tmp/beta-assets.patch
+  stage:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: audited-opening-beta-assets
+          path: /tmp/beta
+      - name: Stage exact audited assets on isolated branch
+        run: |
+          set -euo pipefail
+          git apply --index /tmp/beta/beta-assets.patch
+          test -z "$(git diff --cached --name-only | grep -v '^chesslab/openings/' || true)"
+          git -c user.name='ChessLab verification' -c user.email='github-actions[bot]@users.noreply.github.com' commit -m 'Stage audited opening beta assets and corresponding source'
+          git push origin HEAD:refs/heads/chesslab/opening-beta-audited
+          echo "BETA_AUDITED_COMMIT $(git rev-parse HEAD)"

@@ -1,0 +1,13 @@
+{
+  "name": "chesslab-opening-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "prepareAssets": "node prepare-assets.mjs"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "stockfish": "19.0.1"
+  }
+}

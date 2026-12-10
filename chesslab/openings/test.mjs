@@ -1,0 +1,20 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {PILOT,makeGame,legal,identity,emptyGraph,addEdge,removeEdge,loadGraph,combine,parseMasters,parseInfo,validatePV} from "./model.mjs";
+test("Three Knights root, legal moves, SAN and transpositions",()=>{
+ const g=makeGame(PILOT);assert.equal(g.turn(),"b");assert.equal(g.fen(),"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3");
+ assert(legal(g).has("g8f6"));assert.equal(identity(g),identity(makeGame(["e2e4","e7e5","b1c3","b8c6","g1f3"])));
+ assert.deepEqual(validatePV(PILOT,["g8f6","f1b5"]),["Nf6","Bb5"]);assert.throws(()=>validatePV(PILOT,["a8a1"]));
+});
+test("union ranked independently, overlap deduplicated, cross scores",()=>{
+ const g=makeGame(PILOT),row=(uci,white,draws,black)=>({uci,white,draws,black});
+ const db=parseMasters({white:50,draws:40,black:30,moves:[row("g8f6",20,20,20),row("f8c5",10,10,10),row("f8b4",5,5,5),row("d7d6",1,1,1)]},g);
+ const e=["g8f6","d7d6","g7g6"].map(uci=>({uci,depth:18}));
+ const u=combine(g,e,db,[{uci:"f8c5",depth:18},{uci:"f8b4",depth:18}]);assert.equal(u.length,5);assert.equal(u[0].mastersRank,1);assert.equal(u[1].database.games,3);assert.equal(u[3].evaluation.depth,18);assert.equal(u[2].database,null);
+ assert.throws(()=>parseMasters({white:1,draws:1,black:1,moves:[row("a8a1",1,0,0)]},g));
+ assert.equal(combine(g,[],null).length,0);
+});
+test("local graph, transposed edge reuse, color separation, invalid import",()=>{
+ const g=makeGame(PILOT),r=emptyGraph();addEdge(r,"white",g,"g8f6");addEdge(r,"white",g,"g8f6");assert.equal(r.white[identity(g)].length,1);assert.equal(Object.keys(r.black).length,0);
+ assert.deepEqual(loadGraph(JSON.stringify(r)),r);assert.throws(()=>addEdge(r,"white",g,"a8a1"));removeEdge(r,"white",g,"g8f6");assert.deepEqual(r,emptyGraph());
+});
+test("UCI exact score parsing",()=>{assert.deepEqual(parseInfo("info depth 18 multipv 2 score cp -23 nodes 100 pv g8f6 f1b5"),{depth:18,rank:2,kind:"cp",value:-23,uci:"g8f6",pv:["g8f6","f1b5"]});assert.equal(parseInfo("info depth 18 multipv 1 score cp 20 lowerbound pv g8f6"),null)});

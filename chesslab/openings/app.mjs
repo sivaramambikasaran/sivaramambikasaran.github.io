@@ -1,0 +1,70 @@
+import {PILOT,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,combine} from "./model.mjs";
+import {analyze,masters} from "./sources.mjs";
+const $=id=>document.getElementById(id);
+let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
+try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
+function color(){return $("color").value}
+function notice(t){$("notice").textContent=t}
+function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
+function invalidate(){epoch++;controller?.abort();controller=null;rows=[];db=null;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
+function go(p){invalidate();path=[...p];game=makeGame(path);selected="";render()}
+function choose(u){try{if(game.isGameOver())throw Error("Game over — go back to continue");if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();go([...path,u]);if(saved)notice("Saved continuation.")}catch(e){notice(e.message)}}
+function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
+function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
+function render(){
+ const board=$("board");board.replaceChildren();const targets=[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
+ for(let r=8;r>=1;r--)for(let f=0;f<8;f++){
+  const sq="abcdefgh"[f]+r,p=game.get(sq),b=makeButton("",()=>click(sq));b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"");
+  b.dataset.square=sq;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
+  if(p){const img=document.createElement("img");img.src="../v02/pieces/"+p.color+p.type.toUpperCase()+".svg";img.alt="";b.append(img)}
+  if(r===1||f===0){const l=document.createElement("small");l.textContent=sq;b.append(l)}board.append(b);
+ }
+ $("turn").textContent=(game.turn()==="w"?"White":"Black")+" to move"+(game.isCheck()?" · Check":"")+(game.isGameOver()?" · Game over":"");
+ $("history").textContent=game.history().map((s,i)=>(i%2===0?Math.floor(i/2)+1+". ":"")+s).join(" ");
+ $("fen").textContent=game.fen();$("back").disabled=!path.length;
+ const saved=$("saved");saved.replaceChildren();
+ for(const e of graph[color()][identity(game)]||[]){const line=document.createElement("div");line.append(makeButton(e.san,()=>go([...path,e.uci])),makeButton("Remove "+e.san,()=>{removeEdge(graph,color(),game,e.uci);persist();render()}));saved.append(line)}
+ $("stats").textContent=Object.keys(graph[color()]).length+" saved positions · "+Object.values(graph[color()]).flat().length+" continuations";
+ $("analyze").disabled=game.isGameOver();renderRows();
+}
+function click(sq){
+ if(pending.length||game.isGameOver())return;
+ const piece=game.get(sq);
+ if(piece?.color===game.turn()){selected=selected===sq?"":sq;render();return}
+ const options=[...legal(game)].filter(([,m])=>m.from===selected&&m.to===sq);
+ if(options.length===1)choose(options[0][0]);else if(options.length>1){pending=options.map(([u])=>u);$("promote").hidden=false}else notice("Choose a legal highlighted destination.");
+}
+function renderRows(){
+ const target=$("recommendations");target.replaceChildren();
+ for(const row of rows){
+  const a=document.createElement("article"),label=document.createElement("strong");label.textContent=row.san+" · "+[row.engineRank?"Engine #"+row.engineRank:"",row.mastersRank?"Masters #"+row.mastersRank:""].filter(Boolean).join(" / ");a.append(label);
+  const e=document.createElement("p"),d=document.createElement("p"),pv=document.createElement("p");
+  const v=row.evaluation;e.textContent=v?("White evaluation "+(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue/100).toFixed(2))+" · depth "+v.depth+" · "+v.version):"Engine evaluation unavailable";
+  d.textContent=row.database?row.database.games+" master games"+(db?.total?" ("+(100*row.database.games/db.total).toFixed(2)+"% of "+db.total+")":"")+" · W/D/L "+row.database.white+"/"+row.database.draws+"/"+row.database.black:"Masters statistics unavailable";
+  pv.textContent=v?"PV: "+v.sanPV.join(" "):"";
+  a.append(e,d,pv,makeButton("Add "+row.san,()=>choose(row.uci)));target.append(a)
+ }
+}
+async function run(custom=null){
+ invalidate();const at=epoch,p=[...path],g=makeGame(p),depth=+$("depth").value;
+ const c=new AbortController();controller=c;const opts={depth,signal:c.signal};
+ $("sources").textContent="Engine and Masters loading…";notice("");
+ if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective, centipawns or mate), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped; analyse for recommendations."}}return}
+ const [er,mr]=await Promise.allSettled([analyze(p,opts),masters(p,{signal:c.signal,token:$("token").value.trim()})]);
+ if(epoch!==at)return;
+ const eng=er.status==="fulfilled"?er.value:[];db=mr.status==="fulfilled"?mr.value:null;
+ const summary="Engine: "+(er.status==="fulfilled"?eng.length+" moves":"unavailable — "+er.reason.message)+" · Masters: "+(db?db.total+" games":"unavailable — "+mr.reason.message);
+ $("sources").textContent=summary;rows=combine(g,eng,db);renderRows();
+ const missing=rows.filter(x=>!x.evaluation).map(x=>x.uci);
+ if(missing.length){$("sources").textContent=summary+" · cross-evaluating Masters-only moves…";try{const x=await analyze(p,{...opts,restrict:missing});if(epoch!==at)return;rows=combine(g,eng,db,x);renderRows();$("sources").textContent=summary+" · cross-evaluation complete"}catch(e){if(epoch===at)$("sources").textContent=summary+" · cross-evaluation unavailable: "+e.message}}
+ if(epoch===at)controller=null;
+}
+$("pilot").onclick=()=>go(PILOT);$("start").onclick=()=>go([]);$("back").onclick=()=>go(path.slice(0,-1));
+$("color").onchange=()=>render();$("analyze").onclick=()=>run();$("cancel").onclick=()=>{invalidate();notice("Analysis cancelled.")};
+$("add").onclick=()=>{try{choose(readCustom())}catch(e){notice(e.message)}};
+$("eval-custom").onclick=()=>{try{run(readCustom())}catch(e){notice(e.message)}};
+$("promote-go").onclick=()=>{const u=pending.find(u=>u.endsWith($("piece").value));if(u)choose(u)};
+$("promote-cancel").onclick=()=>{$("promote").hidden=true;pending=[]};
+$("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(graph,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="chesslab-repertoire.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("import").onchange=async()=>{try{const f=$("import").files[0];if(!f)return;if(f.size>5_000_000)throw Error("File exceeds pilot limit");const next=loadGraph(await f.text());if(!confirm("Replace both local repertoires with this file?"))return;graph=next;persist();render()}catch(e){notice(e.message)}finally{$("import").value=""}};
+render();

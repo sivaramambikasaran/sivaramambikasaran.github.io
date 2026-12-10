@@ -1,0 +1,49 @@
+"""Independent byte identity and real public browser smoke test."""
+import hashlib, time, re
+from pathlib import Path
+from urllib.request import Request, urlopen
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+BASE="https://sivaramambikasaran.com/chesslab/"
+paths=["openings/"+p for p in ["index.html","style.css","app.mjs","model.mjs","sources.mjs","notices.html"]]
+paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/vendor").iterdir()) if p.is_file()]
+paths += ["v02/pieces/"+c+p+".svg" for c in "wb" for p in "KQRBNP"]
+for attempt in range(12):
+    failed=[]
+    for path in paths:
+        data=(ROOT/path).read_bytes()
+        h=hashlib.sha256(data).hexdigest()
+        try:
+            with urlopen(Request(BASE+path+"?verify="+h[:16],headers={"Cache-Control":"no-cache","User-Agent":"ChessLab-beta-verification/1.0"}),timeout=20) as response:
+                if response.status!=200 or response.read()!=data:failed.append(path)
+        except Exception as e:failed.append(path+": "+str(e))
+    if not failed:break
+    print("LIVE_BYTES_RETRY",attempt+1,failed,flush=True)
+    if attempt==11:raise SystemExit("Opening live asset mismatch")
+    time.sleep(15)
+print("OPENING_LIVE_BYTES_PASS",len(paths),"exact matches",flush=True)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    page=browser.new_page(viewport={"width":1100,"height":900})
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(BASE+"openings/?beta=1",wait_until="networkidle")
+    page.wait_for_function("document.querySelectorAll('#board button').length===64")
+    page.locator("#depth").select_option("12")
+    page.locator("#analyze").click()
+    page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && /Masters: [0-9]+ games/.test(document.querySelector('#sources').textContent)",timeout=120000)
+    page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+    count=page.locator("#recommendations article").count()
+    assert 3<=count<=6,count
+    report=page.locator("#sources").inner_text()
+    assert "unavailable" not in report,report
+    assert page.locator("#recommendations").inner_text().count("depth 12")==count
+    page.locator("#custom").fill("Nf6");page.locator("#add").click()
+    assert "White to move" in page.locator("#turn").inner_text()
+    page.locator("#back").click()
+    page.reload();page.wait_for_function("document.querySelectorAll('#board button').length===64")
+    assert page.get_by_role("button",name="Remove Nf6",exact=True).count()==1
+    page.set_viewport_size({"width":375,"height":812})
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert not errors,errors
+    print("OPENING_LIVE_BROWSER_PASS",report,"union",count,flush=True)
+    browser.close()
