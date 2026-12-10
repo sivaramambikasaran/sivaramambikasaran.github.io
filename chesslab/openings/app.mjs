@@ -8,7 +8,7 @@ function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
 function invalidate(){epoch++;controller?.abort();controller=null;rows=[];db=null;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
 function go(p){invalidate();path=[...p];game=makeGame(path);selected="";render()}
-function choose(u){try{if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();go([...path,u]);if(saved)notice("Saved continuation.")}catch(e){notice(e.message)}}
+function choose(u){try{if(game.isGameOver())throw Error("Game over — go back to continue");if(!legal(game).has(u))throw Error("Illegal move");addEdge(graph,color(),game,u);const saved=persist();go([...path,u]);if(saved)notice("Saved continuation.")}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
 function render(){
