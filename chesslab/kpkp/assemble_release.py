@@ -39,7 +39,7 @@ def main():
     for f in m["files"]:
         theme=Path(f).stem;folder=stage/theme
         rs=json.loads((folder/f"{theme}.json").read_text());report=json.loads((folder/f"report-{theme}.json").read_text())
-        assert report["passed"]==report["expected"]==40 and not report["unresolved"],report
+        assert report["policy"]==7 and report["passed"]==report["expected"]==40 and not report["unresolved"],report
         assert len(rs)==40 and all(r["theme"]==theme for r in rs)
         rows+=rs;reports.append(report);cache[theme]=f"data/cache-{theme}.json"
         shutil.copyfile(folder/f"{theme}.json",ROOT/f)
