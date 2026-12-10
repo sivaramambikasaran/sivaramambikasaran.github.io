@@ -1,4 +1,4 @@
-"""Human-critical opposition: exact WDL before viable promotion counterplay.
+"""Human-critical opposition: exact WDL, material survival, viable promotion counterplay.
 DTZ remains the tie-break outside an active race. Never force diversity at the
 expense of the theoretical outcome. The position from the user's screenshot
 is a regression fixture, not a hardcoded engine move.
@@ -15,6 +15,16 @@ def race_active(b):
     return bool(bp and chess.square_rank(next(iter(bp)))<=4 and
                 (wp and chess.square_rank(next(iter(wp)))>=3 or
                  b.pieces(chess.QUEEN,chess.WHITE) or b.pieces(chess.ROOK,chess.WHITE)))
+def retention(b,end):
+    weights={chess.PAWN:1,chess.KNIGHT:3,chess.BISHOP:3,chess.ROOK:5,chess.QUEEN:9}
+    def material():
+        units=[p.piece_type for p in b.piece_map().values() if not p.color and p.piece_type!=chess.KING]
+        return len(units),sum(weights[p] for p in units)
+    scores=[material()]
+    if not end:
+        for reply in list(b.legal_moves):
+            b.push(reply);scores.append(material());b.pop()
+    return min(x[0] for x in scores),min(x[1] for x in scores)
 def pressure(b,tb,choice):
     m,san,v,d,zero=choice
     race=race_active(b)
@@ -34,10 +44,11 @@ def pressure(b,tb,choice):
     if race and bp is not None and oldpawn is not None and not pawnmove:
         support=chess.square_distance(oldking,oldpawn)-chess.square_distance(b.king(chess.BLACK),bp)
     distance=1 if zero or end else 1+d;repeats=2 if b.is_repetition(2) else 1
-    rank=(-v,-active,-distance if v<0 else distance if v>0 else 0,
+    retained,material=retention(b,end)
+    rank=(-v,-retained,-active,-material,-distance if v<0 else distance if v>0 else 0,
           int(bool(end)),Fraction(len(good),len(replies)) if replies else Fraction(1),
           len(good),repeats,-support,-int(b.is_check()),m.uci())
-    meta=[distance,int(bool(end)),len(good),len(replies),repeats,int(b.is_check()),active,support]
+    meta=[distance,int(bool(end)),len(good),len(replies),repeats,int(b.is_check()),active,support,retained,material]
     b.pop();return rank,meta
 def ranked(b,tb,choices):
     if b.turn:return [(x,None) for x in choices]
@@ -82,6 +93,13 @@ def fixture(tb):
         if not b.turn:assert opts[0][0][0]==m,(fen(b),u,opts[0])
         b.push(m)
     print("FIXTURE_PASS",fen(b),flush=True)
+    b.push_uci("e8e1")
+    opts=ranked(b,tb,analyze(b,tb))
+    chosen,meta=opts[0]
+    queen,qmeta=next((x,a) for x,a in opts if x[0].uci()=="b2b1q")
+    assert chosen[2]==max(x[2] for x,_ in opts)
+    assert chosen[0].promotion is None and meta[8]>qmeta[8],(fen(b),opts)
+    print("MATERIAL_FIXTURE_PASS",json.dumps({"selected":chosen[0].uci(),"san":chosen[1],"wdl":chosen[2],"retained":meta[8],"promotionWdl":queen[2],"promotionRetained":qmeta[8],"candidates":[[x[0].uci(),x[2],a] for x,a in opts]}),flush=True)
 def main():
     a=argparse.ArgumentParser();a.add_argument("tables");a.add_argument("--emit",action="store_true");a.add_argument("--verify",action="store_true");a=a.parse_args()
     manifest=json.loads((ROOT/"manifest.json").read_text());rows=[r for f in manifest["files"] for r in json.loads((ROOT/f).read_text())]

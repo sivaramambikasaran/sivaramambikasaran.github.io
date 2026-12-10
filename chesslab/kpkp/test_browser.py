@@ -76,6 +76,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
             fixture=page.evaluate("""async () => {idx=list.findIndex(x=>x.id==='KPKP-e1049d10402a');reset(false,false);await prepare(epoch);for(let u of ['e6e7','e7e8q']){let m=choices.find(a=>a.uci===u)?.m;if(!m)throw Error('fixture move unavailable');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error('fixture lookup failed')}return {history,fen:R.fen(s)}}""")
             assert fixture["history"]==["e7","b3","e8=Q","b2"],fixture
             assert fixture["fen"]=="3KQ3/8/8/8/8/k7/1p6/8 w - - 0 3"
+            if manifest.get("runtimeReplyPolicy",0)>=4:
+                response=page.evaluate("""async () => {let m=choices.find(a=>a.uci==='e8e1')?.m;if(!m)throw Error('Qe1 unavailable');submit(m);while(busy)await new Promise(r=>setTimeout(r,0));if(retryAction)throw Error('Qe1 lookup failed');return {history,retained:s.b.some(x=>x==='p'),fen:R.fen(s)}}""")
+                assert response["history"][4]=="Qe1" and response["retained"],response
+                assert not response["history"][5].startswith("b1="),response
             page.evaluate("idx=0;reset(false,false)");page.evaluate("prepare(epoch)")
             page.wait_for_function("!busy && !!choices")
         # Run all games through the actual training interface; strong-cache runs must not require the network.
