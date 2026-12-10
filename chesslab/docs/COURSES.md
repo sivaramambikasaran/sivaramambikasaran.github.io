@@ -30,6 +30,10 @@ Original courses: independently generated positions, analysis and instructional 
 
 Classic courses: before importing any content, document the exact author, title, language, publication year, edition, publisher, source scan/archive URL, source access date, relevant jurisdictions, rights basis and evidence. A work being old, available online or labelled free is not sufficient. Verify public-domain status for the precise material and intended distribution, including translations, later editorial notes, annotations, diagrams and typographic additions. Exclude later protected material unless separately licensed. When jurisdiction/rights are uncertain, hold the course unpublished and seek review rather than infer clearance. Attribute original text and positions, distinguish original commentary/engine corrections from historical material, and retain a per-chapter/page/position source ledger. Verify transcribed positions and moves independently; historical analysis may be incorrect. Keep title, source attribution, rights notes, edition and corrections visible to learners. Extend registry metadata and rendering with a source/rights panel before the first classic becomes available. Do not label any course public-domain without evidence. No classic course is published at this checkpoint.
 
+## Independent release unit
+
+Each available course is an independently verifiable and releasable unit. Register its transitive dependencies, output allowlist, stable root identity, oracle, verification workflow and deployment scope as specified in [RELEASES.md](RELEASES.md). Catalogue integration is separate; inventory changes require a deliberate index migration. Shared dependencies invalidate affected courses, not unrelated content.
+
 ## Release checklist
 
 1. Add registry metadata and verified corpus index, stable IDs, accessible artwork and source metadata.
