@@ -149,7 +149,7 @@ function refreshReplayUI(){
  $("replayFirst").disabled=$("replayBack").disabled=replayAt===0;
  $("replayForward").disabled=$("replayLast").disabled=replayAt===playedFrames.length-1;
  let frame=playedFrames[replayAt];
- $("replayStatus").textContent="Your played line · "+replayAt+" / "+(playedFrames.length-1)+" half-moves"+(frame.ended?" · Ending reached":frame.label?" · "+frame.label:" · Initial position")+(replayAt+1<playedFrames.length?" · Next played: "+playedFrames[replayAt+1].label:"")+(replayAssisted?" · Live attempt marked assisted.":"");
+ $("replayStatus").textContent="Your played line · "+replayAt+" / "+(playedFrames.length-1)+" half-moves"+(frame.ended?" · "+(R.terminal(frame.state,playedFrames.slice(0,replayAt+1).map(f=>f.state))?.text||"Ending reached"):frame.label?" · "+frame.label:" · Initial position")+(replayAt+1<playedFrames.length?" · Next played: "+playedFrames[replayAt+1].label:"")+(replayAssisted?" · Live attempt marked assisted.":"");
  $("alternatives").replaceChildren();
  if(!frame.ended&&frame.options?.length)showAlternatives(frame.options,Math.max(...frame.options.map(a=>a.v)),frame.state,false);
  else if(!frame.ended){let message=document.createElement("p");message.textContent="Verified tablebase outcomes unavailable for this position. Return to the exercise and retry the lookup."; $("alternatives").append(message)}
