@@ -46,3 +46,8 @@ Runs 48495583009 and 48495533990 failed at the KPK review-due deep-link assertio
 ## Policy-6 defended retention regression
 
 Direct execution of JS Rules/Tactical/Challenge on exact 8.Qb3 history selected Kc1 on tied WDL assumption; all seven tactical scores -900, defended retention 1 for Kc1 and 0 for all other moves. Legal Qxb2+ Kxb2 results in insufficient material. The published analogous Kc7 reference independently records all Black outcomes as loss. New test_defence.py independently probes the exact user history with Syzygy and checks ranking; node tests check both fixtures and WDL precedence; browser test exercises actual opposition path with external lookups blocked. Full release and deployment pending; do not conflate direct heuristic regression with verified exact-history WDL or full publication.
+
+
+## Platform-wide opposition acceptance standard — 10 December 2026
+
+Author approved the governing principle in [PHILOSOPHY.md](docs/PHILOSOPHY.md): The computer must not merely preserve the theoretical outcome; it must make achieving that outcome as challenging as reasonably possible for the learner. Every course must independently verify objective preservation and assess practical resistance separately, including counterplay, recaptures, meaningful sacrifices and unnecessary material loss. Document engine/tablebase limits, full-line replay and reference/live parity. No claim that current courses already meet a globally optimal human-difficulty criterion; the policy-6 release is separately gated.
