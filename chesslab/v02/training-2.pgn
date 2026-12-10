@@ -1,299 +1,300 @@
 [Event "KPK-22151 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "3K4/2p5/8/8/8/5k2/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxc7 {Only move preserving the objective.} (1. Kc8 {Black wins}) (1. Ke8 {Black wins}) (1. Kd7 {Black wins}) (1. Ke7 {Black wins}) {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kxc7 { draw } ( 1. Kc8 { Black wins } ) ( 1. Ke8 { Black wins } ) ( 1. Kd7 { Black wins } ) ( 1. Ke7 { Black wins } ) 1/2-1/2
 
 [Event "KPK-23837 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/2p3K1/8/8/8/8/8/2k5 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf6 {Only move preserving the objective.} (1. Kf8 {Black wins}) (1. Kg8 {Black wins}) (1. Kh8 {Black wins}) (1. Kf7 {Black wins}) (1. Kh7 {Black wins}) (1. Kg6 {Black wins}) (1. Kh6 {Black wins}) c6 2. Ke6 c5 3. Kd5 c4 4. Kxc4 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kf6 ( 1. Kf8 { Black wins } ) ( 1. Kg8 { Black wins } ) ( 1. Kh8 { Black wins } ) ( 1. Kf7 { Black wins } ) ( 1. Kh7 { Black wins } ) ( 1. Kg6 { Black wins } ) ( 1. Kh6 { Black wins } ) 1... c5 2. Ke5 c4 3. Kd4 c3 4. Kxc3 { draw } 1/2-1/2
 
 [Event "KPK-25811 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/1k1p4/8/8/8/1K6/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the objective.} (1. Ka4 {Black wins}) (1. Kb4 {Black wins}) (1. Kc4 {Black wins}) (1. Ka3 {Black wins}) (1. Ka2 {Black wins}) (1. Kb2 {Black wins}) (1. Kc2 {Black wins}) Ka8 2. Kb4 Ka7 3. Ka5 Ka8 4. Ka6 Kb8 5. Kb6 Ka8 6. Ka6 Kb8 7. Kb6 Ka8 8. Ka6 {draw by threefold repetition.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kc3 ( 1. Ka4 { Black wins } ) ( 1. Kb4 { Black wins } ) ( 1. Kc4 { Black wins } ) ( 1. Ka3 { Black wins } ) ( 1. Ka2 { Black wins } ) ( 1. Kb2 { Black wins } ) ( 1. Kc2 { Black wins } ) 1... Kc7 2. Kd3 Kb6 3. Kd4 Kb5 4. Kd5 Kb4 5. Kd6 Kc4 6. Kxd7 { draw } 1/2-1/2
 
 [Event "KPK-25955 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/2kp4/8/8/8/8/1K6/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the objective.} (1. Ka3 {Black wins}) (1. Kb3 {Black wins}) (1. Ka2 {Black wins}) (1. Kc2 {Black wins}) (1. Ka1 {Black wins}) (1. Kb1 {Black wins}) (1. Kc1 {Black wins}) Kb8 2. Kb4 Ka8 3. Ka5 Ka7 4. Kb5 Ka8 5. Ka6 Kb8 6. Kb6 Ka8 7. Ka6 Kb8 8. Kb6 Ka8 9. Ka6 {draw by threefold repetition.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kc3 ( 1. Ka3 { Black wins } ) ( 1. Kb3 { Black wins } ) ( 1. Ka2 { Black wins } ) ( 1. Kc2 { Black wins } ) ( 1. Ka1 { Black wins } ) ( 1. Kb1 { Black wins } ) ( 1. Kc1 { Black wins } ) 1... Kc6 2. Kc4 Kd6 3. Kd4 Ke6 4. Ke4 d6 5. Kd4 d5 6. Kc3 Ke5 7. Kd3 d4 8. Kc2 Ke4 9. Kd2 d3 10. Kd1 Kd4 11. Kd2 Kc4 12. Kd1 Kc3 13. Kc1 d2+ 14. Kd1 Kb3 15. Kxd2 { draw } 1/2-1/2
 
 [Event "KPK-26199 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/3pk3/8/8/8/3K4/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke3 {Only move preserving the objective.} (1. Kc4 {Black wins}) (1. Kd4 {Black wins}) (1. Ke4 {Black wins}) (1. Kc3 {Black wins}) (1. Kc2 {Black wins}) (1. Kd2 {Black wins}) (1. Ke2 {Black wins}) d6 2. Kd4 d5 3. Kc5 d4 4. Kb4 d3 5. Kb3 d2 6. Kc2 d1=B+ {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Ke3 ( 1. Kc4 { Black wins } ) ( 1. Kd4 { Black wins } ) ( 1. Ke4 { Black wins } ) ( 1. Kc3 { Black wins } ) ( 1. Kc2 { Black wins } ) ( 1. Kd2 { Black wins } ) ( 1. Ke2 { Black wins } ) 1... Kd6 2. Kd4 Kc6 3. Kc4 d6 4. Kd4 d5 5. Kc3 Kc5 6. Kd3 d4 7. Kc2 Kc4 8. Kd2 d3 9. Kd1 Kd4 10. Kd2 Ke4 11. Kd1 Ke3 12. Ke1 d2+ 13. Kd1 Kf3 14. Kxd2 { draw } 1/2-1/2
 
 [Event "KPK-268405 | defence | foundation"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/8/8/8/p7/k7/2K5 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc2 {Only move preserving the objective.} (1. Kd2 {Black wins}) (1. Kd1 {Black wins}) Ka1 2. Kb3 a2 3. Kc2 {stalemate.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kc2 ( 1. Kd2 { Black wins } ) ( 1. Kd1 { Black wins } ) 1... Ka1 2. Kb3 a2 3. Kc2 { stalemate } 1/2-1/2
 
 [Event "KPK-268741 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/8/8/2K5/p7/3k4/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Kb5 {Black wins}) (1. Kc5 {Black wins}) (1. Kd5 {Black wins}) (1. Kb4 {Black wins}) (1. Kd4 {Black wins}) a2 2. Kxa2 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kb3 ( 1. Kb5 { Black wins } ) ( 1. Kc5 { Black wins } ) ( 1. Kd5 { Black wins } ) ( 1. Kb4 { Black wins } ) ( 1. Kd4 { Black wins } ) 1... a2 2. Kxa2 { draw } 1/2-1/2
 
 [Event "KPK-269783 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/8/8/8/p2K4/8/3k4 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc3 {Only move preserving the objective.} (1. Kc4 {Black wins}) (1. Kd4 {Black wins}) (1. Ke4 {Black wins}) (1. Ke3 {Black wins}) a2 2. Kb2 a1=B+ {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kc3 ( 1. Kc4 { Black wins } ) ( 1. Kd4 { Black wins } ) ( 1. Ke4 { Black wins } ) ( 1. Ke3 { Black wins } ) 1... Kc1 2. Kb3 a2 3. Kxa2 { draw } 1/2-1/2
 
 [Event "KPK-275809 | defence | foundation"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/8/8/8/1pk5/K7/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ka1 {Only move preserving the objective.} (1. Ka3 {Black wins}) (1. Kb1 {Black wins}) b2+ 2. Kb1 Kb4 3. Ka2 Ka5 4. Kxb2 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Ka1 ( 1. Ka3 { Black wins } ) ( 1. Kb1 { Black wins } ) 1... b2+ 2. Kb1 Kd3 3. Kxb2 { draw } 1/2-1/2
 
 [Event "KPK-277569 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/8/8/K7/1p6/8/k7 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb3 {Only move preserving the objective.} (1. Ka5 {Black wins}) (1. Kb5 {Black wins}) (1. Kb4 {Black wins}) (1. Ka3 {Black wins}) {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kxb3 { draw } ( 1. Ka5 { Black wins } ) ( 1. Kb5 { Black wins } ) ( 1. Kb4 { Black wins } ) ( 1. Ka3 { Black wins } ) 1/2-1/2
 
 [Event "KPK-277713 | defence | foundation"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/8/8/8/Kp6/8/1k6 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb3 {Only move preserving the objective.} (1. Ka4 {Black wins}) (1. Kb4 {Black wins}) {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kxb3 { draw } ( 1. Ka4 { Black wins } ) ( 1. Kb4 { Black wins } ) 1/2-1/2
 
 [Event "KPK-27785 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "4K3/3p4/8/1k6/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxd7 {Only move preserving the objective.} (1. Kd8 {Black wins}) (1. Kf8 {Black wins}) (1. Ke7 {Black wins}) (1. Kf7 {Black wins}) {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kxd7 { draw } ( 1. Kd8 { Black wins } ) ( 1. Kf8 { Black wins } ) ( 1. Ke7 { Black wins } ) ( 1. Kf7 { Black wins } ) 1/2-1/2
 
 [Event "KPK-27929 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/3pK3/8/2k5/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxd7 {Only move preserving the objective.} (1. Kd8 {Black wins}) (1. Ke8 {Black wins}) (1. Kf8 {Black wins}) (1. Kf7 {Black wins}) (1. Kf6 {Black wins}) {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kxd7 { draw } ( 1. Kd8 { Black wins } ) ( 1. Ke8 { Black wins } ) ( 1. Kf8 { Black wins } ) ( 1. Kf7 { Black wins } ) ( 1. Kf6 { Black wins } ) 1/2-1/2
 
 [Event "KPK-280907 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/2k5/8/5K2/2p5/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke3 {Only move preserving the objective.} (1. Ke5 {Black wins}) (1. Kf5 {Black wins}) (1. Kg5 {Black wins}) (1. Ke4 {Black wins}) (1. Kg4 {Black wins}) (1. Kf3 {Black wins}) (1. Kg3 {Black wins}) Kb7 2. Kd3 Ka8 3. Kxc3 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Ke3 ( 1. Ke5 { Black wins } ) ( 1. Kf5 { Black wins } ) ( 1. Kg5 { Black wins } ) ( 1. Ke4 { Black wins } ) ( 1. Kg4 { Black wins } ) ( 1. Kf3 { Black wins } ) ( 1. Kg3 { Black wins } ) 1... Kb5 2. Kd3 Kb4 3. Kc2 Kc4 4. Kc1 Kb3 5. Kb1 c2+ 6. Kc1 Ka3 7. Kxc2 { draw } 1/2-1/2
 
 [Event "KPK-31123 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/1K1p4/8/8/8/8/3k4/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb6 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Kb8 {Black wins}) (1. Kc8 {Black wins}) (1. Ka7 {Black wins}) (1. Kc7 {Black wins}) (1. Ka6 {Black wins}) d6 2. Kb5 d5 3. Kc5 d4 4. Kxd4 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kb6 ( 1. Ka8 { Black wins } ) ( 1. Kb8 { Black wins } ) ( 1. Kc8 { Black wins } ) ( 1. Ka7 { Black wins } ) ( 1. Kc7 { Black wins } ) ( 1. Ka6 { Black wins } ) 1... d5 2. Kc5 d4 3. Kxd4 { draw } 1/2-1/2
 
 [Event "KPK-6359 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/p7/8/8/8/3K4/1k6/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc4 {Only move preserving the objective.} (1. Kd4 {Black wins}) (1. Ke4 {Black wins}) (1. Ke3 {Black wins}) (1. Kd2 {Black wins}) (1. Ke2 {Black wins}) a6 2. Kb4 a5+ 3. Kxa5 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kc4 ( 1. Kd4 { Black wins } ) ( 1. Ke4 { Black wins } ) ( 1. Ke3 { Black wins } ) ( 1. Kd2 { Black wins } ) ( 1. Ke2 { Black wins } ) 1... a5 2. Kb5 a4 3. Kxa4 { draw } 1/2-1/2
 
 [Event "KPK-76621 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/1p4k1/8/6K1/8/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf4 {Only move preserving the objective.} (1. Kh4 {Black wins}) (1. Kf3 {Black wins}) (1. Kg3 {Black wins}) (1. Kh3 {Black wins}) b5 2. Ke5 b4 3. Kd4 b3 4. Kc3 b2 5. Kxb2 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kf4 ( 1. Kh4 { Black wins } ) ( 1. Kf3 { Black wins } ) ( 1. Kg3 { Black wins } ) ( 1. Kh3 { Black wins } ) 1... Kf6 2. Ke4 Ke6 3. Kd4 Kd6 4. Kc4 Kc6 5. Kb4 b5 6. Ka3 Kc5 7. Kb3 b4 8. Ka2 Kc4 9. Kb2 b3 10. Kb1 Kb4 11. Kb2 Ka4 12. Kb1 Ka3 13. Ka1 b2+ 14. Kb1 Ka4 15. Ka2 Kb4 16. Kxb2 { draw } 1/2-1/2
 
 [Event "KPK-77203 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/1K6/1p6/3k4/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb6 {Only move preserving the objective.} (1. Ka8 {Black wins}) (1. Kb8 {Black wins}) (1. Kc8 {Black wins}) (1. Ka7 {Black wins}) (1. Kc7 {Black wins}) (1. Ka6 {Black wins}) {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kxb6 { draw } ( 1. Ka8 { Black wins } ) ( 1. Kb8 { Black wins } ) ( 1. Kc8 { Black wins } ) ( 1. Ka7 { Black wins } ) ( 1. Kc7 { Black wins } ) ( 1. Ka6 { Black wins } ) 1/2-1/2
 
 [Event "KPK-78101 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/2K5/1p6/8/2k5/8/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kxb6 {Only move preserving the objective.} (1. Kb8 {Black wins}) (1. Kc8 {Black wins}) (1. Kd8 {Black wins}) (1. Kb7 {Black wins}) (1. Kd7 {Black wins}) (1. Kc6 {Black wins}) (1. Kd6 {Black wins}) {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kxb6 { draw } ( 1. Kb8 { Black wins } ) ( 1. Kc8 { Black wins } ) ( 1. Kd8 { Black wins } ) ( 1. Kb7 { Black wins } ) ( 1. Kd7 { Black wins } ) ( 1. Kc6 { Black wins } ) ( 1. Kd6 { Black wins } ) 1/2-1/2
 
 [Event "KPK-79143 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/1p1K4/8/8/2k5/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kc6 {Only move preserving the objective.} (1. Kc7 {Black wins}) (1. Kd7 {Black wins}) (1. Ke7 {Black wins}) (1. Ke6 {Black wins}) (1. Kd5 {Black wins}) (1. Ke5 {Black wins}) b5 2. Kxb5 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kc6 ( 1. Kc7 { Black wins } ) ( 1. Kd7 { Black wins } ) ( 1. Ke7 { Black wins } ) ( 1. Ke6 { Black wins } ) ( 1. Kd5 { Black wins } ) ( 1. Ke5 { Black wins } ) 1... b5 2. Kxb5 { draw } 1/2-1/2
 
 [Event "KPK-80541 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/6K1/1p6/8/8/8/5k2/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kf6 {Only move preserving the objective.} (1. Kf8 {Black wins}) (1. Kg8 {Black wins}) (1. Kh8 {Black wins}) (1. Kf7 {Black wins}) (1. Kh7 {Black wins}) (1. Kg6 {Black wins}) (1. Kh6 {Black wins}) b5 2. Ke5 b4 3. Kd4 b3 4. Kc3 b2 5. Kxb2 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kf6 ( 1. Kf8 { Black wins } ) ( 1. Kg8 { Black wins } ) ( 1. Kh8 { Black wins } ) ( 1. Kf7 { Black wins } ) ( 1. Kh7 { Black wins } ) ( 1. Kg6 { Black wins } ) ( 1. Kh6 { Black wins } ) 1... Ke3 2. Ke5 Kd3 3. Kd5 Kc3 4. Kc6 b5 5. Kxb5 { draw } 1/2-1/2
 
 [Event "KPK-81395 | defence | foundation"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/8/1p6/8/8/8/8/1K1k4 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb2 {Only move preserving the objective.} (1. Ka2 {Black wins}) (1. Ka1 {Black wins}) b5 2. Ka3 b4+ 3. Ka4 b3 4. Kxb3 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kb2 ( 1. Ka2 { Black wins } ) ( 1. Ka1 { Black wins } ) 1... Kd2 2. Kb3 Kd3 3. Kb4 Kd4 4. Kb5 Kd5 5. Kxb6 { draw } 1/2-1/2
 
 [Event "KPK-90267 | defence | advanced"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "1k6/5K2/3p4/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Ke6 {Only move preserving the objective.} (1. Ke8 {Black wins}) (1. Kf8 {Black wins}) (1. Kg8 {Black wins}) (1. Ke7 {Black wins}) (1. Kg7 {Black wins}) (1. Kf6 {Black wins}) (1. Kg6 {Black wins}) Ka8 2. Kxd6 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Ke6 ( 1. Ke8 { Black wins } ) ( 1. Kf8 { Black wins } ) ( 1. Kg8 { Black wins } ) ( 1. Ke7 { Black wins } ) ( 1. Kg7 { Black wins } ) ( 1. Kf6 { Black wins } ) ( 1. Kg6 { Black wins } ) 1... Kc7 2. Kd5 Kd7 3. Kc4 Ke6 4. Kd4 d5 5. Kc3 Ke5 6. Kd3 d4 7. Kc2 Ke4 8. Kd2 d3 9. Kd1 Kd4 10. Kd2 Kc4 11. Kd1 Kc3 12. Kc1 d2+ 13. Kd1 Kb3 14. Kxd2 { draw } 1/2-1/2
 
 [Event "KPK-9087 | defence | foundation"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "6k1/1p6/8/8/8/8/8/7K w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kg2 {Only move preserving the objective.} (1. Kh2 {Black wins}) (1. Kg1 {Black wins}) b6 2. Kf3 b5 3. Ke4 b4 4. Kd4 b3 5. Kc3 b2 6. Kxb2 {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kg2 ( 1. Kh2 { Black wins } ) ( 1. Kg1 { Black wins } ) 1... Kf7 2. Kf3 Ke7 3. Ke3 Kd7 4. Kd3 Kc7 5. Kc3 Kb6 6. Kb4 Kc6 7. Kc4 b6 8. Kb4 b5 9. Ka3 Kc5 10. Kb3 b4 11. Ka2 Kc4 12. Kb2 b3 13. Kb1 Kb4 14. Kb2 Ka4 15. Kb1 Ka3 16. Ka1 b2+ 17. Kb1 Ka4 18. Ka2 Kb4 19. Kxb2 { draw } 1/2-1/2
 
 [Event "KPK-9697 | defence | intermediate"]
 [Site "ChessLab original"]
 [Date "????.??.??"]
-[Round "-"]
-[White "White"]
-[Black "Black"]
+[Round "?"]
+[White "?"]
+[Black "?"]
 [Result "1/2-1/2"]
-[SetUp "1"]
 [FEN "8/1p1k4/8/8/8/8/K7/8 w - - 0 1"]
+[SetUp "1"]
 
-{White to move and draw. Demonstration under optimal outcome-preserving play.} 1. Kb3 {Only move preserving the objective.} (1. Ka3 {Black wins}) (1. Kb2 {Black wins}) (1. Ka1 {Black wins}) (1. Kb1 {Black wins}) b6 2. Ka4 b5+ 3. Ka5 b4 4. Ka4 b3 5. Ka3 b2 6. Ka2 b1=B+ {draw.} 1/2-1/2
+{ White to move and draw. Complete reference ending. Opponent policy 7. } 1. Kb3 ( 1. Ka3 { Black wins } ) ( 1. Kb2 { Black wins } ) ( 1. Ka1 { Black wins } ) ( 1. Kb1 { Black wins } ) 1... Kc7 2. Kc3 Kb6 3. Kb4 Kc6 4. Kc4 b6 5. Kb4 b5 6. Ka3 Kc5 7. Kb3 b4 8. Ka2 Kc4 9. Kb2 b3 10. Kb1 Kb4 11. Kb2 Ka4 12. Kb1 Ka3 13. Ka1 b2+ 14. Kb1 Ka4 15. Ka2 Kb4 16. Kxb2 { draw } 1/2-1/2
+
