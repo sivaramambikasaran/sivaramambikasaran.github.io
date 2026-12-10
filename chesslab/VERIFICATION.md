@@ -41,3 +41,8 @@ New test_catalogue.py checks generated ID index against both published corpora, 
 ## Catalogue review-link correction — 10 December 2026
 
 Runs 48495583009 and 48495533990 failed at the KPK review-due deep-link assertion after the preceding catalogue progress and Continue checks passed. Root cause: passing due(a, now=Date.now()) directly to Array.filter supplied the array index as now. Corrected with an explicit unary callback, bumped the script version, and strengthened the queue-order and future-due exclusion assertions. The original failed assertions remain. A live deployment check is added separately; verification of the corrected commit is pending at this checkpoint.
+
+
+## Policy-6 defended retention regression
+
+Direct execution of JS Rules/Tactical/Challenge on exact 8.Qb3 history selected Kc1 on tied WDL assumption; all seven tactical scores -900, defended retention 1 for Kc1 and 0 for all other moves. Legal Qxb2+ Kxb2 results in insufficient material. The published analogous Kc7 reference independently records all Black outcomes as loss. New test_defence.py independently probes the exact user history with Syzygy and checks ranking; node tests check both fixtures and WDL precedence; browser test exercises actual opposition path with external lookups blocked. Full release and deployment pending; do not conflate direct heuristic regression with verified exact-history WDL or full publication.
