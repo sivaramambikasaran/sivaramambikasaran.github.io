@@ -6,3 +6,7 @@
 
 /* Course navigation remains usable on narrow screens. */
 @media(max-width:760px){header{flex-wrap:wrap}header nav{flex:1 1 100%;overflow-wrap:anywhere}}
+
+/* Prevent long native select options from expanding the flex item or mobile grid. */
+.controls label{min-width:0;max-width:100%}.controls select{min-width:0;width:100%;max-width:100%}.layout>section{min-width:0}.actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}.muted{color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.controls>*{min-width:0;max-width:100%}.controls button{white-space:normal}.controls label:has(#collection){grid-column:1/-1}}
