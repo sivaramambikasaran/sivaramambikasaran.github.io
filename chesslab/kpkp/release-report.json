@@ -147,7 +147,7 @@
       }
     }
   ],
-  "changedLines": 24,
+  "changedLines": 0,
   "fixture": [
     "c6c7",
     "f3g3",
@@ -172,14 +172,14 @@
     "f2d2"
   ],
   "pairedReferenceComparison": {
-    "previousPolicy": 6,
+    "previousPolicy": 7,
     "roots": 240,
-    "previousCritical": 733,
+    "previousCritical": 735,
     "policy7Critical": 735,
-    "improvedRoots": 4,
-    "worsenedRoots": 3,
-    "unchangedRoots": 233,
-    "previousPlies": 7479
+    "improvedRoots": 0,
+    "worsenedRoots": 0,
+    "unchangedRoots": 240,
+    "previousPlies": 7475
   },
   "benchmark": {
     "contests": 939,

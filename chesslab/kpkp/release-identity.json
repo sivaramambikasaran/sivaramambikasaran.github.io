@@ -1,5 +1,5 @@
 {
-  "auditRun": "48511054792",
+  "auditRun": "48524933096",
   "course": "kpkp",
   "outputs": {
     "chesslab/kpkp/data/blockade.json": "ba4a0729cadd8cde0ffb715e6d0919af850350d3e7170ba3a20b758ed27b664f",
@@ -15,7 +15,7 @@
     "chesslab/kpkp/data/races.json": "18398374bae4f33b8c9767479841ab75ca73f5c51f748efaefd87563853d5517",
     "chesslab/kpkp/data/tempo.json": "4a9afba55eaa25128502225ba9369d349bb1923faa5b320c50c124150cb6d816",
     "chesslab/kpkp/manifest.json": "fb8d054df2ae07a49989414d4a388a4cdadea7e128fc171a1e36140c3a8890a0",
-    "chesslab/kpkp/release-report.json": "431a7e53ade6c3efd107e20501877279b9da36b9f0097d0b53a6b1d9dfab5fe7",
+    "chesslab/kpkp/release-report.json": "9b732c30eadc82b6b5cd59bf28d77b80f5267e0e097d894166ade40c4a66679b",
     "chesslab/kpkp/training-1.pgn": "fd972de7919bfe14443c6baa9e8aee2223948880b61e8bfe4e8670f58865f3a7",
     "chesslab/kpkp/training-10.pgn": "87f2cc9ff9fdba2d3eed9444707987459a10e3722b3dbdc4151e6084ae210c43",
     "chesslab/kpkp/training-2.pgn": "d241cefd5e07cb9c9fc3653b449befcca7e9925b4c1134156664d6f08283f085",
@@ -29,6 +29,6 @@
     "chesslab/kpkp/training.pgn": "db8015d9a4ae92f96b5cb36fee89e03e47c079dd4f2bd18d5a43da42b9c1c041"
   },
   "schema": 1,
-  "sourceCommit": "6bf383127912860580cc161fd0a75fc985e9f870",
-  "sourceFingerprint": "1ebd69d5d8135070f3ccef17b3b94c18586efffb6b2cc538663c64304d458574"
+  "sourceCommit": "a4c0d29f8d45cf173f0963580350ed26aafb6af1",
+  "sourceFingerprint": "902f02b71cdbae157ab2977314b8263350362591709319e02379d211e6d26eb0"
 }
