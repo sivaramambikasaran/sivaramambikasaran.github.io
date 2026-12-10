@@ -51,7 +51,7 @@ $("clear").onclick=()=>{if(confirm("Clear all ChessLab v0.2 progress in this bro
 // Catalogue links are read only at initial entry; ordinary filter changes retain their behaviour.
 function openCourse(){
  const mode=new URLSearchParams(location.search).get("mode");
- if(mode==="due"){$("mode").value="due";list=filters().filter(due).sort((a,b)=>Number(!!store.reviews[b.id])-Number(!!store.reviews[a.id]));idx=0;reset();return}
+ if(mode==="due"){$("mode").value="due";list=filters().filter(a=>due(a)).sort((a,b)=>Number(!!store.reviews[b.id])-Number(!!store.reviews[a.id]));idx=0;reset();return}
  if(mode==="continue"){list=filters();idx=list.findIndex(a=>store.reviews[a.id]?.success!==true);if(idx<0)idx=list.findIndex(a=>due(a));if(idx<0)idx=0;reset();return}
  refresh()
 }

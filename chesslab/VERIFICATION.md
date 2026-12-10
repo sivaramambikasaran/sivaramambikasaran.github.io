@@ -36,3 +36,8 @@ Added browser checks for initial and every subsequent solution-table row, both s
 ## Course catalogue QA — 10 December 2026
 
 New test_catalogue.py checks generated ID index against both published corpora, fresh and seeded existing local storage, obsolete ID exclusion, latest-result progress, due/new counts, deep links to actual roots/queues, planned course non-navigation, source/search filters, local artwork, mobile overflow, corrupt storage and absence of external tablebase requests. Landing reads but does not write progress. The prior redirect assertion is replaced by direct trainer entry and catalogue integration. Browser screenshots are CI artifacts; execution/deployment not yet verified at implementation checkpoint. Prior solution-table general verification run 48494020150 passed.
+
+
+## Catalogue review-link correction — 10 December 2026
+
+Runs 48495583009 and 48495533990 failed at the KPK review-due deep-link assertion after the preceding catalogue progress and Continue checks passed. Root cause: passing due(a, now=Date.now()) directly to Array.filter supplied the array index as now. Corrected with an explicit unary callback, bumped the script version, and strengthened the queue-order and future-due exclusion assertions. The original failed assertions remain. A live deployment check is added separately; verification of the corrected commit is pending at this checkpoint.
