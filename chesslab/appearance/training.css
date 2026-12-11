@@ -14,3 +14,5 @@ html.cl-monk .cl-training-toolbar{justify-content:center}
 
 /* Keep the explicit colour visible without adding a mobile header row. */
 @media(max-width:760px){.cl-training-page .turnbar{flex-wrap:nowrap;gap:4px;min-width:0}.cl-training-page .turnbar h2{font-size:.9rem;min-width:0}.cl-training-page .cl-side-label{font-size:.7rem}.cl-training-page .turnbar label{font-size:.7rem;white-space:nowrap}.focus-workspace .quickbar{gap:4px}.focus-workspace .quickbar label{font-size:.78rem}.focus-workspace header{gap:3px 6px}.focus-workspace .turnbar{min-height:1.6rem}}
+
+.cl-monk-context{display:none;font-size:.84rem;line-height:1.25;color:var(--muted);flex-basis:100%;text-align:center;margin:2px 0}html.cl-monk .cl-monk-context:not(:empty){display:block}

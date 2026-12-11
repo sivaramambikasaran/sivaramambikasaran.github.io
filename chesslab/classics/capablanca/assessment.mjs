@@ -12,7 +12,7 @@ function render(){queueMicrotask(()=>ChessLabTraining.sync());
  $("turn").textContent=done?"Attempt finished":busy?"Engine analysing":failed?"Analysis paused":"Your turn — "+(r.side==="w"?"White":"Black");
  $("hint").hidden=mode==="exam";$("hint").disabled=!can;$("retry").hidden=!failed;$("abort").hidden=!busy;$("review-root").hidden=$("review-move").hidden=!done||!played;$("example").disabled=$("mode").disabled=$("depth").disabled=!done&&mode==="exam";
 }
-function begin(){ChessLabTraining.reset();if(!data.length)return;if(!done&&mode==="exam"&&!confirm("Abandon current assessment?"))return;ctrl?.abort();epoch++;r=data.find(x=>x.id===$("example").value);root=r.root;g=new Chess(root);mode=$("mode").value;depth=Number($("depth").value);selected="";pending=[];played=null;done=busy=failed=hinted=viewRoot=false;$("promotion").hidden=true;$("title").textContent="Example "+r.example+" — "+r.title;$("lesson").textContent=r.lesson;$("lesson").hidden=mode==="exam";$("report").textContent=$("pv").textContent="";$("status").textContent="Choose a move. All legal choices can be assessed.";render()}
+function begin(skip=false){ChessLabTraining.reset();if(!data.length)return;if(!done&&mode==="exam"&&skip!==true&&!confirm("Abandon current assessment?"))return;ctrl?.abort();epoch++;r=data.find(x=>x.id===$("example").value);root=r.root;g=new Chess(root);mode=$("mode").value;depth=Number($("depth").value);selected="";pending=[];played=null;done=busy=failed=hinted=viewRoot=false;$("promotion").hidden=true;$("title").textContent="Example "+r.example+" — "+r.title;$("lesson").textContent=r.lesson;$("lesson").hidden=mode==="exam";$("report").textContent=$("pv").textContent="";$("status").textContent="Choose a move. All legal choices can be assessed.";render()}
 function click(sq){if(done||busy||failed||pending.length)return;if(g.get(sq)?.color===r.side){selected=selected===sq?"":sq;render();return}const m=g.moves({verbose:true}).filter(x=>x.from===selected&&x.to===sq);if(m.length===1)choose(m[0]);else if(m.length>1){pending=m;$("promotion").hidden=false}}
 function choose(m){if(done||busy||failed)return;played=m;g.move(m);selected="";pending=[];$("promotion").hidden=true;busy=true;render();const at=epoch;requestAnimationFrame(()=>setTimeout(()=>{if(at===epoch)grade()},0))}
 const score=x=>x.kind==="mate"?"mate "+x.value:(x.value/100).toFixed(2)+" pawns";
@@ -35,4 +35,5 @@ try{
  const q=new URLSearchParams(location.search),id=q.get("example");if(data.some(x=>x.id===id))$("example").value=id;else if(q.get("chapter")==="2"&&data.some(x=>x.chapter===2))$("example").value=data.find(x=>x.chapter===2).id;begin()
 }catch(e){$("status").textContent=e.message}
 
-ChessLabTraining.configure({canNext:()=>done&&$("example").selectedIndex+1<$("example").options.length,advance:()=>{$("example").selectedIndex++;begin()}});
+function nextTrainingItem(skip=false){$("example").selectedIndex++;begin(skip)}
+ChessLabTraining.configure({canNext:()=>done&&$("example").selectedIndex+1<$("example").options.length,advance:nextTrainingItem,canSkip:()=>!!g&&!done&&$("example").selectedIndex+1<$("example").options.length,skip:()=>nextTrainingItem(true)});

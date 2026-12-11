@@ -41,4 +41,6 @@ $("review-line").onclick=()=>seek(0);$("prev").onclick=()=>seek(review-1);$("nex
 attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!pending.length&&g.turn()==="w"&&g.get(sq)?.color==="w",drop:(from,to)=>{selected=from;click(to)}});
 try{const res=await fetch("chapter1.json");if(!res.ok)throw Error("Source unavailable");data=await res.json();for(const x of data.records)$("example").append(new Option("Example "+x.example+" · "+x.title,x.id));const id=new URLSearchParams(location.search).get("example");if(data.records.some(x=>x.id===id))$("example").value=id;variants();begin()}catch(e){$("status").textContent=e.message}
 
-ChessLabTraining.configure({canNext:()=>!!data&&done&&($("variation").selectedIndex+1<$("variation").options.length||$("example").selectedIndex+1<$("example").options.length),advance:()=>{if($("variation").selectedIndex+1<$("variation").options.length)$("variation").selectedIndex++;else{$("example").selectedIndex++;variants()}begin()}});
+function hasNextTrainingItem(){return !!data&&($("variation").selectedIndex+1<$("variation").options.length||$("example").selectedIndex+1<$("example").options.length)}
+function nextTrainingItem(){if($("variation").selectedIndex+1<$("variation").options.length)$("variation").selectedIndex++;else{$("example").selectedIndex++;variants()}begin()}
+ChessLabTraining.configure({canNext:()=>done&&hasNextTrainingItem(),advance:nextTrainingItem,canSkip:()=>!done&&!!g&&hasNextTrainingItem(),skip:()=>{finish(false,"Abandoned.");nextTrainingItem()}});

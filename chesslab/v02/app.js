@@ -186,4 +186,4 @@ try{$("fullEnding").checked=sessionStorage.getItem("chesslab-full-ending")==="tr
 $("fullEnding").onchange=()=>{try{sessionStorage.setItem("chesslab-full-ending",String($("fullEnding").checked))}catch{}};
 classifyDifficulty(POSITIONS);setInterval(stats,1000);save();openCourse();
 
-ChessLabTraining.configure({canNext:()=>!!p&&ended&&!demo&&replayAt<0&&idx+1<list.length&&!($("mode").value==="cycle"&&store.cycle?.complete),advance:()=>{$("next").click()}});
+ChessLabTraining.configure({canNext:()=>!!p&&ended&&!demo&&replayAt<0&&idx+1<list.length&&!($("mode").value==="cycle"&&store.cycle?.complete),advance:()=>{$("next").click()},canSkip:()=>!!p&&!ended&&!demo&&replayAt<0&&idx+1<list.length&&!($("mode").value==="cycle"&&store.cycle?.complete),skip:()=>{review(false);idx++;reset()}});

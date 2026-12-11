@@ -61,6 +61,8 @@ attachBoardDrag($("board"),{canStart:sq=>!!session&&!session.outcome&&session.ow
 render();showHistory();
 $("drill-color").onchange=()=>{if(!session||session.outcome)render()};$("drill-root").onchange=()=>{if(!session||session.outcome)render()};
 function nextNamed(){if(!named||!namedCourse)return null;const all=flatten(namedCourse),i=all.findIndex(x=>x.v.id===named.v.id);return i>=0?all[i+1]||null:null}
-ChessLabTraining.configure({canNext:()=>!!session?.outcome&&recorded&&!!nextNamed(),advance:()=>{const n=nextNamed();if(!n)return;named=n;$("drill-name").textContent=n.ch.name+" / "+n.s.name+" / "+n.v.name;const q=new URLSearchParams(location.search);q.set("chapter",n.ch.id);q.set("section",n.s.id);q.set("variation",n.v.id);q.set("mode",$("drill-mode").value);historyReplace(q);$("drill-start").click()}});
+function nextTrainingItem(){const n=nextNamed();if(!n)return;named=n;$("drill-name").textContent=n.ch.name+" / "+n.s.name+" / "+n.v.name;const q=new URLSearchParams(location.search);q.set("chapter",n.ch.id);q.set("section",n.s.id);q.set("variation",n.v.id);q.set("mode",$("drill-mode").value);historyReplace(q);$("drill-start").click()}
+ChessLabTraining.configure({canNext:()=>!!session?.outcome&&recorded&&!!nextNamed(),advance:nextTrainingItem,canSkip:()=>!!session&&!session.outcome&&!!nextNamed(),skip:()=>{$("drill-abandon").click();nextTrainingItem()}});
+
 function historyReplace(q){try{window.history.replaceState(null,"",location.pathname+"?"+q)}catch{}}
 

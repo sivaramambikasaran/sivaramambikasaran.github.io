@@ -100,4 +100,6 @@ try{
  begin()
 }catch(e){note(e.message)}
 
-ChessLabTraining.configure({canNext:()=>!!data&&done&&($("example").selectedIndex+1<$("example").options.length),advance:()=>{$("example").selectedIndex++;$("example").dispatchEvent(new Event("change"));begin()}});
+function hasNextTrainingItem(){return !!data&&($("example").selectedIndex+1<$("example").options.length)}
+function nextTrainingItem(){$("example").selectedIndex++;begin()}
+ChessLabTraining.configure({canNext:()=>done&&hasNextTrainingItem(),advance:nextTrainingItem,canSkip:()=>!done&&!!g&&hasNextTrainingItem(),skip:()=>{finish(null,"Abandoned.",{abandoned:true});nextTrainingItem()}});
