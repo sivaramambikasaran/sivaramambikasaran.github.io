@@ -49,7 +49,8 @@ with sync_playwright() as pw:
     assert count==6,count
     report=page.locator("#sources").inner_text()
     assert "unavailable" not in report,report
-    assert page.locator("#recommendations").inner_text().count("depth 12")==count
+    assert page.locator("[data-source=engine] .move-eval span").all_inner_texts()==["d12"]*3
+    assert page.locator("[data-source=masters] .compact-wdl").count()==count-3
     assert page.locator("#recommendations .move-name").count()==page.locator("#recommendations article").count()
     assert "PV:" not in page.locator("#recommendations").inner_text()
     assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
