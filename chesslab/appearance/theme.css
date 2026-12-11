@@ -26,7 +26,7 @@
 :root[data-cl-board="purple"][data-cl-contrast="low"]{--board-light:#e3dbec;--board-dark:#b6a6c8}
 
 body{background:var(--bg);color:var(--ink)}a,summary{color:var(--accent)}
-button:not(.sq),select,input:not([type=checkbox]):not([type=radio]),.action{background:var(--deep);color:var(--ink);border-color:var(--edge)}
+button:not(.sq):not(.danger):not(.delete-branch),select,input:not([type=checkbox]):not([type=radio]),.action{background:var(--deep);color:var(--ink);border-color:var(--edge)}
 .primary,#analyze,#add,button.primary,.action.primary{background:var(--accent);color:var(--action-ink);border-color:var(--accent)}
 button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--focus)}
 #feedback,#alternatives div,.suggestion-frame,#recommendations .move-option,.database-group{background:var(--deep);border-color:var(--edge)}
@@ -52,3 +52,6 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
 /* Keep long upstream commit IDs and source URLs readable on mobile. */
 main p,main li,main code{overflow-wrap:anywhere}main code{white-space:normal}
 .feedback,.move,.progress{background:var(--deep)}
+
+/* Compact two-row headers preserve the board-first mobile geometry. */
+@media(max-width:760px){main>header:has(+.quickbar){display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 8px;align-items:center;padding-bottom:5px}main>header:has(+.quickbar)>h1{grid-row:1;grid-column:1/3;font-size:1.1rem;min-width:0}main>header:has(+.quickbar)>.cl-appearance-trigger{grid-row:1;grid-column:3;justify-self:end}main>header:has(+.quickbar)>a:first-of-type{grid-row:2;grid-column:1;font-size:.78rem}main>header:has(+.quickbar)>span{grid-row:2;grid-column:2;font-size:.72rem;line-height:1.2}main>header:has(+.quickbar)>a:nth-of-type(2){grid-row:2;grid-column:3;font-size:.75rem;text-align:right}}

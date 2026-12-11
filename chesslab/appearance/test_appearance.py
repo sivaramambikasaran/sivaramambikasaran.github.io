@@ -33,6 +33,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         def wait_images(p,sel):
             p.wait_for_function("(sel)=>{const a=[...document.querySelectorAll(sel)];return a.length>0&&a.every(i=>i.complete&&i.naturalWidth>0)}",arg=sel)
         page.goto(base+"openings/?manual=1");board_ready(page,"openings/?manual=1")
+        assert page.locator("#board").bounding_box()["y"]<240
         defaults=styles(page);assert defaults["board-light"]=="#e7e5cb" and defaults["board-dark"]=="#799581"
         page.locator(".cl-appearance-trigger").click()
         assert page.locator(".cl-appearance-dialog").is_visible()
