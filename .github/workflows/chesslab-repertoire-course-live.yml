@@ -25,7 +25,7 @@ jobs:
           from urllib.request import urlopen
           base="https://sivaramambikasaran.com/chesslab/openings/"
           d=Path("chesslab/openings")
-          names=["index.html","library.mjs","course.html","course.mjs","courses.css","repertoire-courses.mjs","studio.html","app.mjs","focus.css","model.mjs","interchange.mjs","drill.html","drill.mjs","drill-core.mjs","knowledge-pack.mjs"]
+          names=["index.html","library.mjs","course.html","course.mjs","courses.css","repertoire-courses.mjs","studio.html","app.mjs","focus.css","model.mjs","interchange.mjs","drill.html","knowledge-pack.mjs"]
           for attempt in range(12):
               try:
                   for name in names:
