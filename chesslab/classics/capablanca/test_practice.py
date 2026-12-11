@@ -11,9 +11,10 @@ def absolute(tb,b):
 def best(tb,b,objective):
     scored=[]
     for m in b.legal_moves:
+        zeroing=b.is_zeroing(m)
         b.push(m)
         w=absolute(tb,b)
-        dtz=abs(tb.probe_dtz(b)) if w==2 and len(b.piece_map())==3 else 0
+        dtz=(0 if zeroing or b.is_checkmate() else abs(tb.probe_dtz(b))) if w==2 and len(b.piece_map())==3 else 0
         scored.append((w,dtz,m.uci()))
         b.pop()
     return min((x for x in scored if x[0]==objective),key=lambda x:(x[1],x[2]))[2]

@@ -10,7 +10,7 @@ const uci=m=>m.from+m.to+(m.promotion||"");
 function stateId(){const s=codes(g);return s?s.kind+":"+C.encode(s):"bare"}
 function remember(){const id=stateId();seen.set(id,(seen.get(id)||0)+1)}
 function result(){if(g.isCheckmate())return g.turn()==="b"?1:-1;if(g.isStalemate()||g.isInsufficientMaterial()||g.isThreefoldRepetition()||g.isDrawByFiftyMoves())return 0;return null}
-function choiceValue(m){const state=codes(g),candidate=C.legal(state).find(x=>x.uci===uci(m));if(!candidate)throw Error("Independent move-list mismatch");return C.score(candidate.s,T)>1?1:0}
+function choiceValue(m){const state=codes(g),candidate=C.legal(state).find(x=>x.uci===uci(m));if(!candidate)throw Error("Independent move-list mismatch");const theoretical=C.score(candidate.s,T)>1?1:0;g.move(m);const formal=result();g.undo();return formal===null?theoretical:formal}
 function render(){
  const board=$("board");board.dataset.fen=g.fen();const can=!done&&g.turn()===learner,targets=can&&selected?moves().filter(m=>m.from===selected).map(m=>m.to):[];
  for(let i=0;i<64;i++){
@@ -26,7 +26,7 @@ function render(){
 }
 function finish(v,reason){
  done=true;selected="";pending=[];$("promotion").hidden=true;
- const success=v===objective,summary={id:record.id,time:new Date().toISOString(),mode,result:v,success,assisted,mistakes,decisions,reason,moves:g.history()};
+ const success=v===objective,summary={id:record.id,time:new Date().toISOString(),mode,result:v,success,unassisted:success&&!assisted&&!mistakes,assisted,mistakes,decisions,reason,moves:g.history()};
  try{const key=mode==="exam"?examStorage:storage,old=JSON.parse(localStorage.getItem(key)||"[]");localStorage.setItem(key,JSON.stringify([...old.slice(-199),summary]))}catch{}
  $("status").textContent=reason;$("report").textContent=(success?"Objective achieved.":"Objective not achieved.")+" "+decisions+" learner moves · "+mistakes+" outcome-changing choices"+(assisted?" · assisted":"");
  $("review").textContent=review.map(x=>x.san+" → "+(x.value?"White win":"Draw")).join(" · ");render();

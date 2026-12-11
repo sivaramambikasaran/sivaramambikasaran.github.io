@@ -407,6 +407,14 @@
             "Kf8"
           ],
           "note": "Premature advance: the win becomes a draw."
+        },
+        {
+          "at": 12,
+          "line": [
+            "Kf7",
+            "Kd6"
+          ],
+          "note": "The source explains why advancing the king here fails to protect the pawn."
         }
       ],
       "lesson": "Advance the king while the pawn remains safe. Use a pawn tempo only when it is necessary.",
@@ -571,6 +579,16 @@
             "Kf7"
           ],
           "note": "Alternative on Black's first move."
+        },
+        {
+          "at": 28,
+          "line": [
+            "Kf6",
+            "Kh7",
+            "g6+",
+            "Kh8"
+          ],
+          "note": "The source's drawn alternative after 14...Kg8."
         }
       ],
       "lesson": "Use opposition, then sacrifice the advanced pawn to win the other pawn. The last king move secures promotion.",
@@ -922,7 +940,15 @@
         "d6",
         "Bg5"
       ],
-      "alternatives": [],
+      "alternatives": [
+        {
+          "at": 13,
+          "line": [
+            "Bxc3"
+          ],
+          "note": "The response advocated by Capablanca; not a unique-best-move claim."
+        }
+      ],
       "lesson": "Combine development and threats, castle, and deploy the remaining bishop. The historical text recommends ...Bxc3; this is a historical assessment, not proof of a unique best move.",
       "editorial": "Starting from the initial position; the source diagram is the position after 7.Bg5."
     },
@@ -1047,7 +1073,15 @@
         "Ke7",
         "Nd5#"
       ],
-      "alternatives": [],
+      "alternatives": [
+        {
+          "at": 1,
+          "line": [
+            "dxe5"
+          ],
+          "note": "The pawn recapture recommended in the source."
+        }
+      ],
       "lesson": "Do not assume a pinned piece cannot move: a mating attack can outweigh a queen.",
       "end": "mate"
     },
@@ -1077,6 +1111,32 @@
             "e6"
           ],
           "note": "Recommended defensive move in the source."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Ne5",
+            "Bxd1",
+            "Bxf7#"
+          ],
+          "note": "The alternative knight move and mating threat."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Ne5",
+            "Bh5",
+            "Qxh5"
+          ],
+          "note": "The source's alternative retreat of the bishop."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Ne5",
+            "Be6"
+          ],
+          "note": "The bishop can retreat to e6, leaving White with the initiative."
         }
       ],
       "lesson": "The sacrifice draws the king out and a knight fork recovers material.",
