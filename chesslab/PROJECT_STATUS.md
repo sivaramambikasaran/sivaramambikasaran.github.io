@@ -1,5 +1,11 @@
 # ChessLab v0.2 beta — 9 December 2026
 
+### Integrated release merge checkpoint — 11 December 2026
+
+PR #32 (incorporating PR #31) exact candidate 283b0b8dc93048c7d565ba0138801bf7ef9130a6 achieved all nine successful PR workflows, including final KPKP 48818862225. Verified reverse diff against master contained only continuity docs and generated KPK release identity. Marked ready and merged with expected head into master [e65fd820](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/commit/e65fd82037124e81912a9ca69449cb75af6c5eed). Pages/live deployment [48823303976](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48823303976) passed. Full public acceptance not yet certified: Flashcards 48823303970, flexible repertoire 48823304138, Learn/Train production 48823304388, named repertoire 48823303988, and remaining source/live workflows running. Chapter I live 48823304036 failed installing Playwright dependencies (exit 100), restarted. No evidence of an application failure from that installation error. Do not separately merge #31.
+
+PR #33 native Safari push 48821060250 succeeded; independent PR run 48821069019 failed at immediate management Delete section lookup (all four native Safari learning phases passed); corrected fixture to wait for clickable element at head ae2e9dc6ccfad4323b8cda16eb90757f62887c20. New native Safari 48823374805, browser matrix 48823374943, Learn/Train 48823374792 running. Chrome/Firefox/WebKit prior 48820467092 passed all five suites including progress preservation. Retargeted #33 to master after #32 merge; no separate app changes. Retargeted #29 to master; eleven of twelve preceding curation PR checks passed, KPKP 48820300400 pending. PR #23 all five candidate checks passed but wait for integrated public acceptance and recheck compatibility before merging. Remaining follow-up merges and public final browser/corpus/cache verification required. No claim of absolute bug freedom.
+
 ## Current authoritative release and product checkpoint — 11 December 2026
 
 This entry supersedes earlier pending-status and interface descriptions. Preserve historical evidence and existing saved data.
