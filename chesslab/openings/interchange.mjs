@@ -1,16 +1,16 @@
 import {MAX_REPERTOIRE_PLY,makeGame,identity,uci,legal,addEdge,loadGraph,marked,walkRepertoire} from "./model.mjs";
 const sideOK=c=>{if(!["white","black"].includes(c))throw Error("Invalid repertoire colour")};
 const edges=(graph,color,g)=>graph[color][identity(g)]||[];
-// Strict bounded interchange: validate all SAN, including moves past the study
-// horizon; retain all RAV branches up to ply 30. Never mutate the input graph.
+// Validate all SAN and retain every explicit main line and RAV endpoint.
+// File/total-move budgets are resource safeguards, not a variation-length cap.
 export function importRepertoirePGN(graph,color,text){
  sideOK(color);
  if(typeof text!=="string"||text.length>5_000_000)throw Error("PGN exceeds the 5 MB study limit");
  const next=loadGraph(JSON.stringify(graph));
  text=text.replace(/^\uFEFF/,"");
  const lex=/(?:\s+|%[^\r\n]*|;[^\r\n]*|\{[^}]*\}|\[[A-Za-z0-9_]+\s+"(?:\\.|[^"\\])*"\s*\]|\(|\)|\$\d+|1\/2-1\/2|1-0|0-1|\*|\d+\.(?:\.\.)?|[^\s()[\]{};$]+)/gy;
- let path=[],g=makeGame(),stack=[],games=0,moves=0,added=0,beyond=0,hasMoves=false;
- const finish=()=>{if(hasMoves)games++;path=[];g=makeGame();hasMoves=false};
+ let path=[],g=makeGame(),stack=[],games=0,moves=0,added=0,beyond=0,hasMoves=false;const variations=[];
+ const finish=()=>{if(hasMoves){games++;if(path.length)variations.push(path.slice())}path=[];g=makeGame();hasMoves=false};
  for(let pos=0;pos<text.length;){
   lex.lastIndex=pos;const m=lex.exec(text);
   if(!m)throw Error("Malformed PGN near character "+(pos+1));
@@ -29,13 +29,13 @@ export function importRepertoirePGN(graph,color,text){
   }
   if(tok===")"){
    if(!stack.length)throw Error("Unmatched closing variation");
-   path=stack.pop();g=makeGame(path);continue
+   if(path.length)variations.push(path.slice());path=stack.pop();g=makeGame(path);continue
   }
   if(["1-0","0-1","1/2-1/2","*"].includes(tok)){
    if(stack.length)throw Error("Result inside a variation is unsupported");
    finish();continue
   }
-  if(++moves>200000||path.length>=600)throw Error("PGN move budget exceeded");
+  if(++moves>200000)throw Error("PGN move budget exceeded");
   let mv;const before=g.fen();
   try{mv=g.move(tok.replace(/[!?]+$/,"").replace(/^0-0-0/,"O-O-O").replace(/^0-0/,"O-O"),{strict:true})}catch{throw Error("Invalid SAN "+tok+" after "+path.length+" plies")}
   const u=uci(mv);
@@ -48,16 +48,16 @@ export function importRepertoirePGN(graph,color,text){
  }
  if(stack.length)throw Error("Unclosed PGN variation");
  finish();if(!games||!moves)throw Error("No legal game moves found");
- return {graph:next,games,moves,added,beyond}
+ return {graph:next,games,moves,added,beyond,variations}
 }
 export function exportRepertoirePGN(graph,color,root,{maxNodes=20000,maxLines=2000}={}){
- sideOK(color);if(root.length>=MAX_REPERTOIRE_PLY)throw Error("Root is outside the preparation horizon");
+ sideOK(color);
  if(!edges(graph,color,makeGame(root)).length)throw Error("No saved branches at this study root");
  const leaves=[],stack=[root.slice()];let visited=0;
  while(stack.length){
   if(++visited>maxNodes)throw Error("PGN export exceeds path budget; export a smaller root or use JSON backup");
   const p=stack.pop(),g=makeGame(p);
-  const next=p.length>=MAX_REPERTOIRE_PLY||g.isGameOver()?[]:edges(graph,color,g);
+  const next=g.isGameOver()?[]:edges(graph,color,g);
   if(!next.length){leaves.push(p);if(leaves.length>maxLines)throw Error("PGN export exceeds line budget; use JSON backup");continue}
   for(let i=next.length-1;i>=0;i--)stack.push([...p,next[i].uci])
  }

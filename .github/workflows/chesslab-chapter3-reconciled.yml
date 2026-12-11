@@ -1,0 +1,27 @@
+name: ChessLab Chapter III reconciled cache acceptance
+on:
+  pull_request:
+    paths: ['chesslab/classics/capablanca/**','.github/workflows/chesslab-chapter3-reconciled.yml']
+  push:
+    branches: ['chesslab/chapter3-branch-cache']
+    paths: ['chesslab/classics/capablanca/**','.github/workflows/chesslab-chapter3-reconciled.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: node chesslab/classics/capablanca/test_middlegame_cache.mjs
+      - run: python chesslab/classics/capablanca/test_expanded_training.py
+      - run: python chesslab/classics/capablanca/test_chapter3_cached_full.py
+      - run: python chesslab/classics/capablanca/test_chapter3_failures.py

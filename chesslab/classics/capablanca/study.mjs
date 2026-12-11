@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const url="https://en.wikisource.org/wiki/Page:Chess_fundamentals_(IA_chessfundamental00capa).pdf/";
 let data,record,game,line=[],cursor=0;
 let section=1;
-function render(){
+function render(){queueMicrotask(()=>ChessLabTraining.sync());
  const board=$("board"),last=cursor?game.history({verbose:true}).at(-1):null;
  for(let i=0;i<64;i++){
   const sq="abcdefgh"[i%8]+(8-Math.floor(i/8)),p=game.get(sq);
@@ -17,7 +17,7 @@ function render(){
  $("status").textContent=cursor+" / "+line.length+" half-moves"+(cursor===line.length?(game.isCheckmate()?" · Checkmate":" · End of illustrative variation"):"");
  $("restart").disabled=$("back").disabled=cursor===0;$("next").disabled=$("end").disabled=cursor===line.length;
 }
-function seek(n){const g=new Chess(record.fen);for(const san of line.slice(0,n))g.move(san,{strict:true});game=g;cursor=n;render()}
+function seek(n){ChessLabTraining.reset();const g=new Chess(record.fen);for(const san of line.slice(0,n))g.move(san,{strict:true});game=g;cursor=n;render();if(line.length&&cursor===line.length)ChessLabTraining.completed()}
 function selectVariation(){const i=Number($("variation").value),alt=i?record.alternatives[i-1]:null;line=alt?[...record.line.slice(0,alt.at),...alt.line]:record.line;$("editorial").textContent=[record.editorial,alt?.note].filter(Boolean).join(" ");seek(0)}
 function selectExample(){
  record=data.records[Number($("example").value)];$("title").textContent="Example "+record.example+" — "+record.title;$("section-heading").textContent="Chapter I · Section "+record.section;$("lesson").textContent=record.lesson;
@@ -26,7 +26,7 @@ function selectExample(){
  $("train-example").hidden=false;$("train-example").textContent=record.example<=10?"Practise with modern exact opposition":"Recall this historical line";$("train-example").href=(record.example<=10?"practice.html":"recall.html")+"?example="+encodeURIComponent(record.id);
  $("variation").replaceChildren(new Option("Historical main line","0"),...record.alternatives.map((a,i)=>new Option("Alternative "+(i+1),String(i+1))));selectVariation();
 }
-function selectSection(){
+function selectSection(){ChessLabTraining.reset();
  section=Number($("section").value);const s=data.sections.find(x=>x.number===section);
  $("concept").hidden=!s.concept;$("study-controls").hidden=!!s.concept;$("board-panel").hidden=!!s.concept;
  $("example").disabled=$("variation").disabled=!!s.concept;$("train-example").hidden=!!s.concept;
@@ -42,3 +42,7 @@ try{
  const response=await fetch("chapter1.json");if(!response.ok)throw Error("Source data unavailable");data=await response.json();
  for(const s of data.sections){$("section").append(new Option(s.number+". "+s.title,String(s.number)));const li=document.createElement("li"),b=document.createElement("button");b.textContent=s.title+" · p. "+s.page;b.onclick=()=>{$("section").value=String(s.number);selectSection()};li.append(b);$("contents").append(li)}selectSection()
 }catch(e){$("status").textContent=e.message}
+
+function moreTrainingItems(){return !!data&&!!record&&!$("board-panel").hidden&&($("variation").selectedIndex+1<$("variation").options.length||$("example").selectedIndex+1<$("example").options.length||$("section").selectedIndex+1<$("section").options.length)}
+function nextTrainingItem(){if($("variation").selectedIndex+1<$("variation").options.length){$("variation").selectedIndex++;selectVariation()}else if($("example").selectedIndex+1<$("example").options.length){$("example").selectedIndex++;selectExample()}else if($("section").selectedIndex+1<$("section").options.length){$("section").selectedIndex++;selectSection();if($("board-panel").hidden)ChessLabTraining.setMonk(false)}}
+ChessLabTraining.configure({canNext:()=>moreTrainingItems()&&cursor===line.length,advance:nextTrainingItem,canSkip:()=>moreTrainingItems()&&cursor<line.length,skip:nextTrainingItem});

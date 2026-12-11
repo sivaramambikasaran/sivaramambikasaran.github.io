@@ -5,7 +5,7 @@ const cmp=(a,b)=>b.ply-a.ply||(a.rank??99)-(b.rank??99)||(b.frequency??0)-(a.fre
 // Source counts remain separate. Frequency is the maximum *individual-source*
 // frequency, a ranking heuristic, not a pooled or estimated encounter probability.
 export async function scanCoverage(graph,study,color,root,readSources,{minMove=10,limit=PLAN_LIMIT,signal,yieldTask=()=>new Promise(r=>setTimeout(r,0))}={}){
- if(!["white","black"].includes(color)||!Number.isInteger(minMove)||minMove<1||minMove>15||!Number.isInteger(limit)||limit<1||limit>2000)throw Error("Invalid coverage scope");
+ if(!["white","black"].includes(color)||!Number.isInteger(minMove)||minMove<1||!Number.isInteger(limit)||limit<1||limit>2000)throw Error("Invalid coverage scope");
  const stack=[{path:root.slice(),ancestors:[]}],seen=new Set(),gaps=new Map(),lookups=new Map(),depths=new Map(),stopped={prepared:0,terminal:0,horizon:0,cycle:0};let visited=0;
  while(stack.length&&visited<limit){
   abort(signal);const {path,ancestors}=stack.pop(),g=makeGame(path),key=identity(g),ply=path.length;visited++;

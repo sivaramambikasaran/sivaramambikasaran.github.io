@@ -1,0 +1,18 @@
+/* Shared Monk Mode for all board-based trainers. The board keeps its actual
+ * square order and event handlers; only layout and nonessential UI change. */
+.cl-training-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0;min-height:34px}.cl-training-toolbar button,.cl-training-page .monk-exit{font:600 .8rem/1.2 system-ui,sans-serif;min-height:34px;padding:6px 9px;border:1px solid var(--edge);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}.cl-auto-next{display:inline-flex;gap:5px;align-items:center;font-size:.8rem;color:var(--muted);white-space:nowrap}.cl-training-toolbar [hidden],.cl-training-page .monk-exit[hidden]{display:none!important}.cl-training-page .monk-exit{position:fixed;top:10px;right:12px;z-index:20}
+html.cl-monk .cl-training-page>header,html.cl-monk .cl-training-page>.stats,html.cl-monk .cl-training-page>.controls,html.cl-monk .cl-training-page>.quickbar,html.cl-monk .cl-training-page>footer,html.cl-monk .cl-training-page>.lessons,html.cl-monk .cl-training-page .workspace-sidebar,html.cl-monk .cl-training-layout>:not(.cl-training-board){display:none!important}
+html.cl-monk .cl-training-page{max-width:none!important;height:auto!important;min-height:100dvh;padding:12px!important;overflow:visible!important}
+html.cl-monk .cl-training-layout{display:flex!important;justify-content:center;align-items:flex-start;gap:0;min-height:0;height:auto!important;overflow:visible!important}
+html.cl-monk .cl-training-board{width:min(100%,calc(100dvh - 170px),760px)!important;max-width:none!important;max-height:none!important;padding:0!important;border:0;background:transparent;overflow:visible!important}
+html.cl-monk .cl-training-board #board{width:100%!important;max-width:100%!important}
+html.cl-monk .cl-training-board #fen,html.cl-monk .cl-training-board #history,html.cl-monk .cl-training-board #moves,html.cl-monk .cl-training-board>details,html.cl-monk .cl-training-board #course-note,html.cl-monk .cl-training-board #role,html.cl-monk .cl-training-board #last-reply,html.cl-monk .cl-training-board .reply-speed{display:none!important}
+html.cl-monk .cl-training-toolbar{justify-content:center}
+@media(max-width:760px){html.cl-monk .cl-training-page{display:flex;flex-direction:column}html.cl-monk .cl-training-page .monk-exit{position:static;align-self:center;order:-1;margin:0 0 6px}html.cl-monk .cl-training-board{width:100%!important}}
+
+.cl-side-label{font-size:.78rem;font-weight:650;color:var(--muted);white-space:nowrap}.cl-training-page .turnbar{flex-wrap:wrap}.cl-training-page .monk-toggle[hidden]{display:none!important}
+
+/* Keep the explicit colour visible without adding a mobile header row. */
+@media(max-width:760px){.cl-training-page .turnbar{flex-wrap:nowrap;gap:4px;min-width:0}.cl-training-page .turnbar h2{font-size:.9rem;min-width:0}.cl-training-page .cl-side-label{font-size:.7rem}.cl-training-page .turnbar label{font-size:.7rem;white-space:nowrap}.focus-workspace .quickbar{gap:4px}.focus-workspace .quickbar label{font-size:.78rem}.focus-workspace header{gap:3px 6px}.focus-workspace .turnbar{min-height:1.6rem}}
+
+.cl-monk-context{display:none;font-size:.84rem;line-height:1.25;color:var(--muted);flex-basis:100%;text-align:center;margin:2px 0}html.cl-monk .cl-monk-context:not(:empty){display:block}

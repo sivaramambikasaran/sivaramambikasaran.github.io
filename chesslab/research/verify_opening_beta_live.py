@@ -5,7 +5,7 @@ from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://sivaramambikasaran.com/chesslab/"
-paths=["openings/"+p for p in ["index.html","style.css","app.mjs","model.mjs","sources.mjs","analysis-cache.mjs","knowledge-pack.mjs","multi-db.mjs","notices.html","interchange.mjs","drill-core.mjs","drill.html","drill.mjs","coverage-planner.mjs","board-input.mjs"]]
+paths=["openings/"+p for p in ["index.html","studio.html","library.css","library.mjs","opening-roots.mjs","focus.css","monk.js","style.css","app.mjs","model.mjs","sources.mjs","analysis-cache.mjs","knowledge-pack.mjs","multi-db.mjs","notices.html","interchange.mjs","drill-core.mjs","drill.html","drill.mjs","coverage-planner.mjs","board-input.mjs"]]
 paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/vendor").iterdir()) if p.is_file()]
 if (ROOT/"openings/packs").exists():paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/packs").iterdir()) if p.is_file()]
 if (ROOT/"openings/databases").exists():paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/databases").iterdir()) if p.is_file()]
@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelectorAll('#board button').length===64")
     assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")== "dark"
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 28, 27)"
-    assert page.evaluate("getComputedStyle(document.querySelector('.layout>section')).backgroundColor") == "rgb(32, 44, 41)"
+    assert page.evaluate("getComputedStyle(document.querySelector('.recommendation-panel')).backgroundColor") == "rgb(32, 44, 41)"
     assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(231, 229, 203)"
     assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(121, 149, 129)"
     print("OPENING_DARK_THEME_PASS",flush=True)
@@ -55,6 +55,7 @@ with sync_playwright() as pw:
     assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
     print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
     page.locator("#color").select_option("white")
+    page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
     page.locator(".custom-controls").evaluate("(e)=>e.open=true")
     page.locator("#custom").fill("Nf6");page.locator("#add").click()
     assert "White to move" in page.locator("#turn").inner_text()
@@ -88,6 +89,7 @@ with sync_playwright() as pw:
     incident.goto(BASE+"openings/?manual=1",wait_until="networkidle")
     incident.wait_for_function("document.querySelectorAll('#board button').length===64")
     for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
+        incident.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         incident.locator(".custom-controls").evaluate("(e)=>e.open=true")
         incident.locator("#custom").fill(san);incident.locator("#add").click()
     fen=incident.locator("#fen").text_content()
@@ -106,6 +108,7 @@ with sync_playwright() as pw:
     manage.goto(BASE+"openings/?manual=1")
     manage.wait_for_function("document.querySelectorAll('#board button').length===64")
     for san in ["Nf6","Bb5"]:
+        manage.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         manage.locator(".custom-controls").evaluate("(e)=>e.open=true")
         manage.locator("#custom").fill(san);manage.locator("#add").click()
     manage.locator("#pilot").evaluate("(e)=>e.click()")
@@ -113,6 +116,7 @@ with sync_playwright() as pw:
     manage.once("dialog",lambda d:d.accept())
     manage.get_by_role("button",name="Remove Nf6",exact=True).click()
     assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==0
+    manage.locator(".advanced-tools").evaluate("(e)=>e.open=true")
     manage.locator(".manage-repertoire summary").click()
     manage.locator("#undo-edit").click()
     assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==1

@@ -41,6 +41,8 @@ jobs:
           assert b.fen()=="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3"
           print("PYTHON_CHESS_PILOT_ROOT_PASS")
           PY
+      - run: python test_focus.py
+      - run: python test_courses.py
       - run: python test_browser.py
       - uses: actions/upload-artifact@v4
         with:

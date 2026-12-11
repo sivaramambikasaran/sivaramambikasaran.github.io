@@ -1,0 +1,40 @@
+name: ChessLab repertoire course live acceptance
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/openings/**','.github/workflows/chesslab-repertoire-course-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify exact public course assets
+        run: |
+          python - <<'PY'
+          import hashlib,time
+          from pathlib import Path
+          from urllib.request import urlopen
+          base="https://sivaramambikasaran.com/chesslab/openings/"
+          d=Path("chesslab/openings")
+          names=["index.html","library.mjs","course.html","course.mjs","courses.css","repertoire-courses.mjs","studio.html","app.mjs","focus.css","model.mjs","interchange.mjs","drill.html","drill.mjs","drill-core.mjs","knowledge-pack.mjs"]
+          for attempt in range(12):
+              try:
+                  for name in names:
+                      data=(d/name).read_bytes()
+                      with urlopen(base+name+"?verify="+hashlib.sha256(data).hexdigest()[:16],timeout=20) as r:assert r.read()==data,name
+                  break
+              except Exception as e:
+                  if attempt==11:raise
+                  print("COURSE_LIVE_RETRY",attempt+1,e,flush=True);time.sleep(10)
+          print("REPERTOIRE_COURSE_LIVE_ASSETS_PASS",len(names),flush=True)
+          PY
+      - run: python chesslab/openings/test_courses.py https://sivaramambikasaran.com/chesslab/openings/

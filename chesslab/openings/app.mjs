@@ -1,14 +1,19 @@
-import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=responsive28";
+import {readCourses,changeCourses,locate,flatten,courseGraph,saveVariation,notation} from "./repertoire-courses.mjs";
+import {rootPath,rootId,rootLabel,opening} from "./opening-roots.mjs";
+import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=courses1";
 import {analyze,masters} from "./sources.mjs?v=multi14";
-import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack10";
+import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack11";
 import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=classiclocal18";
-import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=2";
+import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=3";
 import {attachBoardDrag} from "./board-input.mjs?v=1";
 import {scanCoverage,LOOKUP_BUDGET} from "./coverage-planner.mjs?v=1";
 const $=id=>document.getElementById(id);
-let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
+const requested=new URLSearchParams(location.search),initialRoot=requested.get("root")==="start"||opening(requested.get("root"))?requested.get("root"):"pilot";
+let courseContext=null,editing=null;
+if(requested.has("course")){try{const course=locate(readCourses(),requested.get("course"));courseContext=course;editing=flatten(course).find(x=>x.v.id===requested.get("variation"))||null;if(requested.has("variation")&&!editing)throw Error("Variation not found")}catch(e){alert(e.message);location.replace("./");throw e}}
+let path=editing?[...editing.v.path]:rootPath(initialRoot),game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
-let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
+let study=emptyStudy(),root=editing?[]:rootPath(initialRoot),excluded=[],completeUnion=false,providersSettled=false;
 let prefetchTimer=null,prefetchController=null,treeTimer=null,treeAbort=null;
 let packAvailable=false;
 const replyCache=new Map();let replyGeneration=0;
@@ -21,26 +26,31 @@ const coverageMasters=new Map();
 let prefs=settings(null),providerRows=new Map(),providerStatus=new Map(),engineRows=[],scoreRows=[],selectionLabel="";
 try{prefs=settings(localStorage.getItem(PREF_KEY))}catch{}
 try{study=loadStudy(localStorage.getItem(STUDY_STORAGE))}catch(e){$("notice").textContent="Study metadata not loaded: "+e.message}
-function atHorizon(){return !withinHorizon(path)}
+if(courseContext){({graph,study}=courseGraph(courseContext))}
+function atHorizon(){return false}
 function ownerTurn(){return game.turn()===(color()==="white"?"w":"b")}
 function automatic(){return $("auto").checked}
-function saveStudy(){try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study));return true}catch(e){notice("Study metadata not saved: "+e.message);return false}}
+function saveStudy(){if(courseContext)return true;try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study));return true}catch(e){notice("Study metadata not saved: "+e.message);return false}}
 function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
-function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
+function persist(){if(courseContext)return true;try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
 function invalidate(){clearCoveragePlan();clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;providerRows=new Map();providerStatus=new Map();engineRows=[];scoreRows=[];selectionLabel="";completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("source-summary").textContent="Source status";clearSuggestions();$("promote").hidden=true;pending=[]}
 function go(p,{follow=false,skip=[],nextGame=null}={}){invalidate();path=[...p];game=nextGame||makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path)){const at=epoch;afterPaint(()=>{if(epoch===at&&automatic()&&!controller)run(null,{autoPlay:!ownerTurn()})})}}
-function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");clearUndo();addEdge(graph,color(),game,u);const san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});const saved=persist();if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
+function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");clearUndo();addEdge(graph,color(),game,u);const san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});const saved=persist();if(saved)notice((computer?"Opponent played "+san+". ":"")+(courseContext?"Draft move — save variation to retain this line.":"Exploration continuation saved (not a named variation)."));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
 function render({boardOnly=false}={}){
  const board=$("board");const end=atHorizon(),over=game.isGameOver(),targets=end||!selected?[]:[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
- for(let r=8;r>=1;r--)for(let f=0;f<8;f++){
-  const sq="abcdefgh"[f]+r,p=game.get(sq),idx=(8-r)*8+f;
+ const black=color()==="black";board.dataset.orientation=black?"black":"white";
+ for(let idx=0;idx<64;idx++){
+  const row=Math.floor(idx/8),col=idx%8,r=black?row+1:8-row,f=black?7-col:col;
+  const sq="abcdefgh"[f]+r,p=game.get(sq);
   let b=board.children[idx];
-  if(!b){b=makeButton("",()=>click(sq));b.dataset.square=sq;board.append(b);
-   if(r===1||f===0){const l=document.createElement("small");l.textContent=sq;b.append(l)}
-  }
+  if(!b){b=makeButton("",()=>click(b.dataset.square));board.append(b)}
+  if(b.dataset.square!==sq)b.dataset.square=sq;
+  let coord=b.querySelector("small");
+  if(row===7||col===0){if(!coord){coord=document.createElement("small");b.append(coord)}if(coord.textContent!==sq)coord.textContent=sq}
+  else coord?.remove();
   const last=path.at(-1)||"";
   const cls=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"")+(last&&(last.slice(0,2)===sq||last.slice(2,4)===sq)?" last-move":"");
   if(b.className!==cls)b.className=cls;if(b.disabled!==end)b.disabled=end;const label=sq+(p?" "+p.color+" "+p.type:" empty");if(b.getAttribute("aria-label")!==label)b.setAttribute("aria-label",label);
@@ -53,12 +63,12 @@ function render({boardOnly=false}={}){
  if(boardOnly)return;
  $("turn").textContent=(game.turn()==="w"?"White":"Black")+" to move"+(game.isCheck()?" · Check":"")+(over?" · Game over":"");
  $("history").textContent=game.history().map((s,i)=>(i%2===0?Math.floor(i/2)+1+". ":"")+s).join(" ");
- $("fen").textContent=game.fen();$("back").disabled=!path.length;
+ $("fen").textContent=game.fen();$("back").disabled=path.length<=root.length;
  const saved=$("saved");saved.replaceChildren();
  for(const e of graph[color()][identity(game)]||[]){const line=document.createElement("div");line.append(makeButton(e.san,()=>go([...path,e.uci])),makeButton("Remove "+e.san,()=>requestDelete([...path],e.uci,e.san)));saved.append(line)}
  $("stats").textContent=Object.keys(graph[color()]).length+" saved positions · "+Object.values(graph[color()]).flat().length+" continuations";
- $("analyze").disabled=end||over;$("opponent-play").disabled=end||ownerTurn()||over;$("add").disabled=end||over;$("eval-custom").disabled=end||over;$("horizon").textContent=Math.min(path.length,MAX_REPERTOIRE_PLY)+" / 30 plies"+(path.length>MAX_REPERTOIRE_PLY?" · legacy branch beyond scope":"");
- $("role").textContent=atHorizon()?"15-move horizon reached — mark prepared or explore another branch.":ownerTurn()?"Your turn — choose a repertoire move.":"Opponent's turn — ChessLab selects a reply, or you may override.";
+ $("analyze").disabled=end||over;$("opponent-play").disabled=end||ownerTurn()||over;$("add").disabled=end||over;$("eval-custom").disabled=end||over;$("horizon").textContent=path.length+" plies";
+ $("role").textContent=ownerTurn()?"Your turn — choose a repertoire move.":"Opponent's turn — ChessLab selects a reply, or you may override.";
  $("mark").textContent=marked(study,color(),path)?"Unmark prepared endpoint":"Mark variation prepared";
  $("another").disabled=!lastOpponent()||!withinHorizon(lastOpponent().parent);
  updateWorkspace();scheduleTree();renderRows();
@@ -116,8 +126,8 @@ function saveEdit(nextGraph,nextStudy,nextPath,message){
  const before={graph,study,path:[...path],color:color()};
  const oldGraph=JSON.stringify(graph),oldStudy=JSON.stringify(study);
  try{
-  localStorage.setItem(STORAGE,JSON.stringify(nextGraph));
-  localStorage.setItem(STUDY_STORAGE,JSON.stringify(nextStudy));
+  if(!courseContext){localStorage.setItem(STORAGE,JSON.stringify(nextGraph));
+  localStorage.setItem(STUDY_STORAGE,JSON.stringify(nextStudy));}
  }catch(e){
   try{localStorage.setItem(STORAGE,oldGraph);localStorage.setItem(STUDY_STORAGE,oldStudy)}catch{}
   notice("Edit could not be saved: "+e.message);return false
@@ -305,7 +315,7 @@ function recordUnion(){
  clearUndo();study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();scheduleTree()
 }
 async function run(custom=null,{autoPlay=false}={}){
- if(atHorizon()||game.isGameOver()){notice(atHorizon()?"15-move repertoire horizon reached":"Game over");return}
+ if(atHorizon()||game.isGameOver()){notice("Game over");return}
  invalidate();const at=epoch,p=[...path],g=game,depth=+$("depth").value,side=color(),mode=prefs.mode;
  const c=new AbortController();controller=c;const opts={depth,signal:c.signal};
  if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped."}}return}
@@ -410,7 +420,7 @@ function playOpponent(){
 }
 $("pilot").onclick=()=>{root=[...PILOT];go(root,{follow:true})};
 $("start").onclick=()=>{root=[];go(root,{follow:true})};
-$("back").onclick=()=>go(path.slice(0,-1));
+$("back").onclick=()=>{if(path.length>root.length)go(path.slice(0,-1))};
 $("color").onchange=()=>go(root,{follow:true});
 $("auto").onchange=()=>{if(automatic()){clearUndo();try{localStorage.removeItem("chesslab-opening-auto-paused")}catch{}}invalidate();render();if(automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})};
 $("opponent-play").onclick=()=>playOpponent();
@@ -425,8 +435,8 @@ $("promote-cancel").onclick=()=>{$("promote").hidden=true;pending=[]};
 $("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...graph,study,studyRoot:root},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="chesslab-repertoire.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $("import").onchange=async()=>{try{const f=$("import").files[0];if(!f)return;if(f.size>5_000_000)throw Error("File exceeds pilot limit");const raw=await f.text(),next=loadGraph(raw),data=JSON.parse(raw),nextStudy=loadStudy(data.study?JSON.stringify(data.study):null);if(!confirm("Replace both local repertoires with this file?"))return;clearUndo();invalidate();graph=next;study=nextStudy;persist();saveStudy();render()}catch(e){notice(e.message)}finally{$("import").value=""}};
 
-$("export-pgn").onclick=()=>{try{const v=exportRepertoirePGN(graph,color(),root);const url=URL.createObjectURL(new Blob([v.pgn],{type:"application/x-chess-pgn"}));const a=document.createElement("a");a.href=url;a.download="chesslab-"+color()+"-repertoire.pgn";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice("Exported "+v.lines+" bounded lines; JSON remains the full backup.")}catch(e){notice(e.message)}};
-$("import-pgn").onchange=async()=>{const f=$("import-pgn").files[0];if(!f)return;const side=color();try{if(f.size>5_000_000)throw Error("PGN exceeds the 5 MB study limit");const raw=await f.text();if(color()!==side)throw Error("Repertoire colour changed; retry import");const v=importRepertoirePGN(graph,side,raw);if(!v.added){notice("All in-horizon moves already saved; no change.");return}if(!confirm("Merge "+v.games+" PGN game(s), adding "+v.added+" continuations to "+side+" repertoire? "+(v.beyond?v.beyond+" plies beyond move 15 will not be imported. ":"")+"Existing lines and prepared markers remain."))return;saveEdit(v.graph,structuredClone(study),path,"Merged "+v.added+" PGN continuations.")}catch(e){notice(e.message)}finally{$("import-pgn").value=""}};
+$("export-pgn").onclick=()=>{try{const v=exportRepertoirePGN(graph,color(),root);const url=URL.createObjectURL(new Blob([v.pgn],{type:"application/x-chess-pgn"}));const a=document.createElement("a");a.href=url;a.download="chesslab-"+color()+"-repertoire.pgn";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice("Exported "+v.lines+" lines; JSON remains the full backup.")}catch(e){notice(e.message)}};
+$("import-pgn").onchange=async()=>{const f=$("import-pgn").files[0];if(!f)return;const side=color();try{if(f.size>5_000_000)throw Error("PGN exceeds the 5 MB study limit");const raw=await f.text();if(color()!==side)throw Error("Repertoire colour changed; retry import");const v=importRepertoirePGN(graph,side,raw);if(!v.added){notice("All moves already in the exploration graph; no change.");return}if(!confirm("Merge "+v.games+" PGN game(s), adding "+v.added+" continuations to "+side+" repertoire? "+""+"Existing lines and prepared markers remain."))return;saveEdit(v.graph,structuredClone(study),path,"Merged "+v.added+" PGN continuations.")}catch(e){notice(e.message)}finally{$("import-pgn").value=""}};
 // The official pack is a same-origin, independently verified release. Never
 // install incomplete downloads, and leave manually installed packs untouched on failure.
 async function downloadOfficial(count){
@@ -491,20 +501,22 @@ $("database-import").onchange=async()=>{
  }catch(e){$("database-status").textContent=e.message}finally{$("database-import").value=""}
 };
 function updateWorkspace(){
- const side=color(),kind=root.length?"pilot":"start";
- $("workspace-root").textContent=kind==="pilot"?"Three Knights · C46":"Starting position";
+ const side=color(),kind=rootId(root);$("repertoire-side").textContent="Building for "+(side==="black"?"Black":"White");$("board").setAttribute("aria-label","Interactive chessboard, "+side+" at bottom");
+ $("workspace-root").textContent=(courseContext?courseContext.name+" · ":"")+rootLabel(kind);
  $("workspace-saved-count").textContent=Object.keys(graph[side]).length+" saved positions";
  for(const a of document.querySelectorAll("[data-drill]"))a.href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:a.dataset.drill});
  $("workspace-drill-link").href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:"practice"});
+ if(courseContext){for(const a of [...document.querySelectorAll("[data-drill]"),$("workspace-drill-link")]){a.href=editing?"drill.html?"+new URLSearchParams({course:courseContext.id,variation:editing.v.id,mode:a.dataset.drill||"practice"}):"course.html?course="+encodeURIComponent(courseContext.id)}}
  for(const b of document.querySelectorAll("[data-side]"))b.setAttribute("aria-pressed",String(b.dataset.side===side));
 }
 for(const b of document.querySelectorAll("[data-tool]"))b.addEventListener("click",()=>{
  const target=document.querySelector(b.dataset.tool);if(!target)return;
- if(target instanceof HTMLDetailsElement)target.open=true;
+ if(target instanceof HTMLDetailsElement){const outer=target.closest(".advanced-tools");if(outer)outer.open=true;target.open=true;}
  target.scrollIntoView({block:"nearest",inline:"nearest"});
  const focus=target.matches("details")?target.querySelector("summary"):target.querySelector("button,select,a");
  focus?.focus({preventScroll:true})
 });
+for(const d of document.querySelectorAll(".advanced-tools > details"))d.addEventListener("toggle",()=>{if(d.open)d.closest(".advanced-tools").open=true});
 for(const b of document.querySelectorAll("[data-side]"))b.onclick=()=>{if(color()===b.dataset.side)return;$("color").value=b.dataset.side;$("color").dispatchEvent(new Event("change"))};
 $("reply-speed").onchange=()=>{try{localStorage.setItem("chesslab-opening-reply-speed",$("reply-speed").value)}catch{}};
 try{if(localStorage.getItem("chesslab-opening-reply-speed")==="fast")$("reply-speed").value="fast"}catch{}
@@ -512,7 +524,19 @@ $("token").addEventListener("input",clearReplyCache);
 attachBoardDrag($("board"),{canStart:sq=>!atHorizon()&&!pending.length&&!game.isGameOver()&&game.get(sq)?.color===game.turn(),drop:(from,to)=>{selected=from;click(to)},cancel:()=>{}});
 updateProviderUI();
 let paused=false;try{paused=localStorage.getItem("chesslab-opening-auto-paused")==="yes"}catch{}
-$("auto").checked=!paused&&!new URLSearchParams(location.search).has("manual");render();
+if(courseContext){$("color").value=courseContext.color;$("color").disabled=true;$("auto").checked=false;setupCourseSave()}else{if(["white","black"].includes(requested.get("color")))$("color").value=requested.get("color");$("auto").checked=!paused&&!requested.has("manual")}render();
 const startupEpoch=epoch;
 Promise.all([restorePack(),restoreIndexes()]).then(([data])=>{clearReplyCache();updateProviderUI();if(data){packAvailable=true;$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally"}if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
 
+
+function setupCourseSave(){
+ const q=$("course-save"),dialog=$("save-dialog"),chapter=$("save-chapter"),section=$("save-section"),name=$("save-name");
+ q.hidden=false;$("course-return").hidden=false;$("course-return").href="course.html?"+new URLSearchParams({course:courseContext.id});
+ for(const id of ["reset-current","reset-both","import","import-pgn","export","export-pgn"])$(id).disabled=true;
+ $("mark").hidden=true;$("reset-current").closest("details").hidden=true;
+ $("course-note").textContent="Exploration is a draft. Save a variation explicitly into a chapter and section.";
+ function sections(){const c=courseContext.chapters.find(x=>x.id===chapter.value);section.replaceChildren(...c.sections.map(s=>new Option(s.name,s.id)));const want=editing?.s.id||requested.get("section");if(c.sections.some(s=>s.id===want))section.value=want}
+ q.onclick=()=>{if(!path.length){notice("Play at least one move before saving.");return}try{courseContext=locate(readCourses(),courseContext.id);chapter.replaceChildren(...courseContext.chapters.map(ch=>new Option(ch.name,ch.id)));const want=editing?.ch.id||requested.get("chapter");if(courseContext.chapters.some(ch=>ch.id===want))chapter.value=want;sections();name.value=editing?.v.name||notation(path).slice(0,100);$("save-as-new").checked=false;$("save-as-new-label").hidden=!editing;$("save-line-preview").textContent=notation(path);$("save-dialog-status").textContent="";dialog.showModal()}catch(e){notice(e.message)}};
+ chapter.onchange=sections;$("save-cancel").onclick=()=>dialog.close();
+ $("save-form").onsubmit=e=>{e.preventDefault();try{const v=changeCourses(d=>saveVariation(d,courseContext.id,chapter.value,section.value,name.value,path,$("save-as-new").checked?null:editing?.v.id||null));courseContext=locate(readCourses(),courseContext.id);editing=flatten(courseContext).find(x=>x.v.id===v.id);dialog.close();updateWorkspace();notice("Saved: "+editing.ch.name+" / "+editing.s.name+" / "+v.name)}catch(e){$("save-dialog-status").textContent=e.message}};
+}

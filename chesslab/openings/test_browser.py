@@ -17,7 +17,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.goto(url+"?manual=1");page.wait_for_function("document.querySelectorAll('#board button').length===64")
         assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")== "dark"
         assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 28, 27)"
-        assert page.evaluate("getComputedStyle(document.querySelector('.layout>section')).backgroundColor") == "rgb(32, 44, 41)"
+        assert page.evaluate("getComputedStyle(document.querySelector('.recommendation-panel')).backgroundColor") == "rgb(32, 44, 41)"
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(231, 229, 203)"
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(121, 149, 129)"
         print("OPENING_DARK_THEME_PASS",flush=True)
@@ -51,8 +51,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.locator("#recommendations").is_hidden()
         assert page.evaluate("window.opponentOptionInsertions")==0
         print("OPPONENT_MANUAL_ANALYSIS_HIDDEN_PASS",flush=True)
+        page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         page.locator(".custom-controls").evaluate("(e)=>e.open=true")
         page.locator("#custom").fill("a8a1");page.locator("#add").click();assert "Illegal" in page.locator("#notice").inner_text() or "Invalid" in page.locator("#notice").inner_text()
+        page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         page.locator(".custom-controls").evaluate("(e)=>e.open=true")
         page.locator("#custom").fill("Nf6");page.locator("#add").click();assert "White to move" in page.locator("#turn").inner_text()
         page.locator("#back").click();assert page.get_by_role("button",name="Remove Nf6",exact=True,include_hidden=True).count()==1
@@ -82,6 +84,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert "Unmark" in auto.locator("#mark").inner_text()
         auto.locator("#auto").uncheck();auto.locator("#color").select_option("black")
         assert "Your turn" in auto.locator("#role").inner_text()
+        auto.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         auto.locator(".custom-controls").evaluate("(e)=>e.open=true")
         auto.locator("#custom").fill("Nf6");auto.locator("#add").click()
         assert "Opponent's turn" in auto.locator("#role").inner_text()
@@ -98,6 +101,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         incident.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         incident.goto(url+"?manual=1");incident.wait_for_function("document.querySelectorAll('#board button').length===64")
         for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
+            incident.locator(".advanced-tools").evaluate("(e)=>e.open=true")
             incident.locator(".custom-controls").evaluate("(e)=>e.open=true")
             incident.locator("#custom").fill(san);incident.locator("#add").click()
         assert incident.locator("#fen").text_content()=="r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8"
@@ -142,29 +146,30 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert boundary.locator("#board").bounding_box()["y"]<240
         b=chess.Board()
         for u in ["e2e4","e7e5","g1f3","b8c6","b1c3"]:b.push_uci(u)
-        for i in range(25):
+        for i in range(31):
             m=None
             # Avoid terminal states and repetitions when selecting fixture moves.
             for candidate in sorted(b.legal_moves,key=lambda m:m.uci()):
                 t=b.copy();t.push(candidate)
                 if not t.is_game_over() and not t.is_repetition(2):m=candidate;break
             assert m is not None
+            boundary.locator(".advanced-tools").evaluate("(e)=>e.open=true")
             boundary.locator(".custom-controls").evaluate("(e)=>e.open=true")
             boundary.locator("#custom").fill(m.uci());boundary.locator("#add").click();b.push(m)
-        assert len(b.move_stack)==30
-        assert "15-move horizon reached" in boundary.locator("#role").inner_text()
-        assert boundary.locator("#add").is_disabled() and boundary.locator("#opponent-play").is_disabled() and boundary.locator("#analyze").is_disabled()
-        assert boundary.locator("#board button:disabled").count()==64
+        assert len(b.move_stack)==36
+        assert boundary.locator("#horizon").inner_text()=="36 plies"
+        assert not boundary.locator("#add").is_disabled() and not boundary.locator("#analyze").is_disabled()
+        assert boundary.locator("#board button:disabled").count()==0
         boundary.locator("#back").click()
         assert not boundary.locator("#add").is_disabled()
         boundary.close()
-        print("HORIZON_MOBILE_BOUNDARY_PASS",flush=True)
+        print("UNLIMITED_MOBILE_LINE_PASS",flush=True)
         # Synthetic pack fixture tests plumbing only; actual generated pack requires separate audit.
         packpage=browser.new_page()
         packpage.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         packpage.goto(url+"?manual=1")
         packpage.wait_for_function("document.querySelectorAll('#board button').length===64")
-        packpage.evaluate("""async()=>{const {installPack}=await import('./knowledge-pack.mjs?v=pack10');const {makeGame,identity,PILOT}=await import('./model.mjs?v=horizon7');const engine=['g8f6','f8c5','f8b4'].map((uci,i)=>({uci,rank:i+1,depth:24,kind:'cp',value:0,pv:[uci],version:'Stockfish 17.1'}));await installPack({schema:1,opening:'Three Knights',root:PILOT,maxPly:30,depth:24,count:1,source:'Lichess Broadcast',license:'CC BY-SA 4.0',ratingFilter:'Both recorded Elo >= 2200',engineSha256:'a'.repeat(64),months:[{url:'https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst',sha256:'b'.repeat(64)}],entries:[{key:identity(makeGame(PILOT)),path:PILOT,engine,broadcast:[{uci:'g8f6',white:1,draws:2,black:1}]}]});document.querySelector('#db-masters').checked=false;document.querySelector('#db-broadcast').checked=true;document.querySelector('#db-broadcast').dispatchEvent(new Event('change'))}""")
+        packpage.evaluate("""async()=>{const {installPack}=await import('./knowledge-pack.mjs?v=pack11');const {makeGame,identity,PILOT}=await import('./model.mjs?v=horizon7');const engine=['g8f6','f8c5','f8b4'].map((uci,i)=>({uci,rank:i+1,depth:24,kind:'cp',value:0,pv:[uci],version:'Stockfish 17.1'}));await installPack({schema:1,opening:'Three Knights',root:PILOT,maxPly:30,depth:24,count:1,source:'Lichess Broadcast',license:'CC BY-SA 4.0',ratingFilter:'Both recorded Elo >= 2200',engineSha256:'a'.repeat(64),months:[{url:'https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst',sha256:'b'.repeat(64)}],entries:[{key:identity(makeGame(PILOT)),path:PILOT,engine,broadcast:[{uci:'g8f6',white:1,draws:2,black:1}]}]});document.querySelector('#db-masters').checked=false;document.querySelector('#db-broadcast').checked=true;document.querySelector('#db-broadcast').dispatchEvent(new Event('change'))}""")
         external=[];packpage.route("https://explorer.lichess.ovh/**",lambda route:(external.append(route.request.url),route.abort()))
         duration=packpage.evaluate("""async()=>{const t=performance.now();document.querySelector('#opponent-play').click();while(!document.querySelector('#turn').textContent.startsWith('White to move'))await new Promise(r=>setTimeout(r,1));return performance.now()-t}""")
         assert "Engine + Broadcast 2200+ union" in packpage.locator("#last-reply").inner_text()
@@ -178,6 +183,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         manage.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         manage.goto(url+"?manual=1");manage.wait_for_function("document.querySelectorAll('#board button').length===64")
         def move(s):
+            manage.locator(".advanced-tools").evaluate("(e)=>e.open=true")
             manage.locator(".custom-controls").evaluate("(e)=>e.open=true")
             manage.locator("#custom").fill(s);manage.locator("#add").click()
         move("Nf6");move("Bb5");manage.locator("#mark").click()
@@ -194,6 +200,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         manage.get_by_role("button",name="Remove Nf6",exact=True).click()
         assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==0
         assert manage.get_by_role("button",name="Remove Bc5",exact=True).count()==1
+        manage.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         manage.locator(".manage-repertoire summary").click()
         manage.locator("#undo-edit").click()
         assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==1
@@ -207,6 +214,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert data["white"]=={} and data["black"]
         manage.reload();manage.wait_for_function("document.querySelectorAll('#board button').length===64")
         assert not manage.locator("#auto").is_checked()
+        manage.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         manage.locator(".manage-repertoire summary").click()
         manage.once("dialog",lambda d:d.accept())
         manage.locator("#reset-both").click()
@@ -279,7 +287,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             geo.evaluate("""async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.geometrySamples=[];window.geometryActive=true;const sample=()=>{const b=document.querySelector('#board').getBoundingClientRect();window.geometrySamples.push({x:b.x,y:b.y,w:b.width,h:b.height,scroll:scrollY,pane:document.querySelector('.board-panel').scrollTop,turn:document.querySelector('#turn').textContent,options:document.querySelectorAll('#recommendations .move-option').length});if(window.geometryActive)requestAnimationFrame(sample)};sample()}""")
             geo.locator('#board [data-square=g8]').click()
             geo.locator('#board [data-square=f6]').click()
-            geo.wait_for_function("document.querySelector('#horizon').textContent.startsWith('7 / 30') && document.querySelector('#turn').textContent.startsWith('Black to move') && document.querySelectorAll('#recommendations .move-option').length===6",timeout=15000)
+            geo.wait_for_function("document.querySelector('#horizon').textContent.startsWith('7 plies') && document.querySelector('#turn').textContent.startsWith('Black to move') && document.querySelectorAll('#recommendations .move-option').length===6",timeout=15000)
             geo.wait_for_timeout(350)
             samples=geo.evaluate("window.geometryActive=false;window.geometrySamples")
             assert len(samples)>10 and any(s["turn"].startswith("White to move") for s in samples) and any(s["options"]==0 for s in samples),samples
@@ -294,6 +302,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         drill=browser.new_page(viewport={"width":390,"height":844},accept_downloads=True)
         drill.goto(url+"?manual=1")
         drill.wait_for_function("document.querySelectorAll('#board button').length===64")
+        drill.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         drill.locator(".manage-repertoire").evaluate("(e)=>e.open=true")
         pgn=b'[Event "Study"]\n\n1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 (4.d4) *'
         drill.once("dialog",lambda d:d.accept())
@@ -340,6 +349,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         b=chess.Board()
         for u in p:b.push_uci(u)
         index={"schema":1,"source":"classic","maxPly":30,"attribution":"Synthetic fixture only","games":1,"entries":[{"key":b.epd(),"path":p,"moves":[{"uci":"g8f6","white":1,"draws":0,"black":0}]}]}
+        private.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         private.locator(".database-settings").evaluate("(e)=>e.open=true")
         private.locator("#database-import").set_input_files({"name":"classic.json","mimeType":"application/json","buffer":json.dumps(index).encode()})
         private.wait_for_function("document.querySelector('#database-status').textContent.includes('classic: 1 positions')")
@@ -363,11 +373,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         planner.route("https://explorer.lichess.ovh/**",planner_fixture)
         planner.goto(url+"?manual=1");planner.wait_for_function("document.querySelectorAll('#board button').length===64")
         pgn=b'[Event "Deep coverage"]\n\n1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O O-O 6.d3 d6 7.Bg5 Be6 8.Bxc6 bxc6 9.Ne2 h6 10.Bh4 Re8 11.Ng3 *'
+        planner.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         planner.locator(".manage-repertoire").evaluate("(e)=>e.open=true")
         planner.once("dialog",lambda d:d.accept())
         planner.locator("#import-pgn").set_input_files({"name":"deep.pgn","mimeType":"application/x-chess-pgn","buffer":pgn})
         planner.wait_for_function("document.querySelector('#notice').textContent.includes('Merged 21 PGN continuations')")
         before=planner.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")
+        planner.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         planner.locator(".coverage-planner").evaluate("(e)=>e.open=true")
         planner.locator("#coverage-scan").click()
         planner.wait_for_function("document.querySelector('#coverage-plan-status').textContent.startsWith('Scan complete')")
@@ -380,7 +392,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert planner.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")==before
         planner.locator(".coverage-gap").filter(has_text="Move 11").get_by_role("button",name="Save ",exact=False).first.click()
         assert planner.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")!=before
-        assert planner.locator("#horizon").inner_text().startswith("22 / 30")
+        assert planner.locator("#horizon").inner_text().startswith("22 plies")
         assert planner.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print("DEEP_COVERAGE_PLANNER_PASS",json.dumps({"fixture_requests":len(requests),"saved_reply_ply":22}),flush=True)
         planner.close()
@@ -400,14 +412,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         ghost=responsive.locator(".cl-drag-piece").bounding_box()
         assert abs(ghost["x"]+ghost["width"]/2-tx)<2 and abs(ghost["y"]+ghost["height"]/2-ty)<2
         start=time.monotonic();responsive.mouse.up()
-        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 / 30')")
+        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 plies')")
         assert responsive.locator('#board [data-square=f6] img').count()==1
         assert responsive.locator(".cl-drag-piece").count()==0
         drag_ms=round(1000*(time.monotonic()-start),1)
         responsive.locator("#back").click()
         responsive.locator("#reply-speed").select_option("fast")
         start=time.monotonic();responsive.locator("#auto").check()
-        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 / 30')")
+        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 plies')")
         reply_ms=round(1000*(time.monotonic()-start),1)
         assert "Fast reply — saved repertoire" in responsive.locator("#last-reply").inner_text()
         assert reply_ms<500,reply_ms
