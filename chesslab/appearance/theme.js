@@ -29,7 +29,7 @@ function mount(){
  
  // Preserve contextual controls (course return, exam, lessons, Monk Mode); replace only duplicated global navigation.
  const old=document.querySelector("header.topbar");if(old)old.replaceWith(bar);else document.body.prepend(bar);
- for(const h of document.querySelectorAll("main header")){h.querySelectorAll(".cl-product-nav,.cl-brand-link,.opening-catalogue-link").forEach(n=>n.remove());for(const a of h.querySelectorAll("a")){if(["All courses","Courses","Openings","Opening repertoire","Opening catalogue","ChessLab home"].includes(a.textContent.trim()))a.remove()}for(const n of h.querySelectorAll("nav:empty"))n.remove()}
+ for(const h of document.querySelectorAll("main header")){h.querySelectorAll(".cl-product-nav,.cl-brand-link,.opening-catalogue-link").forEach(n=>n.remove());for(const a of h.querySelectorAll("a")){if(["All courses","Courses","Openings","Opening repertoire","Opening catalogue","ChessLab home"].includes(a.textContent.trim())){const next=a.nextSibling;if(next?.nodeType===Node.TEXT_NODE&&/^\s*·\s*$/.test(next.textContent))next.remove();a.remove()}}for(const n of h.querySelectorAll("nav"))if(!n.querySelector("a,button,select,input"))n.remove()}
  inner.append(brand,nav,trigger);bar.append(inner);
  const measure=()=>document.documentElement.style.setProperty("--cl-header-height",bar.getBoundingClientRect().height+"px");
  if("ResizeObserver" in window)new ResizeObserver(measure).observe(bar);measure();
