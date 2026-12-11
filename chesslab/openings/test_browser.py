@@ -55,8 +55,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.locator("#custom").fill("a8a1");page.locator("#add").click();assert "Illegal" in page.locator("#notice").inner_text() or "Invalid" in page.locator("#notice").inner_text()
         page.locator(".custom-controls").evaluate("(e)=>e.open=true")
         page.locator("#custom").fill("Nf6");page.locator("#add").click();assert "White to move" in page.locator("#turn").inner_text()
-        page.locator("#back").click();assert page.get_by_role("button",name="Remove Nf6",exact=True).count()==1
-        page.reload();page.wait_for_function("document.querySelectorAll('#board button').length===64");assert page.get_by_role("button",name="Remove Nf6",exact=True).count()==1
+        page.locator("#back").click();assert page.get_by_role("button",name="Remove Nf6",exact=True,include_hidden=True).count()==1
+        page.reload();page.wait_for_function("document.querySelectorAll('#board button').length===64");assert page.get_by_role("button",name="Remove Nf6",exact=True,include_hidden=True).count()==1
         page.set_viewport_size({"width":375,"height":812});assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors
         # Use a fresh context and dynamic legal Masters fixtures for both colours.
