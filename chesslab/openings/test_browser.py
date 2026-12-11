@@ -253,6 +253,41 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         multi.locator("#analysis-mode").select_option("masters")
         multi.close()
         print("MULTI_DATABASE_MASTERS_ONLY_PASS",flush=True)
+        # Screen geometry, not just node identity: sample every animation frame through
+        # real board clicks, a delayed opponent reply and independently delayed owner lists.
+        import time
+        for width,height in [(1440,1000),(1024,768),(390,844),(375,667)]:
+            geo=browser.new_page(viewport={"width":width,"height":height})
+            geo.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['masters','classic'],verify:false}));window.Worker=function(){throw Error('Unexpected engine worker')}""")
+            def delayed_master(route):
+                time.sleep(.15)
+                fixture(route)
+            def delayed_classic(route):
+                time.sleep(.22)
+                classic_fixture(route)
+            geo.route("https://explorer.lichess.ovh/**",delayed_master)
+            geo.route("https://classicchess.com/api/v1/opening-explorer/**",delayed_classic)
+            geo.goto(url+"?manual=1")
+            geo.wait_for_function("document.querySelectorAll('#board button').length===64")
+            geo.locator("#color").select_option("black")
+            geo.locator("#auto").check()
+            geo.wait_for_function("document.querySelectorAll('#recommendations .move-option').length===6")
+            if width<=760:
+                geo.evaluate("window.scrollTo(0,80)")
+            else:
+                geo.evaluate("document.querySelector('.recommendation-panel').scrollTop=120")
+            geo.evaluate("""async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.geometrySamples=[];window.geometryActive=true;const sample=()=>{const b=document.querySelector('#board').getBoundingClientRect();window.geometrySamples.push({x:b.x,y:b.y,w:b.width,h:b.height,scroll:scrollY,pane:document.querySelector('.board-panel').scrollTop,turn:document.querySelector('#turn').textContent,options:document.querySelectorAll('#recommendations .move-option').length});if(window.geometryActive)requestAnimationFrame(sample)};sample()}""")
+            geo.locator('#board [data-square=g8]').click()
+            geo.locator('#board [data-square=f6]').click()
+            geo.wait_for_function("document.querySelector('#horizon').textContent.startsWith('7 / 30') && document.querySelector('#turn').textContent.startsWith('Black to move') && document.querySelectorAll('#recommendations .move-option').length===6",timeout=15000)
+            geo.wait_for_timeout(350)
+            samples=geo.evaluate("window.geometryActive=false;window.geometrySamples")
+            assert len(samples)>10 and any(s["turn"].startswith("White to move") for s in samples) and any(s["options"]==0 for s in samples),samples
+            drift={k:round(max(s[k] for s in samples)-min(s[k] for s in samples),3) for k in ("x","y","w","h","scroll","pane")}
+            assert max(drift.values())<=1, (width,height,drift,samples[:3],samples[-3:])
+            assert geo.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            print("BOARD_GEOMETRY_PASS",json.dumps({"width":width,"height":height,"frames":len(samples),"drift_css_px":drift}),flush=True)
+            geo.close()
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)

@@ -1,0 +1,41 @@
+name: ChessLab expanded pack staging and benchmark
+on:
+  push:
+    branches: [chesslab/stable-board-and-expanded-pack]
+    paths: ['.github/workflows/chesslab-expanded-pack-stage.yml','chesslab/research/benchmark_actual_pack.py','chesslab/openings/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: three-knights-10000-verified-pack
+          run-id: 48577872530
+          github-token: ${{ github.token }}
+          path: pack-build
+      - name: Verify exact artifact and record metrics
+        run: |
+          echo '56113aec1798e80914d5afbe2d616af982a798b2d41d9958f451fe27f53998a8  pack-build/three-knights.json' | sha256sum -c -
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('pack-build/three-knights.json')
+          x=json.loads(p.read_text())
+          assert x['count']==len(x['entries'])==10000 and x['depth']==24
+          assert len({e['key'] for e in x['entries']})==10000
+          print('EXPANDED_STAGE_METRICS',json.dumps(dict(bytes=p.stat().st_size,positions=x['count'],pvs=sum(len(e['engine']) for e in x['entries']),pv_plies=sum(len(r['pv']) for e in x['entries'] for r in e['engine']),broadcast_moves=sum(len(e['broadcast']) for e in x['entries']),months=x['months'])))
+          PY
+      - run: node chesslab/research/verify_three_knights_pack.mjs
+      - run: python -m pip install playwright==1.51.0 python-chess==1.999 zstandard==0.23.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Independent held-out coverage and actual browser latency
+        run: python chesslab/research/benchmark_actual_pack.py --pack pack-build/three-knights.json --heldout 2026-01
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staged-three-knights-10000
+          path: pack-build/three-knights.json
