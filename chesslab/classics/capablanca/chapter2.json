@@ -943,8 +943,12 @@
           "note": "Alternative queen checks."
         },
         {
-          "at": 4,
+          "at": 0,
           "line": [
+            "Qe5+",
+            "Kf8",
+            "Kg6",
+            "Rd7",
             "Qc5+",
             "Ke8",
             "Kf6",
