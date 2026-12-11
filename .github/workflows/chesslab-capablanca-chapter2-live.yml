@@ -1,0 +1,20 @@
+name: ChessLab Chapter II live release audit
+on:
+  push:
+    branches: [master]
+    paths: ['chesslab/classics/capablanca/**','chesslab/catalogue.js','chesslab/index.html','.github/workflows/chesslab-capablanca-chapter2-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/verify_chapter2_live.py

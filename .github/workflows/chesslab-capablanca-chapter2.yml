@@ -1,0 +1,42 @@
+name: ChessLab Capablanca Chapter II candidate
+on:
+  pull_request:
+    paths: ['chesslab/classics/capablanca/**','.github/workflows/chesslab-capablanca-chapter2.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-chess==1.999 playwright==1.51.0
+      - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
+      - name: Preserve committed release artifacts
+        run: mkdir /tmp/chapter2-release && cp chesslab/classics/capablanca/chapter2-{facts.json,historical.pgn,modern.pgn} /tmp/chapter2-release/
+      - run: python chesslab/classics/capablanca/verify_chapter2.py
+      - name: Native Syzygy WDL and DTZ
+        run: |
+          mkdir -p /tmp/capablanca-II
+          for name in KQvK KRvK KBvK KNvK KBNvK KQvKR; do
+            for pair in wdl:rtbw dtz:rtbz; do
+              curl --fail --location --retry 2 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-${pair%:*}/$name.${pair#*:}" -o "/tmp/capablanca-II/$name.${pair#*:}"
+            done
+          done
+      - run: python chesslab/classics/capablanca/build_chapter2_facts.py /tmp/capablanca-II
+      - name: Independently compare regenerated data with release bytes
+        run: for f in /tmp/chapter2-release/*; do cmp "$f" "chesslab/classics/capablanca/$(basename "$f")"; done
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/test_chapter2.py /tmp/capablanca-II
+      - run: python chesslab/classics/capablanca/test_assessment.py
+      - run: python chesslab/classics/capablanca/test_recall2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter2-candidate-pgn
+          path: |
+            chesslab/classics/capablanca/chapter2-historical.pgn
+            chesslab/classics/capablanca/chapter2-modern.pgn
+            chesslab/classics/capablanca/chapter2-facts.json

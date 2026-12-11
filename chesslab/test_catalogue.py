@@ -20,10 +20,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         page.goto(url)
         page.wait_for_function("document.querySelectorAll('progress').length===2")
         assert page.url==url
-        assert page.locator(".course-card").count()==5
-        assert page.locator(".cover-board span").count()==320
+        assert page.locator(".course-card").count()==6
+        assert page.locator(".cover-board span").count()==384
         page.wait_for_function("Array.from(document.querySelectorAll('.cover-board img')).every(i=>i.complete&&i.naturalWidth>0)")
-        assert page.locator("#course-total").inner_text()=="3"
+        assert page.locator("#course-total").inner_text()=="4"
         assert page.locator("#exercise-total").inner_text()=="473"
         for course,count in (("kpk",218),("kpkp",255)):
             card=page.locator('[data-course="'+course+'"]')
@@ -47,7 +47,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             assert "67%" in card.locator(".accuracy").inner_text()
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
         page.locator("#origin-filter").select_option("classic")
-        assert page.locator(".course-card").count()==1
+        assert page.locator(".course-card").count()==2
         classic=page.locator('[data-course="capablanca-chapter1"]')
         assert classic.get_by_role("link",name="Historical study").get_attribute("href")=="classics/capablanca/"
         assert classic.get_by_role("link",name="Modern practice / exam").get_attribute("href")=="classics/capablanca/practice.html"
