@@ -29,6 +29,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             card=page.locator('[data-course="'+course+'"]')
             assert card.locator("progress").get_attribute("max")==str(count)
             assert card.locator("progress").get_attribute("value")=="0"
+            assert card.get_by_role("link",name="Learn",exact=True).count()==0 and card.get_by_role("link",name="Train",exact=True).count()==1
+            card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
             assert card.get_by_role("link",name="Start course").count()==1
             assert card.get_by_role("link",name=f"Review due / new ({count})").count()==1
         assert page.locator('[data-course="kppk"] a').count()==0
@@ -42,6 +44,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         for course,count in (("kpk",218),("kpkp",255)):
             card=page.locator('[data-course="'+course+'"]')
             assert card.locator("progress").get_attribute("value")=="2"
+            card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
             assert card.locator(".metric strong").all_inner_texts()==["3","2",str(count-3)]
             assert card.get_by_role("link",name=f"Review due / new ({count-1})").count()==1
             assert "67%" in card.locator(".accuracy").inner_text()
@@ -58,6 +61,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         assert page.locator(".chapter").count()==3
         for n,study,practice,recall in [(1,"./","practice.html","recall.html"),(2,"chapter2.html","practice2.html","recall2.html"),(3,"chapter3.html","middlegame-pilot.html?example=CF1921-III-17-43","recall3.html")]:
             ch=page.locator(f'[data-chapter="{n}"]')
+            assert ch.get_by_role("link",name="Learn",exact=True).get_attribute("href").endswith(f"chapter={n}&phase=learn")
+            ch.locator(".chapter-advanced").evaluate("(e)=>e.open=true")
             assert ch.get_by_role("link",name="Historical study").get_attribute("href")==study
             assert ch.get_by_role("link",name="Modern practice / exam").get_attribute("href")==practice
             assert ch.get_by_role("link",name="Historical recall").get_attribute("href")==recall
@@ -70,9 +75,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
           'chesslab-middlegame-practice-pilot-v1':[{id:'CF1921-III-17-43',ended:'horizon'},{id:'CF1921-III-17-43',ended:'win'},{id:'CF1921-III-18-47',ended:'horizon'},{id:'CF1921-I-05-012',ended:'horizon'}]};
           const out={};for(const [k,v] of Object.entries(rows)){out[k]=JSON.stringify(v);localStorage.setItem(k,out[k])}return out}""")
         page.reload()
-        assert page.locator("#chapter-1-progress").inner_text().startswith("1 / 10")
-        assert page.locator("#chapter-2-progress").inner_text().startswith("1 / 4")
-        assert page.locator("#chapter-3-progress").inner_text().startswith("2 / 7")
+        assert page.locator("#chapter-1-progress").text_content().strip().startswith("1 / 10")
+        assert page.locator("#chapter-2-progress").text_content().strip().startswith("1 / 4")
+        assert page.locator("#chapter-3-progress").text_content().strip().startswith("2 / 7")
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==dict(seed,**classic_seed)
         page.evaluate("keys=>keys.forEach(k=>localStorage.removeItem(k))",list(classic_seed))
         page.reload()
@@ -80,6 +85,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.screenshot(path=str(ROOT/"catalogue-capablanca-qa.png"),full_page=True)
         for n in (1,2,3):
+            page.locator(f'[data-chapter="{n}"] .chapter-advanced').evaluate("(e)=>e.open=true")
             page.locator(f'[data-chapter="{n}"]').get_by_role("link",name="Historical study").click()
             page.wait_for_function("document.querySelectorAll('#board button').length===64")
             page.get_by_role("link",name="Course chapters").click()
@@ -98,6 +104,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         # The deep links select the actual next root/queue; no progress is recorded by navigation.
         for course in ("kpk","kpkp"):
             card=page.locator('[data-course="'+course+'"]')
+            card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
             card.get_by_role("link",name="Continue learning").click()
             page.wait_for_function("typeof p!=='undefined' && !!p")
             assert page.evaluate("p.id")==ids[course][1]
@@ -105,6 +112,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             page.get_by_role("link",name="All courses").click()
             page.wait_for_function("document.querySelectorAll('progress').length===2")
             card=page.locator('[data-course="'+course+'"]')
+            card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
             card.get_by_role("link",name="Review due / new",exact=False).click()
             page.wait_for_function("typeof p!=='undefined' && !!p")
             assert page.evaluate("p.id")==ids[course][1]
@@ -118,8 +126,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         # Storage denied/corrupt must not be confused with zero progress or block opening.
         page.evaluate("localStorage.setItem('chesslab-v2','broken json')")
         page.reload();page.wait_for_function("document.querySelectorAll('progress').length===1")
-        assert "Progress unavailable" in page.locator('[data-course="kpk"]').inner_text()
-        assert page.locator('[data-course="kpk"] a').count()==2
+        assert "Progress unavailable" in page.locator('[data-course="kpk"] .catalogue-advanced').text_content()
+        assert page.locator('[data-course="kpk"] a').count()==3
         assert not errors,errors
         assert not external,external
         browser.close()

@@ -17,6 +17,7 @@ with sync_playwright() as pw:
  browser=pw.chromium.launch();p=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True);req=[];err=[]
  p.on("request",lambda r:req.append(r.url));p.on("pageerror",lambda e:err.append(str(e)))
  p.goto(base);p.locator('[data-course="capablanca"]').get_by_role("link",name="Open course").click()
+ p.locator('[data-chapter="3"] .chapter-advanced').evaluate("(e)=>e.open=true")
  p.locator('[data-chapter="3"]').get_by_role("link",name="Historical study").click()
  p.wait_for_function("document.querySelectorAll('#board button').length===64")
  p.locator("#next").click();assert "1 /" in p.locator("#status").inner_text()
