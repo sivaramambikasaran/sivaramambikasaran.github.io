@@ -14,7 +14,7 @@ function render(){
   let b=board.children[i];if(!b){b=document.createElement("button");b.onclick=()=>click(b.dataset.square);board.append(b)}
   b.dataset.square=sq;b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"");
   b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));b.disabled=!session||!!session.outcome||!session.owner;
-  let img=b.querySelector("img");if(p){if(!img){img=document.createElement("img");img.alt="";b.append(img)}img.src="../v02/pieces/"+p.color+p.type.toUpperCase()+".svg"}else if(img)img.remove()
+  let img=b.querySelector("img");if(p){if(!img){img=document.createElement("img");img.alt="";b.append(img)}const src=ChessLabAppearance.piece(p.color+p.type.toUpperCase(),"../v02/pieces/"+p.color+p.type.toUpperCase()+".svg");if(img.getAttribute("src")!==src)img.src=src}else if(img)img.remove()
  }
  $("drill-turn").textContent=session?(session.outcome?"Drill complete":g.turn()==="w"?"White to move":"Black to move"):"Ready";
  $("drill-hint").hidden=session?.mode==="exam";$("drill-hint").disabled=!session||!!session.outcome||!session.owner;

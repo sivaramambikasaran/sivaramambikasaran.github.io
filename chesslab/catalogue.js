@@ -13,7 +13,7 @@ function board(fen){
  const el=element("div","cover-board");el.setAttribute("aria-hidden","true");
  let squares=fen.split("/").flatMap(rank=>Array.from(rank).flatMap(p=>/[1-8]/.test(p)?Array(Number(p)).fill("."):[p]));
  if(squares.length!==64)throw Error("Invalid course artwork FEN");
- squares.forEach((p,i)=>{let sq=element("span",((i>>3)+(i&7))%2?"dark":"light");if(p!=="."){let img=element("img");img.src="v02/pieces/"+(p===p.toUpperCase()?"w":"b")+p.toUpperCase()+".svg";img.alt="";img.draggable=false;sq.append(img)}el.append(sq)});return el
+ squares.forEach((p,i)=>{let sq=element("span",((i>>3)+(i&7))%2?"dark":"light");if(p!=="."){let img=element("img");img.src=ChessLabAppearance.piece((p===p.toUpperCase()?"w":"b")+p.toUpperCase(),"v02/pieces/"+(p===p.toUpperCase()?"w":"b")+p.toUpperCase()+".svg");img.alt="";img.draggable=false;sq.append(img)}el.append(sq)});return el
 }
 function readReviews(key){
  try{let raw=localStorage.getItem(key);if(raw===null)return {};

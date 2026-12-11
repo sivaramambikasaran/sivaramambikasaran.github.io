@@ -39,7 +39,7 @@ function render({boardOnly=false}={}){
   b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"")+(last&&(last.slice(0,2)===sq||last.slice(2,4)===sq)?" last-move":"");
   b.disabled=end;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
   let img=b.querySelector("img");
-  if(p){const src="../v02/pieces/"+p.color+p.type.toUpperCase()+".svg";
+  if(p){const src=ChessLabAppearance.piece(p.color+p.type.toUpperCase(),"../v02/pieces/"+p.color+p.type.toUpperCase()+".svg");
    if(!img){img=document.createElement("img");img.alt="";b.prepend(img)}
    if(img.getAttribute("src")!==src)img.setAttribute("src",src)
   }else if(img)img.remove();

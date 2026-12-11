@@ -2,9 +2,9 @@ name: ChessLab KPKP published-corpus verification
 on:
   push:
     branches: [master]
-    paths: ['chesslab/kpkp/**', 'chesslab/examination.js', 'chesslab/test_examination.cjs', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', '.github/workflows/chesslab-kpkp.yml', '!chesslab/kpkp/**/*.md', '!chesslab/kpkp/release-identity.json']
+    paths: ['chesslab/appearance/**', 'chesslab/kpkp/**', 'chesslab/examination.js', 'chesslab/test_examination.cjs', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', '.github/workflows/chesslab-kpkp.yml', '!chesslab/kpkp/**/*.md', '!chesslab/kpkp/release-identity.json']
   pull_request:
-    paths: ['chesslab/kpkp/**', 'chesslab/examination.js', 'chesslab/test_examination.cjs', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', '.github/workflows/chesslab-kpkp.yml', '!chesslab/kpkp/**/*.md', '!chesslab/kpkp/release-identity.json']
+    paths: ['chesslab/appearance/**', 'chesslab/kpkp/**', 'chesslab/examination.js', 'chesslab/test_examination.cjs', 'chesslab/completion.js', 'chesslab/test_completion.cjs', 'chesslab/difficulty.js', 'chesslab/test_difficulty.cjs', 'chesslab/v02/style.css', 'chesslab/v02/pieces/**', '.github/workflows/chesslab-kpkp.yml', '!chesslab/kpkp/**/*.md', '!chesslab/kpkp/release-identity.json']
   workflow_dispatch:
 permissions:
   contents: read
