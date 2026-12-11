@@ -1,8 +1,8 @@
-import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=multi14";
+import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=responsive28";
 import {analyze,masters} from "./sources.mjs?v=multi14";
 import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack10";
 import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=classiclocal18";
-import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=1";
+import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=2";
 import {attachBoardDrag} from "./board-input.mjs?v=1";
 import {scanCoverage,LOOKUP_BUDGET} from "./coverage-planner.mjs?v=1";
 const $=id=>document.getElementById(id);
@@ -312,7 +312,7 @@ async function run(custom=null,{autoPlay=false}={}){
  $("source-summary").textContent="Looking up sources…";
  const useEngine=mode==="hybrid"||mode==="engine",ids=mode==="engine"?[]:prefs.ids;
  const key=replyKey(p),memo=autoPlay&&!ownerTurn()?replyCache.get(key):null;
- if(memo){rows=memo.rows;completeUnion=true;providersSettled=true;selectionLabel=memo.label+" · cached";controller=null;playOpponent();return}
+ if(memo){rows=memo.rows;completeUnion=true;providersSettled=true;selectionLabel=memo.label+" · cached";controller=null;recordUnion();playOpponent();return}
  const statisticsPack=lookupPack(p,1),cached=statisticsPack?.engine.every(x=>x.depth>=depth)?statisticsPack:null;
  if(prefs.verify&&cached)scoreRows=cached.engine;
  let failures=0,uninstalled=0;
@@ -508,11 +508,11 @@ for(const b of document.querySelectorAll("[data-tool]"))b.addEventListener("clic
 for(const b of document.querySelectorAll("[data-side]"))b.onclick=()=>{if(color()===b.dataset.side)return;$("color").value=b.dataset.side;$("color").dispatchEvent(new Event("change"))};
 $("reply-speed").onchange=()=>{try{localStorage.setItem("chesslab-opening-reply-speed",$("reply-speed").value)}catch{}};
 try{if(localStorage.getItem("chesslab-opening-reply-speed")==="fast")$("reply-speed").value="fast"}catch{}
-$("token").addEventListener("change",clearReplyCache);
+$("token").addEventListener("input",clearReplyCache);
 attachBoardDrag($("board"),{canStart:sq=>!atHorizon()&&!pending.length&&!game.isGameOver()&&game.get(sq)?.color===game.turn(),drop:(from,to)=>{selected=from;click(to)},cancel:()=>{}});
 updateProviderUI();
 let paused=false;try{paused=localStorage.getItem("chesslab-opening-auto-paused")==="yes"}catch{}
 $("auto").checked=!paused&&!new URLSearchParams(location.search).has("manual");render();
 const startupEpoch=epoch;
-Promise.all([restorePack(),restoreIndexes()]).then(([data])=>{updateProviderUI();if(data){packAvailable=true;$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally"}if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
+Promise.all([restorePack(),restoreIndexes()]).then(([data])=>{clearReplyCache();updateProviderUI();if(data){packAvailable=true;$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally"}if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
 

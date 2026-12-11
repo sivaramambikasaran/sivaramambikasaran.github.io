@@ -171,3 +171,11 @@ test("deep coverage scans actual saved branches, retains source evidence and res
  const capped=await scanCoverage(graph,study,"white",PILOT,()=>({databases:new Map()}),{limit:2});assert(capped.truncated);
  const aborter=new AbortController();aborter.abort();await assert.rejects(scanCoverage(graph,study,"white",PILOT,()=>({}),{signal:aborter.signal}),{name:"AbortError"})
 });
+
+test("cooperative coverage returns identical complete report and cancels cleanly",async()=>{
+ const {walkRepertoireAsync}=await import("./model.mjs");
+ const graph=emptyGraph(),study=emptyStudy(),g=makeGame(PILOT);
+ for(const u of [...legal(g).keys()].slice(0,8)){addEdge(graph,"white",g,u);const next=makeGame([...PILOT,u]);for(const v of [...legal(next).keys()].slice(0,8))addEdge(graph,"white",next,v)}
+ assert.deepEqual(await walkRepertoireAsync(graph,study,"white",PILOT),walkRepertoire(graph,study,"white",PILOT));
+ const c=new AbortController();c.abort();assert.equal(await walkRepertoireAsync(graph,study,"white",PILOT,{signal:c.signal}),null)
+});
