@@ -7,7 +7,7 @@ import chess
 from playwright.sync_api import sync_playwright
 D=Path(__file__).parent;ROOT=D.parents[1];traces=json.loads((D/"chapter3-training-traces.json").read_text())
 handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
-timings=[]
+timings=[];frames=[]
 with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start();url=f"http://127.0.0.1:{server.server_port}/classics/capablanca/"
  with sync_playwright() as pw:
@@ -18,6 +18,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p.goto(url+"middlegame-pilot.html?example="+t["id"]);p.wait_for_function("document.querySelectorAll('#board button').length===64")
    p.locator("#depth").select_option(str(t["depth"]));p.locator("#limit").select_option(str(t["limit"]));p.locator("#mode").select_option("exam" if i%2 else "practice");p.locator("#opposition").select_option(t["opposition"]);p.locator("#start").click()
    p.wait_for_function("document.querySelector('#turn').textContent.startsWith('Your turn')")
+   p.wait_for_function("document.querySelector(\'#board\').dataset.packReady===\'ready\'")
    for j,r in enumerate(t["records"]):
     u=r["uci"];assert p.locator("#board").get_attribute("data-fen")==r["root"]
     p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
@@ -25,6 +26,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     assert p.locator("#board").get_attribute("data-fen")==r["after"],(t["id"],j,p.locator("#status").inner_text())
     assert p.locator("#board").get_attribute("data-last-cached")=="true",(t["id"],j)
     timings.append(float(p.locator("#board").get_attribute("data-last-action-ms")))
+    p.evaluate("new Promise(r=>requestAnimationFrame(()=>r()))");frames.append(float(p.locator("#board").get_attribute("data-last-frame-ms")))
     if i%2 and j+1<len(t["records"]):assert p.locator("#feedback").inner_text()==""
    assert p.locator("#turn").inner_text()=="Session finished"
    assert not any("stockfish" in r or ".wasm" in r for r in req),(t["id"],req)
@@ -45,4 +47,5 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   browser.close()
 q=sorted(timings)
 print("FULL_CACHE_UI",len(traces),len(q),"median",round(statistics.median(q),1),"p95",round(q[int(.95*(len(q)-1))],1),"max",round(max(q),1),"under100",sum(x<100 for x in q),flush=True)
+print("CACHE_NEXT_FRAME",len(frames),"median",round(statistics.median(frames),1),"max",round(max(frames),1),flush=True)
 assert max(q)<100,("cached interaction target not met",max(q))

@@ -1,0 +1,54 @@
+name: ChessLab Chapter III audited cache staging
+on:
+  push:
+    branches: ['chesslab/middlegame-training-pilot']
+    paths: ['.github/workflows/chesslab-chapter3-stage.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: chapter3-training-cache
+          run-id: 48766570167
+          github-token: ${{ github.token }}
+          path: /tmp/chapter3-cache
+      - name: Check exact accepted artifact
+        run: |
+          echo '4918105a851577656344c7c79099344f6e923cf9e6921e01b9a543c81827d2e4  /tmp/chapter3-cache/chapter3-training-pack.json' | sha256sum -c -
+          echo 'b0908c423fac4b846a79e96ad9f30720d1fc0f0199cdcdbcd5b32e258ad19eca  /tmp/chapter3-cache/chapter3-training-audit.json' | sha256sum -c -
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path('/tmp/chapter3-cache')
+          p=json.loads((d/'chapter3-training-pack.json').read_text())
+          a=json.loads((d/'chapter3-training-audit.json').read_text())
+          facts={tuple(x[:3]):x[3] for x in a['facts']}
+          assert p['schema']==a['schema']=='chapter3-cache-v1'
+          assert all(facts[tuple(x[:3])]==x[3] for x in p['facts'])
+          assert p['policies']==a['policies']
+          assert len(p['facts'])==226 and len(p['policies'])==65
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python chesslab/classics/capablanca/audit_training_pack.py /tmp/chapter3-cache/chapter3-training-audit.json /tmp/chapter3-cache/chapter3-training-traces.json
+      - name: Install exact runtime pack and traces
+        run: cp /tmp/chapter3-cache/chapter3-training-{pack,traces}.json chesslab/classics/capablanca/
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/test_chapter3_cached_full.py
+      - name: Stage verified files on development branch only
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_REF" = refs/heads/chesslab/middlegame-training-pilot
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chesslab/classics/capablanca/chapter3-training-pack.json chesslab/classics/capablanca/chapter3-training-traces.json
+          git commit -m "Stage independently verified Chapter III training cache"
+          git push origin HEAD:refs/heads/chesslab/middlegame-training-pilot
