@@ -3,7 +3,8 @@ on:
   pull_request:
     paths: ['chesslab/openings/**','chesslab/learning/**','chesslab/catalogue.js']
   push:
-    branches: [chesslab/flexible-repertoire]
+    branches: [chesslab/flexible-repertoire,master]
+    paths: ['chesslab/openings/**','chesslab/learning/**','chesslab/catalogue.js','.github/workflows/chesslab-flexible-repertoire.yml']
 permissions:
   contents: read
 jobs:
@@ -25,3 +26,7 @@ jobs:
       - run: python chesslab/openings/test_courses.py
       - run: python chesslab/learning/test_flashcards.py
       - run: python chesslab/test_catalogue.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_FLEXIBLE_PUBLIC: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/openings/test_flexible_repertoire.py

@@ -1,11 +1,25 @@
-import functools,http.server,threading
+import functools,http.server,threading,os,time,urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
+PUBLIC=os.getenv("CHESSLAB_FLEXIBLE_PUBLIC")
+if PUBLIC:
+ base=PUBLIC.rstrip("/")+"/"
+ files=["index.html","catalogue.js","openings/course.html","openings/course.mjs","openings/courses.css","openings/index.html","openings/library.mjs","openings/studio.html","openings/app.mjs","openings/repertoire-courses.mjs","openings/inbox.html","openings/inbox.mjs","openings/drill.mjs","learning/line-items.mjs","learning/flashcards.html","learning/flashcards.mjs","learning/flashcard-items.mjs","classics/capablanca/course.html"]
+ deadline=time.monotonic()+600
+ while True:
+  try:
+   for path in files:
+    with urllib.request.urlopen(base+path+"?audit="+str(time.time_ns()),timeout=20) as response:assert response.read()==(ROOT/path).read_bytes(),path
+   break
+  except Exception:
+   if time.monotonic()>=deadline:raise
+   time.sleep(10)
+ print("FLEXIBLE_PUBLIC_ASSETS_PASS",len(files),flush=True)
 handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
 with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start()
- base=f"http://127.0.0.1:{server.server_port}/"
+ base=PUBLIC.rstrip("/")+"/" if PUBLIC else f"http://127.0.0.1:{server.server_port}/"
  with sync_playwright() as pw:
   browser=pw.chromium.launch();p=browser.new_page(viewport={"width":375,"height":812});err=[];p.on("pageerror",lambda e:err.append(str(e)))
   p.route("https://explorer.lichess.ovh/**",lambda r:r.abort())

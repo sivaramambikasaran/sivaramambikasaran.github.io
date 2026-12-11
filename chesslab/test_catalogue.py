@@ -58,7 +58,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         assert page.locator(".course-card").count()==1
         page.locator("#course-search").fill("")
         classic.get_by_role("link",name="Open course").click()
-        assert page.locator(".chapter").count()==3
+        page.wait_for_function("document.querySelectorAll('.chapter').length===3")
         for n,study,practice,recall in [(1,"./","practice.html","recall.html"),(2,"chapter2.html","practice2.html","recall2.html"),(3,"chapter3.html","middlegame-pilot.html?example=CF1921-III-17-43","recall3.html")]:
             ch=page.locator(f'[data-chapter="{n}"]')
             assert ch.get_by_role("link",name="Learn",exact=True).get_attribute("href").endswith(f"chapter={n}&phase=learn")
@@ -92,7 +92,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             page.goto(url+"classics/capablanca/"+study)
             page.wait_for_function("document.querySelectorAll('#board button').length===64")
             page.get_by_role("link",name="Course chapters").click()
-            assert page.locator(".chapter").count()==3
+            page.wait_for_function("document.querySelectorAll('.chapter').length===3")
         page.goto(url+"?legacy=1")
         page.wait_for_function("document.querySelectorAll('progress').length===2")
         page.set_viewport_size({"width":1280,"height":900})
