@@ -26,13 +26,22 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert p.locator(".variation-row").count()==1 and "Najdorf / English Attack" in p.locator(".variation-row").inner_text()
   assert "1. e4 c5 2. Nf3 d6" in p.locator(".variation-row").inner_text()
   vid=p.locator(".variation-row").get_attribute("data-variation")
-  p.goto(url+"drill.html?course=white&variation="+vid+"&mode=exam");p.wait_for_function("document.querySelector('#drill-name')?.textContent.includes('Main variation')");p.locator("#drill-start").click()
-  for u in ["e2e4","g1f3"]:
-   p.wait_for_function("document.querySelector('#drill-status')?.textContent==='Your move.'")
-   p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
-  p.wait_for_function("document.querySelector('#drill-turn')?.textContent==='Drill complete'")
-  assert "variation complete" in p.locator("#drill-report").inner_text()
-  p.locator("#drill-course").click();p.wait_for_function("document.querySelector(\'#manage-link\')?.getAttribute(\'href\')?.includes(\'manage=1\')");p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible")
+  # Train the exact saved line after completing Learn; no legacy drill credit.
+  from urllib.parse import urljoin
+  legacy=p.evaluate("localStorage.getItem('chesslab-opening-drill-v1')")
+  for phase in ("learn","train","relearn","retrain"):
+   p.goto(urljoin(url,"../learning/line.html?course=white&variation="+vid+"&phase="+phase))
+   p.wait_for_function("document.querySelector('#status')?.textContent==='Your move — White.'")
+   for u in ["e2e4","g1f3"]:
+    p.wait_for_function("document.querySelector('#status')?.textContent==='Your move — White.'")
+    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
+   expected={"learn":"Line learned.","train":"Line trained.","relearn":"Line relearned.","retrain":"Line retrained."}[phase]
+   p.wait_for_function("s=>document.querySelector('#status')?.textContent===s",arg=expected)
+  assert p.evaluate("localStorage.getItem('chesslab-opening-drill-v1')")==legacy
+  p.locator("#contents").click()
+  p.wait_for_function("document.querySelector('#manage-link')?.getAttribute('href')?.includes('manage=1')")
+  assert p.locator("#learning-actions a").all_inner_texts()==["Relearn","Retrain","Flashcards"]
+  p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible")
   b=chess.Board();seen={b.epd()};san=[]
   for i in range(42):
    for m in sorted(b.legal_moves,key=lambda x:x.uci()):
@@ -49,4 +58,4 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.set_viewport_size({"width":375,"height":812});assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
   p.goto(url+"course.html?course=black");assert p.locator("#course-count").inner_text().endswith("0 saved variations")
   assert not err,err;browser.close()
-print("REPERTOIRE_COURSE_PASS explicit chapter/section save, exact drill, 42-ply import, persistence and isolation",flush=True)
+print("REPERTOIRE_COURSE_PASS explicit chapter/section save, four exact learning phases, 42-ply import, persistence and isolation",flush=True)
