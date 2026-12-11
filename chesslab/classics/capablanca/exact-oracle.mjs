@@ -68,7 +68,7 @@ function outcome(g,a){
  }finally{g.undo()}
 }
 export class Oracle{
- constructor(C,T,{fetcher=fetch,base="https://tablebase.lichess.ovh/standard",limit=2048}={}){this.C=C;this.T=T;this.fetcher=fetcher;this.base=base;this.limit=limit;this.cache=new Map();this.local=new Map();this.seeds=new Map();this.lastRequest=-Infinity}
+ constructor(C,T,{fetcher=fetch,base="https://tablebase.lichess.ovh/standard",limit=2048}={}){this.C=C;this.T=T;this.fetcher=fetcher;this.base=base;this.limit=limit;this.cache=new Map();this.local=new Map();this.seeds=new Map();this.references=new Map();this.lastRequest=-Infinity}
  install(pack){
   if(pack?.version!==1||typeof pack.rows!=="object"||Array.isArray(pack.rows)||Object.keys(pack.rows).length>20000)throw Error("Invalid local pack");
   const verified=new Map();
@@ -76,6 +76,17 @@ export class Oracle{
   this.local=verified
  }
  installSeeds(pack){if(pack?.version!==1||!pack.rows||Object.keys(pack.rows).length>16)throw Error("Invalid service seed pack");const verified=new Map();for(const [k,rows] of Object.entries(pack.rows)){const g=new Chess(k+" 0 1");if(key(g)!==k)throw Error("Invalid service seed");verifyRows(g,rows);verified.set(k,rows)}this.seeds=verified}
+ installReferences(pack){
+  if(pack?.version!==1||pack.baseSha256!=="2eb33fd02d86ec77ff4ffdf6c4eb6599109e7470e9f472ce51dde3d8c1f8829a"||!this.local.size)throw Error("Reference pack identity mismatch");
+  const native=new Map(this.local),service=new Map(this.seeds);
+  for(const [object,target] of [[pack.native,native],[pack.service,service]]){
+   if(!object||Array.isArray(object)||Object.keys(object).length>1000)throw Error("Invalid reference facts");
+   for(const [k,rows] of Object.entries(object)){const g=new Chess(k+" 0 1");if(key(g)!==k||g.board().flat().filter(Boolean).length>7)throw Error("Invalid reference position");verifyRows(g,rows);target.set(k,rows)}
+  }
+  const refs=new Map(Object.entries(pack.reply||{}));
+  for(const [k,u] of refs){const a=native.get(k)||service.get(k);if(!a?.some(x=>x[0]===u))throw Error("Invalid reference reply")}
+  this.local=native;this.seeds=service;this.references=refs
+ }
  async raw(g,signal,{localOnly=false}={}){
   const own=localRows(g,this.C,this.T);if(own)return {rows:own,source:"Local three-piece solver"};
   const k=key(g),stored=this.local.get(k)||this.seeds.get(k)||this.cache.get(k);
@@ -105,6 +116,11 @@ export class Oracle{
  async reply(g,rows,signal){
   const factor=g.turn()==="w"?1:-1,best=Math.max(...rows.map(a=>factor*a.v)),good=rows.filter(a=>factor*a.v===best);
   const c=canonical(g);if(c){const counts=new Map();const hist=new Chess(g.history({verbose:true})[0]?.before||g.fen());for(const m of g.history({verbose:true})){const z=canonical(hist);if(z){const k=z.s.kind+":"+this.C.encode(z.s);counts.set(k,(counts.get(k)||0)+1)}hist.move(m)}const z=canonical(hist);if(z){const k=z.s.kind+":"+this.C.encode(z.s);counts.set(k,(counts.get(k)||0)+1)}const preferred=this.C.challenge7(c.s,this.T,counts);const a=preferred&&good.find(x=>x.u===c.actual(preferred.uci));if(a)return a}
+  // Precomputed native/service reference is a modern DTZ/pressure choice,
+  // not a historical script. Use only within today's best-outcome and
+  // maximum-resistance distance tier. Novel positions use the dynamic policy.
+  const reference=good.find(a=>a.u===this.references.get(key(g)));
+  if(best<0&&reference&&Math.abs(reference.d)===Math.max(...good.map(a=>Math.abs(a.d))))return reference;
   const ranked=[];let slice=performance.now();
   for(const a of good){
    if(signal?.aborted)throw new DOMException("Cancelled","AbortError");

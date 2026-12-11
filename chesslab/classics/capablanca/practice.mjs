@@ -1,8 +1,10 @@
 import {Chess} from "../../openings/vendor/chess.mjs";
 import {attachBoardDrag} from "../../openings/board-input.mjs?v=1";
-import {Oracle,terminal,uci,key} from "./exact-oracle.mjs?v=1";
+import {Oracle,terminal,uci,key,canonical} from "./exact-oracle.mjs?v=1";
 const $=id=>document.getElementById(id),C=core(),T={P:TABLE_P,Q:TABLE_Q,R:TABLE_R},oracle=new Oracle(C,T);
 const storage="chesslab-capablanca-practice-v1",examStorage="chesslab-capablanca-exam-v1";
+let packPromise=null;
+function ensurePacks(){if(!packPromise)packPromise=(async()=>{try{const base=await fetch('local-facts.json');if(!base.ok)throw Error('Base pack unavailable');oracle.install(await base.json());const ref=await fetch('reference-facts.json');if(ref.ok)oracle.installReferences(await ref.json());else throw Error('Supplementary reference pack unavailable')}catch(e){$('pack-note').textContent='Supplementary pack unavailable: '+e.message+'; exact lookup fallback remains.';return} $('pack-note').textContent=oracle.local.size+' native local positions; '+oracle.seeds.size+' cached exact service positions.'})();return packPromise}
 let data,record,g,learner="w",mode="practice",objective=1,selected="",pending=[],done=true,busy=false,epoch=0,ctrl=null,rows=[],ledger=[],frames=[],replay=-1,assisted=false,mistakes=0,started=0,retry=false;
 const label=v=>({1:"White win",0:"Draw","-1":"Black win"})[v];
 function note(s){$("status").textContent=s}
@@ -44,6 +46,7 @@ async function prepare(){
  if(done)return;const end=terminal(g);if(end){finish(end.v,end.reason);return}
  const at=epoch;ctrl?.abort();ctrl=new AbortController();const signal=ctrl.signal;busy=true;retry=false;rows=[];render();
  try{
+  if(!canonical(g)){await ensurePacks();if(epoch!==at||signal.aborted)return}
   const response=await oracle.options(g,signal);if(epoch!==at||signal.aborted)return;
   rows=response.rows;$("facts").textContent=response.source;
   const sign=g.turn()==="w"?1:-1;
@@ -91,11 +94,6 @@ attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!busy&&!retry&&!pending.len
 try{
  const res=await fetch("chapter1.json");if(!res.ok)throw Error("Source data unavailable");data=await res.json();
  for(const r of data.records.filter(r=>r.example<=10))$("example").append(new Option("Example "+r.example+" · "+r.title,r.id));
- // Optional independently generated pack. Failure is explicit, not disguised as local coverage.
- try{const p=await fetch("local-facts.json");if(p.ok)oracle.install(await p.json())}catch(e){$("pack-note").textContent="Local supplementary pack unavailable: "+e.message}
- $("pack-note").textContent=oracle.local.size+" supplementary local positions; unseen larger positions need exact tablebase access.";
- try{const p=await fetch("remote-seed.json");if(p.ok)oracle.installSeeds(await p.json())}catch{}
- $("pack-note").textContent=oracle.local.size+" independently generated local positions; "+oracle.seeds.size+" cached service positions. Unseen larger positions need exact tablebase access.";
  const req=new URLSearchParams(location.search);const id=req.get("example");if([...$("example").options].some(o=>o.value===id))$("example").value=id;
  if(req.get("mode")==="exam")$("mode").value="exam";
  begin()
