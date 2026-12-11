@@ -1,0 +1,26 @@
+name: ChessLab native Safari acceptance
+on:
+  push:
+    branches: [chesslab/cross-browser-qa,master]
+    paths: ['chesslab/**','.github/workflows/chesslab-native-safari.yml']
+  pull_request:
+    paths: ['chesslab/test_native_safari.py','.github/workflows/chesslab-native-safari.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.27.1
+      - run: sudo /usr/bin/safaridriver --enable
+      - run: python chesslab/test_native_safari.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_PUBLIC_BASE: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/test_native_safari.py

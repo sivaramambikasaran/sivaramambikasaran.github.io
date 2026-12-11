@@ -1,0 +1,28 @@
+name: ChessLab independent browser acceptance
+on:
+  push:
+    branches: [chesslab/cross-browser-qa,master]
+    paths: ['chesslab/**','.github/workflows/chesslab-cross-browser.yml']
+  pull_request:
+    paths: ['chesslab/**','.github/workflows/chesslab-cross-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python chesslab/run_browser_suite.py ${{ matrix.browser }}
+      - if: github.ref == 'refs/heads/master'
+        run: python chesslab/run_browser_suite.py ${{ matrix.browser }} --public
