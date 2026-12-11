@@ -296,7 +296,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             assert geo.evaluate("document.documentElement.scrollWidth<=innerWidth")
             print("BOARD_GEOMETRY_PASS",json.dumps({"width":width,"height":height,"frames":len(samples),"drift_css_px":drift}),flush=True)
             geo.close()
-        # Independent python-chess PGN replay and read-only drill regression.
+        # Independent python-chess PGN replay and retired-route storage preservation.
         import io
         import chess.pgn
         drill=browser.new_page(viewport={"width":390,"height":844},accept_downloads=True)
@@ -316,28 +316,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             assert not game.errors
             paths.append([m.uci() for m in game.mainline_moves()])
         assert len(paths)==2 and {p[-1] for p in paths}=={"f1b5","d2d4"}
-        drill.evaluate("""()=>{const k='chesslab-opening-study-v1';const s=JSON.parse(localStorage.getItem(k));const p=['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6'];s.white.prepared=[p.concat('f1b5'),p.concat('d2d4')];localStorage.setItem(k,JSON.stringify(s))}""")
-        before=drill.evaluate("""()=>[localStorage.getItem('chesslab-opening-studio-v1'),localStorage.getItem('chesslab-opening-study-v1')]""")
-        drill.goto(url+"drill.html")
-        drill.locator("#drill-mode").select_option("practice");drill.locator("#drill-start").click()
-        drill.wait_for_function("document.querySelector('#drill-status').textContent==='Your move.'")
-        drill.locator("#drill-hint").click()
-        assert "Bb5" in drill.locator("#drill-status").inner_text() and "d4" in drill.locator("#drill-status").inner_text()
-        for sq in ["a2","a3"]:drill.locator('#board [data-square="'+sq+'"]').click()
-        assert "not in your saved repertoire" in drill.locator("#drill-status").inner_text()
-        for sq in ["d2","d4"]:drill.locator('#board [data-square="'+sq+'"]').click()
-        assert "marked endpoint" in drill.locator("#drill-report").inner_text()
-        assert "Assisted" in drill.locator("#drill-report").inner_text()
-        drill.locator("#drill-mode").select_option("exam");drill.locator("#drill-start").click()
-        drill.wait_for_function("document.querySelector('#drill-status').textContent==='Your move.'")
-        assert drill.locator("#drill-hint").is_hidden()
-        for sq in ["a2","a3"]:drill.locator('#board [data-square="'+sq+'"]').click()
-        assert "repertoire deviation" in drill.locator("#drill-report").inner_text()
-        assert "First deviation: a3" in drill.locator("#drill-report").inner_text()
-        assert drill.evaluate("""()=>[localStorage.getItem('chesslab-opening-studio-v1'),localStorage.getItem('chesslab-opening-study-v1')]""")==before
-        assert drill.evaluate("JSON.parse(localStorage.getItem('chesslab-opening-drill-v1')).length")==2
+        before=drill.evaluate("""()=>[localStorage.getItem('chesslab-opening-studio-v1'),localStorage.getItem('chesslab-opening-study-v1'),localStorage.getItem('chesslab-opening-drill-v1')]""")
+        drill.goto(url+"drill.html");drill.wait_for_url("**/openings/")
+        assert not drill.locator("#drill-start").count()
+        assert drill.evaluate("""()=>[localStorage.getItem('chesslab-opening-studio-v1'),localStorage.getItem('chesslab-opening-study-v1'),localStorage.getItem('chesslab-opening-drill-v1')]""")==before
         assert drill.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        print("PGN_DRILL_BROWSER_PASS",flush=True)
+        print("PGN_AND_RETIRED_ROUTE_BROWSER_PASS",flush=True)
         drill.close()
         private=browser.new_page()
         private.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['classic'],verify:false}))""")
