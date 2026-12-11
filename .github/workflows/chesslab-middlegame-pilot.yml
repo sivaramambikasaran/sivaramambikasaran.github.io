@@ -32,3 +32,18 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/verify_chapter3_candidate.py
       - run: python chesslab/classics/capablanca/test_middlegame_pilot.py
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/benchmark_middlegame.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter3-modern-benchmark
+          path: ${{ runner.temp }}/chapter3-modern-benchmark.json

@@ -45,7 +45,7 @@ export class MiddlegameSession {
    const result=terminal(g,this.#side);
    const record={root,uci:u,san:chosen.san,grade,reply,replySAN,after:g.fen()};
    const prospective=[...this.#records,record];let achieved=null;
-   if(this.#goal){let positionScore=null;if(!result&&prospective.length>=2&&prospective.every(r=>r.grade.accepted)&&this.#goal!=="mate")positionScore=await this.#engine.search(g.fen(),opts);check();achieved=checkpoint({goal:this.#goal,root:this.#root,fen:g.fen(),side:this.#side,records:prospective,positionScore,terminal:result});}
+   if(this.#goal){let positionScore=null;if(!result&&prospective.length>=2&&prospective.every(r=>r.grade.accepted)&&(this.#goal.type||this.#goal)!=="mate")positionScore=await this.#engine.search(g.fen(),opts);check();achieved=checkpoint({goal:this.#goal,root:this.#root,fen:g.fen(),side:this.#side,records:prospective,positionScore,terminal:result});}
    check();this.#moves.push(u);if(reply)this.#moves.push(reply);
    this.#game=g;this.#records.push(record);this.#checkpoint=achieved;
    if(result)this.#ended=result;else if(achieved?.achieved)this.#ended="educational";else if(this.#records.length===this.#limit)this.#ended="horizon";

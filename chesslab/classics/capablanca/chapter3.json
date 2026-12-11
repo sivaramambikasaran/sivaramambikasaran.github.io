@@ -45,7 +45,8 @@
       ],
       "lesson": "Coordinate both rooks and bishop; material deficit is secondary to mating threats.",
       "goal": "mate",
-      "horizon": 4
+      "horizon": 4,
+      "materialGain": 2
     },
     {
       "id": "CF1921-III-17-44",
@@ -67,7 +68,8 @@
       ],
       "lesson": "Remove the queen's checking resource before attacking the king. The source ends with an unspecified black move and mate.",
       "goal": "mate",
-      "horizon": 3
+      "horizon": 3,
+      "materialGain": 2
     },
     {
       "id": "CF1921-III-17-45",
@@ -104,7 +106,8 @@
       ],
       "lesson": "Use the exposed king to win material before the defence consolidates.",
       "goal": "material",
-      "horizon": 8
+      "horizon": 8,
+      "materialGain": 2
     },
     {
       "id": "CF1921-III-18-46",
@@ -135,7 +138,8 @@
       ],
       "lesson": "Keep the attack active despite the pawn deficit; compare the stronger defensive branch.",
       "goal": "material",
-      "horizon": 6
+      "horizon": 6,
+      "materialGain": 2
     },
     {
       "id": "CF1921-III-18-47",
@@ -172,7 +176,8 @@
       ],
       "lesson": "Use the knight and queen to sustain the attack after the bishop sacrifice. The historical excerpt ends before the game result.",
       "goal": "pressure",
-      "horizon": 4
+      "horizon": 4,
+      "materialGain": 2
     },
     {
       "id": "CF1921-III-19-48",
@@ -220,7 +225,8 @@
       ],
       "lesson": "Coordinate rooks, queen and bishop against queenside weaknesses; seek material recovery rather than an immediate mate.",
       "goal": "material",
-      "horizon": 9
+      "horizon": 9,
+      "materialGain": 1
     },
     {
       "id": "CF1921-III-19-49",
@@ -249,7 +255,8 @@
       ],
       "lesson": "Use tactical pressure to improve the position and gain a pawn.",
       "goal": "material",
-      "horizon": 5
+      "horizon": 5,
+      "materialGain": 1
     }
   ]
 }
