@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 base="https://sivaramambikasaran.github.io/chesslab/"
 root=pathlib.Path("chesslab")
 d="classics/capablanca/"
-files=["index.html","catalogue.js"]+[d+x for x in ["course.html","course.css","course.js","index.html","chapter2.html","chapter2.json","study2.mjs","practice2.html","practice2.mjs","recall2.html","recall2.mjs","assessment.html","assessment.mjs","engine-assessment.mjs","exact-oracle.mjs","chapter2-facts.json","chapter2-historical.pgn","chapter2-modern.pgn"]]
+files=["index.html","catalogue.js"]+[d+x for x in ["course.html","legacy.html","course.css","course.js","index.html","chapter2.html","chapter2.json","study2.mjs","practice2.html","practice2.mjs","recall2.html","recall2.mjs","assessment.html","assessment.mjs","engine-assessment.mjs","exact-oracle.mjs","chapter2-facts.json","chapter2-historical.pgn","chapter2-modern.pgn"]]
 for attempt in range(12):
     try:
         for p in files:
@@ -20,8 +20,9 @@ with sync_playwright() as p:
     page.route("**/tablebase.lichess.ovh/**",lambda route:route.abort())
     page.goto(base)
     page.locator('[data-course="capablanca"]').get_by_role("link",name="Open course").click()
-    page.locator('[data-chapter="2"] .chapter-advanced').evaluate("(e)=>e.open=true")
-    page.locator('[data-chapter="2"]').get_by_role("link",name="Historical study").click()
+    assert page.locator('[data-chapter="2"] details').count()==0
+    assert page.locator('[data-chapter="2"] .chapter-actions a').count()==3
+    page.goto(base+d+"chapter2.html")
     page.locator("#section").select_option("15")
     page.locator("#next").click()
     assert "1 /" in page.locator("#status").inner_text()

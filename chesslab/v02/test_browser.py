@@ -12,7 +12,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         page=browser.new_page(viewport={"width":1280,"height":900})
         page.add_init_script("sessionStorage.setItem('chesslab-full-ending','true')")
         errors=[];page.on("pageerror",lambda err:errors.append(str(err)))
-        page.goto(url+"v02/");assert page.locator(".sq").count()==64
+        page.goto(url+"v02/?collection=archive");assert page.locator(".sq").count()==64
         assert page.locator("#board img.piece-art").count()==3
         page.wait_for_function("Array.from(document.querySelectorAll('#board img.piece-art')).every(i=>i.complete && i.naturalWidth>0)")
 
@@ -28,7 +28,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
         assert page.evaluate("list.length>0 && list.every(a=>difficultyProfiles.get(a.id).critical>=3)")
         page.locator("#collection").select_option("precision")
         assert page.evaluate("list.length>0 && list.every(a=>{let d=difficultyProfiles.get(a.id);return d.critical>=5&&d.longest>=2})")
-        page.locator("#collection").select_option("all")
+        page.locator("#collection").select_option("archive")
         assert page.evaluate("list.length")==218
 
         assert page.locator("#board img.piece-art").first.get_attribute("alt")==""
@@ -120,7 +120,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler) as server:
             assert page.locator("#alternatives > div").count()==0
         # Check default educational completion on every root, without changing full-game regressions.
         checkpoint_report=page.evaluate("""() => {
-          $("mode").value="all";$("theme").value="all";$("difficulty").value="all";$("collection").value="all";
+          $("mode").value="all";$("theme").value="all";$("difficulty").value="all";$("collection").value="archive";
           $("fullEnding").checked=false;list=POSITIONS;let count=0,resumed=false;
           for(let i=0;i<list.length;i++){
             idx=i;reset();let expected=null;

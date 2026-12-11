@@ -1,0 +1,37 @@
+name: ChessLab Learn Train production acceptance
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'chesslab/learning/**'
+      - 'chesslab/openings/test_courses.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CHESSLAB_PUBLIC_BASE: https://sivaramambikasaran.com/chesslab/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release exists in checkout
+        id: release
+        run: |
+          if test -f chesslab/learning/test_browser.py; then echo "available=true" >> "$GITHUB_OUTPUT"; else echo "available=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.release.outputs.available == 'true'
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+        if: steps.release.outputs.available == 'true'
+      - run: python -m playwright install --with-deps chromium
+        if: steps.release.outputs.available == 'true'
+      - run: python chesslab/verify_learning_live.py
+        if: steps.release.outputs.available == 'true'
+      - run: python chesslab/openings/test_courses.py "$CHESSLAB_PUBLIC_BASE"openings/
+        if: steps.release.outputs.available == 'true'
+      - name: Release absent — audit is not a pass
+        if: steps.release.outputs.available != 'true'
+        run: exit 1

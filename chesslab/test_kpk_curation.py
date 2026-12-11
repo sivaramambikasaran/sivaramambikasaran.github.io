@@ -1,12 +1,25 @@
 """Verify KPK curation against every exact root and exercise the two progress universes."""
-import functools,http.server,threading
+import functools,http.server,threading,os,time,urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent
+PUBLIC=os.getenv("CHESSLAB_KPK_PUBLIC")
+if PUBLIC:
+ base=PUBLIC.rstrip("/")+"/"
+ deadline=time.monotonic()+600
+ while True:
+  try:
+   for path in ["index.html","catalogue.js","kpk-curation.js","v02/index.html","v02/app.js","v02/positions.js","learning/puzzle-hint.js"]:
+    with urllib.request.urlopen(base+path+"?audit="+str(time.time_ns()),timeout=20) as res:assert res.read()==(ROOT/path).read_bytes(),path
+   break
+  except Exception:
+   if time.monotonic()>=deadline:raise
+   time.sleep(10)
+ print("KPK_CURATION_PUBLIC_ASSETS_PASS",flush=True)
 handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
 with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start()
- base=f"http://127.0.0.1:{server.server_port}/"
+ base=PUBLIC.rstrip("/")+"/" if PUBLIC else f"http://127.0.0.1:{server.server_port}/"
  with sync_playwright() as pw:
   browser=pw.chromium.launch()
   p=browser.new_page(viewport={"width":375,"height":812})
