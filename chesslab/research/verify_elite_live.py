@@ -15,6 +15,7 @@ with sync_playwright() as pw:
  page.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['elite'],verify:false}));window.Worker=function(){throw Error('No engine allowed in Masters-only')};""")
  page.goto("https://sivaramambikasaran.com/chesslab/openings/?manual=1",wait_until="networkidle")
  page.wait_for_function("document.querySelectorAll('#board button').length===64")
+ page.locator(".database-settings").evaluate("(e)=>e.open=true")
  page.locator("#elite-download").click()
  page.wait_for_function("document.querySelector('#database-status').textContent.includes('25,111 positions')",timeout=120000)
  page.reload(wait_until="networkidle")

@@ -58,6 +58,7 @@ with sync_playwright() as pw:
  else:page.locator("#pack-import").set_input_files(str(f.resolve()))
  page.wait_for_function("document.querySelector('#pack-status').textContent.includes('1000 validated positions') || document.querySelector('#pack-status').textContent.includes('1,000 validated positions')",timeout=120000)
  page.locator("#analysis-mode").select_option("hybrid")
+ page.locator(".database-settings").evaluate("(e)=>e.open=true")
  for id in ("masters","classic","lumbra","pgnmentor","elite","online"):page.locator("#db-"+id).uncheck()
  page.locator("#db-broadcast").check()
  page.reload(wait_until="networkidle")

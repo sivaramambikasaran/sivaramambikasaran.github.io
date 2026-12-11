@@ -51,7 +51,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.locator("#recommendations").is_hidden()
         assert page.evaluate("window.opponentOptionInsertions")==0
         print("OPPONENT_MANUAL_ANALYSIS_HIDDEN_PASS",flush=True)
+        page.locator(".custom-controls").evaluate("(e)=>e.open=true")
         page.locator("#custom").fill("a8a1");page.locator("#add").click();assert "Illegal" in page.locator("#notice").inner_text() or "Invalid" in page.locator("#notice").inner_text()
+        page.locator(".custom-controls").evaluate("(e)=>e.open=true")
         page.locator("#custom").fill("Nf6");page.locator("#add").click();assert "White to move" in page.locator("#turn").inner_text()
         page.locator("#back").click();assert page.get_by_role("button",name="Remove Nf6",exact=True).count()==1
         page.reload();page.wait_for_function("document.querySelectorAll('#board button').length===64");assert page.get_by_role("button",name="Remove Nf6",exact=True).count()==1
@@ -80,6 +82,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert "Unmark" in auto.locator("#mark").inner_text()
         auto.locator("#auto").uncheck();auto.locator("#color").select_option("black")
         assert "Your turn" in auto.locator("#role").inner_text()
+        auto.locator(".custom-controls").evaluate("(e)=>e.open=true")
         auto.locator("#custom").fill("Nf6");auto.locator("#add").click()
         assert "Opponent's turn" in auto.locator("#role").inner_text()
         auto.locator("#opponent-play").click()
@@ -95,6 +98,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         incident.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         incident.goto(url+"?manual=1");incident.wait_for_function("document.querySelectorAll('#board button').length===64")
         for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
+            incident.locator(".custom-controls").evaluate("(e)=>e.open=true")
             incident.locator("#custom").fill(san);incident.locator("#add").click()
         assert incident.locator("#fen").text_content()=="r1bqk2r/pppp1ppp/5n2/4b3/4P3/2NB4/PPP2PPP/R1BQ1RK1 b kq - 3 8"
         incident.route("https://explorer.lichess.ovh/**",lambda route:route.fulfill(json={"white":20,"draws":20,"black":20,"moves":[{"uci":"e8h8","white":8,"draws":8,"black":8},{"uci":"d7d6","white":3,"draws":3,"black":3}]},headers={"Access-Control-Allow-Origin":"*"}))
@@ -145,6 +149,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 t=b.copy();t.push(candidate)
                 if not t.is_game_over() and not t.is_repetition(2):m=candidate;break
             assert m is not None
+            boundary.locator(".custom-controls").evaluate("(e)=>e.open=true")
             boundary.locator("#custom").fill(m.uci());boundary.locator("#add").click();b.push(m)
         assert len(b.move_stack)==30
         assert "15-move horizon reached" in boundary.locator("#role").inner_text()
@@ -173,11 +178,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         manage.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         manage.goto(url+"?manual=1");manage.wait_for_function("document.querySelectorAll('#board button').length===64")
         def move(s):
+            manage.locator(".custom-controls").evaluate("(e)=>e.open=true")
             manage.locator("#custom").fill(s);manage.locator("#add").click()
         move("Nf6");move("Bb5");manage.locator("#mark").click()
         manage.locator("#pilot").evaluate("(e)=>e.click()");move("Bc5");move("Bb5")
         manage.locator("#color").select_option("black");move("Nf6")
         manage.locator("#color").select_option("white")
+        manage.locator(".saved-controls").evaluate("(e)=>e.open=true")
+        manage.locator(".repertoire-paths").evaluate("(e)=>e.open=true")
         original=manage.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")
         manage.once("dialog",lambda d:d.dismiss())
         manage.get_by_role("button",name="Remove Nf6",exact=True).click()
@@ -217,6 +225,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             route.fulfill(json={"white":50,"draws":40,"black":30,"moves":[{"uci":u,"white":10-i,"draws":8-i,"black":6-i} for i,u in enumerate(moves)]},headers={"Access-Control-Allow-Origin":"*"})
         multi.route("https://classicchess.com/api/v1/opening-explorer/**",classic_fixture)
         multi.goto(url+"?manual=1");multi.wait_for_function("document.querySelectorAll('#board button').length===64")
+        assert not multi.locator(".database-settings").evaluate("(e)=>e.open")
+        assert not multi.locator(".custom-controls").evaluate("(e)=>e.open")
+        multi.evaluate("window.firstSquare=document.querySelector('#board button');window.frame=document.querySelector('.suggestion-frame');window.startUrl=location.href")
         multi.locator("#color").select_option("black");multi.locator(".settings summary").click();multi.locator("#analyze").click()
         multi.wait_for_function("document.querySelectorAll('#recommendations .move-option').length===6")
         assert multi.locator(".database-group").count()==2
@@ -229,6 +240,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             multi.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move') && document.querySelector('#history').textContent!=="+json.dumps(old),timeout=15000)
         saved=multi.evaluate("Object.values(JSON.parse(localStorage.getItem('chesslab-opening-studio-v1')).white).map(x=>x.length)")
         assert max(saved)==6,saved
+        assert multi.evaluate("window.firstSquare===document.querySelector('#board button') && window.frame===document.querySelector('.suggestion-frame') && location.href===window.startUrl")
+        assert multi.locator(".suggestion-frame").evaluate("(e)=>parseFloat(getComputedStyle(e).borderTopWidth)>0")
+        print("STABLE_BOARD_AND_SUGGESTION_FRAME_PASS",flush=True)
         print("MULTI_DATABASE_OPPONENT_ALL_SIX_PASS",flush=True)
         multi.locator("#color").select_option("black")
         multi.locator("#analysis-mode").select_option("engine")

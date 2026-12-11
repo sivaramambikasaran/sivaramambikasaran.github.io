@@ -18,19 +18,29 @@ function saveStudy(){try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study
 function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
-function invalidate(){clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;providerRows=new Map();providerStatus=new Map();engineRows=[];scoreRows=[];selectionLabel="";completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("recommendations").replaceChildren();$("promote").hidden=true;pending=[]}
+function invalidate(){clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;providerRows=new Map();providerStatus=new Map();engineRows=[];scoreRows=[];selectionLabel="";completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("source-summary").textContent="Source status";clearSuggestions();$("promote").hidden=true;pending=[]}
 function go(p,{follow=false,skip=[],nextGame=null}={}){invalidate();path=[...p];game=nextGame||makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
 function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");clearUndo();addEdge(graph,color(),game,u);const saved=persist(),san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
-function render(){
- const board=$("board");board.replaceChildren();const end=atHorizon(),over=game.isGameOver(),targets=end||!selected?[]:[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
+function render({boardOnly=false}={}){
+ const board=$("board");const end=atHorizon(),over=game.isGameOver(),targets=end||!selected?[]:[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
  for(let r=8;r>=1;r--)for(let f=0;f<8;f++){
-  const sq="abcdefgh"[f]+r,p=game.get(sq),b=makeButton("",()=>click(sq));b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"");
-  b.disabled=end;b.dataset.square=sq;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
-  if(p){const img=document.createElement("img");img.src="../v02/pieces/"+p.color+p.type.toUpperCase()+".svg";img.alt="";b.append(img)}
-  if(r===1||f===0){const l=document.createElement("small");l.textContent=sq;b.append(l)}board.append(b);
+  const sq="abcdefgh"[f]+r,p=game.get(sq),idx=(8-r)*8+f;
+  let b=board.children[idx];
+  if(!b){b=makeButton("",()=>click(sq));b.dataset.square=sq;board.append(b);
+   if(r===1||f===0){const l=document.createElement("small");l.textContent=sq;b.append(l)}
+  }
+  const last=path.at(-1)||"";
+  b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"")+(last&&(last.slice(0,2)===sq||last.slice(2,4)===sq)?" last-move":"");
+  b.disabled=end;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
+  let img=b.querySelector("img");
+  if(p){const src="../v02/pieces/"+p.color+p.type.toUpperCase()+".svg";
+   if(!img){img=document.createElement("img");img.alt="";b.prepend(img)}
+   if(img.getAttribute("src")!==src)img.setAttribute("src",src)
+  }else if(img)img.remove();
  }
+ if(boardOnly)return;
  $("turn").textContent=(game.turn()==="w"?"White":"Black")+" to move"+(game.isCheck()?" · Check":"")+(over?" · Game over":"");
  $("history").textContent=game.history().map((s,i)=>(i%2===0?Math.floor(i/2)+1+". ":"")+s).join(" ");
  $("fen").textContent=game.fen();$("back").disabled=!path.length;
@@ -57,6 +67,7 @@ function scheduleTree(){
 }
 function renderTree(){
  const tree=$("tree"),info=walkRepertoire(graph,study,color(),root);
+ const openPaths=new Set([...tree.querySelectorAll("details[open]")].map(n=>n.dataset.path));const scroll=tree.scrollTop;
  tree.replaceChildren();
  $("coverage").textContent=info.gaps.length+" known preparation gaps · "+study[color()].prepared.length+" marked endpoints"+(info.truncated?" · traversal capped":"")+" (not exhaustive coverage)";
  const visible=info.lines.slice(0,100),nodes=new Map();
@@ -64,7 +75,7 @@ function renderTree(){
   const key=entry.path.join(" "),parent=entry.path.slice(0,-1).join(" "),last=entry.san.split(" ").at(-1)||"Starting position";
   const label=(entry.prepared?"✓ ":"")+(entry.path.length===root.length?(entry.san||"Starting position"):Math.ceil(entry.path.length/2)+(entry.path.length%2?". ":"... ")+last)+(entry.bounded?" · horizon":"");
   const branch=document.createElement("details"),summary=document.createElement("summary"),children=document.createElement("div");
-  branch.className="variation-node";branch.open=entry.path.every((u,i)=>u===path[i])||entry.path.length===root.length;
+  branch.className="variation-node";branch.dataset.path=key;branch.open=openPaths.has(key)||entry.path.every((u,i)=>u===path[i])||entry.path.length===root.length;
   const b=makeButton(label,()=>go(entry.path));b.className="tree-line";
   summary.append(b);
   if(entry.path.length>root.length){
@@ -75,7 +86,7 @@ function renderTree(){
   branch.append(summary,children);nodes.set(key,children);
   (nodes.get(parent)||tree).append(branch)
  }
- $("next-gap").disabled=!info.gaps.length;
+ tree.scrollTop=scroll;$("next-gap").disabled=!info.gaps.length;
 }
 // Pause automatic play after destructive edits, including across reloads,
 // so a removed line is not immediately recreated.
@@ -126,19 +137,33 @@ function clearUndo(){undoEdit=null;$("undo-edit").disabled=true}
 function click(sq){
  if(atHorizon()||pending.length||game.isGameOver())return;
  const piece=game.get(sq);
- if(piece?.color===game.turn()){selected=selected===sq?"":sq;render();return}
+ if(piece?.color===game.turn()){selected=selected===sq?"":sq;render({boardOnly:true});return}
  const options=[...legal(game)].filter(([,m])=>m.from===selected&&m.to===sq);
  if(options.length===1)choose(options[0][0]);else if(options.length>1){pending=options.map(([u])=>u);$("promote").hidden=false}else notice("Choose a legal highlighted destination.");
 }
+let suggestionEpoch=-1,groupNodes=new Map();
+function clearSuggestions(){
+ const target=$("recommendations");target.replaceChildren();groupNodes.clear();suggestionEpoch=-1;
+ $("suggestion-empty").hidden=false;$("suggestion-empty").textContent="Updating position…";
+}
 function renderRows(){
- const target=$("recommendations");target.replaceChildren();
+ const target=$("recommendations"),placeholder=$("suggestion-empty");
  const show=ownerTurn()&&!atHorizon()&&!game.isGameOver();
  $("recommendation-heading").textContent=show?"Choose your move":atHorizon()||game.isGameOver()?"Repertoire endpoint":"Opponent's turn";
- $("recommendation-help").hidden=!show;target.hidden=!show;
- if(!show)return;
+  $("recommendation-help").hidden=!show;target.hidden=!show;
+ if(!show){if(target.childElementCount)clearSuggestions();placeholder.hidden=false;placeholder.textContent=atHorizon()||game.isGameOver()?"End of variation.":"Selecting opponent reply…";return}
+ if(suggestionEpoch!==epoch){groupNodes.clear();target.replaceChildren();suggestionEpoch=epoch}
+ placeholder.hidden=rows.length>0;
+ placeholder.textContent=controller?"Finding your next moves…":providersSettled?"No recommendations from the available sources.":"Analyse this position to see suggestions.";
+ const active=new Set();
  const options=new Map(rows.map(row=>[row.uci,row]));
- function group(name,items,source=null,status=""){
-  const section=document.createElement("section"),heading=document.createElement("h3");section.className="database-group";heading.textContent=name;section.append(heading);
+ function group(id,name,items,source=null,status=""){
+  if(!items.length)return;active.add(id);
+  const signature=JSON.stringify([name,status,items.map(m=>[m,options.get(m.uci)?.evaluation]),prefs.mode]);
+  const previous=groupNodes.get(id);
+  if(previous?.signature===signature)return;
+  const section=document.createElement("section"),heading=document.createElement("h3");section.className="database-group";section.dataset.source=id;heading.textContent=name;section.append(heading);
+  const renderedAt=epoch;
   if(status){const p=document.createElement("p");p.className="database-status";p.textContent=status;section.append(p)}
   for(const [i,m] of items.entries()){
    const row=options.get(m.uci);if(!row)continue;
@@ -160,15 +185,20 @@ function renderRows(){
    freq.textContent=source?.total?(100*m.games/source.total).toFixed(2)+"%":"—";
    detail.textContent=source?m.games.toLocaleString()+" games · W/D/L "+m.white+"/"+m.draws+"/"+m.black:"Engine ranking";
    stats.append(freq,detail);
-   const button=makeButton("Choose "+row.san,()=>choose(row.uci));button.className="move-select";
+   const button=makeButton("Choose "+row.san,()=>{if(epoch===renderedAt&&ownerTurn()&&rows.some(x=>x.uci===row.uci))choose(row.uci)});button.className="move-select";
    a.append(title,evaluation,stats,button);section.append(a)
   }
-  target.append(section)
+  if(previous){previous.node.replaceWith(section)}else{section.classList.add("suggestion-enter");target.append(section)}
+  groupNodes.set(id,{node:section,signature})
  }
- if(prefs.mode==="hybrid"||prefs.mode==="engine")group("Stockfish",engineRows.slice(0,3),null,engineRows.length?"":providerStatus.get("engine")||"Not analysed");
+ if(prefs.mode==="hybrid"||prefs.mode==="engine")group("engine","Stockfish",engineRows.slice(0,3),null,engineRows.length?"":providerStatus.get("engine")||"Not analysed");
  if(prefs.mode!=="engine")for(const d of DATABASES.filter(d=>prefs.ids.includes(d.id))){
-  const data=providerRows.get(d.id);group(d.name,data?.top||[],data,data?data.total+" games"+(data.top.length?"":" · no continuations"):providerStatus.get(d.id)||"Not queried");
+  const data=providerRows.get(d.id);group(d.id,d.name,data?.top||[],data,data?data.total+" games"+(data.top.length?"":" · no continuations"):providerStatus.get(d.id)||"Not queried");
  }
+ for(const [id,entry] of groupNodes)if(!active.has(id)){entry.node.remove();groupNodes.delete(id)}
+ // Reorder only if necessary; providers completing at different times should not duplicate rows.
+ const order=["engine",...DATABASES.map(d=>d.id)].filter(id=>groupNodes.has(id));
+ for(let i=0;i<order.length;i++){const node=groupNodes.get(order[i]).node;if(target.children[i]!==node)target.insertBefore(node,target.children[i]||null)}
 }
 function recordUnion(){
  if(!completeUnion||ownerTurn()||!rows.length)return;
@@ -179,6 +209,7 @@ async function run(custom=null,{autoPlay=false}={}){
  invalidate();const at=epoch,p=[...path],g=game,depth=+$("depth").value,side=color(),mode=prefs.mode;
  const c=new AbortController();controller=c;const opts={depth,signal:c.signal};
  if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped."}}return}
+ $("source-summary").textContent="Looking up sources…";
  const useEngine=mode==="hybrid"||mode==="engine",ids=mode==="engine"?[]:prefs.ids;
  const statisticsPack=lookupPack(p,1),cached=statisticsPack?.engine.every(x=>x.depth>=depth)?statisticsPack:null;
  if(prefs.verify&&cached)scoreRows=cached.engine;
@@ -187,7 +218,7 @@ async function run(custom=null,{autoPlay=false}={}){
  const publish=()=>{
   if(epoch!==at)return;
   rows=union(g,engineRows,providerRows,scoreRows);
-  $("sources").textContent=status();
+  $("sources").textContent=status();$("source-summary").textContent=providerRows.size+" databases ready"+(useEngine&&engineRows.length?" · engine ready":"");
   if(ownerTurn())renderRows()
  };
  // Use local providers synchronously. A missing import is explicitly uninstalled,
@@ -219,7 +250,7 @@ async function run(custom=null,{autoPlay=false}={}){
   // Preserve legacy provenance for single-source hybrid/fallback regression.
   if(engineRows.length&&!names.length&&mode==="hybrid")selectionLabel="Engine-only fallback — Masters unavailable";
   if(!engineRows.length&&names.length&&mode==="hybrid")selectionLabel="Masters-only fallback — engine unavailable";
-  controller=null;recordUnion();$("sources").textContent=status();
+  controller=null;recordUnion();$("sources").textContent=status();$("source-summary").textContent=providerRows.size+" databases ready"+(useEngine&&engineRows.length?" · engine ready":"")+(failures?" · partial":"")+(uninstalled?" · some not installed":"");
   if(!ownerTurn()){if(autoPlay&&side===color())playOpponent();return false}
   renderRows();return true
  };
