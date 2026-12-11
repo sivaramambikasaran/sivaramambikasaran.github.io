@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   unit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,7 +20,7 @@ jobs:
       - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
       - run: node chesslab/classics/capablanca/test_middlegame_session.mjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -29,4 +29,5 @@ jobs:
           python-version: '3.11'
       - run: pip install playwright==1.51.0 python-chess==1.999
       - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/verify_chapter3_candidate.py
       - run: python chesslab/classics/capablanca/test_middlegame_pilot.py
