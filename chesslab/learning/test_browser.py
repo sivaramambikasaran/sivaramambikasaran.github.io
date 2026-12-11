@@ -13,7 +13,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.locator('[data-course="capablanca"]').get_by_role("link",name="Open course").click()
   for n in (1,2,3):
    ch=p.locator(f'[data-chapter="{n}"]');assert ch.get_by_role("link",name="Learn",exact=True).get_attribute("href").endswith(f"chapter={n}&phase=learn")
-   assert not ch.locator(".chapter-advanced").evaluate("(e)=>e.open")
+   assert ch.locator("details").count()==0 and ch.locator(".chapter-actions a").count()==3
    p.wait_for_function(f"document.querySelector('#learning-{n}').textContent.includes('not learned')")
   # Real engine comparison against deliberately suboptimal repertoire book move.
   p.evaluate("""()=>localStorage.setItem('chesslab-repertoire-courses-v1',JSON.stringify({schema:1,courses:[{id:'qa',name:'QA Black',color:'black',chapters:[{id:'ch',name:'Main',sections:[{id:'sec',name:'Lines',variations:[{id:'v1',name:'One',path:['e2e4','a7a6']},{id:'v2',name:'Two',path:['d2d4','d7d5']}]}]}]}]}))""")

@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {loadCourses,defaults,flatten,allVariations,saveVariation,deleteVariation,deleteSection,deleteChapter,deleteCourse,coursePGN,courseGraph} from "./repertoire-courses.mjs";
+import {repertoireItems} from "../learning/line-items.mjs";
+import {flashcards} from "../learning/flashcard-items.mjs";
+const old={schema:1,courses:[{id:"white",name:"White",color:"white",chapters:[{id:"ch",name:"Main",sections:[{id:"sec",name:"General",variations:[{id:"old",name:"Old",path:["e2e4","e7e5"]}]}]}]}]};
+const d=loadCourses(JSON.stringify(old));assert.deepEqual(d.inbox,[]);assert.equal(flatten(d.courses[0])[0].v.id,"old");assert.equal(old.courses[0].variations,undefined);
+const c=d.courses[0],path=["d2d4","d7d5","c2c4"],a=saveVariation(d,"","","","Free",path),b=saveVariation(d,c.id,"","","Course",["g1f3"]),e=saveVariation(d,c.id,"ch","","Chapter",["c2c4"]),f=saveVariation(d,c.id,"ch","sec","Section",["b2b3"]);
+assert.equal(allVariations(d).length,5);assert.equal(flatten(c).length,4);assert.equal(repertoireItems(c).length,4);
+assert.equal(saveVariation(d,c.id,"ch","sec",a.name,a.path,a.id).id,a.id);assert.equal(d.inbox.length,0);assert.equal(flatten(c).length,5);assert.equal(flashcards(repertoireItems(c)).length,2);
+assert.throws(()=>saveVariation(d,c.id,"","sec","Bad",["e2e4"]));assert.throws(()=>saveVariation(d,c.id,"","","Illegal",["e2e5"]));
+assert(coursePGN(c).includes('[Variation "Free"]'));courseGraph(c);
+deleteSection(d,c.id,"ch","sec");assert.equal(c.chapters[0].sections.length,0);assert.equal(c.chapters[0].variations.length,4);deleteChapter(d,c.id,"ch");assert.equal(c.chapters.length,0);assert.equal(c.variations.length,5);deleteCourse(d,c.id);assert.equal(d.courses.length,0);assert.equal(d.inbox.length,5);assert(d.inbox.every(x=>x.color==="white"));deleteVariation(d,a.id);assert.equal(d.inbox.length,4);assert.equal(loadCourses(JSON.stringify(d)).inbox.length,4);
+console.log("FLEXIBLE_REPERTOIRE_UNIT_PASS");
