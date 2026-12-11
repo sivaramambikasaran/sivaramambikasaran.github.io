@@ -4,7 +4,6 @@ on:
     branches: [master]
     paths:
       - 'chesslab/learning/**'
-      - 'chesslab/verify_learning_live.py'
       - 'chesslab/openings/test_courses.py'
   workflow_dispatch:
 permissions:
