@@ -1,5 +1,9 @@
 # ChessLab course catalogue and content policy
 
+## Repertoire courses and unlimited lines — candidate (11 December 2026)
+
+Repertoire courses follow the same structural hierarchy as classical books: course → chapter → section → named variation. A user can create multiple courses for either colour, add/rename chapters and sections, save/rename/edit/move/delete variations and see all variations with their chapter and section. An explicit full legal move sequence is authoritative for each named variation; graph sharing is a derived exploration aid, not the stored syllabus. Course-scoped exploration is a draft and only an explicit Save variation writes course content. Named practice/exam follows the selected exact line, ending at its authored endpoint or actual chess terminal state. Legacy colour graphs and drill history remain intact; old graph-derived paths are optional recovery candidates, not silently reconstructed authored chapters. PGN imports retain complete main lines and RAV endpoints in the selected section; PGN export emits chapter/section/variation tags. Existing pack/index schema still limits precomputed coverage to 30 plies independently of unrestricted repertoire length. Resource budgets for imports and graph scans, legal/terminal chess checks remain. No 15-move cutoff in authoring or training. PR #26 is a candidate until acceptance and public verification.
+
 ## Mandatory classical-course hierarchy — one book, one course (11 December 2026)
 
 For every public-domain classic, **one book = one course**, with chapters, sections and exercises organised within it. This is a standing design requirement, not a Capablanca-specific exception.

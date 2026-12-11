@@ -1,10 +1,10 @@
 import {readCourses,changeCourses,locate,flatten,courseGraph,saveVariation,notation} from "./repertoire-courses.mjs";
 import {rootPath,rootId,rootLabel,opening} from "./opening-roots.mjs";
-import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=responsive28";
+import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=courses1";
 import {analyze,masters} from "./sources.mjs?v=multi14";
-import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack10";
+import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack11";
 import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=classiclocal18";
-import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=2";
+import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=3";
 import {attachBoardDrag} from "./board-input.mjs?v=1";
 import {scanCoverage,LOOKUP_BUDGET} from "./coverage-planner.mjs?v=1";
 const $=id=>document.getElementById(id);
@@ -532,7 +532,7 @@ function setupCourseSave(){
  $("mark").hidden=true;$("reset-current").closest("details").hidden=true;
  $("course-note").textContent="Exploration is a draft. Save a variation explicitly into a chapter and section.";
  function sections(){const c=courseContext.chapters.find(x=>x.id===chapter.value);section.replaceChildren(...c.sections.map(s=>new Option(s.name,s.id)));const want=editing?.s.id||requested.get("section");if(c.sections.some(s=>s.id===want))section.value=want}
- q.onclick=()=>{if(!path.length){notice("Play at least one move before saving.");return}try{courseContext=locate(readCourses(),courseContext.id);chapter.replaceChildren(...courseContext.chapters.map(ch=>new Option(ch.name,ch.id)));const want=editing?.ch.id||requested.get("chapter");if(courseContext.chapters.some(ch=>ch.id===want))chapter.value=want;sections();name.value=editing?.v.name||notation(path).slice(0,100);$("save-line-preview").textContent=notation(path);$("save-dialog-status").textContent="";dialog.showModal()}catch(e){notice(e.message)}};
+ q.onclick=()=>{if(!path.length){notice("Play at least one move before saving.");return}try{courseContext=locate(readCourses(),courseContext.id);chapter.replaceChildren(...courseContext.chapters.map(ch=>new Option(ch.name,ch.id)));const want=editing?.ch.id||requested.get("chapter");if(courseContext.chapters.some(ch=>ch.id===want))chapter.value=want;sections();name.value=editing?.v.name||notation(path).slice(0,100);$("save-as-new").checked=false;$("save-as-new-label").hidden=!editing;$("save-line-preview").textContent=notation(path);$("save-dialog-status").textContent="";dialog.showModal()}catch(e){notice(e.message)}};
  chapter.onchange=sections;$("save-cancel").onclick=()=>dialog.close();
- $("save-form").onsubmit=e=>{e.preventDefault();try{const v=changeCourses(d=>saveVariation(d,courseContext.id,chapter.value,section.value,name.value,path,editing?.v.id||null));courseContext=locate(readCourses(),courseContext.id);editing=flatten(courseContext).find(x=>x.v.id===v.id);dialog.close();updateWorkspace();notice("Saved: "+editing.ch.name+" / "+editing.s.name+" / "+v.name)}catch(e){$("save-dialog-status").textContent=e.message}};
+ $("save-form").onsubmit=e=>{e.preventDefault();try{const v=changeCourses(d=>saveVariation(d,courseContext.id,chapter.value,section.value,name.value,path,$("save-as-new").checked?null:editing?.v.id||null));courseContext=locate(readCourses(),courseContext.id);editing=flatten(courseContext).find(x=>x.v.id===v.id);dialog.close();updateWorkspace();notice("Saved: "+editing.ch.name+" / "+editing.s.name+" / "+v.name)}catch(e){$("save-dialog-status").textContent=e.message}};
 }
