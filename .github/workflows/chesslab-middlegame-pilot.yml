@@ -1,0 +1,21 @@
+name: ChessLab middlegame session pilot
+on:
+  pull_request:
+    paths:
+      - 'chesslab/classics/capablanca/**'
+      - 'chesslab/openings/**'
+      - '.github/workflows/chesslab-middlegame-pilot.yml'
+  push:
+    branches: ['chesslab/middlegame-training-pilot']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
+      - run: node chesslab/classics/capablanca/test_middlegame_session.mjs
