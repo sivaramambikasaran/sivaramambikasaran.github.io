@@ -41,7 +41,7 @@ function card(c){
  let body=element("div","course-body"),meta=element("p","meta",c.level+" · "+(c.origin==="original"?"Original ChessLab":"Public-domain classic"));
  body.append(meta,element("h3","",c.title),element("p","description",c.description),element("p","course-count",c.status==="classic"?"3 available chapters · 49 historical examples":c.count+" "+(c.status==="available"?"exercises · "+c.themes+" themes":"planned exercises")));
  if(c.status==="classic"){
-  body.append(element("p","progress-label","Choose a chapter to study, practise or review. Your chapter progress is preserved."));
+  body.append(element("p","progress-label","Choose a chapter to learn, train or review flashcards."));
   const actions=element("div","course-actions");actions.append(link(c.href,"Open course","button primary"));body.append(actions);
  }else if(c.status==="available"){
   let ids=index?.[c.id],s=Array.isArray(ids)&&ids.length===c.count&&new Set(ids).size===ids.length?summarize(ids,readReviews(c.key)):null;
@@ -51,7 +51,7 @@ function card(c){
    let bar=element("progress");bar.max=c.count;bar.value=s.solved;bar.setAttribute("aria-labelledby",text.id);progress.append(text,bar);
    let metrics=element("div","metrics");metrics.append(metric("Attempted",s.attempted),metric("Review due",s.review),metric("New",s.newCount));progress.append(metrics,element("p","accuracy",s.accuracy===null?"No recorded attempts yet":s.accuracy+"% latest-result accuracy"));
   }else progress.append(element("p","accuracy","Progress unavailable on this browser. Training remains accessible."));
-  const primary=element("p","progress-label");let phase="train";try{const rows=(ids||[]).map(id=>({id,revision:id})),p=ChessLabLearning.summary(c.id,rows);phase=ChessLabLearning.action(c.id,rows,"train");primary.textContent=ids?p.trained+" trained · "+p.untrained+" not trained":"Progress loading…"}catch{primary.textContent="Progress unavailable"}body.append(primary);let main=element("div","course-actions");main.append(link(c.href+"?phase="+phase,ChessLabLearning.label(phase),"button primary"));body.append(main);const legacy=element("details","catalogue-advanced");legacy.append(element("summary","","Advanced / previous progress"),progress);body.append(legacy);
+  const primary=element("p","progress-label");let phase="train";try{const rows=(ids||[]).map(id=>({id,revision:id})),p=ChessLabLearning.summary(c.id,rows);phase=ChessLabLearning.action(c.id,rows,"train");primary.textContent=ids?p.trained+" trained · "+p.untrained+" not trained":"Progress loading…"}catch{primary.textContent="Progress unavailable"}body.append(primary);let main=element("div","course-actions");main.append(link(c.href+"?phase="+phase,ChessLabLearning.label(phase),"button primary"));body.append(main);const legacy=element("div","catalogue-advanced");legacy.append(progress);if(new URLSearchParams(location.search).get("legacy")==="1")body.append(legacy);
   let actions=element("div","course-actions");actions.append(link(c.href+"?mode=continue",s&&!s.attempted?"Start course":"Continue learning","button primary"),link(c.href+"?mode=due","Review due / new"+(s?" ("+s.due+")":""),"button secondary"));legacy.append(actions);
  }else{body.append(element("p","planned-note","Not yet available · curriculum in development"))}
  a.append(body);return a

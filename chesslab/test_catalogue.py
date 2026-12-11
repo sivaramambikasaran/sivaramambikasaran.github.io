@@ -17,9 +17,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         errors=[]; external=[]
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.route("https://tablebase.lichess.ovh/**",lambda route:(external.append(route.request.url),route.abort()))
-        page.goto(url)
+        page.goto(url+"?legacy=1")
         page.wait_for_function("document.querySelectorAll('progress').length===2")
-        assert page.url==url
+        assert page.url==url+"?legacy=1"
         assert page.locator(".course-card").count()==5
         assert page.locator(".cover-board span").count()==320
         page.wait_for_function("Array.from(document.querySelectorAll('.cover-board img')).every(i=>i.complete&&i.naturalWidth>0)")
@@ -30,7 +30,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             assert card.locator("progress").get_attribute("max")==str(count)
             assert card.locator("progress").get_attribute("value")=="0"
             assert card.get_by_role("link",name="Learn",exact=True).count()==0 and card.get_by_role("link",name="Train",exact=True).count()==1
-            card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
+            assert card.locator("details").count()==0
             assert card.get_by_role("link",name="Start course").count()==1
             assert card.get_by_role("link",name=f"Review due / new ({count})").count()==1
         assert page.locator('[data-course="kppk"] a').count()==0
@@ -44,7 +44,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         for course,count in (("kpk",218),("kpkp",255)):
             card=page.locator('[data-course="'+course+'"]')
             assert card.locator("progress").get_attribute("value")=="2"
-            card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
+            assert card.locator("details").count()==0
             assert card.locator(".metric strong").all_inner_texts()==["3","2",str(count-3)]
             assert card.get_by_role("link",name=f"Review due / new ({count-1})").count()==1
             assert "67%" in card.locator(".accuracy").inner_text()
@@ -93,7 +93,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             page.wait_for_function("document.querySelectorAll('#board button').length===64")
             page.get_by_role("link",name="Course chapters").click()
             assert page.locator(".chapter").count()==3
-        page.get_by_role("link",name="All courses").click()
+        page.goto(url+"?legacy=1")
         page.wait_for_function("document.querySelectorAll('progress').length===2")
         page.set_viewport_size({"width":1280,"height":900})
         page.locator("#origin-filter").select_option("all")
@@ -107,7 +107,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         # The deep links select the actual next root/queue; no progress is recorded by navigation.
         for course in ("kpk","kpkp"):
             card=page.locator('[data-course="'+course+'"]')
-            card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
+            assert card.locator("details").count()==0
             card.get_by_role("link",name="Continue learning").click()
             page.wait_for_function("typeof p!=='undefined' && !!p")
             assert page.evaluate("p.id")==ids[course][1]
@@ -115,7 +115,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             page.get_by_role("link",name="All courses").click()
             page.wait_for_function("document.querySelectorAll('progress').length===2")
             card=page.locator('[data-course="'+course+'"]')
-            card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
+            assert card.locator("details").count()==0
             card.get_by_role("link",name="Review due / new",exact=False).click()
             page.wait_for_function("typeof p!=='undefined' && !!p")
             assert page.evaluate("p.id")==ids[course][1]
