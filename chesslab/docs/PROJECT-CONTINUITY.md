@@ -1,5 +1,9 @@
 # ChessLab — project handover and continuity
 
+## Professional training-first interface — opening focus candidate
+
+ChessLab is a professional training environment, not a general-purpose playing, streaming or social portal. The board and current decision are primary; secondary statistics, configuration and management must not dominate. Use the existing ChessLab knight emblem, a compact opening catalogue and named opening roots. The opening library offers 31 mainstream starting positions grouped by family, plus the existing White and Black repertoires. This is a curated list, not a measured frequency ranking or a set of fully authored opening courses. Named roots are shortcuts into the existing colour-specific transposition-aware graph; preserve storage IDs and distinguish empty coverage from chess errors. The default opening URL is the library; studio.html is the construction workspace, with legacy manual/root/colour query links redirected. Monk Mode on opening construction and repertoire drill is presentation-only: hide navigation, source panels and secondary information, keep board, turn and essential controls; M toggles and Escape exits. Never change a position, learner result, source policy or saved progress by entering/exiting focus mode. Use the same philosophy for the remaining trainers in future release work.
+
 ## Mandatory classical-course hierarchy — one book, one course (11 December 2026)
 
 For every public-domain classic, **one book = one course**, with chapters, sections and exercises organised within it. This is a standing design requirement, not a Capablanca-specific exception.

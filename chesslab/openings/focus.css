@@ -1,0 +1,29 @@
+/* Scope to opening training only; preserve shared course board geometry. */
+.focus-workspace{max-width:1280px}.focus-workspace header{align-items:center;gap:9px;flex-wrap:wrap}.opening-brand{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.opening-brand img{width:30px;height:30px;background:var(--accent);padding:2px;border-radius:6px}.focus-workspace header h1{font-size:1.2rem}.focus-workspace header .cl-product-nav{margin-left:auto}.focus-workspace header .cl-product-nav a{padding:4px 7px}.focus-workspace .workspace-sidebar{display:none!important}.focus-workspace:not(.drill-workspace) .layout{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"board tools";gap:14px}.focus-workspace .layout>section{border:0;border-radius:0;background:var(--bg);padding:8px}.focus-workspace .suggestion-frame{background:var(--panel);padding:10px}.focus-workspace .recommendation-panel>details{background:transparent;border:0;border-bottom:1px solid var(--edge);border-radius:0;padding:7px 4px}.focus-workspace .recommendation-panel>details>summary{color:var(--muted)}.focus-workspace .overview-tools .workspace-dashboard{margin-top:8px}.focus-workspace .quickbar{margin:5px 0}.focus-workspace .turnbar{min-height:2.4rem}.focus-workspace .monk-toggle,.focus-workspace .monk-exit{font-size:.8rem;min-height:34px;padding:6px 9px}.focus-workspace .monk-exit{position:fixed;top:10px;right:12px;z-index:10}.focus-workspace .monk-exit[hidden]{display:none!important}
+html.cl-monk .focus-workspace header,html.cl-monk .focus-workspace .quickbar,html.cl-monk .focus-workspace .recommendation-panel,html.cl-monk .focus-workspace .workspace-sidebar{display:none!important}
+html.cl-monk .focus-workspace{height:auto;min-height:100dvh;max-width:unset;padding:12px}
+html.cl-monk .focus-workspace .layout{display:flex!important;justify-content:center;align-items:flex-start;min-height:0;flex:1}
+html.cl-monk .focus-workspace .board-panel{width:min(100%,calc(100dvh - 150px),760px);padding:0;overflow:visible;max-height:none;background:transparent}
+html.cl-monk .focus-workspace #board{max-width:100%;width:100%}
+html.cl-monk .focus-workspace #history,html.cl-monk .focus-workspace .reply-speed,html.cl-monk .focus-workspace #role,html.cl-monk .focus-workspace #last-reply,html.cl-monk .focus-workspace .turnbar label{display:none!important}
+html.cl-monk .focus-workspace .turnbar{min-height:30px}
+html.cl-monk .focus-workspace .board-actions{justify-content:center}
+html.cl-monk .focus-workspace #notice,html.cl-monk .focus-workspace #drill-status{font-size:.82rem;margin:4px 0}
+@media(max-width:760px){.focus-workspace:not(.drill-workspace) .layout{grid-template-columns:1fr;grid-template-areas:"board" "tools"}.focus-workspace header{display:flex!important;gap:5px 8px;align-items:center}.focus-workspace header h1{font-size:1rem}.focus-workspace header .cl-brand-link{font-size:.88rem}.focus-workspace header #workspace-root{flex-basis:100%;order:5}.focus-workspace .opening-brand img{width:24px;height:24px}.focus-workspace .layout>section{padding:4px}.focus-workspace .monk-exit{position:static;align-self:center;order:-1;margin:0 auto 4px;display:block}.focus-workspace:has(.monk-exit:not([hidden])){display:flex;flex-direction:column}.focus-workspace .monk-exit[hidden]{display:none!important}html.cl-monk .focus-workspace header{display:none!important}html.cl-monk .focus-workspace .board-panel{width:100%}}
+
+/* Retain a simple shared palette, remove duplicate product navigation, and
+ * keep the board's layout invariant under changing source results. */
+.focus-workspace header .cl-product-nav{display:none!important}
+.focus-workspace:not(.drill-workspace) header>a:first-of-type{margin-right:4px}
+.focus-workspace #workspace-root{margin-right:auto}
+.focus-workspace #workspace-drill-link{white-space:nowrap}
+.focus-workspace .layout>section{background:var(--panel)}
+.focus-workspace .board-panel{border:0;background:var(--bg)}
+.focus-workspace .suggestion-body{min-height:100px}
+html.cl-monk .focus-workspace .board-panel{background:transparent}
+@media(min-width:761px){.focus-workspace #board{max-width:min(640px,calc(100dvh - 220px))}html.cl-monk .focus-workspace #board{max-width:100%}}
+@media(max-width:760px){.focus-workspace header #workspace-root{flex-basis:auto;order:0}.focus-workspace header h1{display:none}.focus-workspace header .cl-appearance-trigger{margin-left:auto}.focus-workspace .quickbar{margin:3px 0}.focus-workspace .turnbar{min-height:2rem}}
+
+.focus-workspace .workspace-exam-link{white-space:nowrap}.focus-workspace #workspace-drill-link,.focus-workspace .workspace-exam-link,.focus-workspace .opening-catalogue-link{font-size:.8rem;text-decoration:none;font-weight:650;color:var(--muted)}@media(max-width:760px){.focus-workspace .workspace-exam-link{display:none}.focus-workspace .quickbar .settings{margin-left:auto}}
+
+.focus-workspace .advanced-tools>details{margin:8px 0 0;border:1px solid var(--edge);padding:8px;background:var(--panel);font-size:.86rem}.focus-workspace .advanced-tools>summary{font-weight:650;color:var(--ink)}.focus-workspace .advanced-tools>details>summary{color:var(--muted)}.focus-workspace .opening-catalogue-link{white-space:nowrap}

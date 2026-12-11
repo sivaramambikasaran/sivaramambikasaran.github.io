@@ -22,24 +22,28 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             page.wait_for_function("document.querySelectorAll('#board button').length===64 && [...document.querySelectorAll('#board img')].every(i=>i.complete&&i.naturalWidth)")
             elapsed=round(1000*(time.monotonic()-start),1)
             page.wait_for_function("document.querySelector('#workspace-coverage-note').textContent.includes('unknown')")
-            assert page.locator("#workspace-coverage-value").inner_text()=="—"
+            assert page.locator("#workspace-coverage-value").text_content().strip()=="—"
             assert not page.locator("#workspace-progress").is_visible()
             assert page.locator(".cl-appearance-dialog").count()==0
             assert not any(".wasm" in u or "/packs/" in u or "/databases/" in u or "explorer.lichess" in u or "stockfish-19" in u for u in requests),requests
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             if width<761:assert page.locator("#board").bounding_box()["y"]<240
             if width>=1150:
-                assert page.locator(".workspace-sidebar").is_visible()
-                page.locator(".workspace-sidebar [data-tool='.coverage-planner']").click()
+                assert not page.locator(".workspace-sidebar").is_visible()
+                page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
+                page.locator(".coverage-planner summary").click()
                 assert page.locator(".coverage-planner").evaluate("(e)=>e.open")
-                page.locator(".workspace-sidebar [data-tool='.manage-repertoire']").click()
+                page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
+                page.locator(".manage-repertoire summary").click()
                 assert page.locator(".manage-repertoire").evaluate("(e)=>e.open")
                 page.locator("#auto").evaluate("(e)=>e.checked=false")
-                page.locator(".workspace-sidebar [data-side=black]").click()
+                page.locator("#color").select_option("black")
                 assert page.locator("#color").input_value()=="black"
-                assert page.locator(".workspace-sidebar [data-side=black]").get_attribute("aria-pressed")=="true"
                 assert "color=black" in page.locator(".workspace-training [data-drill=exam]").get_attribute("href")
-                page.locator(".workspace-sidebar [data-tool='#workspace-moves']").click()
+                page.locator(".monk-toggle").click()
+                assert not page.locator(".recommendation-panel").is_visible() and page.locator("#board").is_visible()
+                page.keyboard.press("Escape")
+                assert page.locator(".recommendation-panel").is_visible()
                 page.screenshot(path=str(ROOT/"appearance-workspace-desktop-qa.png"))
             elif width==390:
                 page.screenshot(path=str(ROOT/"appearance-workspace-mobile-qa.png"))
