@@ -1,0 +1,693 @@
+[Event "Chess Fundamentals (1921), example 1 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "7k/8/8/8/8/8/8/R6K w - - 0 1"]
+[SetUp "1"]
+
+1. Ra7 Kg8 2. Kg2 Kf8 3. Kf3 Ke8 4. Ke4 Kd8 5. Kd5 Ke8 6. Kd6 Kf8 7. Ke6 Kg8 8. Kf6 Kh8 9. Kg6 Kg8 10. Ra8# *
+
+[Event "Chess Fundamentals (1921), example 1"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "7k/8/8/8/8/8/8/R6K w - - 0 1"]
+[SetUp "1"]
+
+1. Ra7 Kg8 2. Kg2 Kf8 3. Kf3 Ke8 4. Ke4 Kd8 5. Kd5 Kc8 6. Kd6 Kb8 7. Rc7 Ka8 8. Kc6 Kb8 9. Kb6 Ka8 10. Rc8# 1-0
+
+[Event "Chess Fundamentals (1921), example 2 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/4k3/8/8/8/4K2R w - - 0 1"]
+[SetUp "1"]
+
+1. Ke2 Kd5 2. Ke3 Ke5 3. Rh5+ *
+
+[Event "Chess Fundamentals (1921), example 2 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/4k3/8/8/8/4K2R w - - 0 1"]
+[SetUp "1"]
+
+1. Ke2 Kd5 2. Ke3 Kc4 3. Rh5 Kb4 4. Kd3 *
+
+[Event "Chess Fundamentals (1921), example 2"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "8/8/8/4k3/8/8/8/4K2R w - - 0 1"]
+[SetUp "1"]
+
+1. Ke2 Kd5 2. Ke3 Kc4 3. Rh5 Kc3 4. Rh4 Kc2 5. Rc4+ Kb3 6. Kd3 Kb2 7. Rb4+ Ka3 8. Kc3 Ka2 9. Ra4+ Kb1 10. Ra5 Kc1 11. Ra1# 1-0
+
+[Event "Chess Fundamentals (1921), example 3"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "7k/8/8/8/8/8/8/2B1KB2 w - - 0 1"]
+[SetUp "1"]
+
+1. Bd3 Kg7 2. Bg5 Kf7 3. Bf5 Kg7 4. Kf2 Kf7 5. Kg3 Kg7 6. Kh4 Kf7 7. Kh5 Kg7 8. Bg6 Kg8 9. Kh6 Kf8 10. Bh5 Kg8 11. Be7 Kh8 12. Bg4 Kg8 13. Be6+ Kh8 14. Bf6# 1-0
+
+[Event "Chess Fundamentals (1921), example 4 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/4k3/8/8/8/4K2Q w - - 0 1"]
+[SetUp "1"]
+
+1. Qc6 Kd4 2. Kd2 Ke5 3. Ke3 Kf5 4. Qd6 Kg4 5. Qg6+ *
+
+[Event "Chess Fundamentals (1921), example 4 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/4k3/8/8/8/4K2Q w - - 0 1"]
+[SetUp "1"]
+
+1. Qc6 Kd4 2. Kd2 Ke5 3. Ke3 Kf5 4. Qd6 Kg5 5. Qe6 Kh5 6. Kf4 *
+
+[Event "Chess Fundamentals (1921), example 4 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/8/4k3/8/8/8/4K2Q w - - 0 1"]
+[SetUp "1"]
+
+1. Qc6 Kd4 2. Kd2 Ke5 3. Ke3 Kf5 4. Qd6 Kg5 5. Qe6 Kh4 6. Qg6 Kh3 7. Kf3 Kh4 8. Qg4# *
+
+[Event "Chess Fundamentals (1921), example 4"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "8/8/8/4k3/8/8/8/4K2Q w - - 0 1"]
+[SetUp "1"]
+
+1. Qc6 Kd4 2. Kd2 Ke5 3. Ke3 Kf5 4. Qd6 Kg5 5. Qe6 Kh4 6. Qg6 Kh3 7. Kf3 Kh2 8. Qg2# 1-0
+
+[Event "Chess Fundamentals (1921), example 5"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1/2-1/2"]
+[FEN "8/8/8/8/4k3/8/3KP3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. e3 Ke5 2. Kd3 Kd5 3. e4+ Ke5 4. Ke3 Ke6 5. Kf4 Kf6 6. e5+ Ke6 7. Ke4 Ke7 8. Kd5 Kd7 9. e6+ Ke7 10. Ke5 Ke8 11. Kd6 Kd8 12. e7+ Ke8 13. Ke6 1/2-1/2
+
+[Event "Chess Fundamentals (1921), example 6 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/5k2/8/5K2/8/4P3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke4 Ke6 2. e3 Kf6 3. Kd5 Kf5 4. e4+ *
+
+[Event "Chess Fundamentals (1921), example 6 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/5k2/8/5K2/8/4P3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke4 Ke6 2. e3 Kf6 3. Kd5 Ke7 4. Ke5 Kd7 5. Kf6 Ke8 6. e4 Kd7 7. e5 Ke8 8. e6 Kf8 *
+
+[Event "Chess Fundamentals (1921), example 6 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/8/5k2/8/5K2/8/4P3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke4 Ke6 2. e3 Kf6 3. Kd5 Ke7 4. Ke5 Kd7 5. Kf6 Ke8 6. e4 Kd7 7. Kf7 Kd6 *
+
+[Event "Chess Fundamentals (1921), example 6"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+[FEN "8/8/5k2/8/5K2/8/4P3/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke4 Ke6 2. e3 Kf6 3. Kd5 Ke7 4. Ke5 Kd7 5. Kf6 Ke8 6. e4 Kd7 7. e5 Ke8 8. Ke6 Kf8 9. Kd7 *
+
+[Event "Chess Fundamentals (1921), example 7 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd7 Kg8 2. Ke7 Kh8 3. f6 Kg8 4. f7+ Kh8 5. f8=Q# *
+
+[Event "Chess Fundamentals (1921), example 7 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f6 Kg8 2. fxg7 Kxg7 *
+
+[Event "Chess Fundamentals (1921), example 7 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f6 Kg8 2. f7+ Kf8 *
+
+[Event "Chess Fundamentals (1921), example 7 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f6 Kg8 2. Ke7 gxf6 3. Kxf6 Kf8 *
+
+[Event "Chess Fundamentals (1921), example 7"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd7 Kg8 2. Ke7 Kh8 3. f6 gxf6 4. Kf7 f5 5. g7+ Kh7 6. g8=Q+ Kh6 7. Qg6# 1-0
+
+[Event "Chess Fundamentals (1921), example 8 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6p1/3k4/8/3K1PP1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 g6 *
+
+[Event "Chess Fundamentals (1921), example 8 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6p1/3k4/8/3K1PP1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. g5 g6 *
+
+[Event "Chess Fundamentals (1921), example 8 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6p1/3k4/8/3K1PP1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke4 g6 2. Kd4 Ke6 3. Kc5 Kf6 4. Kd6 Kf7 5. g5 Kg7 6. Ke7 Kg8 7. Kf6 Kh7 8. Kf7 *
+
+[Event "Chess Fundamentals (1921), example 8 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6p1/3k4/8/3K1PP1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke4 Ke6 2. f5+ Kf6 3. Kf4 g6 4. g5+ Kf7 5. f6 Ke6 6. Ke4 Kf7 7. Ke5 Kf8 8. f7 Kxf7 9. Kd6 Kf8 10. Ke6 Kg7 11. Ke7 Kg8 12. Kf6 Kh7 13. Kf7 Kh8 14. Kxg6 Kg8 15. Kf6 Kh7 16. g6+ Kh8 *
+
+[Event "Chess Fundamentals (1921), example 8"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+[FEN "8/6p1/3k4/8/3K1PP1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Ke4 Ke6 2. f5+ Kf6 3. Kf4 g6 4. g5+ Kf7 5. f6 Ke6 6. Ke4 Kf7 7. Ke5 Kf8 8. f7 Kxf7 9. Kd6 Kf8 10. Ke6 Kg7 11. Ke7 Kg8 12. Kf6 Kh7 13. Kf7 Kh8 14. Kxg6 Kg8 15. Kh6 Kh8 16. g6 Kg8 17. g7 Kf7 18. Kh7 *
+
+[Event "Chess Fundamentals (1921), example 9 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6pp/3k4/8/3K1PPP/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 g6 2. f6 *
+
+[Event "Chess Fundamentals (1921), example 9 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6pp/3k4/8/3K1PPP/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 h6 2. g5 *
+
+[Event "Chess Fundamentals (1921), example 9 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6pp/3k4/8/3K1PPP/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 Ke7 2. Ke5 Kf7 3. g5 g6 4. f6 *
+
+[Event "Chess Fundamentals (1921), example 9 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6pp/3k4/8/3K1PPP/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 Ke7 2. Ke5 Kf7 3. g5 h6 4. g6+ *
+
+[Event "Chess Fundamentals (1921), example 9 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/6pp/3k4/8/3K1PPP/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 Ke7 2. Ke5 Kf7 3. g5 Ke7 4. h5 g6 5. hxg6 hxg6 6. f6+ *
+
+[Event "Chess Fundamentals (1921), example 9"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+[FEN "8/6pp/3k4/8/3K1PPP/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 Ke7 2. Ke5 Kf7 3. g5 Ke7 4. h5 *
+
+[Event "Chess Fundamentals (1921), example 10 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/p6p/4k3/8/4K3/8/P5PP/8 w - - 0 1"]
+[SetUp "1"]
+
+1. g4 a5 2. a4 Kf6 3. h4 Kg6 *
+
+[Event "Chess Fundamentals (1921), example 10 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "8/p6p/4k3/8/4K3/8/P5PP/8 w - - 0 1"]
+[SetUp "1"]
+
+1. g4 a5 2. a4 Kf6 3. h4 Ke6 4. g5 Kf7 5. Kf5 Kg7 6. h5 h6 7. g6 *
+
+[Event "Chess Fundamentals (1921), example 10"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+[FEN "8/p6p/4k3/8/4K3/8/P5PP/8 w - - 0 1"]
+[SetUp "1"]
+
+1. g4 a5 2. a4 Kf6 3. h4 Ke6 4. g5 Kf7 5. Kf5 Kg7 6. h5 Kf7 7. Ke5 *
+
+[Event "Chess Fundamentals (1921), example 11"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "5rk1/1b3p1p/ppq3p1/2p5/8/1P1P1R1Q/PBP3PP/7K b - - 0 1"]
+[SetUp "1"]
+
+1... Re8 2. Qxh7+ Kxh7 3. Rh3+ Kg8 4. Rh8# 1-0
+
+[Event "Chess Fundamentals (1921), example 12 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "5rk1/1bq1bp1p/p1n3p1/1p6/3N4/1P1PR2Q/PBP3PP/7K w - - 0 1"]
+[SetUp "1"]
+
+1. Nxc6 Bg5 2. Ne7+ Bxe7 3. Qxh7+ Kxh7 4. Rh3+ Kg8 5. Rh8# *
+
+[Event "Chess Fundamentals (1921), example 12"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+[FEN "5rk1/1bq1bp1p/p1n3p1/1p6/3N4/1P1PR2Q/PBP3PP/7K w - - 0 1"]
+[SetUp "1"]
+
+1. Nxc6 Bg5 2. Ne7+ Qxe7 3. Rxe7 Bxe7 4. Qd7 *
+
+[Event "Chess Fundamentals (1921), example 13"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "2q2rk1/1b3ppp/pp6/2p5/2P1N3/PP1Q4/1B3PPP/6K1 w - - 0 1"]
+[SetUp "1"]
+
+1. Nf6+ gxf6 2. Qg3+ Kh8 3. Bxf6# 1-0
+
+[Event "Chess Fundamentals (1921), example 14 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2q1rrk1/1bpn1ppp/pp1p4/1B6/4N3/1P1QR3/PBP2PPP/6K1 w - - 0 1"]
+[SetUp "1"]
+
+1. Bxd7 Bxe4 2. Qc3 *
+
+[Event "Chess Fundamentals (1921), example 14"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "2q1rrk1/1bpn1ppp/pp1p4/1B6/4N3/1P1QR3/PBP2PPP/6K1 w - - 0 1"]
+[SetUp "1"]
+
+1. Bxd7 Qxd7 2. Nf6+ gxf6 3. Rg3+ Kh8 4. Bxf6# 1-0
+
+[Event "Chess Fundamentals (1921), example 15 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3qrk1/1pp2ppp/p1np4/3Q4/8/P2B1N2/1PP2PPP/3R2K1 w - - 0 1"]
+[SetUp "1"]
+
+1. Bxh7+ Kh8 2. Qh5 g6 3. Qh6 *
+
+[Event "Chess Fundamentals (1921), example 15 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r3qrk1/1pp2ppp/p1np4/3Q4/8/P2B1N2/1PP2PPP/3R2K1 w - - 0 1"]
+[SetUp "1"]
+
+1. Bxh7+ Kxh7 2. Qh5+ Kg8 3. Ng5 Qe4 *
+
+[Event "Chess Fundamentals (1921), example 15"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+[FEN "r3qrk1/1pp2ppp/p1np4/3Q4/8/P2B1N2/1PP2PPP/3R2K1 w - - 0 1"]
+[SetUp "1"]
+
+1. Bxh7+ Kxh7 2. Qh5+ Kg8 3. Ng5 *
+
+[Event "Chess Fundamentals (1921), example 16 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "2nb1rk1/1pqrnppp/p2p4/2pQ1N2/6P1/1P1B1N1P/P3RP2/3R2K1 w - - 0 1"]
+[SetUp "1"]
+
+1. Nxe7+ Bxe7 2. Rxe7 Nxe7 3. Bxh7+ Kh8 4. Qh5 g6 5. Bxg6+ Kg7 6. Qh7+ Kf6 7. g5+ Ke6 8. Bxf7+ Rxf7 9. Qe4# *
+
+[Event "Chess Fundamentals (1921), example 16"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "2nb1rk1/1pqrnppp/p2p4/2pQ1N2/6P1/1P1B1N1P/P3RP2/3R2K1 w - - 0 1"]
+[SetUp "1"]
+
+1. Nxe7+ Bxe7 2. Rxe7 Nxe7 3. Bxh7+ Kxh7 4. Qh5+ Kg8 5. Ng5 Rc8 6. Qh7+ Kf8 7. Qh8+ Ng8 8. Nh7+ Ke7 9. Re1+ Kd8 10. Qxg8# 1-0
+
+[Event "Chess Fundamentals (1921), example 17 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Bb4 5. O-O O-O 6. d3 d6 7. Bg5 Bxc3 *
+
+[Event "Chess Fundamentals (1921), example 17"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 Bb4 5. O-O O-O 6. d3 d6 7. Bg5 *
+
+[Event "Chess Fundamentals (1921), example 18 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Nd7 4. Bc4 Be7 5. dxe5 Nxe5 6. Nxe5 dxe5 7. Qh5 *
+
+[Event "Chess Fundamentals (1921), example 18 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Nd7 4. Bc4 Be7 5. dxe5 dxe5 6. Qd5 *
+
+[Event "Chess Fundamentals (1921), example 18"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Nd7 4. Bc4 h6 5. Nc3 Ngf6 6. Be3 Be7 7. Qe2 c6 8. Rd1 Qc7 9. O-O *
+
+[Event "Chess Fundamentals (1921), example 19 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 *
+
+[Event "Chess Fundamentals (1921), example 19"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Qf6 7. Qb3 b6 8. Nc3 c6 9. Nd5 *
+
+[Event "Chess Fundamentals (1921), example 20 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "r2qkbnr/ppp2pp1/2np3p/4p3/2BPP1b1/2N2N2/PPP2PPP/R1BQK2R w - - 0 1"]
+[SetUp "1"]
+
+1. dxe5 dxe5 *
+
+[Event "Chess Fundamentals (1921), example 20"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "1-0"]
+[FEN "r2qkbnr/ppp2pp1/2np3p/4p3/2BPP1b1/2N2N2/PPP2PPP/R1BQK2R w - - 0 1"]
+[SetUp "1"]
+
+1. dxe5 Nxe5 2. Nxe5 Bxd1 3. Bxf7+ Ke7 4. Nd5# 1-0
+
+[Event "Chess Fundamentals (1921), example 21 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "rn1qkbnr/ppp1pppp/8/8/2B3b1/2N2N2/PPPP1PPP/R1BQK2R b - - 0 1"]
+[SetUp "1"]
+
+1... e6 *
+
+[Event "Chess Fundamentals (1921), example 21 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "rn1qkbnr/ppp1pppp/8/8/2B3b1/2N2N2/PPPP1PPP/R1BQK2R b - - 0 1"]
+[SetUp "1"]
+
+1... Nf6 2. Ne5 Bxd1 3. Bxf7# *
+
+[Event "Chess Fundamentals (1921), example 21 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "rn1qkbnr/ppp1pppp/8/8/2B3b1/2N2N2/PPPP1PPP/R1BQK2R b - - 0 1"]
+[SetUp "1"]
+
+1... Nf6 2. Ne5 Bh5 3. Qxh5 *
+
+[Event "Chess Fundamentals (1921), example 21 alternative"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "*"]
+[FEN "rn1qkbnr/ppp1pppp/8/8/2B3b1/2N2N2/PPPP1PPP/R1BQK2R b - - 0 1"]
+[SetUp "1"]
+
+1... Nf6 2. Ne5 Be6 *
+
+[Event "Chess Fundamentals (1921), example 21"]
+[Site "ChessLab transcription"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Illustrative White"]
+[Black "Illustrative Black"]
+[Result "*"]
+[FEN "rn1qkbnr/ppp1pppp/8/8/2B3b1/2N2N2/PPPP1PPP/R1BQK2R b - - 0 1"]
+[SetUp "1"]
+
+1... Nf6 2. Bxf7+ Kxf7 3. Ne5+ Kg8 4. Nxg4 *
