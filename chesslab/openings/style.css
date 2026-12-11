@@ -161,3 +161,9 @@ button.danger:hover,.delete-branch:hover {background:#703d34;color:#fff}
 #recommendations .move-eval {text-align:right}
 #recommendations .move-eval strong {font-size:.97rem}
 @media(max-width:760px){#recommendations .move-option {grid-template-columns:minmax(56px,.75fr) minmax(0,1.65fr) minmax(58px,.8fr);gap:5px 6px}#recommendations .move-eval span{font-size:.68rem}#recommendations .move-select{min-height:42px}.recommendation-panel>.position-details{margin:0}}
+
+/* File inputs have intrinsic widths; keep expanded tools within mobile viewport. */
+.controls label,.recommendation-panel details label {min-width:0;max-width:100%;overflow-wrap:anywhere}
+.manage-repertoire .controls label,.database-settings>label {display:grid;gap:4px;width:100%}
+input[type=file] {width:100%;min-width:0;max-width:100%;padding:6px;font-size:.8rem}
+.controls>*,.recommendation-panel>details {min-width:0;max-width:100%}
