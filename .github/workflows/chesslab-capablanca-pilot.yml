@@ -1,0 +1,49 @@
+name: ChessLab Capablanca source-study pilot
+on:
+  pull_request:
+    paths: ['chesslab/classics/capablanca/**', 'chesslab/appearance/**', 'chesslab/openings/vendor/chess.mjs', '.github/workflows/chesslab-capablanca-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-chess==1.999 playwright==1.51.0
+      - name: Retrieve independent exact WDL tables
+        run: |
+          mkdir -p /tmp/capablanca-syzygy
+          for name in KQvK KRvK KBvK KNvK KPvK KBBvK KPPvK KPvKP KPPvKP; do
+            curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-wdl/$name.rtbw" -o "/tmp/capablanca-syzygy/$name.rtbw"
+          done
+          for name in KQvK KRvK KBvK KNvK KPvK KBBvK KPPvK KPvKP KPPvKP; do
+            curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-dtz/$name.rtbz" -o "/tmp/capablanca-syzygy/$name.rtbz"
+          done
+      - run: python chesslab/classics/capablanca/verify.py /tmp/capablanca-syzygy
+      - run: |
+          cp chesslab/classics/capablanca/local-facts.json /tmp/pinned-facts.json
+          cp chesslab/classics/capablanca/historical-study.pgn /tmp/pinned-pgn.pgn
+          python chesslab/classics/capablanca/build_local_facts.py /tmp/capablanca-syzygy
+          cmp /tmp/pinned-facts.json chesslab/classics/capablanca/local-facts.json
+          cmp /tmp/pinned-pgn.pgn chesslab/classics/capablanca/historical-study.pgn
+      - run: node chesslab/classics/capablanca/test_oracle.mjs
+      - run: python chesslab/classics/capablanca/verify_reference_facts.py /tmp/capablanca-syzygy
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/test_browser.py
+      - run: python chesslab/classics/capablanca/test_recall.py
+      - run: python chesslab/classics/capablanca/test_practice.py /tmp/capablanca-syzygy
+      - run: python chesslab/classics/capablanca/test_full_training.py /tmp/capablanca-syzygy
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capablanca-study-pilot
+          path: |
+            chesslab/classics/capablanca/local-facts.json
+            chesslab/classics/capablanca/reference-facts.json
+            chesslab/classics/capablanca/modern-reference.pgn
+            chesslab/classics/capablanca/historical-study.pgn
+            chesslab/classics/capablanca/study-*.png

@@ -1,0 +1,59 @@
+[Event "ChessLab exact modern reference 3"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "7k/8/8/8/8/8/8/2B1KB2 w - - 0 1"]
+[SetUp "1"]
+
+1. Bg5 Kg7 2. Bd3 Kf7 3. Bf5 Kg7 4. Ke2 Kf7 5. Kf3 Ke8 6. Kg4 Kf7 7. Kh5 Kg7 8. Bg6 Kg8 9. Bh6 Kh8 10. Bb1 Kg8 11. Kg6 Kh8 12. Bg7+ Kg8 13. Ba2# 1-0
+
+[Event "ChessLab exact modern reference 7"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Kd7 Kg8 2. Ke7 Kh8 3. f6 gxf6 4. Kxf6 Kg8 5. g7 Kh7 6. Kf7 Kh6 7. g8=Q Kh5 8. Qg3 Kh6 9. Qg6# 1-0
+
+[Event "ChessLab exact modern reference 8"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/6p1/3k4/8/3K1PP1/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 g6 2. fxg6 Ke7 3. Ke5 Kf8 4. Kf6 Ke8 5. g7 Kd7 6. g5 Kc6 7. g6 Kb5 8. g8=B Ka4 9. g7 Ka3 10. Ba2 Kxa2 11. g8=Q+ Kb2 12. Qc4 Ka1 13. Qb4 Ka2 14. Ke5 Ka1 15. Kd4 Ka2 16. Kc3 Ka1 17. Qb2# 1-0
+
+[Event "ChessLab exact modern reference 9"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/6pp/3k4/8/3K1PPP/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. f5 Kc6 2. g5 Kb5 3. f6 Ka4 4. f7 Ka3 5. f8=B+ Ka2 6. Bxg7 Ka1 7. g6 hxg6 8. Ke5 Ka2 9. Kf6 Ka1 10. Kxg6+ Ka2 11. h5 Ka3 12. h6 Ka2 13. h7 Ka3 14. h8=Q Kb4 15. Qc8 Kb5 16. Bc3 Kb6 17. Bb4 Kb5 18. Qe6 Kxb4 19. Qc6 Ka3 20. Qb5 Ka2 21. Kf5 Ka1 22. Ke4 Ka2 23. Kd3 Ka1 24. Kc2 Ka2 25. Qa4# 1-0
+
+[Event "ChessLab exact modern reference 10"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "?"]
+[Black "?"]
+[Result "1-0"]
+[FEN "8/p6p/4k3/8/4K3/8/P5PP/8 w - - 0 1"]
+[SetUp "1"]
+
+1. a3 a5 2. a4 Kd6 3. g3 Kc5 4. g4 Kb4 5. g5 Ka3 6. h3 Ka2 7. h4 Ka1 8. g6 hxg6 9. Ke5 Ka2 10. Kf6 Ka1 11. Kxg6 Ka2 12. h5 Ka1 13. h6 Ka2 14. h7 Ka1 15. h8=Q+ Ka2 16. Qa8 Ka1 17. Qxa5 Ka2 18. Qa6 Ka1 19. a5 Ka2 20. Qa7 Ka1 21. a6 Ka2 22. Qa8 Ka1 23. a7 Ka2 24. Qb7 Ka1 25. a8=Q# 1-0
