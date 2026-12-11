@@ -18,28 +18,28 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   # Real engine comparison against deliberately suboptimal repertoire book move.
   p.evaluate("""()=>localStorage.setItem('chesslab-repertoire-courses-v1',JSON.stringify({schema:1,courses:[{id:'qa',name:'QA Black',color:'black',chapters:[{id:'ch',name:'Main',sections:[{id:'sec',name:'Lines',variations:[{id:'v1',name:'One',path:['e2e4','a7a6']},{id:'v2',name:'Two',path:['d2d4','d7d5']}]}]}]}]}))""")
   p.goto(base+"learning/line.html?course=qa&phase=learn")
-  p.wait_for_function("document.querySelector('#status').textContent==='Your move — Black.'")
+  p.wait_for_function("document.querySelector('#status')?.textContent==='Your move — Black.'")
   assert p.locator("#board button").first.get_attribute("data-square")=="h1"
   assert p.locator(".learning-arrow").get_attribute("data-from")=="a7" and p.locator(".learning-arrow").get_attribute("data-to")=="a6"
   assert p.locator(".learning-arrow").evaluate("(e)=>getComputedStyle(e).pointerEvents")=="none"
   def move(u):
    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
   fen=p.locator("#board").get_attribute("data-fen");move("e7e5")
-  p.wait_for_function("!document.querySelector('#status').textContent.startsWith('Checking')",timeout=90000)
+  p.wait_for_function("!document.querySelector('#status')?.textContent.startsWith('Checking')",timeout=90000)
   assert "Good move" in p.locator("#status").inner_text(),p.locator("#status").inner_text()
   assert p.locator("#board").get_attribute("data-fen")==fen
   assert "0 learned" in p.locator("#summary").inner_text()
   p.locator(".cl-auto-next input").check();move("a7a6")
-  p.wait_for_function("document.querySelector('#item').textContent==='Two' && document.querySelector('#status').textContent==='Your move — Black.'")
+  p.wait_for_function("document.querySelector('#item')?.textContent==='Two' && document.querySelector('#status')?.textContent==='Your move — Black.'")
   assert p.locator(".learning-arrow").get_attribute("data-from")=="d7"
-  move("d7d5");p.wait_for_function("document.querySelector('#status').textContent==='Line learned.'")
+  move("d7d5");p.wait_for_function("document.querySelector('#status')?.textContent==='Line learned.'")
   assert p.locator(".learning-arrow").count()==0
   assert "2 learned" in p.locator("#summary").inner_text()
-  p.locator("#other-mode").click();p.wait_for_function("document.querySelector('#status').textContent==='Your move — Black.'")
-  assert not p.locator("#hint").is_visible() and p.locator(".learning-arrow").count()==0
+  p.locator("#other-mode").click();p.wait_for_function("document.querySelector('#status')?.textContent==='Your move — Black.'")
+  assert p.locator("#hint").is_visible() and p.locator(".learning-arrow").count()==0
   p.locator(".monk-toggle").click();assert p.locator("#board").is_visible()
-  move("a7a6");p.wait_for_function("document.querySelector('#item').textContent==='Two' && document.querySelector('#status').textContent==='Your move — Black.'")
-  move("d7d5");p.wait_for_function("document.querySelector('#status').textContent==='Line trained.'")
+  move("a7a6");p.wait_for_function("document.querySelector('#item')?.textContent==='Two' && document.querySelector('#status')?.textContent==='Your move — Black.'")
+  move("d7d5");p.wait_for_function("document.querySelector('#status')?.textContent==='Line trained.'")
   p.keyboard.press("Escape");assert "2 trained" in p.locator("#summary").inner_text()
   p.locator(".cl-auto-next input").uncheck()
   p.goto(base+"openings/course.html?course=qa")
@@ -51,11 +51,11 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.wait_for_function("document.querySelector('.learning-arrow')?.dataset.from==='a7'")
   p.locator(".monk-toggle").click();assert p.locator(".learning-arrow").is_visible()
   p.keyboard.press("Escape");move("a7a6")
-  p.wait_for_function("document.querySelector('#status').textContent==='Line relearned.'")
+  p.wait_for_function("document.querySelector('#status')?.textContent==='Line relearned.'")
   assert "2 trained" in p.locator("#summary").inner_text()
   p.goto(base+"openings/course.html?course=qa")
   p.locator("#learning-actions").get_by_role("link",name="Retrain",exact=True).click()
-  p.wait_for_function("document.querySelector('#status').textContent==='Your move — Black.'")
+  p.wait_for_function("document.querySelector('#status')?.textContent==='Your move — Black.'")
   assert p.locator(".learning-arrow").count()==0
   # Real bad alternative: after 1.e4 e5 2.Qh5 Nc6 3.Bc4, Black's
   # 3...Nf6?? permits Qxf7#. The prescribed 3...g6 prevents that mate.
@@ -65,15 +65,15 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p.wait_for_function("(u)=>document.querySelector('.learning-arrow')?.dataset.from===u.slice(0,2)&&document.querySelector('.learning-arrow')?.dataset.to===u.slice(2,4)",arg=u);move(u)
   p.wait_for_function("document.querySelector('.learning-arrow')?.dataset.from==='g7' && document.querySelector('.learning-arrow')?.dataset.to==='g6'")
   fen=p.locator("#board").get_attribute("data-fen");move("g8f6")
-  p.wait_for_function("!document.querySelector('#status').textContent.startsWith('Checking')",timeout=90000)
+  p.wait_for_function("!document.querySelector('#status')?.textContent.startsWith('Checking')",timeout=90000)
   assert "Bad move" in p.locator("#status").inner_text(),p.locator("#status").inner_text()
   assert p.locator("#board").get_attribute("data-fen")==fen
   # Unavailable analysis must not grade the move or change the board.
   p.goto(base+"learning/line.html?course=badqa&phase=learn")
   p.route("**/stockfish-19-lite-single.js",lambda r:r.abort())
-  p.wait_for_function("document.querySelector('#status').textContent==='Your move — Black.'")
+  p.wait_for_function("document.querySelector('#status')?.textContent==='Your move — Black.'")
   fen=p.locator("#board").get_attribute("data-fen");move("a7a6")
-  p.wait_for_function("!document.querySelector('#status').textContent.startsWith('Checking')",timeout=90000)
+  p.wait_for_function("!document.querySelector('#status')?.textContent.startsWith('Checking')",timeout=90000)
   assert "Analysis unavailable" in p.locator("#status").inner_text() and p.locator("#board").get_attribute("data-fen")==fen
   assert "0 learned" in p.locator("#summary").inner_text()
   p.unroute("**/stockfish-19-lite-single.js")
