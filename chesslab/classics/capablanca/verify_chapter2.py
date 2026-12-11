@@ -10,6 +10,11 @@ for r in d["records"]:
   b=chess.Board(r["fen"])
   try:
    assert b.is_valid(),b.status()
+   if line==r["line"]:
+    q=b.copy();check={x["at"]:x["fen"] for x in r.get("checkpoints",[])}
+    for i,s in enumerate(line,1):
+     q.push_san(s)
+     if i in check:assert q.epd()==check[i],(r["id"],i,q.epd(),check[i])
    g=chess.pgn.Game();g.setup(b);g.headers.update({"Event":"Capablanca 1921 Chapter II "+r["id"],"Result":"*"});n=g
    for san in line:
     m=b.parse_san(san);assert b.san(m)==san,(san,b.san(m));n=n.add_variation(m);b.push(m);plies+=1

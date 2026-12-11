@@ -28,6 +28,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/test_chapter2.py /tmp/capablanca-II
       - run: python chesslab/classics/capablanca/test_assessment.py
+      - run: python chesslab/classics/capablanca/test_recall2.py
       - uses: actions/upload-artifact@v4
         with:
           name: chapter2-candidate-pgn

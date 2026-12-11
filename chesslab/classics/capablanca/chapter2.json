@@ -35,7 +35,7 @@
       "number": 13,
       "title": "The Opposition",
       "page": 43,
-      "recordCount": 3,
+      "recordCount": 5,
       "status": "candidate"
     },
     {
@@ -66,7 +66,8 @@
       "example": 22,
       "section": 9,
       "pages": [
-        35
+        35,
+        36
       ],
       "diagram": 51,
       "title": "One pawn restrains two",
@@ -107,7 +108,10 @@
       "example": 23,
       "section": 10,
       "pages": [
-        37
+        37,
+        38,
+        39,
+        40
       ],
       "diagram": 53,
       "title": "Reserve tempi",
@@ -162,14 +166,27 @@
       ],
       "lesson": "Black uses king activity, advances the h-pawn, then times the g-pawn advance.",
       "editorial": "Transcribed historical illustration, not necessarily optimal.",
-      "exact": false
+      "exact": false,
+      "checkpoints": [
+        {
+          "at": 10,
+          "fen": "8/6p1/7p/8/8/7k/7P/6K1 w - -",
+          "page": 38
+        },
+        {
+          "at": 14,
+          "fen": "8/6p1/8/8/7p/7k/7P/6K1 w - -",
+          "page": 38
+        }
+      ]
     },
     {
       "id": "CF1921-II-11-24",
       "example": 24,
       "section": 11,
       "pages": [
-        40
+        40,
+        41
       ],
       "diagram": 56,
       "title": "Central pawn breakthrough",
@@ -222,7 +239,8 @@
       "example": 25,
       "section": 12,
       "pages": [
-        41
+        41,
+        42
       ],
       "diagram": 57,
       "title": "Pawn race",
@@ -273,11 +291,45 @@
       "exact": false
     },
     {
+      "id": "CF1921-II-13-26-lateral",
+      "example": 26,
+      "section": 13,
+      "pages": [
+        44
+      ],
+      "diagram": 60,
+      "title": "Close lateral opposition",
+      "fen": "8/8/8/8/2k1K3/8/8/8 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "The kings occupy same-coloured squares with one intervening square. In this geometric illustration, side-to-move is conventional.",
+      "editorial": "Unnumbered original supporting diagram; not a game-winning objective.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-13-26-diag",
+      "example": 26,
+      "section": 13,
+      "pages": [
+        44
+      ],
+      "diagram": 60,
+      "title": "Close diagonal opposition",
+      "fen": "8/8/2k5/8/4K3/8/8/8 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "The kings occupy same-coloured squares with one intervening square. In this geometric illustration, side-to-move is conventional.",
+      "editorial": "Unnumbered original supporting diagram; not a game-winning objective.",
+      "exact": false
+    },
+    {
       "id": "CF1921-II-13-27",
       "example": 27,
       "section": 13,
       "pages": [
-        45
+        45,
+        46,
+        47
       ],
       "diagram": 61,
       "title": "Distant opposition",
@@ -341,7 +393,8 @@
       "example": 28,
       "section": 13,
       "pages": [
-        48
+        48,
+        49
       ],
       "diagram": 64,
       "title": "Defensive distant opposition",
@@ -556,7 +609,8 @@
       "example": 36,
       "section": 14,
       "pages": [
-        56
+        56,
+        57
       ],
       "diagram": 72,
       "title": "Opposing pawn majorities",
@@ -604,7 +658,10 @@
       "example": 39,
       "section": 15,
       "pages": [
-        59
+        59,
+        60,
+        61,
+        62
       ],
       "diagram": 75,
       "title": "Bishop and knight mate",
@@ -681,14 +738,22 @@
       ],
       "lesson": "Drive the defender to an edge and then to a corner of the bishop's colour.",
       "editorial": "Transcribed historical illustration, not necessarily optimal.",
-      "exact": true
+      "exact": true,
+      "checkpoints": [
+        {
+          "at": 18,
+          "fen": "k7/8/2K5/3N4/5B2/8/8/8 w - -",
+          "page": 60
+        }
+      ]
     },
     {
       "id": "CF1921-II-16-40",
       "example": 40,
       "section": 16,
       "pages": [
-        62
+        62,
+        63
       ],
       "diagram": 78,
       "title": "Queen against rook — triangulation",
@@ -767,7 +832,10 @@
       "example": 42,
       "section": 16,
       "pages": [
-        64
+        64,
+        65,
+        66,
+        67
       ],
       "diagram": 80,
       "title": "Queen against rook — difficult defence",
@@ -873,6 +941,16 @@
             "Kg6"
           ],
           "note": "Alternative queen checks."
+        },
+        {
+          "at": 4,
+          "line": [
+            "Qc5+",
+            "Ke8",
+            "Kf6",
+            "Rd6+"
+          ],
+          "note": "Alternative continuation after the difficult checking defence."
         }
       ],
       "lesson": "Use long-range checks and constrain the rook.",
