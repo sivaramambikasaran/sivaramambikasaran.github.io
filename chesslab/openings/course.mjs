@@ -13,7 +13,7 @@ const status=t=>$("course-status").textContent=t;
 function edit(fn){try{changeCourses(d=>fn(locate(d,cid),d));render();return true}catch(e){status(e.message);return false}}
 const ask=(label,value="")=>{const x=prompt(label,value);return x?.trim()||null};
 const params=(c,ch,s,v)=>({course:c.id,...(ch?{chapter:ch.id}:{}),...(s?{section:s.id}:{}),...(v?{variation:v.id}:{})});
-const addLink=(c,ch=null,s=null)=>link("Add variation","studio.html",{...params(c,ch,s),root:"start",manual:"1"});
+const addLink=(c,ch=null,s=null)=>link("Create variation","studio.html",{...params(c,ch,s),root:"start",manual:"1"});
 const description=(ch,s)=>[ch?.name,s?.name].filter(Boolean).join(" / ")||"Course-level";
 function moveTo(v,c){
  const d=readCourses(),choices=[{name:"Unassigned variations",c:"",ch:"",s:""}];
