@@ -20,6 +20,7 @@ with sync_playwright() as p:
     page.route("**/tablebase.lichess.ovh/**",lambda route:route.abort())
     page.goto(base)
     page.locator('[data-course="capablanca"]').get_by_role("link",name="Open course").click()
+    page.locator('[data-chapter="2"] .chapter-advanced').evaluate("(e)=>e.open=true")
     page.locator('[data-chapter="2"]').get_by_role("link",name="Historical study").click()
     page.locator("#section").select_option("15")
     page.locator("#next").click()

@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import "./progress.js";
+import {center,arrowPoints} from "./arrow.mjs";
+import {compareBook,BookEvaluator} from "./book-evaluation.mjs";
+import {historicalItems,repertoireItems} from "./line-items.mjs";
+const p=globalThis.ChessLabLearning,values=new Map(),storage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v)};
+const x={id:"a",revision:"v1"},y={id:"b",revision:"v1"};
+assert.equal(p.record("test","a","v1","train",{complete:true,clean:true},storage),false);
+assert.equal(p.record("test","a","v1","learn",{complete:false},storage),false);
+assert(p.record("test","a","v1","learn",{complete:true},storage));
+assert.deepEqual(p.queue("test",[x,y],"learn",storage),[y]);assert.deepEqual(p.queue("test",[x,y],"train",storage),[x]);
+assert(!p.record("test","a","v1","train",{complete:true,clean:false},storage));
+assert(p.record("test","a","v1","train",{complete:true,clean:true},storage));
+assert.deepEqual(p.summary("test",[x,y],storage),{total:2,learned:1,trained:1,unlearned:1,untrained:1});
+assert.deepEqual(p.state("test","a","v2",storage),{learned:false,trained:false});
+assert.equal(p.action("test",[x],"learn",storage),"relearn");assert.equal(p.action("test",[x],"train",storage),"retrain");assert.equal(p.action("test",[x,y],"learn",storage),"learn");assert.equal(p.action("test",[],"train",storage),"train");
+assert.deepEqual(p.queue("test",[x,y],"train",storage),[]);assert.deepEqual(p.queue("test",[x,y],"retrain",storage),[x]);assert.deepEqual(p.queue("test",[x,y],"relearn",storage),[x]);
+assert(p.record("test","a","v1","relearn",{complete:true},storage));assert(p.state("test","a","v1",storage).trained);
+assert(!p.record("puzzle","a","v1","learn",{complete:true,puzzle:true},storage));assert(p.record("puzzle","a","v1","train",{complete:true,clean:true,puzzle:true},storage));
+assert.deepEqual(p.state("puzzle","a","v1",storage),{learned:false,trained:true});assert.deepEqual(p.queue("puzzle",[x,y],"train",storage,{puzzle:true}),[y]);assert.deepEqual(p.queue("puzzle",[x,y],"retrain",storage,{puzzle:true}),[x]);
+assert.deepEqual(center("e2"),[4.5,6.5]);assert.deepEqual(center("e7",true),[3.5,6.5]);assert.deepEqual(center("e5",true),[3.5,4.5]);assert.equal(arrowPoints("e2e4").split(" ").length,7);assert.throws(()=>arrowPoints("e2e2"));
+
+const score=(value,kind="cp",depth=14)=>({value,kind,depth,version:"Stockfish 19"});
+for(const [a,b,r] of [[score(30),score(80),"good"],[score(40),score(-10),"good"],[score(40),score(-11),"bad"],[score(3,"mate"),score(4,"mate"),"good"],[score(3,"mate"),score(900),"unknown"],[score(3,"mate"),score(-4,"mate"),"bad"],[score(10),score(-3,"mate"),"bad"],[score(-4,"mate"),score(-100),"good"]])assert.equal(compareBook(a,b),r);
+assert.throws(()=>compareBook(score(20),score(20,"cp",12)));
+const calls=[],evalr=new BookEvaluator({async search(fen,opts){calls.push([fen,opts]);return score(opts.restrict==="a2a3"?10:20)},dispose(){}});
+assert.equal(await evalr.compare("root","a2a3","a2a3"),"book");assert.equal(calls.length,0);assert.equal(await evalr.compare("root","a2a3","a2a4"),"good");assert.deepEqual(calls.map(c=>[c[0],c[1].depth,c[1].restrict]),[["root",14,"a2a3"],["root",14,"a2a4"]]);
+for(const n of [1,2,3]){const data=JSON.parse(fs.readFileSync(new URL("../classics/capablanca/chapter"+n+".json",import.meta.url)));const items=historicalItems(data,n);assert(items.length>0);assert.equal(new Set(items.map(x=>x.id)).size,items.length);console.log("LEARNING_BOOK_LINES",n,items.length)}
+const c={color:"black",chapters:[{id:"ch",name:"Ch",sections:[{id:"s",name:"S",variations:[{id:"v",name:"V",path:["e2e4","e7e5"]}]}]}]};assert.equal(repertoireItems(c)[0].side,"b");
+console.log("LEARNING_UNIT_PASS");

@@ -25,7 +25,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.locator("#course-return").click();p.locator("#all-variations").click()
   assert p.locator(".variation-row").count()==1 and "Najdorf / English Attack" in p.locator(".variation-row").inner_text()
   assert "1. e4 c5 2. Nf3 d6" in p.locator(".variation-row").inner_text()
-  p.locator(".variation-row").get_by_role("link",name="Examination").click();p.locator("#drill-start").click()
+  p.locator(".variation-row .variation-advanced").evaluate("(e)=>e.open=true")
+  p.locator(".variation-row").get_by_role("link",name="Examination").click();p.wait_for_function("document.querySelector('#drill-name').textContent.includes('Main variation')");p.locator("#drill-start").click()
   for u in ["e2e4","g1f3"]:
    p.wait_for_function("document.querySelector('#drill-status').textContent==='Your move.'")
    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()

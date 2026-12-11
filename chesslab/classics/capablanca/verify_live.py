@@ -25,6 +25,7 @@ with sync_playwright() as pw:
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.route("https://tablebase.lichess.ovh/**",lambda r:(external.append(r.request.url),r.abort()))
     page.goto(BASE);page.locator('[data-course="capablanca"]').get_by_role("link",name="Open course").click()
+    page.locator('[data-chapter="1"] .chapter-advanced').evaluate("(e)=>e.open=true")
     page.locator('[data-chapter="1"]').get_by_role("link",name="Historical study").click()
     page.wait_for_function("document.querySelectorAll('#board button').length===64")
     page.locator("#section").select_option("8")
