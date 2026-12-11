@@ -22,10 +22,10 @@ with sync_playwright() as pw:
  p.goto(base+d+"chapter3.html")
  p.wait_for_function("document.querySelectorAll('#board button').length===64")
  p.locator("#next").click();assert "1 /" in p.locator("#status").inner_text()
- p.locator("#engine-example").click();p.wait_for_function("document.querySelector('#board').dataset.packReady==='ready'")
+ p.locator("#engine-example").click();p.wait_for_function("document.querySelector('#board')?.dataset.packReady==='ready'")
  u=trace["records"][0]["uci"]
  p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
- p.wait_for_function("document.querySelector('#turn').textContent!=='Engine analysing'")
+ p.wait_for_function("document.querySelector('#turn') && document.querySelector('#turn').textContent!=='Engine analysing'")
  assert p.locator("#board").get_attribute("data-fen")==trace["records"][0]["after"]
  assert p.locator("#board").get_attribute("data-last-cached")=="true"
  assert not any("stockfish" in r or ".wasm" in r for r in req) and not err,err

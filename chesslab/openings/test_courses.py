@@ -11,7 +11,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   browser=pw.chromium.launch();p=browser.new_page(viewport={"width":1440,"height":900});err=[];p.on("pageerror",lambda e:err.append(str(e)))
   p.route("https://explorer.lichess.ovh/**",lambda r:r.abort())
   p.goto(url);p.locator('[data-course="white"]').get_by_role("link",name="Open course").click()
-  p.locator("#manage-link").click();p.wait_for_function("document.querySelectorAll('[data-chapter]').length===1")
+  p.wait_for_function("document.querySelector(\'#manage-link\')?.getAttribute(\'href\')?.includes(\'manage=1\')");p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible");p.wait_for_function("document.querySelectorAll('[data-chapter]').length===1")
   p.once("dialog",lambda d:d.accept("Sicilian Defense"));p.locator("#add-chapter").click()
   ch=p.locator("[data-chapter]").nth(1)
   p.once("dialog",lambda d:d.accept("Najdorf"));ch.get_by_role("button",name="Rename chapter").click()
@@ -22,7 +22,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
   assert p.evaluate("localStorage.getItem('chesslab-opening-studio-v1')") is None
   p.locator("#course-save").click();p.locator("#save-name").fill("Main variation");p.locator("#save-form button[type=submit]").click()
-  p.wait_for_url("**/studio.html?course=white&variation=**");p.locator("#course-return").click();p.locator("#manage-link").click();p.locator("#all-variations").click()
+  p.wait_for_url("**/studio.html?course=white&variation=**");p.locator("#course-return").click();p.wait_for_function("document.querySelector(\'#manage-link\')?.getAttribute(\'href\')?.includes(\'manage=1\')");p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible");p.locator("#all-variations").click()
   assert p.locator(".variation-row").count()==1 and "Najdorf / English Attack" in p.locator(".variation-row").inner_text()
   assert "1. e4 c5 2. Nf3 d6" in p.locator(".variation-row").inner_text()
   vid=p.locator(".variation-row").get_attribute("data-variation")
@@ -32,7 +32,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
   p.wait_for_function("document.querySelector('#drill-turn')?.textContent==='Drill complete'")
   assert "variation complete" in p.locator("#drill-report").inner_text()
-  p.locator("#drill-course").click();p.locator("#manage-link").click()
+  p.locator("#drill-course").click();p.wait_for_function("document.querySelector(\'#manage-link\')?.getAttribute(\'href\')?.includes(\'manage=1\')");p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible")
   b=chess.Board();seen={b.epd()};san=[]
   for i in range(42):
    for m in sorted(b.legal_moves,key=lambda x:x.uci()):
