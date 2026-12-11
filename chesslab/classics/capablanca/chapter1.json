@@ -1,0 +1,263 @@
+{
+  "edition": "José R. Capablanca, Chess Fundamentals, New York: Harcourt, Brace and Company, 1921 (English original)",
+  "archive": "https://archive.org/details/chessfundamental00capa",
+  "scanIndex": "https://en.wikisource.org/wiki/Index:Chess_fundamentals_(IA_chessfundamental00capa).pdf",
+  "scanSha1": "9f83ae386b05a34f443e5c4452008937e744a7fe",
+  "accessed": "2026-12-11",
+  "sections": [
+    {
+      "number": 1,
+      "title": "Some Simple Mates",
+      "page": 3,
+      "status": "candidate"
+    },
+    {
+      "number": 2,
+      "title": "Pawn Promotion",
+      "page": 9,
+      "status": "not transcribed"
+    },
+    {
+      "number": 3,
+      "title": "Pawn Endings",
+      "page": 13,
+      "status": "not transcribed"
+    },
+    {
+      "number": 4,
+      "title": "Some Winning Positions in the Middle-game",
+      "page": 19,
+      "status": "not transcribed"
+    },
+    {
+      "number": 5,
+      "title": "Relative Value of the Pieces",
+      "page": 24,
+      "status": "not transcribed"
+    },
+    {
+      "number": 6,
+      "title": "General Strategy of the Opening",
+      "page": 25,
+      "status": "not transcribed"
+    },
+    {
+      "number": 7,
+      "title": "Control of the Centre",
+      "page": 28,
+      "status": "not transcribed"
+    },
+    {
+      "number": 8,
+      "title": "Traps",
+      "page": 32,
+      "status": "not transcribed"
+    }
+  ],
+  "records": [
+    {
+      "id": "CF1921-I-01-001",
+      "example": 1,
+      "pages": [
+        3,
+        4
+      ],
+      "diagram": 19,
+      "title": "Rook mate — king on the edge",
+      "fen": "7k/8/8/8/8/8/8/R6K w - - 0 1",
+      "line": [
+        "Ra7",
+        "Kg8",
+        "Kg2",
+        "Kf8",
+        "Kf3",
+        "Ke8",
+        "Ke4",
+        "Kd8",
+        "Kd5",
+        "Kc8",
+        "Kd6",
+        "Kb8",
+        "Rc7+",
+        "Ka8",
+        "Kc6",
+        "Kb8",
+        "Kb6",
+        "Ka8",
+        "Rc8#"
+      ],
+      "alternatives": [
+        {
+          "at": 9,
+          "line": [
+            "Ke8",
+            "Kd6",
+            "Kf8",
+            "Ke6",
+            "Kg8",
+            "Kf6",
+            "Kh8",
+            "Kg6",
+            "Kg8",
+            "Ra8#"
+          ],
+          "note": "Capablanca's alternative on Black's fifth move."
+        }
+      ],
+      "lesson": "Restrict the defending king with the rook, then bring your king forward. Coordinate the two pieces to take away the final escape squares."
+    },
+    {
+      "id": "CF1921-I-01-002",
+      "example": 2,
+      "pages": [
+        5,
+        6
+      ],
+      "diagram": 21,
+      "title": "Rook mate — king in the centre",
+      "fen": "8/8/8/4k3/8/8/8/4K2R w - - 0 1",
+      "line": [
+        "Ke2",
+        "Kd5",
+        "Ke3",
+        "Kc4",
+        "Rh5",
+        "Kc3",
+        "Rh4",
+        "Kc2",
+        "Rc4+",
+        "Kb3",
+        "Kd3",
+        "Kb2",
+        "Rb4+",
+        "Ka3",
+        "Kc3",
+        "Ka2",
+        "Ra4+",
+        "Kb1",
+        "Ra5",
+        "Kc1",
+        "Ra1#"
+      ],
+      "alternatives": [
+        {
+          "at": 3,
+          "line": [
+            "Ke5",
+            "Rh5+"
+          ],
+          "note": "First alternative given in the book; partial line."
+        },
+        {
+          "at": 5,
+          "line": [
+            "Kb4",
+            "Kd3"
+          ],
+          "note": "Second alternative given in the book; partial line."
+        }
+      ],
+      "lesson": "When the defender begins centrally, activate your king before restricting the defender with your rook. Keep the rook defended or out of reach.",
+      "editorial": "The book permits any suitable rook waiting move on move 10; this replay instantiates Ra5."
+    },
+    {
+      "id": "CF1921-I-01-003",
+      "example": 3,
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "diagram": 22,
+      "title": "Two bishops — drive the king into a corner",
+      "fen": "7k/8/8/8/8/8/8/2B1KB2 w - - 0 1",
+      "line": [
+        "Bd3",
+        "Kg7",
+        "Bg5",
+        "Kf7",
+        "Bf5",
+        "Kg7",
+        "Kf2",
+        "Kf7",
+        "Kg3",
+        "Kg7",
+        "Kh4",
+        "Kf7",
+        "Kh5",
+        "Kg7",
+        "Bg6",
+        "Kg8",
+        "Kh6",
+        "Kf8",
+        "Bh5",
+        "Kg8",
+        "Be7",
+        "Kh8",
+        "Bg4",
+        "Kg8",
+        "Be6+",
+        "Kh8",
+        "Bf6#"
+      ],
+      "alternatives": [],
+      "lesson": "Use the bishops to restrict adjacent diagonals and bring the king into supporting range. Unlike rook mate, the two-bishop mate requires the defender to be driven to a corner."
+    },
+    {
+      "id": "CF1921-I-01-004",
+      "example": 4,
+      "pages": [
+        8,
+        9
+      ],
+      "diagram": 24,
+      "title": "Queen mate — restrict mobility",
+      "fen": "8/8/8/4k3/8/8/8/4K2Q w - - 0 1",
+      "line": [
+        "Qf6",
+        "Kd5",
+        "Kd2",
+        "Ke4",
+        "Ke3",
+        "Kf5",
+        "Qd6",
+        "Kg5",
+        "Qe6",
+        "Kh4",
+        "Qg6",
+        "Kh3",
+        "Kf3",
+        "Kh2",
+        "Qg2#"
+      ],
+      "alternatives": [
+        {
+          "at": 7,
+          "line": [
+            "Kg4",
+            "Qg6+"
+          ],
+          "note": "Alternative queen check given in the book; partial line."
+        },
+        {
+          "at": 9,
+          "line": [
+            "Kh5",
+            "Kf4"
+          ],
+          "note": "Alternative king approach given in the book; partial line."
+        },
+        {
+          "at": 13,
+          "line": [
+            "Kh4",
+            "Qg4#"
+          ],
+          "note": "Explicit instantiation of the unspecified final king move."
+        }
+      ],
+      "lesson": "Reduce the defender's available squares with the queen, then use the king for support. Watch for stalemate.",
+      "editorial": "The source leaves Black's final king move and White's mate unspecified; the main line chooses Kh2 and Qg2#, with Kh4 and Qg4# as another legal completion."
+    }
+  ]
+}
