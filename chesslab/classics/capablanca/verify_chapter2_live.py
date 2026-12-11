@@ -1,5 +1,5 @@
 import hashlib, pathlib, time, urllib.request, json
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,expect
 base="https://sivaramambikasaran.github.io/chesslab/"
 root=pathlib.Path("chesslab")
 d="classics/capablanca/"
@@ -20,9 +20,12 @@ with sync_playwright() as p:
     page.route("**/tablebase.lichess.ovh/**",lambda route:route.abort())
     page.goto(base)
     page.locator('[data-course="capablanca"]').get_by_role("link",name="Open course").click()
+    page.wait_for_url("**/classics/capablanca/course.html")
+    expect(page.locator('[data-chapter="2"] .chapter-actions a')).to_have_count(3,timeout=30000)
     assert page.locator('[data-chapter="2"] details').count()==0
-    assert page.locator('[data-chapter="2"] .chapter-actions a').count()==3
+    assert page.locator('[data-chapter="2"] .chapter-actions a').all_inner_texts()==["Learn","Train","Flashcards"]
     page.goto(base+d+"chapter2.html")
+    page.wait_for_function("document.querySelectorAll(\'#board button\').length===64")
     page.locator("#section").select_option("15")
     page.locator("#next").click()
     assert "1 /" in page.locator("#status").inner_text()
