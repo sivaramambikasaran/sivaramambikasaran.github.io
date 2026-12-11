@@ -167,9 +167,9 @@ function renderRows(){
   if(status){const p=document.createElement("p");p.className="database-status";p.textContent=status;section.append(p)}
   for(const [i,m] of items.entries()){
    const row=options.get(m.uci);if(!row)continue;
-   const a=document.createElement("article"),label=document.createElement("strong");a.className="move-option";label.className="move-name";label.textContent=row.san;
+   const a=document.createElement("article"),label=document.createElement("strong");a.className="move-option";a.dataset.uci=row.uci;label.className="move-name";label.textContent=row.san;
    const ranks=document.createElement("span");ranks.className="move-ranks";ranks.textContent="#"+(i+1);
-   const title=document.createElement("div");title.className="move-heading";title.append(label,ranks);
+   const title=makeButton("",()=>{if(epoch===renderedAt&&ownerTurn()&&rows.some(x=>x.uci===row.uci))choose(row.uci)});title.className="move-heading move-select";title.setAttribute("aria-label","Choose "+row.san);title.append(label,ranks);
    const evaluation=document.createElement("div");evaluation.className="move-eval";const v=row.evaluation,value=document.createElement("strong"),meta=document.createElement("span");
    value.textContent=v?(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue>0?"+":"")+(v.whiteValue/100).toFixed(2)):"—";
    meta.textContent=v?(v.pack?"Pack · ":"White · ")+"depth "+v.depth:"Not evaluated";if(v)meta.title=v.version;
@@ -183,12 +183,25 @@ function renderRows(){
    evaluation.append(value,meta);
    const stats=document.createElement("div");stats.className="move-stats";const freq=document.createElement("strong"),detail=document.createElement("span");
    freq.textContent=source?.total?(100*m.games/source.total).toFixed(2)+"%":"—";
-   detail.textContent=source?m.games.toLocaleString()+" games · W/D/L "+m.white+"/"+m.draws+"/"+m.black:"Engine ranking";
+   detail.textContent=source?m.games.toLocaleString()+" games":"Engine ranking";
    stats.append(freq,detail);
-   const button=makeButton("Choose "+row.san,()=>{if(epoch===renderedAt&&ownerTurn()&&rows.some(x=>x.uci===row.uci))choose(row.uci)});button.className="move-select";
-   a.append(title,evaluation,stats,button);section.append(a)
+   if(source){const wdl=document.createElement("span");wdl.className="move-wdl";wdl.textContent="W/D/L "+m.white+"/"+m.draws+"/"+m.black;stats.append(wdl)}
+   a.append(title,stats,evaluation);section.append(a)
   }
-  if(previous){previous.node.replaceWith(section)}else{section.classList.add("suggestion-enter");target.append(section)}
+  if(previous){
+   // When only scores change, retain the actual move buttons and their focus.
+   const before=[...previous.node.querySelectorAll("article")],after=[...section.querySelectorAll("article")];
+   if(before.length===after.length&&before.every((n,i)=>n.dataset.uci===after[i].dataset.uci)){
+    for(let i=0;i<before.length;i++){
+     for(const cls of [".move-eval",".move-stats"]){
+      const old=before[i].querySelector(cls),fresh=after[i].querySelector(cls);
+      if(old.outerHTML!==fresh.outerHTML)old.replaceWith(fresh)
+     }
+    }
+    groupNodes.set(id,{node:previous.node,signature});return
+   }
+   previous.node.replaceWith(section)
+  }else{section.classList.add("suggestion-enter");target.append(section)}
   groupNodes.set(id,{node:section,signature})
  }
  if(prefs.mode==="hybrid"||prefs.mode==="engine")group("engine","Stockfish",engineRows.slice(0,3),null,engineRows.length?"":providerStatus.get("engine")||"Not analysed");

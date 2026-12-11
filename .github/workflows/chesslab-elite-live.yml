@@ -2,7 +2,7 @@ name: ChessLab verified Elite live source audit
 on:
   push:
     branches: [master]
-    paths: ['chesslab/openings/databases/**', 'chesslab/research/verify_elite_live.py', 'chesslab/openings/multi-db.mjs', 'chesslab/openings/app.mjs']
+    paths: ['chesslab/openings/databases/**', 'chesslab/research/verify_elite_live.py', 'chesslab/openings/multi-db.mjs', 'chesslab/openings/app.mjs', 'chesslab/research/verify_opening_beta_live.py']
   workflow_dispatch:
 permissions:
   contents: read

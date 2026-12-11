@@ -2,7 +2,7 @@ name: ChessLab actual opening pack live audit
 on:
   push:
     branches: [master]
-    paths: ['chesslab/openings/packs/**', 'chesslab/openings/app.mjs', 'chesslab/research/benchmark_actual_pack.py']
+    paths: ['chesslab/openings/packs/**', 'chesslab/openings/app.mjs', 'chesslab/research/benchmark_actual_pack.py', 'chesslab/research/verify_opening_beta_live.py']
   workflow_dispatch:
 permissions:
   contents: read
