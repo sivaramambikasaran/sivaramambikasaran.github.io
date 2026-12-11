@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "file": "three-knights-10000.json",
+  "count": 10000,
+  "depth": 24,
+  "bytes": 10882751,
+  "sha256": "56113aec1798e80914d5afbe2d616af982a798b2d41d9958f451fe27f53998a8",
+  "verification_run": 48699783641,
+  "source": "Lichess Broadcast",
+  "license": "CC BY-SA 4.0"
+}
