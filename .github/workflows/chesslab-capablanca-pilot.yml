@@ -35,6 +35,7 @@ jobs:
       - run: python chesslab/classics/capablanca/probe_larger.py
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/test_browser.py
+      - run: python chesslab/classics/capablanca/test_recall.py
       - run: python chesslab/classics/capablanca/test_practice.py /tmp/capablanca-syzygy
       - uses: actions/upload-artifact@v4
         with:

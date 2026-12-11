@@ -23,12 +23,13 @@ function selectExample(){
  record=data.records[Number($("example").value)];$("title").textContent="Example "+record.example+" — "+record.title;$("section-heading").textContent="Chapter I · Section "+record.section;$("lesson").textContent=record.lesson;
  $("source").replaceChildren(document.createTextNode("Source: 1921 edition, pp. "+record.pages.join(", ")+". "));
  const a=document.createElement("a");a.href=url+record.diagram;a.textContent="View original diagram";$("source").append(a);
+ $("train-example").hidden=false;$("train-example").textContent=record.example<=10?"Practise with modern exact opposition":"Recall this historical line";$("train-example").href=(record.example<=10?"practice.html":"recall.html")+"?example="+encodeURIComponent(record.id);
  $("variation").replaceChildren(new Option("Historical main line","0"),...record.alternatives.map((a,i)=>new Option("Alternative "+(i+1),String(i+1))));selectVariation();
 }
 function selectSection(){
  section=Number($("section").value);const s=data.sections.find(x=>x.number===section);
  $("concept").hidden=!s.concept;$("study-controls").hidden=!!s.concept;$("board-panel").hidden=!!s.concept;
- $("example").disabled=$("variation").disabled=!!s.concept;
+ $("example").disabled=$("variation").disabled=!!s.concept;$("train-example").hidden=!!s.concept;
  $("example").replaceChildren(...data.records.flatMap((r,i)=>r.section===section?[new Option("Example "+r.example+" · "+r.title,String(i))]:[]));
  if(!s.concept){selectExample();return}
  $("section-heading").textContent="Chapter I · Section "+section;$("title").textContent=s.concept.title;$("lesson").textContent=s.concept.text;$("editorial").textContent="Conceptual review · original pp. 24–25; questions written by ChessLab.";
