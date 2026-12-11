@@ -64,7 +64,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   wait("document.querySelector('#drill-turn')?.textContent==='Drill complete'")
   go("openings/course.html?course=white&manage=1")
   # Explicit button label, no positional assumptions.
-  d.find_element(By.XPATH,"//section[@data-section='sec']//button[normalize-space()='Delete section']").click()
+  w.until(EC.element_to_be_clickable((By.XPATH,"//section[@data-section='sec']//button[normalize-space()='Delete section']"))).click()
   w.until(EC.alert_is_present()).accept()
   wait("!document.querySelector('[data-section=sec]')")
   go("openings/course.html?course=white")
