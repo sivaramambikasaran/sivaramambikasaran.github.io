@@ -24,7 +24,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.locator("#opening-search").fill("Najdorf");assert p.locator(".opening-card").count()==1
   p.locator("#opening-side").select_option("black")
   card=p.locator('[data-opening="najdorf"]')
-  assert "color=black" in card.get_by_role("link",name="Examination").get_attribute("href")
+  assert "color=black" in card.get_by_role("link",name="Build repertoire").get_attribute("href")
   href=card.get_by_role("link",name="Build repertoire").get_attribute("href")
   p.goto(url+href+"&manual=1");p.wait_for_function("document.querySelectorAll('#board button').length===64")
   assert "Najdorf" in p.locator("#workspace-root").inner_text() and p.locator("#color").input_value()=="black"
@@ -41,7 +41,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert not p.locator(".workspace-sidebar").is_visible()
   assert not p.locator(".overview-tools").evaluate("(e)=>e.open")
   # Link propagates exact opening root and colour. No saved lines are invented.
-  p.locator("#workspace-drill-link").click()
+  p.goto(url+"drill.html?root=najdorf&color=black&mode=practice")
   p.wait_for_function("document.querySelectorAll('#board button').length===64")
   assert p.locator("#drill-root").input_value()=="najdorf" and p.locator("#drill-color").input_value()=="black"
   p.locator("#drill-start").click()

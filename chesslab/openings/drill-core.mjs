@@ -4,17 +4,17 @@ export function readDrillHistory(raw){
  try{const d=JSON.parse(raw);return Array.isArray(d)?d.filter(x=>x&&["white","black"].includes(x.color)&&["practice","exam"].includes(x.mode)&&Array.isArray(x.replies)&&x.replies.every(r=>typeof r==="string")&&typeof x.outcome==="string").slice(-200):[]}catch{return []}
 }
 export class DrillSession{
- constructor(graph,study,color,root,mode,history=[]){
+ constructor(graph,study,color,root,mode,history=[],line=null){
   if(!["white","black"].includes(color)||!["practice","exam"].includes(mode))throw Error("Invalid drill settings");
-  this.graph=graph;this.study=study;this.color=color;this.mode=mode;this.path=root.slice();this.game=makeGame(root);this.history=history;this.errors=0;this.assisted=false;this.replies=[];this.decisions=0;this.outcome=null;this.firstDeviation=null
+  this.line=line?[...line]:null;if(this.line){makeGame(this.line);if(!root.every((u,i)=>u===this.line[i]))throw Error("Line root mismatch")}this.graph=graph;this.study=study;this.color=color;this.mode=mode;this.path=root.slice();this.game=makeGame(root);this.history=history;this.errors=0;this.assisted=false;this.replies=[];this.decisions=0;this.outcome=null;this.firstDeviation=null
  }
  get owner(){return this.game.turn()===(this.color==="white"?"w":"b")}
- get expected(){return (this.graph[this.color][identity(this.game)]||[]).filter(e=>legal(this.game).has(e.uci))}
+ get expected(){if(this.line){const u=this.line[this.path.length],m=legal(this.game).get(u);return m?[{uci:u,san:m.san}]:[]}return (this.graph[this.color][identity(this.game)]||[]).filter(e=>legal(this.game).has(e.uci))}
  check(){
   if(this.outcome)return this.outcome;
   if(this.game.isGameOver())return this.outcome="terminal";
-  if(this.path.length>=MAX_REPERTOIRE_PLY)return this.outcome="horizon";
-  if(marked(this.study,this.color,this.path))return this.outcome="marked endpoint";
+  if(this.line&&this.path.length===this.line.length)return this.outcome="variation complete";
+  if(!this.line&&marked(this.study,this.color,this.path))return this.outcome="marked endpoint";
   if(!this.expected.length)return this.outcome="coverage gap";
   return null
  }
@@ -42,6 +42,6 @@ export class DrillSession{
  }
  report(){
   if(!this.outcome)throw Error("Drill has not ended");
-  return {color:this.color,mode:this.mode,outcome:this.outcome,decisions:this.decisions,errors:this.errors,assisted:this.assisted,firstDeviation:this.firstDeviation,replies:[...this.replies],path:[...this.path],success:["terminal","horizon","marked endpoint"].includes(this.outcome)&&this.decisions>0&&!this.errors&&!this.assisted}
+  return {color:this.color,mode:this.mode,outcome:this.outcome,decisions:this.decisions,errors:this.errors,assisted:this.assisted,firstDeviation:this.firstDeviation,replies:[...this.replies],path:[...this.path],success:["terminal","variation complete","marked endpoint"].includes(this.outcome)&&this.decisions>0&&!this.errors&&!this.assisted}
  }
 }

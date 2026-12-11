@@ -1,4 +1,5 @@
-import {makeGame,play,identity,legal,validatePV,parseMasters,PILOT,MAX_REPERTOIRE_PLY} from "./model.mjs?v=horizon7";
+import {makeGame,play,identity,legal,validatePV,parseMasters,PILOT} from "./model.mjs?v=horizon7";
+const PACK_MAX_PLY=30;
 const ROOT=identity(makeGame(PILOT)),DB="chesslab-opening-pack-v1",STORE="packs";
 let installed=null,dbPromise;
 export const OFFICIAL_RELEASES=Object.freeze({
@@ -15,13 +16,13 @@ function database(){
  });return dbPromise;
 }
 function validateHeader(raw){
- if(raw?.schema!==1||raw.opening!=="Three Knights"||raw.maxPly!==MAX_REPERTOIRE_PLY||JSON.stringify(raw.root)!==JSON.stringify(PILOT)||!Number.isInteger(raw.depth)||raw.depth<24||raw.depth>40||!Array.isArray(raw.entries)||raw.count!==raw.entries.length||raw.count<1||raw.count>10000||raw.source!=="Lichess Broadcast"||raw.license!=="CC BY-SA 4.0"||raw.ratingFilter!=="Both recorded Elo >= 2200"||!/^[a-f0-9]{64}$/.test(raw.engineSha256||"")||!Array.isArray(raw.months)||!raw.months.length||raw.months.some(x=>!/^https:\/\/database\.lichess\.org\/broadcast\/lichess_db_broadcast_\d{4}-\d{2}\.pgn\.zst$/.test(x.url)||!/^[a-f0-9]{64}$/.test(x.sha256)))throw Error("Unsupported or invalid knowledge pack");
+ if(raw?.schema!==1||raw.opening!=="Three Knights"||raw.maxPly!==PACK_MAX_PLY||JSON.stringify(raw.root)!==JSON.stringify(PILOT)||!Number.isInteger(raw.depth)||raw.depth<24||raw.depth>40||!Array.isArray(raw.entries)||raw.count!==raw.entries.length||raw.count<1||raw.count>10000||raw.source!=="Lichess Broadcast"||raw.license!=="CC BY-SA 4.0"||raw.ratingFilter!=="Both recorded Elo >= 2200"||!/^[a-f0-9]{64}$/.test(raw.engineSha256||"")||!Array.isArray(raw.months)||!raw.months.length||raw.months.some(x=>!/^https:\/\/database\.lichess\.org\/broadcast\/lichess_db_broadcast_\d{4}-\d{2}\.pgn\.zst$/.test(x.url)||!/^[a-f0-9]{64}$/.test(x.sha256)))throw Error("Unsupported or invalid knowledge pack");
 }
 export function validatePack(raw){
  validateHeader(raw);
  const index=new Map();
  for(const e of raw.entries){
-  if(!Array.isArray(e.path)||e.path.length<5||e.path.length>=MAX_REPERTOIRE_PLY||identity(makeGame(e.path.slice(0,5)))!==ROOT)throw Error("Invalid pack path");
+  if(!Array.isArray(e.path)||e.path.length<5||e.path.length>=PACK_MAX_PLY||identity(makeGame(e.path.slice(0,5)))!==ROOT)throw Error("Invalid pack path");
   const g=makeGame(e.path),moves=legal(g);
   if(g.isGameOver()||e.key!==identity(g)||index.has(e.key)||!Array.isArray(e.engine)||e.engine.length!==Math.min(3,moves.size))throw Error("Invalid pack node");
   const seen=new Set(),engine=e.engine.map((x,i)=>{
@@ -73,7 +74,7 @@ export async function installOfficialPack(bytes,count){
 }
 
 export function lookupPack(path,depth){
- if(!installed||path.length<5||path.length>=MAX_REPERTOIRE_PLY||depth>installed.depth)return null;
+ if(!installed||path.length<5||path.length>=PACK_MAX_PLY||depth>installed.depth)return null;
  const g=makeGame(path);if(g.isGameOver())return null;
  // Avoid reusing history-insensitive pack scores on a repeated position.
  const probe=makeGame(),keys=new Set([identity(probe)]);for(const u of path){play(probe,u);const k=identity(probe);if(keys.has(k))return null;keys.add(k)}

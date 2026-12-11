@@ -146,7 +146,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert boundary.locator("#board").bounding_box()["y"]<240
         b=chess.Board()
         for u in ["e2e4","e7e5","g1f3","b8c6","b1c3"]:b.push_uci(u)
-        for i in range(25):
+        for i in range(31):
             m=None
             # Avoid terminal states and repetitions when selecting fixture moves.
             for candidate in sorted(b.legal_moves,key=lambda m:m.uci()):
@@ -156,20 +156,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             boundary.locator(".advanced-tools").evaluate("(e)=>e.open=true")
             boundary.locator(".custom-controls").evaluate("(e)=>e.open=true")
             boundary.locator("#custom").fill(m.uci());boundary.locator("#add").click();b.push(m)
-        assert len(b.move_stack)==30
-        assert "15-move horizon reached" in boundary.locator("#role").inner_text()
-        assert boundary.locator("#add").is_disabled() and boundary.locator("#opponent-play").is_disabled() and boundary.locator("#analyze").is_disabled()
-        assert boundary.locator("#board button:disabled").count()==64
+        assert len(b.move_stack)==36
+        assert boundary.locator("#horizon").inner_text()=="36 plies"
+        assert not boundary.locator("#add").is_disabled() and not boundary.locator("#analyze").is_disabled()
+        assert boundary.locator("#board button:disabled").count()==0
         boundary.locator("#back").click()
         assert not boundary.locator("#add").is_disabled()
         boundary.close()
-        print("HORIZON_MOBILE_BOUNDARY_PASS",flush=True)
+        print("UNLIMITED_MOBILE_LINE_PASS",flush=True)
         # Synthetic pack fixture tests plumbing only; actual generated pack requires separate audit.
         packpage=browser.new_page()
         packpage.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'hybrid',ids:['masters'],verify:true}))""")
         packpage.goto(url+"?manual=1")
         packpage.wait_for_function("document.querySelectorAll('#board button').length===64")
-        packpage.evaluate("""async()=>{const {installPack}=await import('./knowledge-pack.mjs?v=pack10');const {makeGame,identity,PILOT}=await import('./model.mjs?v=horizon7');const engine=['g8f6','f8c5','f8b4'].map((uci,i)=>({uci,rank:i+1,depth:24,kind:'cp',value:0,pv:[uci],version:'Stockfish 17.1'}));await installPack({schema:1,opening:'Three Knights',root:PILOT,maxPly:30,depth:24,count:1,source:'Lichess Broadcast',license:'CC BY-SA 4.0',ratingFilter:'Both recorded Elo >= 2200',engineSha256:'a'.repeat(64),months:[{url:'https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst',sha256:'b'.repeat(64)}],entries:[{key:identity(makeGame(PILOT)),path:PILOT,engine,broadcast:[{uci:'g8f6',white:1,draws:2,black:1}]}]});document.querySelector('#db-masters').checked=false;document.querySelector('#db-broadcast').checked=true;document.querySelector('#db-broadcast').dispatchEvent(new Event('change'))}""")
+        packpage.evaluate("""async()=>{const {installPack}=await import('./knowledge-pack.mjs?v=pack11');const {makeGame,identity,PILOT}=await import('./model.mjs?v=horizon7');const engine=['g8f6','f8c5','f8b4'].map((uci,i)=>({uci,rank:i+1,depth:24,kind:'cp',value:0,pv:[uci],version:'Stockfish 17.1'}));await installPack({schema:1,opening:'Three Knights',root:PILOT,maxPly:30,depth:24,count:1,source:'Lichess Broadcast',license:'CC BY-SA 4.0',ratingFilter:'Both recorded Elo >= 2200',engineSha256:'a'.repeat(64),months:[{url:'https://database.lichess.org/broadcast/lichess_db_broadcast_2025-01.pgn.zst',sha256:'b'.repeat(64)}],entries:[{key:identity(makeGame(PILOT)),path:PILOT,engine,broadcast:[{uci:'g8f6',white:1,draws:2,black:1}]}]});document.querySelector('#db-masters').checked=false;document.querySelector('#db-broadcast').checked=true;document.querySelector('#db-broadcast').dispatchEvent(new Event('change'))}""")
         external=[];packpage.route("https://explorer.lichess.ovh/**",lambda route:(external.append(route.request.url),route.abort()))
         duration=packpage.evaluate("""async()=>{const t=performance.now();document.querySelector('#opponent-play').click();while(!document.querySelector('#turn').textContent.startsWith('White to move'))await new Promise(r=>setTimeout(r,1));return performance.now()-t}""")
         assert "Engine + Broadcast 2200+ union" in packpage.locator("#last-reply").inner_text()
@@ -287,7 +287,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             geo.evaluate("""async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.geometrySamples=[];window.geometryActive=true;const sample=()=>{const b=document.querySelector('#board').getBoundingClientRect();window.geometrySamples.push({x:b.x,y:b.y,w:b.width,h:b.height,scroll:scrollY,pane:document.querySelector('.board-panel').scrollTop,turn:document.querySelector('#turn').textContent,options:document.querySelectorAll('#recommendations .move-option').length});if(window.geometryActive)requestAnimationFrame(sample)};sample()}""")
             geo.locator('#board [data-square=g8]').click()
             geo.locator('#board [data-square=f6]').click()
-            geo.wait_for_function("document.querySelector('#horizon').textContent.startsWith('7 / 30') && document.querySelector('#turn').textContent.startsWith('Black to move') && document.querySelectorAll('#recommendations .move-option').length===6",timeout=15000)
+            geo.wait_for_function("document.querySelector('#horizon').textContent.startsWith('7 plies') && document.querySelector('#turn').textContent.startsWith('Black to move') && document.querySelectorAll('#recommendations .move-option').length===6",timeout=15000)
             geo.wait_for_timeout(350)
             samples=geo.evaluate("window.geometryActive=false;window.geometrySamples")
             assert len(samples)>10 and any(s["turn"].startswith("White to move") for s in samples) and any(s["options"]==0 for s in samples),samples
@@ -392,7 +392,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert planner.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")==before
         planner.locator(".coverage-gap").filter(has_text="Move 11").get_by_role("button",name="Save ",exact=False).first.click()
         assert planner.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")!=before
-        assert planner.locator("#horizon").inner_text().startswith("22 / 30")
+        assert planner.locator("#horizon").inner_text().startswith("22 plies")
         assert planner.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print("DEEP_COVERAGE_PLANNER_PASS",json.dumps({"fixture_requests":len(requests),"saved_reply_ply":22}),flush=True)
         planner.close()
@@ -412,14 +412,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         ghost=responsive.locator(".cl-drag-piece").bounding_box()
         assert abs(ghost["x"]+ghost["width"]/2-tx)<2 and abs(ghost["y"]+ghost["height"]/2-ty)<2
         start=time.monotonic();responsive.mouse.up()
-        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 / 30')")
+        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 plies')")
         assert responsive.locator('#board [data-square=f6] img').count()==1
         assert responsive.locator(".cl-drag-piece").count()==0
         drag_ms=round(1000*(time.monotonic()-start),1)
         responsive.locator("#back").click()
         responsive.locator("#reply-speed").select_option("fast")
         start=time.monotonic();responsive.locator("#auto").check()
-        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 / 30')")
+        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 plies')")
         reply_ms=round(1000*(time.monotonic()-start),1)
         assert "Fast reply — saved repertoire" in responsive.locator("#last-reply").inner_text()
         assert reply_ms<500,reply_ms
