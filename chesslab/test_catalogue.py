@@ -62,10 +62,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         for n,study,practice,recall in [(1,"./","practice.html","recall.html"),(2,"chapter2.html","practice2.html","recall2.html"),(3,"chapter3.html","middlegame-pilot.html?example=CF1921-III-17-43","recall3.html")]:
             ch=page.locator(f'[data-chapter="{n}"]')
             assert ch.get_by_role("link",name="Learn",exact=True).get_attribute("href").endswith(f"chapter={n}&phase=learn")
-            ch.locator(".chapter-advanced").evaluate("(e)=>e.open=true")
-            assert ch.get_by_role("link",name="Historical study").get_attribute("href")==study
-            assert ch.get_by_role("link",name="Modern practice / exam").get_attribute("href")==practice
-            assert ch.get_by_role("link",name="Historical recall").get_attribute("href")==recall
+            assert ch.locator("details").count()==0
+            assert ch.locator(".chapter-actions a").all_inner_texts()==["Learn","Train","Flashcards"]
+            assert ch.get_by_role("link",name="Flashcards").get_attribute("href").endswith(f"flashcards.html?chapter={n}")
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
         # Existing classical keys are read unchanged; latest completed exact
         # result and distinct attempted middlegame roots have different meanings.
@@ -74,19 +73,23 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
           'chesslab-capablanca-II-practice-v1':[{id:'CF1921-II-15-39',success:true,unassisted:true},{id:'CF1921-II-16-40',success:true,unassisted:true},{id:'CF1921-II-16-40',success:false,unassisted:false}],
           'chesslab-middlegame-practice-pilot-v1':[{id:'CF1921-III-17-43',ended:'horizon'},{id:'CF1921-III-17-43',ended:'win'},{id:'CF1921-III-18-47',ended:'horizon'},{id:'CF1921-I-05-012',ended:'horizon'}]};
           const out={};for(const [k,v] of Object.entries(rows)){out[k]=JSON.stringify(v);localStorage.setItem(k,out[k])}return out}""")
-        page.reload()
+        page.goto(url+"classics/capablanca/legacy.html")
+        for n,study,practice,recall in [(1,"./","practice.html","recall.html"),(2,"chapter2.html","practice2.html","recall2.html"),(3,"chapter3.html","middlegame-pilot.html?example=CF1921-III-17-43","recall3.html")]:
+            ch=page.locator(f'[data-chapter="{n}"]')
+            assert ch.get_by_role("link",name="Historical study").get_attribute("href")==study
+            assert ch.get_by_role("link",name="Modern practice / exam").get_attribute("href")==practice
+            assert ch.get_by_role("link",name="Historical recall").get_attribute("href")==recall
         assert page.locator("#chapter-1-progress").text_content().strip().startswith("1 / 10")
         assert page.locator("#chapter-2-progress").text_content().strip().startswith("1 / 4")
         assert page.locator("#chapter-3-progress").text_content().strip().startswith("2 / 7")
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==dict(seed,**classic_seed)
         page.evaluate("keys=>keys.forEach(k=>localStorage.removeItem(k))",list(classic_seed))
-        page.reload()
+        page.goto(url+"classics/capablanca/course.html")
         page.set_viewport_size({"width":375,"height":812})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.screenshot(path=str(ROOT/"catalogue-capablanca-qa.png"),full_page=True)
-        for n in (1,2,3):
-            page.locator(f'[data-chapter="{n}"] .chapter-advanced').evaluate("(e)=>e.open=true")
-            page.locator(f'[data-chapter="{n}"]').get_by_role("link",name="Historical study").click()
+        for n,study in [(1,"index.html"),(2,"chapter2.html"),(3,"chapter3.html")]:
+            page.goto(url+"classics/capablanca/"+study)
             page.wait_for_function("document.querySelectorAll('#board button').length===64")
             page.get_by_role("link",name="Course chapters").click()
             assert page.locator(".chapter").count()==3

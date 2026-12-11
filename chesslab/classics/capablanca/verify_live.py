@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[2];DIR=Path(__file__).parent
 BASE="https://sivaramambikasaran.com/chesslab/";C="classics/capablanca/"
 paths=["index.html","catalogue.js","appearance/theme.css","appearance/theme.js","openings/style.css","openings/board-input.mjs","openings/vendor/chess.mjs","v02/core.js","v02/table-P.js","v02/table-Q.js","v02/table-R.js","completion.js"]
-paths += [C+x for x in ["course.html","course.css","course.js","index.html","classic.css","chapter1.json","study.mjs","practice.html","practice.mjs","recall.html","recall.mjs","exact-oracle.mjs","local-facts.json","reference-facts.json","historical-study.pgn","modern-reference.pgn"]]
+paths += [C+x for x in ["course.html","legacy.html","course.css","course.js","index.html","classic.css","chapter1.json","study.mjs","practice.html","practice.mjs","recall.html","recall.mjs","exact-oracle.mjs","local-facts.json","reference-facts.json","historical-study.pgn","modern-reference.pgn"]]
 for attempt in range(12):
     failed=[]
     for path in paths:
@@ -25,8 +25,9 @@ with sync_playwright() as pw:
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.route("https://tablebase.lichess.ovh/**",lambda r:(external.append(r.request.url),r.abort()))
     page.goto(BASE);page.locator('[data-course="capablanca"]').get_by_role("link",name="Open course").click()
-    page.locator('[data-chapter="1"] .chapter-advanced').evaluate("(e)=>e.open=true")
-    page.locator('[data-chapter="1"]').get_by_role("link",name="Historical study").click()
+    assert page.locator('[data-chapter="1"] details').count()==0
+    assert page.locator('[data-chapter="1"] .chapter-actions a').count()==3
+    page.goto(BASE+C+"index.html")
     page.wait_for_function("document.querySelectorAll('#board button').length===64")
     page.locator("#section").select_option("8")
     page.locator("#end").click()

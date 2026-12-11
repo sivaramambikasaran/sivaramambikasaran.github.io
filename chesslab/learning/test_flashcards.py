@@ -24,7 +24,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
  with sync_playwright() as pw:
   browser=pw.chromium.launch();p=browser.new_page(viewport={"width":375,"height":812});errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
   p.goto(base+"classics/capablanca/course.html")
-  for n in (1,2,3):assert p.locator(f'[data-chapter="{n}"]').get_by_role("link",name="Flashcards").count()==1
+  for n in (1,2,3):
+   ch=p.locator(f'[data-chapter="{n}"]')
+   assert ch.locator("details").count()==0
+   assert ch.locator(".chapter-actions a").all_inner_texts()==["Learn","Train","Flashcards"]
   p.locator('[data-chapter="1"]').get_by_role("link",name="Flashcards").click()
   p.wait_for_function("document.querySelectorAll('#board button').length===64")
   assert p.locator("#answer").is_hidden() and p.locator(".learning-arrow").count()==0
