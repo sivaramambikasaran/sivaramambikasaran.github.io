@@ -1,0 +1,29 @@
+name: ChessLab flashcards acceptance
+on:
+  pull_request:
+    paths: ['chesslab/learning/**','chesslab/openings/course.*','chesslab/classics/capablanca/course.html','.github/workflows/chesslab-flashcards.yml']
+  push:
+    branches: [chesslab/flashcards,master]
+    paths: ['chesslab/learning/flashcard*','chesslab/learning/test_flashcards.py','chesslab/openings/course.*','chesslab/classics/capablanca/course.html','.github/workflows/chesslab-flashcards.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node chesslab/learning/test-flashcards.mjs
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/learning/test_flashcards.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_FLASHCARD_PUBLIC: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/learning/test_flashcards.py
