@@ -14,7 +14,7 @@ function mount(){const board=document.getElementById("board");if(!board)return;c
 main.classList.add("cl-training-page");panel.classList.add("cl-training-board");const layout=board.closest(".layout");layout?.classList.add("cl-training-layout");
 const bar=el("div","cl-training-toolbar"),toggle=main.querySelector(".monk-toggle")||el("button","monk-toggle","Monk Mode"),exit=main.querySelector(".monk-exit")||el("button","monk-exit","Exit Monk Mode"),next=el("button","cl-next-item","Next exercise / variation"),label=el("label","cl-auto-next"),check=el("input");check.type="checkbox";check.checked=auto;label.append(check," Auto-next");toggle.type=exit.type=next.type="button";toggle.setAttribute("aria-pressed","false");toggle.title="Monk Mode (M)";exit.title="Exit Monk Mode (Esc)";exit.hidden=true;
 // Keep the existing opening header control; add board-side control elsewhere.
-if(!toggle.isConnected)bar.append(toggle);bar.append(next,label);panel.append(bar);
+if(!toggle.isConnected)bar.append(toggle);bar.append(next,label);board.insertAdjacentElement("afterend",bar);
 if(!exit.isConnected)main.append(exit);ui={toggle,exit,next,label,auto:check,panel};
 toggle.onclick=()=>setMonk(!monk);exit.onclick=()=>setMonk(false);next.onclick=advance;check.onchange=()=>{auto=check.checked;try{localStorage.setItem(key,auto?"yes":"no")}catch{}if(!auto)cancel();sync()};
 document.addEventListener("keydown",e=>{if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.repeat||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.isContentEditable||document.querySelector("dialog[open]"))return;if(e.key==="Escape"&&monk){e.preventDefault();setMonk(false)}else if(e.key.toLowerCase()==="m"&&!panel.hidden){e.preventDefault();setMonk(!monk)}});
