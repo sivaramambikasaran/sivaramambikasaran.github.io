@@ -1,0 +1,44 @@
+name: ChessLab Capablanca audited pack staging
+on:
+  push:
+    branches: [chesslab/capablanca-pack-stage]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact successful audit identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${GITHUB_REPOSITORY}/actions/runs/48747042274 > /tmp/audit.json
+          python -c 'import json; d=json.load(open("/tmp/audit.json")); assert d["head_sha"]=="278d08d60717e6c343e61d59534ab0705a5b6bbb" and d["conclusion"]=="success"'
+      - uses: actions/download-artifact@v4
+        with:
+          name: capablanca-study-pilot
+          run-id: 48747042274
+          github-token: ${{ github.token }}
+          path: /tmp/capablanca
+      - name: Stage exact audited output only
+        run: |
+          python - <<'PY'
+          import json,pathlib,shutil,hashlib
+          out=pathlib.Path("chesslab/classics/capablanca/")
+          src=pathlib.Path("/tmp/capablanca")
+          for name in ["local-facts.json","historical-study.pgn"]:
+              p=src/name
+              assert p.is_file()
+              shutil.copyfile(p,out/name)
+              print(name,len(p.read_bytes()),hashlib.sha256(p.read_bytes()).hexdigest())
+          d=json.loads((out/"local-facts.json").read_text())
+          assert len(d["rows"])==135 and sum(map(len,d["rows"].values()))==1087
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chesslab/classics/capablanca/local-facts.json chesslab/classics/capablanca/historical-study.pgn
+          git commit -m "Stage exact independently audited Capablanca local facts and PGNs"
+          git push origin HEAD:chesslab/capablanca-pack-stage
