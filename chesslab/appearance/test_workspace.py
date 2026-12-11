@@ -30,8 +30,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             if width<761:assert page.locator("#board").bounding_box()["y"]<240
             if width>=1150:
                 assert not page.locator(".workspace-sidebar").is_visible()
+                page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
                 page.locator(".coverage-planner summary").click()
                 assert page.locator(".coverage-planner").evaluate("(e)=>e.open")
+                page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
                 page.locator(".manage-repertoire summary").click()
                 assert page.locator(".manage-repertoire").evaluate("(e)=>e.open")
                 page.locator("#auto").evaluate("(e)=>e.checked=false")

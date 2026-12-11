@@ -502,11 +502,12 @@ function updateWorkspace(){
 }
 for(const b of document.querySelectorAll("[data-tool]"))b.addEventListener("click",()=>{
  const target=document.querySelector(b.dataset.tool);if(!target)return;
- if(target instanceof HTMLDetailsElement)target.open=true;
+ if(target instanceof HTMLDetailsElement){const outer=target.closest(".advanced-tools");if(outer)outer.open=true;target.open=true;}
  target.scrollIntoView({block:"nearest",inline:"nearest"});
  const focus=target.matches("details")?target.querySelector("summary"):target.querySelector("button,select,a");
  focus?.focus({preventScroll:true})
 });
+for(const d of document.querySelectorAll(".advanced-tools > details"))d.addEventListener("toggle",()=>{if(d.open)d.closest(".advanced-tools").open=true});
 for(const b of document.querySelectorAll("[data-side]"))b.onclick=()=>{if(color()===b.dataset.side)return;$("color").value=b.dataset.side;$("color").dispatchEvent(new Event("change"))};
 $("reply-speed").onchange=()=>{try{localStorage.setItem("chesslab-opening-reply-speed",$("reply-speed").value)}catch{}};
 try{if(localStorage.getItem("chesslab-opening-reply-speed")==="fast")$("reply-speed").value="fast"}catch{}

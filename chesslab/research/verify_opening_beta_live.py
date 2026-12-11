@@ -55,6 +55,7 @@ with sync_playwright() as pw:
     assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
     print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
     page.locator("#color").select_option("white")
+    page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
     page.locator(".custom-controls").evaluate("(e)=>e.open=true")
     page.locator("#custom").fill("Nf6");page.locator("#add").click()
     assert "White to move" in page.locator("#turn").inner_text()
@@ -88,6 +89,7 @@ with sync_playwright() as pw:
     incident.goto(BASE+"openings/?manual=1",wait_until="networkidle")
     incident.wait_for_function("document.querySelectorAll('#board button').length===64")
     for san in ["Bc5","Nxe5","Nxe5","d4","Bd6","dxe5","Bxe5","Bd3","Nf6","O-O"]:
+        incident.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         incident.locator(".custom-controls").evaluate("(e)=>e.open=true")
         incident.locator("#custom").fill(san);incident.locator("#add").click()
     fen=incident.locator("#fen").text_content()
@@ -106,6 +108,7 @@ with sync_playwright() as pw:
     manage.goto(BASE+"openings/?manual=1")
     manage.wait_for_function("document.querySelectorAll('#board button').length===64")
     for san in ["Nf6","Bb5"]:
+        manage.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         manage.locator(".custom-controls").evaluate("(e)=>e.open=true")
         manage.locator("#custom").fill(san);manage.locator("#add").click()
     manage.locator("#pilot").evaluate("(e)=>e.click()")
@@ -113,6 +116,7 @@ with sync_playwright() as pw:
     manage.once("dialog",lambda d:d.accept())
     manage.get_by_role("button",name="Remove Nf6",exact=True).click()
     assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==0
+    manage.locator(".advanced-tools").evaluate("(e)=>e.open=true")
     manage.locator(".manage-repertoire summary").click()
     manage.locator("#undo-edit").click()
     assert manage.get_by_role("button",name="Remove Nf6",exact=True).count()==1
