@@ -23,3 +23,5 @@ html.cl-monk .focus-workspace #notice,html.cl-monk .focus-workspace #drill-statu
 html.cl-monk .focus-workspace .board-panel{background:transparent}
 @media(min-width:761px){.focus-workspace #board{max-width:min(640px,calc(100dvh - 220px))}html.cl-monk .focus-workspace #board{max-width:100%}}
 @media(max-width:760px){.focus-workspace header #workspace-root{flex-basis:auto;order:0}.focus-workspace header h1{display:none}.focus-workspace header .cl-appearance-trigger{margin-left:auto}.focus-workspace .quickbar{margin:3px 0}.focus-workspace .turnbar{min-height:2rem}}
+
+.focus-workspace .workspace-exam-link{white-space:nowrap}.focus-workspace #workspace-drill-link,.focus-workspace .workspace-exam-link,.focus-workspace .opening-catalogue-link{font-size:.8rem;text-decoration:none;font-weight:650;color:var(--muted)}@media(max-width:760px){.focus-workspace .workspace-exam-link{display:none}.focus-workspace .quickbar .settings{margin-left:auto}}

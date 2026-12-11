@@ -22,7 +22,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             page.wait_for_function("document.querySelectorAll('#board button').length===64 && [...document.querySelectorAll('#board img')].every(i=>i.complete&&i.naturalWidth)")
             elapsed=round(1000*(time.monotonic()-start),1)
             page.wait_for_function("document.querySelector('#workspace-coverage-note').textContent.includes('unknown')")
-            assert page.locator("#workspace-coverage-value").inner_text()=="—"
+            assert page.locator("#workspace-coverage-value").text_content().strip()=="—"
             assert not page.locator("#workspace-progress").is_visible()
             assert page.locator(".cl-appearance-dialog").count()==0
             assert not any(".wasm" in u or "/packs/" in u or "/databases/" in u or "explorer.lichess" in u or "stockfish-19" in u for u in requests),requests

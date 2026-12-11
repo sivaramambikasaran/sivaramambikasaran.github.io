@@ -28,7 +28,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   href=card.get_by_role("link",name="Build repertoire").get_attribute("href")
   p.goto(url+href+"&manual=1");p.wait_for_function("document.querySelectorAll('#board button').length===64")
   assert "Najdorf" in p.locator("#workspace-root").inner_text() and p.locator("#color").input_value()=="black"
-  assert p.locator("#fen").inner_text()==next(r["fen"] for r in roots if r["id"]=="najdorf")
+  assert p.locator("#fen").text_content().strip()==next(r["fen"] for r in roots if r["id"]=="najdorf"),(p.locator("#fen").text_content(),next(r["fen"] for r in roots if r["id"]=="najdorf"))
   assert p.locator("#back").is_disabled()
   before=p.evaluate("({fen:document.querySelector('#fen').textContent,storage:localStorage.getItem('chesslab-opening-studio-v1')})")
   p.locator(".monk-toggle").click()
@@ -37,7 +37,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.keyboard.press("Escape")
   assert p.locator(".recommendation-panel").is_visible()
   assert p.evaluate("({fen:document.querySelector('#fen').textContent,storage:localStorage.getItem('chesslab-opening-studio-v1')})")==before
-  assert p.locator(".opening-brand img").evaluate("(i)=>i.complete&&i.naturalWidth>0")
+  p.wait_for_function("document.querySelector(\'.opening-brand img\').complete && document.querySelector(\'.opening-brand img\').naturalWidth>0")
   assert not p.locator(".workspace-sidebar").is_visible()
   assert not p.locator(".overview-tools").evaluate("(e)=>e.open")
   # Link propagates exact opening root and colour. No saved lines are invented.
@@ -48,6 +48,17 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert "coverage gap" in p.locator("#drill-report").inner_text()
   p.locator(".monk-toggle").click();assert not p.locator(".recommendation-panel").is_visible()
   p.locator(".monk-exit").click();assert "coverage gap" in p.locator("#drill-report").inner_text()
+  # Active practice: seed one legal saved continuation and a prepared endpoint.
+  p.goto(url+"studio.html?root=italian&color=black&manual=1")
+  p.wait_for_function("document.querySelectorAll('#board button').length===64")
+  p.evaluate("""async()=>{const m=await import('./model.mjs');const {rootPath}=await import('./opening-roots.mjs');const root=rootPath('italian'),g=m.makeGame(root),graph=m.emptyGraph(),s=m.emptyStudy();m.addEdge(graph,'black',g,'f8c5');m.togglePrepared(s,'black',[...root,'f8c5']);localStorage.setItem(m.STORAGE,JSON.stringify(graph));localStorage.setItem(m.STUDY_STORAGE,JSON.stringify(s));}""")
+  p.goto(url+"drill.html?root=italian&color=black&mode=exam");p.locator("#drill-start").click()
+  assert not p.locator("#drill-hint").is_visible()
+  p.locator(".monk-toggle").click()
+  p.locator('#board [data-square="f8"]').click();p.locator('#board [data-square="c5"]').click()
+  p.wait_for_function("document.querySelector('#drill-turn').textContent==='Drill complete'")
+  p.keyboard.press("Escape")
+  assert "Unassisted recall success" in p.locator("#drill-report").inner_text()
   p.set_viewport_size({"width":375,"height":812});p.goto(url);p.wait_for_function("document.querySelectorAll('.opening-card').length===31")
   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
   p.goto(url+"studio.html?root=italian&color=white&manual=1");p.wait_for_function("document.querySelectorAll('#board button').length===64")
