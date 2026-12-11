@@ -1,0 +1,51 @@
+name: ChessLab Chapter III expanded cache acceptance
+on:
+  push:
+    branches: ['chesslab/chapter3-branch-cache']
+    paths: ['.github/workflows/chesslab-chapter3-expanded-stage.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful pinned generation run
+        run: |
+          gh run watch 48778655907 --repo "$GITHUB_REPOSITORY" --exit-status --interval 15
+          test "$(gh run view 48778655907 --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)" = d6f83d0d8f51e4feb5e5aef0281e5b9c85190e1f
+      - uses: actions/download-artifact@v4
+        with:
+          name: chapter3-expanded-cache
+          run-id: 48778655907
+          github-token: ${{ github.token }}
+          path: /tmp/chapter3-expanded
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python chesslab/classics/capablanca/audit_expanded_training.py /tmp/chapter3-expanded
+      - name: Split audited artifact and preserve baseline identity
+        run: |
+          echo '4918105a851577656344c7c79099344f6e923cf9e6921e01b9a543c81827d2e4  chesslab/classics/capablanca/chapter3-training-pack.json' | sha256sum -c -
+          python chesslab/classics/capablanca/split_expanded_training.py /tmp/chapter3-expanded
+          cp /tmp/chapter3-expanded/chapter3-expanded-coverage.json chesslab/classics/capablanca/cache3/coverage.json
+      - run: for f in chesslab/classics/capablanca/middlegame-*.mjs; do node --check "$f"; done
+      - run: node chesslab/classics/capablanca/test_middlegame_cache.mjs
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/test_expanded_training.py
+      - run: python chesslab/classics/capablanca/test_chapter3_cached_full.py
+      - run: python chesslab/classics/capablanca/test_chapter3_failures.py
+      - name: Stage accepted shards on candidate branch only
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_REF" = refs/heads/chesslab/chapter3-branch-cache
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chesslab/classics/capablanca/cache3/
+          git commit -m "Stage independently audited expanded Chapter III cache shards"
+          git push origin HEAD:refs/heads/chesslab/chapter3-branch-cache

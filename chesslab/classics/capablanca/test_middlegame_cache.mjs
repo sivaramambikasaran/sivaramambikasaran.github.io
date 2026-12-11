@@ -10,3 +10,12 @@ await e.search(fen,{depth:14,restrict:"g2g6"});await e.search(fen,{depth:14,rest
 const abort=new AbortController();abort.abort();await assert.rejects(e.search(fen,{depth:14,signal:abort.signal}),/Cancelled/);
 assert.equal(e.stats().hits,4);assert.equal(e.stats().misses,2);
 console.log("MIDDLEGAME_CACHE_UNIT_PASS");
+
+const cold=new TrainingEngine({engine:backend});
+let release;let calls2=0;
+const slow=new TrainingEngine({engine:{search:(f,o)=>{calls2++;return new Promise((resolve,reject)=>{release=()=>resolve({...a,depth:o.depth});o.signal?.addEventListener("abort",()=>reject(new DOMException("Cancelled","AbortError")),{once:true})})},dispose(){}}});
+const prep=slow.prepare(fen,14),same=slow.prepare(fen,14);
+assert.equal(prep,same);assert.equal(calls2,1);assert.equal(slow.hasSearch(fen,14),false);release();await slow.awaitPreparation(fen,14);assert(slow.hasSearch(fen,14));
+await slow.prepare(fen,14);assert.equal(calls2,1);
+const aborted=slow.prepare(fen,12);slow.cancelPreparation();await aborted;assert.equal(slow.hasSearch(fen,12),false);
+console.log("MIDDLEGAME_PREPARATION_UNIT_PASS");

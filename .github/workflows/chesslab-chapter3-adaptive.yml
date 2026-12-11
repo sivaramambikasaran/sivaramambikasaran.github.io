@@ -1,0 +1,23 @@
+name: ChessLab Chapter III default-depth and adaptive search research
+on:
+  push:
+    branches: ['chesslab/chapter3-branch-cache']
+    paths: ['chesslab/classics/capablanca/benchmark_adaptive_depth.py','.github/workflows/chesslab-chapter3-adaptive.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/benchmark_adaptive_depth.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter3-depth-research
+          path: ${{ runner.temp }}/chapter3-depth-research.json

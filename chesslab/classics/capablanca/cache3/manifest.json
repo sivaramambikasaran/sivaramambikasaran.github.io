@@ -1,0 +1,54 @@
+{
+  "schema": "chapter3-expanded-shards-v1",
+  "shards": [
+    {
+      "id": "CF1921-III-17-43",
+      "facts": 361,
+      "policies": 7,
+      "bytes": 148743,
+      "sha256": "d21376536953990e2f432ae148b253c427741223da81b9e746863fdd190ff6b3"
+    },
+    {
+      "id": "CF1921-III-17-44",
+      "facts": 194,
+      "policies": 7,
+      "bytes": 74286,
+      "sha256": "c2b5c187cba21c72a9c0f22457ecab7d1e365b360790a2871bb7e7cbb2da6561"
+    },
+    {
+      "id": "CF1921-III-17-45",
+      "facts": 551,
+      "policies": 7,
+      "bytes": 216575,
+      "sha256": "d3504dce18c63ffc281954490db24e6864157b92f5692d568c9d435540a4996a"
+    },
+    {
+      "id": "CF1921-III-18-46",
+      "facts": 641,
+      "policies": 9,
+      "bytes": 253550,
+      "sha256": "599a64db7aa3c3782d79475ccf17ed20d5e1d1ce54a332f8483d85624bb1319a"
+    },
+    {
+      "id": "CF1921-III-18-47",
+      "facts": 735,
+      "policies": 10,
+      "bytes": 286902,
+      "sha256": "7dfdbfb3edb7978df1ad0c3e4d68f80c17596535008670cfdefac7d63b0d9bd2"
+    },
+    {
+      "id": "CF1921-III-19-48",
+      "facts": 699,
+      "policies": 11,
+      "bytes": 278356,
+      "sha256": "65538b5ee008412c3fd05be3b80e4f10aa8f9ebd9a5605bb520e7204390c8c71"
+    },
+    {
+      "id": "CF1921-III-19-49",
+      "facts": 544,
+      "policies": 9,
+      "bytes": 220738,
+      "sha256": "2a888ba6c37353d955d5dcb1402d94cf859f7249becf4a89cf410b196a6e0b16"
+    }
+  ]
+}
