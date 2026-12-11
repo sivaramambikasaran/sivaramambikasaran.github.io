@@ -6,13 +6,13 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=os.getenv("CHESSLAB_NAV_PUBLIC")
 BROWSER=os.getenv("CHESSLAB_NAV_BROWSER","chromium")
-pages=sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*.html") if "src" not in p.relative_to(ROOT).parts)
+pages=sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*.html") if "src" not in p.relative_to(ROOT).parts and str(p.relative_to(ROOT))!="openings/drill.html")
 assert pages and "index.html" in pages and "openings/index.html" in pages,pages
 params={"openings/course.html":"?course=white","openings/studio.html":"?draft=1&root=start&manual=1","learning/line.html":"?chapter=1&phase=learn","learning/flashcards.html":"?chapter=1"}
 # Assert all public HTML and shared appearance resources match the candidate.
 if PUBLIC:
  base=PUBLIC.rstrip("/")+"/"
- files=pages+["appearance/theme.js","appearance/theme.css","openings/course.mjs"]
+ files=pages+["openings/drill.html","appearance/theme.js","appearance/theme.css","openings/course.mjs"]
  deadline=time.monotonic()+600
  while True:
   try:
@@ -49,6 +49,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     assert nav.locator(".cl-appearance-trigger").inner_text()=="Appearance",path
     assert p.title().strip() and p.locator("h1").count()>=1,path
     assert not p.locator("main header .cl-product-nav").count(),path
+    assert not p.locator("a[href*='drill.html']").count(),path
     p.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
     wide=p.evaluate("document.documentElement.scrollWidth>innerWidth")
     if wide:
@@ -62,6 +63,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     assert not errors,(path,errors)
     p.screenshot(path=str(out/(path.replace("/","_")+"-"+str(width)+".png")))
     print("NAV_PAGE_CHECKED_WITH_OVERFLOW" if wide else "NAV_PAGE_PASS",BROWSER,width,path,p.title(),flush=True)
+   # Compatibility redirect is not an interactive page and must not mutate data.
+   p.goto(base+"openings/drill.html?course=white&mode=exam");p.wait_for_url("**/course.html?course=white")
+   p.wait_for_function("document.querySelectorAll('#learning-actions a').length===3")
+   assert not p.locator("#drill-start").count()
    # Actual navigation from the main page AND opening catalogue.
    for start in ["","openings/"]:
     p.goto(base+start)

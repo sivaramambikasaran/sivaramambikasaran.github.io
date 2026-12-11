@@ -505,9 +505,6 @@ function updateWorkspace(){
  const side=color(),kind=rootId(root);$("repertoire-side").textContent="Building for "+(side==="black"?"Black":"White");$("board").setAttribute("aria-label","Interactive chessboard, "+side+" at bottom");
  $("workspace-root").textContent=(courseContext?courseContext.name+" · ":"")+rootLabel(kind);
  $("workspace-saved-count").textContent=Object.keys(graph[side]).length+" saved positions";
- for(const a of document.querySelectorAll("[data-drill]"))a.href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:a.dataset.drill});
- $("workspace-drill-link").href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:"practice"});
- if(courseContext){for(const a of [...document.querySelectorAll("[data-drill]"),$("workspace-drill-link")]){a.href=editing?"drill.html?"+new URLSearchParams({course:courseContext.id,variation:editing.v.id,mode:a.dataset.drill||"practice"}):"course.html?course="+encodeURIComponent(courseContext.id)}}
  for(const b of document.querySelectorAll("[data-side]"))b.setAttribute("aria-pressed",String(b.dataset.side===side));
 }
 for(const b of document.querySelectorAll("[data-tool]"))b.addEventListener("click",()=>{

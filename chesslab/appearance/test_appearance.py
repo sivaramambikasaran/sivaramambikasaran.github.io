@@ -7,8 +7,8 @@ ART=ROOT/"appearance"
 sets=["cburnett","merida","chessnut","mpchess","rhosgfx"]
 palettes=["green","blue","wood","orange","magenta"]
 contrasts=["high","medium","low"]
-routes=["","v02/","kpkp/","openings/?manual=1","openings/drill.html","legacy.html","v02/lessons.html","openings/notices.html","appearance/credits.html","v02/pieces/credits.html"]
-boards=["v02/","kpkp/","openings/?manual=1","openings/drill.html","legacy.html"]
+routes=["","v02/","kpkp/","openings/?manual=1","learning/line.html?chapter=1&phase=learn","legacy.html","v02/lessons.html","openings/notices.html","appearance/credits.html","v02/pieces/credits.html"]
+boards=["v02/","kpkp/","openings/?manual=1","learning/line.html?chapter=1&phase=learn","legacy.html"]
 def luminance(rgb):
     c=[v/255 for v in rgb]
     return sum(w*(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for w,x in zip((.2126,.7152,.0722),c))
@@ -26,7 +26,6 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         ctx.route("https://explorer.lichess.ovh/**",lambda r:r.abort())
         page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         def board_ready(p,route):
-            if route=="openings/drill.html":p.locator("#drill-start").click()
             if route in boards:p.wait_for_function("document.querySelectorAll('#board button').length===64")
         def styles(p):
             return p.evaluate("""()=>{const s=getComputedStyle(document.documentElement);return Object.fromEntries(['bg','panel','deep','ink','muted','accent','board-light','board-dark'].map(k=>[k,s.getPropertyValue('--'+k).trim()]))}""")
