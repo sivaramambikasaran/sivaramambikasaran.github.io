@@ -46,7 +46,7 @@ export function localRows(g,C,T){
  // Its distance provides a conservative bound for the remaining quiet phase.
  return list.map(m=>{const a=by.get(uci(m)),n=a.s,score=C.score(n,T);let w=0,d=0;
   if(score>1){w=c.s.t===0?-2:2;d=Math.max(1,score-2)}
-  return {u:uci(m),m,w,d}
+  return {u:uci(m),m,w,d,conservative:true}
  })
 }
 function outcome(g,a){
@@ -58,7 +58,7 @@ function outcome(g,a){
    const total=Number(g.fen().split(" ")[4])+Math.abs(a.d);
    // At the rounded-DTZ boundary we cannot certify a result from a raw row.
    if(total===100)throw Error("Clock boundary needs a history-specific exact lookup; attempt paused.");
-   if(total>100)v=0
+   if(total>100){if(a.conservative)throw Error("Local distance bound insufficient for clock-specific result.");v=0}
   }
   // Immediate claim available to the side that is losing overrides raw WDL.
   if(v&&g.turn()!==(v===1?"w":"b")&&Number(g.fen().split(" ")[4])>=7){

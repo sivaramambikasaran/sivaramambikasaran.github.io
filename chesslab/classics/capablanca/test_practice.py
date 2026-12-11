@@ -29,7 +29,8 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb,http.server.ThreadingHTTPSer
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(root+"classics/capablanca/practice.html")
         page.wait_for_function("document.querySelectorAll('#board button').length===64")
-        for opt in page.locator("#example option").evaluate_all("(a)=>a.map(x=>x.value)"):
+        assert page.locator("#example option").count()==10
+        for opt in [x for x in page.locator("#example option").evaluate_all("(a)=>a.map(x=>x.value)") if int(x[-3:]) in (1,2,4,5,6)]:
             page.locator("#example").select_option(opt);page.locator("#start").click()
             n=int(opt[-3:]);learner=chess.BLACK if n==5 else chess.WHITE;objective=0 if n==5 else 2
             count=0;times=[]
@@ -49,8 +50,12 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb,http.server.ThreadingHTTPSer
             assert "Objective achieved." in page.locator("#report").inner_text(),(opt,count,page.locator("#status").inner_text())
             print("CAPABLANCA_PRACTICE_PASS",opt,count,"max_action_ms",max(times,default=0),flush=True)
         # A legal but outcome-changing move is played in examination, not rejected.
+        page.locator('#review-line').click();assert page.locator('#turn').inner_text().startswith('Review 0')
+        page.locator('#next').click();assert page.locator('#turn').inner_text().startswith('Review 1')
         page.locator("#example").select_option("CF1921-I-02-006");page.locator("#mode").select_option("exam");page.locator("#start").click()
+        page.wait_for_function("document.querySelector('#turn').textContent.startsWith('Your turn')")
         assert not page.locator("#hint").is_visible()
+        assert not page.locator("#explain").is_visible()
         b=chess.Board(page.locator("#board").get_attribute("data-fen"))
         wrong=None
         for m in b.legal_moves:
@@ -59,6 +64,9 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb,http.server.ThreadingHTTPSer
         assert wrong
         page.locator('#board [data-square="'+wrong[:2]+'"]').click();page.locator('#board [data-square="'+wrong[2:4]+'"]').click()
         page.wait_for_function("document.querySelector('#moves').textContent.length>0")
+        page.wait_for_function("document.querySelector('#turn').textContent.startsWith('Your turn')||document.querySelector('#turn').textContent==='Attempt finished'")
+        if page.locator("#turn").inner_text()!="Attempt finished":
+            page.once("dialog",lambda d:d.accept());page.locator("#abandon").click()
         assert not requests and not errors,(requests,errors)
         assert page.evaluate("JSON.parse(localStorage.getItem('chesslab-capablanca-practice-v1')).length")==5
         print("CAPABLANCA_EXAM_LEGAL_MISTAKE_PASS",wrong,flush=True)

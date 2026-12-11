@@ -8,7 +8,7 @@ permissions:
 jobs:
   study:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,13 +18,15 @@ jobs:
       - name: Retrieve independent exact WDL tables
         run: |
           mkdir -p /tmp/capablanca-syzygy
-          for name in KQvK KRvK KBvK KNvK KPvK KBBvK; do
+          for name in KQvK KRvK KBvK KNvK KPvK KBBvK KPPvK KPvKP KPPvKP; do
             curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-wdl/$name.rtbw" -o "/tmp/capablanca-syzygy/$name.rtbw"
           done
-          for name in KQvK KRvK KPvK; do
+          for name in KQvK KRvK KBvK KNvK KPvK KBBvK KPPvK KPvKP KPPvKP; do
             curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-dtz/$name.rtbz" -o "/tmp/capablanca-syzygy/$name.rtbz"
           done
       - run: python chesslab/classics/capablanca/verify.py /tmp/capablanca-syzygy
+      - run: python chesslab/classics/capablanca/build_local_facts.py /tmp/capablanca-syzygy
+      - run: node chesslab/classics/capablanca/test_oracle.mjs
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/test_browser.py
       - run: python chesslab/classics/capablanca/test_practice.py /tmp/capablanca-syzygy
@@ -32,5 +34,6 @@ jobs:
         with:
           name: capablanca-study-pilot
           path: |
+            chesslab/classics/capablanca/local-facts.json
             chesslab/classics/capablanca/historical-study.pgn
             chesslab/classics/capablanca/study-*.png

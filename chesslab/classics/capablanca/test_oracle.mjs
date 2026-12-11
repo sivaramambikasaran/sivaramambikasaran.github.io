@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createRequire} from "node:module";
+import vm from "node:vm";
+import {Chess} from "../../openings/vendor/chess.mjs";
+import {Oracle,terminal,verifyRows,rawRemote,key,uci} from "./exact-oracle.mjs";
+const require=createRequire(import.meta.url),C=require("../../v02/core.js")();
+const T=Object.fromEntries(["P","Q","R"].map(x=>[x,vm.runInNewContext(readFileSync(new URL("../../v02/table-"+x+".js",import.meta.url),"utf8")+"\nTABLE_"+x)]));
+const data=JSON.parse(readFileSync(new URL("chapter1.json",import.meta.url)));
+const pack=JSON.parse(readFileSync(new URL("local-facts.json",import.meta.url)));
+let queries=0;
+const o=new Oracle(C,T,{fetcher:async()=>{queries++;throw Error("network intentionally blocked")}});
+o.install(pack);
+for(const n of [1,2,3,4,5,6]){
+ const g=new Chess(data.records[n-1].fen),a=await o.options(g,null,{localOnly:true});
+ assert.equal(a.rows.length,g.moves().length);
+ const f=g.turn()==="w"?1:-1;assert.equal(Math.max(...a.rows.map(x=>x.v*f)),n===5?0:1);
+}
+assert.equal(queries,0);
+const larger=new Chess(data.records[8].fen);
+await assert.rejects(o.options(larger,null,{localOnly:true}),/Local exact fact missing/);
+assert.equal(queries,0);
+await assert.rejects(o.options(larger,null),/network intentionally blocked/);
+assert.equal(queries,1);
+const g=new Chess(data.records[2].fen),rows=pack.rows[key(g)];
+assert.throws(()=>verifyRows(g,rows.slice(1)),/Incomplete/);
+assert.throws(()=>verifyRows(g,[...rows.slice(1),rows[1]]),/Invalid/);
+assert.throws(()=>rawRemote(g,{moves:rows.map(([u,s])=>({uci:u,san:s,category:"unknown",dtz:0}))}),/Invalid/);
+const mate=new Chess("7k/6Q1/6K1/8/8/8/8/8 b - - 100 1");
+assert.equal(terminal(mate).v,1);
+const draw=new Chess("7k/8/8/8/8/8/8/K7 w - - 100 1");assert.equal(terminal(draw).v,0);
+console.log("CAPABLANCA_ORACLE_PASS local roots, strict complete rows, no guess, terminal priority");
