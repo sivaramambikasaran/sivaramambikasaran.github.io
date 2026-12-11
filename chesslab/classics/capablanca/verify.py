@@ -34,11 +34,12 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
             if r.get("end")=="mate":assert b.is_checkmate() and not b.turn
             if r.get("end")=="stalemate":assert b.is_stalemate()
             for a in r["alternatives"]:
-                b=states[a["at"]].copy();p=game
-                for _ in range(a["at"]):p=p.variations[0]
+                b=states[a["at"]].copy();p=chess.pgn.Game();p.setup(chess.Board(r["fen"]));p.headers.update({"Event":"Chess Fundamentals (1921), example "+str(r["example"])+" alternative","Result":"*" });alt_game=p
+                for san in r["line"][:a["at"]]:p=p.add_variation(p.board().parse_san(san))
                 for san in a["line"]:
                     m=push(b,san);p=p.add_variation(m);alt_plies+=1
-                variants+=1
+                assert not chess.pgn.read_game(io.StringIO(str(alt_game))).errors
+                pgns.append(str(alt_game));variants+=1
         except Exception as e:
             errors.append((r["id"],str(e),b.fen()));print("CAPABLANCA_ERROR",errors[-1],flush=True);continue
         pgn=str(game);reparsed=chess.pgn.read_game(io.StringIO(pgn))
