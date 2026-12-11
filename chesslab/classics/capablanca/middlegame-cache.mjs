@@ -13,7 +13,7 @@ function validate(fen,depth,restrict,a){
 }
 export class TrainingEngine{
  constructor({engine=new PositionEngine(),pack=null,record=false}={}){
-  this.engine=engine;this.facts=new Map();this.policies=new Map();this.recent=new Map();this.recentPolicies=new Map();this.record=record;this.hits=0;this.misses=0;this.policyHits=0;this.policyMisses=0;
+  this.engine=engine;this.facts=new Map();this.policies=new Map();this.recent=new Map();this.recentPolicies=new Map();this.record=record;this.hot=new Set();this.hits=0;this.misses=0;this.policyHits=0;this.policyMisses=0;
   if(pack)this.install(pack);
  }
  install(pack){
@@ -35,7 +35,7 @@ export class TrainingEngine{
  async search(fen,opts={}){
   const {depth=14,restrict="",signal}=opts;
   if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
-  const k=key(fen,depth,restrict),a=this.facts.get(k)||this.recent.get(k);
+  const k=key(fen,depth,restrict);if(this.record&&!opts.policyInternal)this.hot.add(k);const a=this.facts.get(k)||this.recent.get(k);
   if(a){if(!a._validated){validate(fen,depth,restrict,a);Object.defineProperty(a,"_validated",{value:true})}this.hits++;return a}
   this.misses++;const result=await this.engine.search(fen,opts);
   Object.defineProperty(result,"_validated",{value:true,configurable:true});if(this.record)this.facts.set(k,result);else{this.recent.set(k,result);if(this.recent.size>512)this.recent.delete(this.recent.keys().next().value)}
@@ -46,13 +46,13 @@ export class TrainingEngine{
   return {best,played,...assess(best,played,opts)};
  }
  async practical(fen,opts={}){
-  const {depth=10,signal}=opts,k=policyKey(fen,depth);
+  const {depth=10,signal,fallbackDepth=depth}=opts,k=policyKey(fen,depth),recentKey=JSON.stringify([fen,depth,fallbackDepth]);
   if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
-  const a=this.policies.get(k)||this.recentPolicies.get(k);
-  if(a){if(!a._validated){validate(fen,depth,"",a.baseline);validate(fen,depth,"",a.selected.engine);const x=a.baseline,y=a.selected.engine;if(a.selected.uci!==y.uci||!a.results.some(r=>r.uci===a.selected.uci)||x.kind!==y.kind||(x.kind==="cp"?y.value<x.value-25:Math.sign(x.value)!==Math.sign(y.value)||Math.abs(x.value-y.value)>2))throw Error("Invalid cached reply");Object.defineProperty(a,"_validated",{value:true})}this.policyHits++;return a}
-  this.policyMisses++;const result=await practicalReply(this,fen,opts);Object.defineProperty(result,"_validated",{value:true});if(this.record)this.policies.set(k,result);else{this.recentPolicies.set(k,result);if(this.recentPolicies.size>128)this.recentPolicies.delete(this.recentPolicies.keys().next().value)}return result;
+  const a=this.policies.get(k)||this.recentPolicies.get(recentKey);
+  if(a){if(!a._validated){validate(fen,a.fallback?fallbackDepth:depth,"",a.baseline);validate(fen,a.fallback?fallbackDepth:depth,"",a.selected.engine);const x=a.baseline,y=a.selected.engine;if(a.selected.uci!==y.uci||!a.results.some(r=>r.uci===a.selected.uci)||x.kind!==y.kind||(x.kind==="cp"?y.value<x.value-25:Math.sign(x.value)!==Math.sign(y.value)||Math.abs(x.value-y.value)>2))throw Error("Invalid cached reply");Object.defineProperty(a,"_validated",{value:true})}this.policyHits++;return a}
+  this.policyMisses++;let result;if(this.record){result=await practicalReply(this,fen,opts)}else{const base=await this.search(fen,{depth:fallbackDepth,signal});const row={uci:base.uci,engine:base,stages:[],pressure:0};result={selected:row,baseline:base,results:[row],fallback:true}}Object.defineProperty(result,"_validated",{value:true});if(this.record)this.policies.set(k,result);else{this.recentPolicies.set(recentKey,result);if(this.recentPolicies.size>128)this.recentPolicies.delete(this.recentPolicies.keys().next().value)}return result;
  }
- export(){return {schema:PACK_VERSION,facts:[...this.facts].map(([k,a])=>[...JSON.parse(k),a]),policies:[...this.policies].map(([k,a])=>[...JSON.parse(k),a])}}
+ export({full=false}={}){return {schema:PACK_VERSION,facts:[...this.facts].filter(([k])=>full||this.hot.has(k)).map(([k,a])=>[...JSON.parse(k),a]),policies:[...this.policies].map(([k,a])=>[...JSON.parse(k),a])}}
  stats(){return {hits:this.hits,misses:this.misses,policyHits:this.policyHits,policyMisses:this.policyMisses}}
  dispose(){this.engine.dispose?.()}
 }

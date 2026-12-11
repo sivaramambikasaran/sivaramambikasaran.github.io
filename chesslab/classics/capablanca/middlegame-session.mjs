@@ -41,13 +41,13 @@ export class MiddlegameSession {
    const endAfterLearner=terminal(g,this.#side);
    let reply=null,replySAN=null,resistance=null;
    if(!endAfterLearner){
-    const a=this.#opposition==="practical"?(resistance=await (this.#engine.practical?this.#engine.practical(g.fen(),{...opts,depth:Math.min(10,this.#depth)}):practicalReply(this.#engine,g.fen(),{...opts,depth:Math.min(10,this.#depth)}))).selected:await this.#engine.search(g.fen(),opts);check();
+    const a=this.#opposition==="practical"?(resistance=await (this.#engine.practical?this.#engine.practical(g.fen(),{...opts,depth:Math.min(10,this.#depth),fallbackDepth:this.#depth}):practicalReply(this.#engine,g.fen(),{...opts,depth:Math.min(10,this.#depth)}))).selected:await this.#engine.search(g.fen(),opts);check();
     reply=a.uci;replySAN=move(g,reply).san;
    }
    const result=terminal(g,this.#side);
    const record={root,uci:u,san:chosen.san,grade,reply,replySAN,resistance,after:g.fen()};
    const prospective=[...this.#records,record];let achieved=null;
-   if(this.#goal){let positionScore=null;if(!result&&prospective.length>=2&&prospective.every(r=>r.grade.accepted)&&(this.#goal.type||this.#goal)!=="mate")positionScore=await this.#engine.search(g.fen(),opts);check();achieved=checkpoint({goal:this.#goal,root:this.#root,fen:g.fen(),side:this.#side,records:prospective,positionScore,terminal:result});}
+   if(this.#goal){let positionScore=null;if(!result&&(prospective.length===this.#limit||(prospective.length>=2&&prospective.every(r=>r.grade.accepted)&&(this.#goal.type||this.#goal)!=="mate")))positionScore=await this.#engine.search(g.fen(),opts);check();achieved=checkpoint({goal:this.#goal,root:this.#root,fen:g.fen(),side:this.#side,records:prospective,positionScore,terminal:result});}
    check();this.#moves.push(u);if(reply)this.#moves.push(reply);
    this.#game=g;this.#records.push(record);this.#checkpoint=achieved;
    if(result)this.#ended=result;else if(achieved?.achieved)this.#ended="educational";else if(this.#records.length===this.#limit)this.#ended="horizon";

@@ -28,10 +28,11 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
      const s=new MiddlegameSession({fen:r.fen,engine,depth,decisions:1,goal:null,opposition});await s.submit(u);
     }
    }
-   const pack=engine.export();engine.dispose();return {pack,traces};
+   const pack=engine.export(),auditPack=engine.export({full:true});engine.dispose();return {pack,auditPack,traces};
   }""",records)
   browser.close()
 out=Path(os.environ.get("RUNNER_TEMP","."));pack=out/"chapter3-training-pack.json";pack.write_text(json.dumps(data["pack"],separators=(",",":"))+"\n")
+(out/"chapter3-training-audit.json").write_text(json.dumps(data["auditPack"],separators=(",",":"))+"\n")
 (out/"chapter3-training-traces.json").write_text(json.dumps(data["traces"],separators=(",",":"))+"\n")
 print("TRAINING_PACK",len(data["pack"]["facts"]),len(data["pack"]["policies"]),pack.stat().st_size,hashlib.sha256(pack.read_bytes()).hexdigest(),flush=True)
 for t in data["traces"]:
