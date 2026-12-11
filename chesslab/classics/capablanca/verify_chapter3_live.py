@@ -2,7 +2,7 @@
 import hashlib,json,time,pathlib,urllib.request
 from playwright.sync_api import sync_playwright
 root=pathlib.Path("chesslab");d="classics/capablanca/";base="https://sivaramambikasaran.github.io/chesslab/"
-files=["index.html","catalogue.js"]+[d+x for x in ["chapter2.html","chapter3.html","chapter3.json","study3.mjs","recall3.html","recall3.mjs","middlegame-pilot.html","middlegame-pilot.mjs","middlegame-session.mjs","middlegame-goals.mjs","middlegame-cache.mjs","middlegame-policy.mjs","engine-assessment.mjs","chapter3-historical.pgn","chapter3-training-pack.json"]]
+files=["index.html","catalogue.js"]+[d+x for x in ["course.html","course.css","course.js","chapter2.html","chapter3.html","chapter3.json","study3.mjs","recall3.html","recall3.mjs","middlegame-pilot.html","middlegame-pilot.mjs","middlegame-session.mjs","middlegame-goals.mjs","middlegame-cache.mjs","middlegame-policy.mjs","engine-assessment.mjs","chapter3-historical.pgn","chapter3-training-pack.json"]]
 for attempt in range(12):
  try:
   for f in files:
@@ -16,7 +16,8 @@ trace=next(t for t in json.loads((root/d/"chapter3-training-traces.json").read_t
 with sync_playwright() as pw:
  browser=pw.chromium.launch();p=browser.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True);req=[];err=[]
  p.on("request",lambda r:req.append(r.url));p.on("pageerror",lambda e:err.append(str(e)))
- p.goto(base);card=p.locator('[data-course="capablanca-chapter3"]');card.get_by_role("link",name="Historical study").click()
+ p.goto(base);p.locator('[data-course="capablanca"]').get_by_role("link",name="Open course").click()
+ p.locator('[data-chapter="3"]').get_by_role("link",name="Historical study").click()
  p.wait_for_function("document.querySelectorAll('#board button').length===64")
  p.locator("#next").click();assert "1 /" in p.locator("#status").inner_text()
  p.locator("#engine-example").click();p.wait_for_function("document.querySelector('#board').dataset.packReady==='ready'")
