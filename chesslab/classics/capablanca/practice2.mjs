@@ -9,7 +9,7 @@ for(const [k,values] of Object.entries(pack.clockRows||{})){const i=k.lastIndexO
 let data,record,g,learner="w",mode="practice",objective=1,selected="",pending=[],done=true,busy=false,epoch=0,ctrl=null,rows=[],ledger=[],frames=[],replay=-1,assisted=false,mistakes=0,started=0,retry=false;
 const label=v=>({1:"White win",0:"Draw","-1":"Black win"})[v];
 function note(s){$("status").textContent=s}
-function render(){
+function render(){queueMicrotask(()=>ChessLabTraining.sync());
  if(!g)return;const view=replay>=0?new Chess(frames[replay].fen):g;
  const board=$("board");board.dataset.fen=view.fen();const can=!done&&!busy&&!retry&&replay<0&&g.turn()===learner,targets=can&&selected?g.moves({verbose:true}).filter(m=>m.from===selected).map(m=>m.to):[];
  const last=replay>=0?frames[replay].move:g.history({verbose:true}).at(-1);
@@ -39,7 +39,7 @@ function finish(v,reason,{checkpoint=false,abandoned=false}={}){
  $("explain").hidden=false;$("facts").hidden=false;$("review").replaceChildren();
  for(const x of ledger.filter(x=>x.error)){const p=document.createElement("p");p.textContent=x.san+": "+label(x.before)+" → "+label(x.after)+". Better: "+x.alternatives.join(", ");$("review").append(p)}
  if(!errors.length&&!abandoned)$("review").textContent="No deterioration in the best available result on played learner moves.";
- render()
+ render();if(!abandoned)ChessLabTraining.completed()
 }
 function frame(m=null){frames.push({fen:g.fen(),move:m?{from:m.from,to:m.to}:null})}
 function apply(a){const m=g.move(a.m);frame(m);selected="";pending=[];$("promotion").hidden=true;rows=[];render()}
@@ -76,7 +76,7 @@ function choose(m){
  busy=true;apply(a);queuePrepare()
 }
 function click(sq){if(done||busy||retry||pending.length||replay>=0||g.turn()!==learner)return;const p=g.get(sq);if(p?.color===learner){selected=selected===sq?"":sq;render();return}const options=g.moves({verbose:true}).filter(m=>m.from===selected&&m.to===sq);if(options.length===1)choose(options[0]);else if(options.length>1){pending=options;$("promotion").hidden=false}}
-function begin(){
+function begin(){ChessLabTraining.reset();
  if(!data)return;
  if(!done&&mode==="exam"){if(!confirm("Abandon this examination and start again?"))return;finish(null,"Abandoned.",{abandoned:true})}
  ctrl?.abort();epoch++;record=data.records.find(r=>r.id===$("example").value);if(!record)return;
@@ -99,3 +99,5 @@ try{
  if(req.get("mode")==="exam")$("mode").value="exam";
  begin()
 }catch(e){note(e.message)}
+
+ChessLabTraining.configure({canNext:()=>!!data&&done&&($("example").selectedIndex+1<$("example").options.length),advance:()=>{$("example").selectedIndex++;$("example").dispatchEvent(new Event("change"));begin()}});

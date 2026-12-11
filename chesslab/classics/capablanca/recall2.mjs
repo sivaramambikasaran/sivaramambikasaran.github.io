@@ -2,7 +2,7 @@ import {Chess} from "../../openings/vendor/chess.mjs";
 import {attachBoardDrag} from "../../openings/board-input.mjs?v=1";
 const $=id=>document.getElementById(id),uci=m=>m.from+m.to+(m.promotion||"");
 let learner="w";let data,r,g,line=[],cursor=0,mode="practice",done=true,selected="",pending=[],errors=0,hints=0,decisions=0,frames=[],review=-1,epoch=0;
-function render(){
+function render(){queueMicrotask(()=>ChessLabTraining.sync());
  if(!g)return;const view=review<0?g:new Chess(frames[review]),board=$("board"),can=!done&&g.turn()===learner&&review<0;board.dataset.fen=view.fen();
  const targets=can&&selected?g.moves({verbose:true}).filter(m=>m.from===selected).map(m=>m.to):[];
  for(let i=0;i<64;i++){const sq="abcdefgh"[i%8]+(8-Math.floor(i/8)),p=view.get(sq);let b=board.children[i];if(!b){b=document.createElement("button");b.type="button";b.dataset.square=sq;b.onclick=()=>click(sq);board.append(b)}
@@ -19,7 +19,7 @@ function finish(success,reason){
  $("report").textContent=(success?"Recall completed.":"Recall attempt ended.")+" "+decisions+" recalled decisions · "+errors+" deviations · "+hints+" hints.";
  $("lesson").hidden=false;
  try{const k="chesslab-capablanca-II-recall-"+mode+"-v1",old=JSON.parse(localStorage.getItem(k)||"[]");localStorage.setItem(k,JSON.stringify([...old.slice(-199),{id:r.id,variation:Number($("variation").value),success,errors,hints,decisions,moves:g.history(),time:new Date().toISOString()}]))}catch{}
- render()
+ render();if(reason!=="Abandoned.")ChessLabTraining.completed()
 }
 function apply(m){g.move(m);frames.push(g.fen());selected="";pending=[];$("promotion").hidden=true;render()}
 function next(){if(cursor>=line.length){finish(decisions>0,"Selected historical endpoint reached.");return}
@@ -29,7 +29,7 @@ function next(){if(cursor>=line.length){finish(decisions>0,"Selected historical 
 function choose(m){if(done||g.turn()!==learner)return;const expected=new Chess(g.fen()).move(line[cursor],{strict:true});if(uci(m)!==uci(expected)){errors++;selected="";pending=[];$("promotion").hidden=true;if(mode==="practice"){$("status").textContent="Legal, but not the selected historical move. Try again.";render();return}decisions++;apply(m);finish(false,"Historical deviation; expected "+expected.san+". This does not imply a chess error.");return}decisions++;cursor++;apply(m);next()}
 function click(sq){if(done||pending.length||g.turn()!==learner||review>=0)return;if(g.get(sq)?.color===learner){selected=selected===sq?"":sq;render();return}const options=g.moves({verbose:true}).filter(m=>m.from===selected&&m.to===sq);if(options.length===1)choose(options[0]);else if(options.length>1){pending=options;$("promotion").hidden=false}}
 function variants(){r=data.records.find(x=>x.id===$("example").value);$("variation").replaceChildren(new Option("Main line","0"),...r.alternatives.map((a,i)=>new Option("Alternative "+(i+1),String(i+1))))}
-function begin(){
+function begin(){ChessLabTraining.reset();
  if(!data)return;if(!done&&mode==="exam"){if(!confirm("Abandon current recall examination?"))return;finish(false,"Abandoned.")}
  epoch++;r=data.records.find(x=>x.id===$("example").value);const alt=r.alternatives[Number($("variation").value)-1];line=alt?[...r.line.slice(0,alt.at),...alt.line]:r.line;g=new Chess(r.fen);learner=[22,23].includes(r.example)||r.id.endsWith("-24-b")?"b":"w";mode=$("mode").value;cursor=errors=hints=decisions=0;done=false;selected="";pending=[];frames=[g.fen()];review=-1;
  $("promotion").hidden=true;$("objective").textContent="Example "+r.example+" — "+r.title;$("lesson").textContent=r.lesson;$("lesson").hidden=mode==="exam";$("report").textContent="";next()
@@ -40,3 +40,5 @@ function seek(i){if(!done)return;review=Math.max(0,Math.min(frames.length-1,i));
 $("review-line").onclick=()=>seek(0);$("prev").onclick=()=>seek(review-1);$("next").onclick=()=>seek(review+1);
 attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!pending.length&&g.turn()===learner&&g.get(sq)?.color===learner,drop:(from,to)=>{selected=from;click(to)}});
 try{const res=await fetch("chapter2.json");if(!res.ok)throw Error("Source unavailable");data=await res.json();for(const x of data.records.filter(x=>x.fen&&x.line.length))$("example").append(new Option("Example "+x.example+" · "+x.title,x.id));const id=new URLSearchParams(location.search).get("example");if([...$("example").options].some(x=>x.value===id))$("example").value=id;variants();begin()}catch(e){$("status").textContent=e.message}
+
+ChessLabTraining.configure({canNext:()=>!!data&&done&&($("variation").selectedIndex+1<$("variation").options.length||$("example").selectedIndex+1<$("example").options.length),advance:()=>{if($("variation").selectedIndex+1<$("variation").options.length)$("variation").selectedIndex++;else{$("example").selectedIndex++;variants()}begin()}});
