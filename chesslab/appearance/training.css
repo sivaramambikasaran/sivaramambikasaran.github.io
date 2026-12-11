@@ -9,3 +9,5 @@ html.cl-monk .cl-training-board #board{width:100%!important;max-width:100%!impor
 html.cl-monk .cl-training-board #fen,html.cl-monk .cl-training-board #history,html.cl-monk .cl-training-board #moves,html.cl-monk .cl-training-board>details,html.cl-monk .cl-training-board #course-note,html.cl-monk .cl-training-board #role,html.cl-monk .cl-training-board #last-reply,html.cl-monk .cl-training-board .reply-speed{display:none!important}
 html.cl-monk .cl-training-toolbar{justify-content:center}
 @media(max-width:760px){html.cl-monk .cl-training-page{display:flex;flex-direction:column}html.cl-monk .cl-training-page .monk-exit{position:static;align-self:center;order:-1;margin:0 0 6px}html.cl-monk .cl-training-board{width:100%!important}}
+
+.cl-side-label{font-size:.78rem;font-weight:650;color:var(--muted);white-space:nowrap}.cl-training-page .turnbar{flex-wrap:wrap}.cl-training-page .monk-toggle[hidden]{display:none!important}

@@ -41,12 +41,16 @@ function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))retur
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
 function render({boardOnly=false}={}){
  const board=$("board");const end=atHorizon(),over=game.isGameOver(),targets=end||!selected?[]:[...legal(game).values()].filter(m=>m.from===selected).map(m=>m.to);
- for(let r=8;r>=1;r--)for(let f=0;f<8;f++){
-  const sq="abcdefgh"[f]+r,p=game.get(sq),idx=(8-r)*8+f;
+ const black=color()==="black";board.dataset.orientation=black?"black":"white";
+ for(let idx=0;idx<64;idx++){
+  const row=Math.floor(idx/8),col=idx%8,r=black?row+1:8-row,f=black?7-col:col;
+  const sq="abcdefgh"[f]+r,p=game.get(sq);
   let b=board.children[idx];
-  if(!b){b=makeButton("",()=>click(sq));b.dataset.square=sq;board.append(b);
-   if(r===1||f===0){const l=document.createElement("small");l.textContent=sq;b.append(l)}
-  }
+  if(!b){b=makeButton("",()=>click(b.dataset.square));board.append(b)}
+  if(b.dataset.square!==sq)b.dataset.square=sq;
+  let coord=b.querySelector("small");
+  if(row===7||col===0){if(!coord){coord=document.createElement("small");b.append(coord)}if(coord.textContent!==sq)coord.textContent=sq}
+  else coord?.remove();
   const last=path.at(-1)||"";
   const cls=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"")+(last&&(last.slice(0,2)===sq||last.slice(2,4)===sq)?" last-move":"");
   if(b.className!==cls)b.className=cls;if(b.disabled!==end)b.disabled=end;const label=sq+(p?" "+p.color+" "+p.type:" empty");if(b.getAttribute("aria-label")!==label)b.setAttribute("aria-label",label);
@@ -497,7 +501,7 @@ $("database-import").onchange=async()=>{
  }catch(e){$("database-status").textContent=e.message}finally{$("database-import").value=""}
 };
 function updateWorkspace(){
- const side=color(),kind=rootId(root);
+ const side=color(),kind=rootId(root);$("repertoire-side").textContent="Building for "+(side==="black"?"Black":"White");$("board").setAttribute("aria-label","Interactive chessboard, "+side+" at bottom");
  $("workspace-root").textContent=(courseContext?courseContext.name+" · ":"")+rootLabel(kind);
  $("workspace-saved-count").textContent=Object.keys(graph[side]).length+" saved positions";
  for(const a of document.querySelectorAll("[data-drill]"))a.href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:a.dataset.drill});
