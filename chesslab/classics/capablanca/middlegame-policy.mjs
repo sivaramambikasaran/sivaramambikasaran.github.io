@@ -11,6 +11,7 @@ function safe(best,alternative){return best.kind===alternative.kind&&(best.kind=
 export async function practicalReply(engine,fen,{depth=10,signal,opponentWidth=3,learnerWidth=3}={}){
  if(!Number.isInteger(opponentWidth)||opponentWidth<1||opponentWidth>4||!Number.isInteger(learnerWidth)||learnerWidth<2||learnerWidth>4)throw Error("Invalid search width");
  const g=new Chess(fen),opts={depth,signal},best=await engine.search(fen,opts),results=[];
+ const baselinePos=new Chess(fen);push(baselinePos,best.uci);if(baselinePos.isCheckmate())return {selected:{uci:best.uci,engine:best,stages:[],pressure:0},baseline:best,results:[{uci:best.uci,engine:best,stages:[],pressure:0}]};
  for(const u of candidates(g,best.uci,opponentWidth)){
   const a=u===best.uci?best:await engine.search(fen,{...opts,restrict:u});
   if(!safe(best,a))continue;
@@ -20,7 +21,7 @@ export async function practicalReply(engine,fen,{depth=10,signal,opponentWidth=3
    let accepted=0;
    for(const m of moves){const v=m===b.uci?b:await engine.search(f,{...opts,restrict:m});if(assess(b,v).accepted)accepted++}
    stages.push({accepted,sampled:moves.length});
-   push(pos,b.uci);if(pos.isGameOver())break;
+   push(pos,b.uci);if(pos.isGameOver()||step===1)break;
    const r=await engine.search(pos.fen(),opts);push(pos,r.uci)
   }
   // Unobserved stages are not treated as difficult. Earlier terminal moves

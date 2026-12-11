@@ -22,3 +22,14 @@ for r in d["records"]:
   count+=1
   if r["example"]==43 and line==r["line"]:assert b.is_checkmate()
 print(f"CHAPTER3_HISTORICAL_LEGALITY_PASS {len(d['records'])} roots {count} lines {plies} plies")
+
+with (D/"chapter3-historical.pgn").open() as stream:
+ for r in d["records"]:
+  for line in [r["line"],*r["variations"]]:
+   game=chess.pgn.read_game(stream);assert game and not game.errors
+   assert game.board().fen()==chess.Board(r["fen"]).fen()
+   b=game.board();san=[]
+   for m in game.mainline_moves():san.append(b.san(m));b.push(m)
+   assert san==line
+ assert chess.pgn.read_game(stream) is None
+print("CHAPTER3_PGN_ROUNDTRIP_PASS",flush=True)

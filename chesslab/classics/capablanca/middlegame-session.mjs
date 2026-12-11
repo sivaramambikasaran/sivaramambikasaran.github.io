@@ -5,6 +5,7 @@
 import {Chess} from "../../openings/vendor/chess.mjs";
 import {PositionEngine,uci} from "./engine-assessment.mjs";
 import {checkpoint,precision} from "./middlegame-goals.mjs";
+import {practicalReply} from "./middlegame-policy.mjs";
 function move(g,u){
  if(typeof u!=="string"||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(u))throw Error("Invalid UCI move");
  return g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
@@ -15,17 +16,17 @@ function terminal(g,side){
  return null;
 }
 export class MiddlegameSession {
- #engine; #root; #game; #moves=[]; #records=[]; #side; #depth; #limit; #mode; #busy=false; #ended=null; #generation=0; #controller=null; #goal; #checkpoint=null;
- constructor({fen,engine=new PositionEngine(),depth=14,decisions=4,mode="practice",goal=null}){
-  if(!Number.isInteger(decisions)||decisions<1||decisions>12||!Number.isInteger(depth)||depth<6||depth>20||!["practice","exam"].includes(mode))throw Error("Invalid session configuration");
+ #engine; #root; #game; #moves=[]; #records=[]; #side; #depth; #limit; #mode; #busy=false; #ended=null; #generation=0; #controller=null; #goal; #checkpoint=null; #opposition;
+ constructor({fen,engine=new PositionEngine(),depth=14,decisions=4,mode="practice",goal=null,opposition="strongest"}){
+  if(!Number.isInteger(decisions)||decisions<1||decisions>12||!Number.isInteger(depth)||depth<6||depth>20||!["practice","exam"].includes(mode)||!["strongest","practical"].includes(opposition))throw Error("Invalid session configuration");
   const g=new Chess(fen);
   if(g.isGameOver())throw Error("Starting position is terminal");
-  this.#root=g.fen();this.#game=g;this.#side=g.turn();this.#engine=engine;this.#depth=depth;this.#limit=decisions;this.#mode=mode;this.#goal=goal;
+  this.#root=g.fen();this.#game=g;this.#side=g.turn();this.#engine=engine;this.#depth=depth;this.#limit=decisions;this.#mode=mode;this.#goal=goal;this.#opposition=opposition;
  }
  #clone(){const g=new Chess(this.#root);for(const u of this.#moves)move(g,u);return g}
  snapshot(){
   const reveal=this.#mode==="practice"||!!this.#ended;
-  return {fen:this.#game.fen(),root:this.#root,side:this.#side,mode:this.#mode,depth:this.#depth,limit:this.#limit,completed:this.#records.length,busy:this.#busy,ended:this.#ended,legal:this.#busy||this.#ended?[]:this.#game.moves({verbose:true}).map(uci),moves:[...this.#moves],records:reveal?structuredClone(this.#records):[],accepted:reveal?this.#records.filter(r=>r.grade.accepted).length:null,precision:reveal?precision(this.#records):null,checkpoint:reveal?this.#checkpoint:null};
+  return {fen:this.#game.fen(),root:this.#root,side:this.#side,mode:this.#mode,opposition:this.#opposition,depth:this.#depth,limit:this.#limit,completed:this.#records.length,busy:this.#busy,ended:this.#ended,legal:this.#busy||this.#ended?[]:this.#game.moves({verbose:true}).map(uci),moves:[...this.#moves],records:reveal?structuredClone(this.#records):[],accepted:reveal?this.#records.filter(r=>r.grade.accepted).length:null,precision:reveal?precision(this.#records):null,checkpoint:reveal?this.#checkpoint:null};
  }
  cancel(){this.#generation++;this.#controller?.abort();this.#controller=null;this.#busy=false}
  async submit(u){
@@ -37,13 +38,13 @@ export class MiddlegameSession {
    const opts={depth:this.#depth,signal};
    const grade=await this.#engine.grade(root,u,opts);check();
    const endAfterLearner=terminal(g,this.#side);
-   let reply=null,replySAN=null;
+   let reply=null,replySAN=null,resistance=null;
    if(!endAfterLearner){
-    const a=await this.#engine.search(g.fen(),opts);check();
+    const a=this.#opposition==="practical"?(resistance=await practicalReply(this.#engine,g.fen(),{...opts,depth:Math.min(10,this.#depth)})).selected:await this.#engine.search(g.fen(),opts);check();
     reply=a.uci;replySAN=move(g,reply).san;
    }
    const result=terminal(g,this.#side);
-   const record={root,uci:u,san:chosen.san,grade,reply,replySAN,after:g.fen()};
+   const record={root,uci:u,san:chosen.san,grade,reply,replySAN,resistance,after:g.fen()};
    const prospective=[...this.#records,record];let achieved=null;
    if(this.#goal){let positionScore=null;if(!result&&prospective.length>=2&&prospective.every(r=>r.grade.accepted)&&(this.#goal.type||this.#goal)!=="mate")positionScore=await this.#engine.search(g.fen(),opts);check();achieved=checkpoint({goal:this.#goal,root:this.#root,fen:g.fen(),side:this.#side,records:prospective,positionScore,terminal:result});}
    check();this.#moves.push(u);if(reply)this.#moves.push(reply);
