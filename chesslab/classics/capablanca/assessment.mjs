@@ -31,6 +31,6 @@ try{
  for(const chapter of [1,2]){const response=await fetch("chapter"+chapter+".json");if(!response.ok)throw Error("Chapter data unavailable");const d=await response.json();
  for(const x of d.records){if(!x.fen||!(chapter===1?[11,12,13,14,15,16,20,21].includes(x.example):[24,33,34,35,36,37,38].includes(x.example)))continue;
  const b=new Chess(x.fen);if(chapter===1&&b.turn()==="b")b.move(x.line[0],{strict:true});if(b.isGameOver()||b.board().flat().filter(Boolean).length<=7)continue;
- data.push({...x,root:b.fen(),side:b.turn()});$("example").append(new Option("Chapter "+chapter+" · Example "+x.example+" — "+x.title,x.id))}}
- const id=new URLSearchParams(location.search).get("example");if(data.some(x=>x.id===id))$("example").value=id;begin()
+ data.push({...x,chapter,root:b.fen(),side:b.turn()});$("example").append(new Option("Chapter "+chapter+" · Example "+x.example+" — "+x.title,x.id))}}
+ const q=new URLSearchParams(location.search),id=q.get("example");if(data.some(x=>x.id===id))$("example").value=id;else if(q.get("chapter")==="2"&&data.some(x=>x.chapter===2))$("example").value=data.find(x=>x.chapter===2).id;begin()
 }catch(e){$("status").textContent=e.message}

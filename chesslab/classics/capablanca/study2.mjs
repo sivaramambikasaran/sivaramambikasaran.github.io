@@ -24,7 +24,7 @@ function selectExample(){
  $("source").replaceChildren(document.createTextNode("Source: 1921 edition, pp. "+record.pages.join(", ")+". "));
  const a=document.createElement("a");a.href=url+record.diagram;a.textContent="View original diagram";$("source").append(a);
  $("train-example").hidden=!record.exact&&!record.line.length;$("train-example").textContent=record.exact?"Practise with modern exact opposition":"Recall this historical line";$("train-example").href=(record.exact?"practice2.html":"recall2.html")+"?example="+encodeURIComponent(record.id);
- $("variation").replaceChildren(new Option("Historical main line","0"),...record.alternatives.map((a,i)=>new Option("Alternative "+(i+1),String(i+1))));selectVariation();
+ $("engine-example").hidden=![24,33,34,35,36,37,38].includes(record.example)||!record.fen||new Chess(record.fen).board().flat().filter(Boolean).length<=7;$("engine-example").href="assessment.html?example="+encodeURIComponent(record.id);$("variation").replaceChildren(new Option("Historical main line","0"),...record.alternatives.map((a,i)=>new Option("Alternative "+(i+1),String(i+1))));selectVariation();
 }
 function selectSection(){
  section=Number($("section").value);const s=data.sections.find(x=>x.number===section);
