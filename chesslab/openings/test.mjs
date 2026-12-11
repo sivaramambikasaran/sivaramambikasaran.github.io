@@ -100,3 +100,46 @@ test("multi-database union retains every source top three without pooled counts"
  assert.equal(loadStudy(JSON.stringify(s)).white.known[identity(g)].length,9);
  assert.equal(settings(null).mode,"masters");
 });
+
+test("PGN interchange preserves variations, colours and transactional legality",async()=>{
+ const {importRepertoirePGN,exportRepertoirePGN,coverageMetrics}=await import("./interchange.mjs");
+ const graph=emptyGraph(),study=emptyStudy();
+ addEdge(graph,"black",makeGame(PILOT),"g8f6");
+ const before=JSON.stringify(graph);
+ const pgn='[Event "Study"]\n\n1. e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 (3... Bc5 4.Bb5) 4.Bb5 (4.d4) *';
+ const v=importRepertoirePGN(graph,"white",pgn);
+ assert.equal(v.games,1);assert.equal(v.added,10);assert.equal(JSON.stringify(graph),before);
+ assert.deepEqual(v.graph.black,graph.black);
+ const out=exportRepertoirePGN(v.graph,"white",PILOT);
+ assert.equal(out.lines,3);
+ const roundtrip=importRepertoirePGN(emptyGraph(),"white",out.pgn);
+ assert.deepEqual(roundtrip.graph.white,v.graph.white);
+ assert.throws(()=>importRepertoirePGN(graph,"white","1.e4 e5 (1... a1) *"));
+ assert.throws(()=>importRepertoirePGN(graph,"white","1.e4 (1.d4"));
+ assert.throws(()=>importRepertoirePGN(graph,"white",'[SetUp "1"]\n1.e4 *'));
+ assert.equal(JSON.stringify(graph),before);
+ study.white.known[identity(makeGame(PILOT))]=[{uci:"g8f6",mastersRank:1},{uci:"f8c5",mastersRank:2},{uci:"d7d6",mastersRank:3}];
+ const c=coverageMetrics(v.graph,study,"white",PILOT);
+ assert.equal(c.observedReplies,3);assert.equal(c.savedReplies,2);assert(c.unknown>0);
+});
+test("opening recall practice/exam use saved moves, gaps ungraded, no repertoire mutation",async()=>{
+ const {DrillSession}=await import("./drill-core.mjs");
+ const graph=emptyGraph(),study=emptyStudy(),p=[...PILOT,"g8f6"];
+ addEdge(graph,"white",makeGame(PILOT),"g8f6");addEdge(graph,"white",makeGame(p),"f1b5");addEdge(graph,"white",makeGame(p),"d2d4");
+ togglePrepared(study,"white",[...p,"f1b5"]);togglePrepared(study,"white",[...p,"d2d4"]);
+ const before=JSON.stringify({graph,study});
+ const exam=new DrillSession(graph,study,"white",PILOT,"exam");
+ assert.equal(exam.opponent(),"Nf6");assert.throws(()=>exam.hint());
+ assert(!exam.learner("a2a3"));assert.equal(exam.report().outcome,"repertoire deviation");assert.equal(exam.report().firstDeviation.played,"a3");
+ const practice=new DrillSession(graph,study,"white",PILOT,"practice");practice.opponent();assert(!practice.learner("a2a3"));assert(!practice.outcome);
+ assert(practice.learner("d2d4"));assert.equal(practice.report().outcome,"marked endpoint");assert(!practice.report().success);
+ const correct=new DrillSession(graph,study,"white",PILOT,"exam");correct.opponent();assert(correct.learner("f1b5"));assert(correct.report().success);
+ const gap=new DrillSession(graph,study,"black",PILOT,"exam");assert.equal(gap.check(),"coverage gap");assert(!gap.report().success);
+ assert.equal(JSON.stringify({graph,study}),before)
+});
+test("private Classic index remains a distinct source",async()=>{
+ const {validateIndex,LOCAL_IDS}=await import("./multi-db.mjs");
+ assert(LOCAL_IDS.includes("classic"));
+ const g=makeGame(PILOT),raw={schema:1,source:"classic",attribution:"Private fixture",maxPly:30,games:1,entries:[{key:identity(g),path:PILOT,moves:[{uci:"g8f6",white:1,draws:0,black:0}]}]};
+ assert.equal(validateIndex(raw).id,"classic")
+});

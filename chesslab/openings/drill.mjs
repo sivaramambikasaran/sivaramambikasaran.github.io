@@ -1,0 +1,54 @@
+import {PILOT,STORAGE,STUDY_STORAGE,loadGraph,loadStudy,makeGame,legal} from "./model.mjs";
+import {DrillSession,DRILL_STORAGE,readDrillHistory} from "./drill-core.mjs";
+const $=id=>document.getElementById(id);let session=null,selected="",pending=[],timer=null,recorded=false,history=[];
+try{history=readDrillHistory(localStorage.getItem(DRILL_STORAGE))}catch{}
+function status(t){$("drill-status").textContent=t}
+function showHistory(){
+ const p=$("drill-history");p.textContent=history.slice(-12).reverse().map(a=>a.mode+" · "+a.color+" · "+a.outcome+" · "+a.decisions+" recalled decisions").join("\n")||"No completed attempts.";p.style.whiteSpace="pre-line"
+}
+function render(){
+ const g=session?.game||makeGame(PILOT),black=session?.color==="black",board=$("board");
+ const targets=selected&&session&&!session.outcome&&session.owner?[...legal(g).values()].filter(m=>m.from===selected).map(m=>m.to):[];
+ for(let i=0;i<64;i++){
+  const r=black?1+Math.floor(i/8):8-Math.floor(i/8),f=black?7-i%8:i%8,sq="abcdefgh"[f]+r,p=g.get(sq);
+  let b=board.children[i];if(!b){b=document.createElement("button");b.onclick=()=>click(b.dataset.square);board.append(b)}
+  b.dataset.square=sq;b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"");
+  b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));b.disabled=!session||!!session.outcome||!session.owner;
+  let img=b.querySelector("img");if(p){if(!img){img=document.createElement("img");img.alt="";b.append(img)}img.src="../v02/pieces/"+p.color+p.type.toUpperCase()+".svg"}else if(img)img.remove()
+ }
+ $("drill-turn").textContent=session?(session.outcome?"Drill complete":g.turn()==="w"?"White to move":"Black to move"):"Ready";
+ $("drill-hint").hidden=session?.mode==="exam";$("drill-hint").disabled=!session||!!session.outcome||!session.owner;
+ $("drill-abandon").disabled=!session||!!session.outcome
+}
+function finish(){
+ if(!session?.outcome||recorded)return;
+ recorded=true;const a=session.report();history=[...history,{...a,time:new Date().toISOString()}].slice(-200);
+ let saved=true;try{localStorage.setItem(DRILL_STORAGE,JSON.stringify(history))}catch{saved=false}
+ const d=a.firstDeviation;
+ $("drill-report").textContent="Result: "+a.outcome+". Recalled decisions: "+a.decisions+". Deviations: "+a.errors+". "+(a.assisted?"Assisted. ":"")+(a.success?"Unassisted recall success. ":a.outcome==="coverage gap"?"Incomplete saved line; not graded as learner failure. ":"")+(d?"First deviation: "+d.played+". Saved alternatives: "+d.expected.join(", ")+". ":"")+(saved?"":"Attempt saved only for this session.");
+ status("Drill complete.");showHistory();render()
+}
+function advance(){
+ render();if(!session)return;if(session.check()){finish();return}
+ if(session.owner){status("Your move.");return}
+ status("Opponent's saved reply.");timer=setTimeout(()=>{timer=null;if(!session||session.outcome)return;try{const san=session.opponent();status("Opponent played "+san);advance()}catch(e){status(e.message)}},180)
+}
+function choose(u){
+ if(!session||session.outcome||!session.owner)return;
+ try{selected="";pending=[];$("drill-promote").hidden=true;const ok=session.learner(u);if(!ok&&!session.outcome){status("That legal move is not in your saved repertoire. Try again.");render();return}advance()}catch(e){status(e.message)}
+}
+function click(sq){
+ if(!session||session.outcome||!session.owner||pending.length)return;
+ const p=session.game.get(sq);if(p?.color===session.game.turn()){selected=selected===sq?"":sq;render();return}
+ const choices=[...legal(session.game)].filter(([,m])=>m.from===selected&&m.to===sq).map(([u])=>u);
+ if(choices.length===1)choose(choices[0]);else if(choices.length>1){pending=choices;$("drill-promote").hidden=false}else status("Choose a legal destination.")
+}
+$("drill-start").onclick=()=>{
+ clearTimeout(timer);session=null;selected="";pending=[];recorded=false;$("drill-promote").hidden=true;$("drill-report").textContent="";
+ try{session=new DrillSession(loadGraph(localStorage.getItem(STORAGE)),loadStudy(localStorage.getItem(STUDY_STORAGE)),$("drill-color").value,$("drill-root").value==="pilot"?PILOT:[],$("drill-mode").value,history);advance()}catch(e){status("Could not start: "+e.message);render()}
+};
+$("drill-hint").onclick=()=>{try{status("Saved alternatives: "+session.hint().join(", "))}catch(e){status(e.message)}};
+$("drill-confirm").onclick=()=>{const u=pending.find(u=>u.endsWith($("drill-piece").value));if(u)choose(u)};
+$("drill-cancel").onclick=()=>{pending=[];$("drill-promote").hidden=true};
+$("drill-abandon").onclick=()=>{clearTimeout(timer);session=null;selected="";pending=[];$("drill-promote").hidden=true;$("drill-report").textContent="Abandoned without recording a result.";status("Start a new drill when ready.");render()};
+render();showHistory();
