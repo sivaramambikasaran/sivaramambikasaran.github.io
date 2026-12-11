@@ -29,7 +29,7 @@ def move(p,u,drag):
  else:
   p.locator('#board [data-square="'+a+'"]').click();p.locator('#board [data-square="'+b+'"]').click()
  if len(u)==5:
-  choice=p.locator('[data-promo="'+u[4]+'"]')
+  choice=p.locator('[data-promo="'+u[4]+'" i]')
   if choice.count() and choice.first.is_visible():choice.first.click()
   else:
    p.locator("#piece").select_option(u[4]);p.locator("#promote").click()
@@ -97,5 +97,18 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.wait_for_function("document.querySelector('#board')?.dataset.clDrag==='ready'")
   assert p.locator("#analysis-mode").input_value()=="masters"
   assert p.locator("input[id^=db-]:checked").evaluate_all("(a)=>a.map(x=>x.id)")==["db-masters"]
-  p.close();browser.close()
+  p.close()
+  if BROWSER in ("chrome","chromium"):
+   # A real Chromium touch pointer (not a simulated mouse at mobile width).
+   ctx=browser.new_context(viewport={"width":390,"height":844},has_touch=True,is_mobile=True)
+   p=ctx.new_page();p.goto(base+"openings/studio.html?draft=1&root=start&manual=1")
+   p.wait_for_function("document.querySelector(\'#board\')?.dataset.clDrag===\'ready\'")
+   p.locator("#board").scroll_into_view_if_needed();x,y=box(p,"e2");X,Y=box(p,"e4")
+   cdp=ctx.new_cdp_session(p)
+   def touch(kind,x=0,y=0):cdp.send("Input.dispatchTouchEvent",{"type":kind,"touchPoints":[{"x":x,"y":y,"id":1}] if kind in ("touchStart","touchMove") else []})
+   before=snapshot(p);touch("touchStart",x,y);touch("touchMove",x+12,y);p.wait_for_selector(".cl-drag-piece");touch("touchCancel");assert snapshot(p)==before and p.locator(".cl-drag-piece").count()==0
+   touch("touchStart",x,y);touch("touchMove",X,Y);p.wait_for_selector(".cl-drag-piece");touch("touchEnd");p.wait_for_function("document.querySelector(\'#history\')?.textContent.includes(\'e4\')")
+   assert p.locator(".cl-drag-piece").count()==0
+   print("TOUCH_POINTER_PASS",BROWSER,flush=True);ctx.close()
+  browser.close()
 print("ALL_INTERACTIVE_BOARD_INPUT_PASS",BROWSER,len(routes),2,flush=True)

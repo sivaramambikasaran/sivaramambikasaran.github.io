@@ -198,7 +198,7 @@ function renderRows(){
    const title=makeButton("",()=>{if(epoch===renderedAt&&ownerTurn()&&rows.some(x=>x.uci===row.uci))choose(row.uci)});title.className="move-heading move-select";title.setAttribute("aria-label","Choose "+row.san);title.append(label,ranks);
    const evaluation=document.createElement("div");evaluation.className="move-eval";const v=row.evaluation,value=document.createElement("strong"),meta=document.createElement("span");
    value.textContent=v?(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue>0?"+":"")+(v.whiteValue/100).toFixed(2)):"—";
-   meta.textContent=v?(v.pack?"Pack · ":"")+"d"+v.depth:"—";if(v)meta.title=v.version;
+   meta.textContent=v?(v.pack?"Pack · ":"")+"d"+v.depth:"—";if(v)meta.title=(v.version||"Stockfish")+" · White perspective · depth "+v.depth;
    if(prefs.mode==="safeguard"&&v){
     // Flag a materially worse scored move without suppressing a database candidate.
     const sign=game.turn()==="w"?1:-1,scored=rows.map(x=>x.evaluation).filter(x=>x&&x.kind==="cp");

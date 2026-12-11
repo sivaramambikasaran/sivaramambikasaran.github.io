@@ -34,7 +34,7 @@ export function attachBoardDrag(board,{canStart,drop,cancel=()=>{}}){
   setTimeout(()=>{suppress=false},0);
  });
  window.addEventListener("pointercancel",e=>{if(drag?.id===e.pointerId){cleanup();cancel()}});
- board.addEventListener("lostpointercapture",()=>{if(drag){cleanup();cancel()}});
+ board.addEventListener("lostpointercapture",e=>{if(e.target===board&&drag?.id===e.pointerId){cleanup();cancel()}});
  window.addEventListener("blur",()=>{if(drag){cleanup();cancel()}});
  window.addEventListener("pagehide",cleanup);
 }
