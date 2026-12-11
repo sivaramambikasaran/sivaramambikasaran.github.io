@@ -2,7 +2,7 @@ import {Chess} from "../openings/vendor/chess.mjs";
 import {bookItems,repertoireItems,selectedCourse} from "./line-items.mjs";
 import {flashcards,record,summary,shuffled} from "./flashcard-items.mjs";
 import {showArrow} from "./arrow.mjs";
-import {attachBoardDrag} from "../openings/board-input.mjs?v=1";
+import {attachBoardDrag} from "../openings/board-input.mjs?v=2";
 import {BookEvaluator} from "./book-evaluation.mjs";
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),engine=new BookEvaluator();
 let scope,cards=[],queue=[],idx=0,card,g,selected="",pending=[],done=true,busy=false,errors=0,hint=0,finished=0,cleanCount=0,epoch=0,ctrl;

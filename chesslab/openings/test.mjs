@@ -104,7 +104,7 @@ test("multi-database union retains every source top three without pooled counts"
  assert.equal(rows.length,9);assert.equal(rows[3].sourceRanks.classic,1);assert(!rows[0].engineRank);
  const s=emptyStudy();s.white.known[identity(g)]=rows.map(({uci,mastersRank})=>({uci,mastersRank}));
  assert.equal(loadStudy(JSON.stringify(s)).white.known[identity(g)].length,9);
- assert.equal(settings(null).mode,"masters");
+ assert.equal(settings(null).mode,"masters");assert.deepEqual(settings(null).ids,["masters"]);assert.deepEqual(settings(JSON.stringify({mode:"masters",ids:["classic","elite"],verify:false})).ids,["classic","elite"]);
 });
 
 test("PGN interchange preserves variations, colours and transactional legality",async()=>{

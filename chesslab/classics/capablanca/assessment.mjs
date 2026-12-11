@@ -1,5 +1,5 @@
 import {Chess} from "../../openings/vendor/chess.mjs";
-import {attachBoardDrag} from "../../openings/board-input.mjs?v=1";
+import {attachBoardDrag} from "../../openings/board-input.mjs?v=2";
 import {PositionEngine,uci} from "./engine-assessment.mjs?v=1";
 const $=id=>document.getElementById(id),engine=new PositionEngine();
 let data=[],r,g,root,selected="",pending=[],played=null,done=true,busy=false,failed=false,mode="practice",depth=14,hinted=false,epoch=0,ctrl=null,viewRoot=false;
@@ -26,7 +26,7 @@ async function grade(){const at=epoch;ctrl?.abort();ctrl=new AbortController();b
 $("start").onclick=begin;$("retry").onclick=()=>played?grade():hint();$("abort").onclick=()=>ctrl?.abort();
 async function hint(){if(mode==="exam"||done||busy)return;const at=epoch;ctrl?.abort();ctrl=new AbortController();busy=true;failed=false;render();try{const a=await engine.search(root,{depth,signal:ctrl.signal});if(at!==epoch||ctrl.signal.aborted)return;hinted=true;busy=false;$("status").textContent="Engine suggestion: "+a.sanPV[0];render()}catch(e){if(at!==epoch)return;busy=false;failed=true;$("status").textContent=e.message;render()}}
 $("hint").onclick=hint;$("promote").onclick=()=>{const m=pending.find(x=>x.promotion===$("piece").value);if(m)choose(m)};$("cancel").onclick=()=>{pending=[];$("promotion").hidden=true};$("review-root").onclick=()=>{viewRoot=true;render()};$("review-move").onclick=()=>{viewRoot=false;render()};
-attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!busy&&!failed&&!pending.length&&g.get(sq)?.color===r.side,drop:(from,to)=>{selected=from;click(to)}});
+attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!busy&&!failed&&!pending.length&&!viewRoot&&g.get(sq)?.color===r.side,drop:(from,to)=>{selected=from;click(to)}});
 try{
  for(const chapter of [1,2]){const response=await fetch("chapter"+chapter+".json");if(!response.ok)throw Error("Chapter data unavailable");const d=await response.json();
  for(const x of d.records){if(!x.fen||!(chapter===1?[11,12,13,14,15,16,20,21].includes(x.example):[24,33,34,35,36,37,38].includes(x.example)))continue;

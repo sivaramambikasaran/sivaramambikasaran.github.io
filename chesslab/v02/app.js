@@ -193,3 +193,6 @@ $("fullEnding").onchange=()=>{try{sessionStorage.setItem("chesslab-full-ending",
 classifyDifficulty(POSITIONS);setInterval(stats,1000);save();openCourse();
 
 ChessLabTraining.configure({canNext:()=>!!p&&ended&&!demo&&replayAt<0&&idx+1<list.length&&!($("mode").value==="cycle"&&store.cycle?.complete),advance:()=>{$("next").click()},canSkip:()=>!!p&&!ended&&!demo&&replayAt<0&&idx+1<list.length&&!($("mode").value==="cycle"&&store.cycle?.complete),skip:()=>{review(false);idx++;reset()}});
+
+// Shared pointer input uses the existing legal move handler and defensive coordinate transform.
+import("../openings/board-input.mjs?v=2").then(({attachBoardDrag})=>{const index=sq=>"abcdefgh".indexOf(sq[0])+8*(Number(sq[1])-1);const at=sq=>displaySquare(index(sq));attachBoardDrag($("board"),{canStart:sq=>{if(replayAt>=0||!s||!p||ended||demo||pending.length||s.t!==p.t)return false;const a=at(sq);return s.t?a===s.b:a===s.w||a===s.p},drop:(from,to)=>{selected=at(from);click(at(to))}})});
