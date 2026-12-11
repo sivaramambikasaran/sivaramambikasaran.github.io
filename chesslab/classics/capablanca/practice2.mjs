@@ -4,7 +4,7 @@ import {Oracle,terminal,uci,key,canonical} from "./exact-oracle.mjs?v=1";
 const $=id=>document.getElementById(id),C=core(),T={P:TABLE_P,Q:TABLE_Q,R:TABLE_R},oracle=new Oracle(C,T);
 const storage="chesslab-capablanca-II-practice-v1",examStorage="chesslab-capablanca-II-exam-v1";
 let packPromise=null;
-function ensurePacks(){if(!packPromise)packPromise=(async()=>{try{const base=await fetch('chapter2-facts.json');if(!base.ok)throw Error('Base pack unavailable');oracle.install(await base.json());}catch(e){$('pack-note').textContent='Supplementary pack unavailable: '+e.message+'; exact lookup fallback remains.';return} $('pack-note').textContent=oracle.local.size+' native local positions; '+oracle.seeds.size+' cached exact service positions.'})();return packPromise}
+function ensurePacks(){if(!packPromise)packPromise=(async()=>{try{const base=await fetch('chapter2-facts.json');if(!base.ok)throw Error('Base pack unavailable');const pack=await base.json();oracle.install(pack);for(const [k,u] of Object.entries(pack.references||{})){if(!oracle.local.get(k)?.some(x=>x[0]===u))throw Error("Invalid modern reference");oracle.references.set(k,u)};}catch(e){$('pack-note').textContent='Supplementary pack unavailable: '+e.message+'; exact lookup fallback remains.';return} $('pack-note').textContent=oracle.local.size+' native local positions; '+oracle.seeds.size+' cached exact service positions.'})();return packPromise}
 let data,record,g,learner="w",mode="practice",objective=1,selected="",pending=[],done=true,busy=false,epoch=0,ctrl=null,rows=[],ledger=[],frames=[],replay=-1,assisted=false,mistakes=0,started=0,retry=false;
 const label=v=>({1:"White win",0:"Draw","-1":"Black win"})[v];
 function note(s){$("status").textContent=s}
