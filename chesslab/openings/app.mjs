@@ -55,7 +55,7 @@ function render({boardOnly=false}={}){
  $("role").textContent=atHorizon()?"15-move horizon reached — mark prepared or explore another branch.":ownerTurn()?"Your turn — choose a repertoire move.":"Opponent's turn — ChessLab selects a reply, or you may override.";
  $("mark").textContent=marked(study,color(),path)?"Unmark prepared endpoint":"Mark variation prepared";
  $("another").disabled=!lastOpponent()||!withinHorizon(lastOpponent().parent);
- scheduleTree();renderRows();
+ updateWorkspace();scheduleTree();renderRows();
 }
 function lastOpponent(){
  for(let i=path.length-1;i>=root.length;i--)if((i%2===0?"white":"black")!==color())return {parent:path.slice(0,i),move:path[i]};
@@ -75,6 +75,9 @@ function renderTree(){
  tree.replaceChildren();
  const c=coverageMetrics(graph,study,color(),root,{report:info});
  $("coverage").textContent=(c.observedReplies?c.savedReplies+"/"+c.observedReplies+" observed opponent replies saved":"No observed-reply denominator")+" · "+c.unknown+" unknown opponent positions · "+c.ownerGaps+" owner gaps · "+c.markedEndpoints+" reachable marked endpoints"+(c.truncated?" · traversal capped":"")+" (sampled, not exhaustive)";
+ const n=c.observedReplies?Math.round(100*c.savedReplies/c.observedReplies):null;
+ $("workspace-coverage-value").textContent=n===null?"—":n+"%";$("workspace-progress").hidden=n===null;$("workspace-progress").value=n??0;
+ $("workspace-coverage-note").textContent=(n===null?"No observed replies":c.savedReplies+"/"+c.observedReplies+" observed replies saved")+" · "+c.unknown+" unknown · "+c.ownerGaps+" owner gaps"+(c.truncated?" · capped scan":"");
  const visible=info.lines.slice(0,100),nodes=new Map();
  for(const entry of visible){
   const key=entry.path.join(" "),parent=entry.path.slice(0,-1).join(" "),last=entry.san.split(" ").at(-1)||"Starting position";
@@ -470,6 +473,22 @@ $("database-import").onchange=async()=>{
   $("database-status").textContent=v.id+": "+v.count+" positions · "+v.games+" source games · "+(v.persisted?"saved locally":"session only")+" · "+v.attribution;
  }catch(e){$("database-status").textContent=e.message}finally{$("database-import").value=""}
 };
+function updateWorkspace(){
+ const side=color(),kind=root.length?"pilot":"start";
+ $("workspace-root").textContent=kind==="pilot"?"Three Knights · C46":"Starting position";
+ $("workspace-saved-count").textContent=Object.keys(graph[side]).length+" saved positions";
+ for(const a of document.querySelectorAll("[data-drill]"))a.href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:a.dataset.drill});
+ $("workspace-drill-link").href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:"practice"});
+ for(const b of document.querySelectorAll("[data-side]"))b.setAttribute("aria-pressed",String(b.dataset.side===side));
+}
+for(const b of document.querySelectorAll("[data-tool]"))b.addEventListener("click",()=>{
+ const target=document.querySelector(b.dataset.tool);if(!target)return;
+ if(target instanceof HTMLDetailsElement)target.open=true;
+ target.scrollIntoView({block:"nearest",inline:"nearest"});
+ const focus=target.matches("details")?target.querySelector("summary"):target.querySelector("button,select,a");
+ focus?.focus({preventScroll:true})
+});
+for(const b of document.querySelectorAll("[data-side]"))b.onclick=()=>{if(color()===b.dataset.side)return;$("color").value=b.dataset.side;$("color").dispatchEvent(new Event("change"))};
 updateProviderUI();
 let paused=false;try{paused=localStorage.getItem("chesslab-opening-auto-paused")==="yes"}catch{}
 $("auto").checked=!paused&&!new URLSearchParams(location.search).has("manual");render();

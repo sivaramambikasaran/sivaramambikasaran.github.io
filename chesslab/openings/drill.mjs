@@ -51,4 +51,5 @@ $("drill-hint").onclick=()=>{try{status("Saved alternatives: "+session.hint().jo
 $("drill-confirm").onclick=()=>{const u=pending.find(u=>u.endsWith($("drill-piece").value));if(u)choose(u)};
 $("drill-cancel").onclick=()=>{pending=[];$("drill-promote").hidden=true};
 $("drill-abandon").onclick=()=>{clearTimeout(timer);session=null;selected="";pending=[];$("drill-promote").hidden=true;$("drill-report").textContent="Abandoned without recording a result.";status("Start a new drill when ready.");render()};
+const requested=new URLSearchParams(location.search);for(const [id,key,allowed] of [["drill-color","color",["white","black"]],["drill-root","root",["pilot","start"]],["drill-mode","mode",["practice","exam"]]])if(allowed.includes(requested.get(key)))$(id).value=requested.get(key);
 render();showHistory();
