@@ -57,12 +57,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    wait("document.querySelector('#status')?.textContent.startsWith('Correct')")
    if i==0:click(".cl-next-item")
   assert js("return localStorage.getItem('chesslab-learning-v1')")==old
+  # Obsolete drill is a bookmark redirect, with no new history or progress.
+  legacy=js("return localStorage.getItem('chesslab-opening-drill-v1')")
   go("openings/drill.html?course=white&variation=v&mode=exam")
-  wait("document.querySelector('#drill-name')?.textContent.includes('Two decisions')")
-  click("#drill-start")
-  for u in ("e2e4","g1f3"):
-   wait("document.querySelector('#drill-status')?.textContent==='Your move.'");move(u)
-  wait("document.querySelector('#drill-turn')?.textContent==='Drill complete'")
+  wait("location.pathname.endsWith('/openings/course.html') && document.querySelectorAll('#learning-actions a').length===3")
+  assert js("return [...document.querySelectorAll('#learning-actions a')].map(x=>x.textContent)")==["Relearn","Retrain","Flashcards"]
+  assert count("#drill-start")==0 and js("return localStorage.getItem('chesslab-opening-drill-v1')")==legacy
+  assert js("return localStorage.getItem('chesslab-learning-v1')")==old
   go("openings/course.html?course=white&manage=1")
   # Reacquire a stale handle during initial render; never repeat a successful destructive action.
   wait("document.querySelector('#delete-course') && !document.querySelector('#management').hidden && document.querySelector('[data-section=sec]')")
@@ -83,5 +84,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    wait("document.querySelector('#hint')?.disabled===false && document.querySelectorAll('#board button').length===64")
    click("#hint");assert count(".hint-source")==1 and count(".learning-arrow")==0
    click("#hint");assert count(".learning-arrow")==1
+  # Verify the three specifically reported URLs and the shared header.
+  for route in ("","openings/","openings/studio.html?draft=1&root=start&manual=1"):
+   go(route)
+   wait("document.querySelectorAll('.cl-global-nav a').length===3")
+   assert count(".cl-global-header")==1
+   assert js("return [...document.querySelectorAll('.cl-global-nav a')].map(x=>x.textContent)")==["Courses","Opening repertoire","Create variation"]
+   assert count(".cl-appearance-trigger")==1 and count("a[href*='drill.html']")==0
+   assert js("return document.documentElement.scrollWidth<=innerWidth")
+  print("NATIVE_SAFARI_NAVIGATION_PASS",flush=True)
   print("NATIVE_SAFARI_ACCEPTANCE_PASS",flush=True)
  finally:d.quit()

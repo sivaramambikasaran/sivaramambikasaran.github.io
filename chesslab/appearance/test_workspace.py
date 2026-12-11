@@ -39,7 +39,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 page.locator("#auto").evaluate("(e)=>e.checked=false")
                 page.locator("#color").select_option("black")
                 assert page.locator("#color").input_value()=="black"
-                assert "color=black" in page.locator(".workspace-training [data-drill=exam]").get_attribute("href")
+                assert page.locator("a[href*='drill.html']").count()==0
                 page.locator(".monk-toggle").click()
                 assert not page.locator(".recommendation-panel").is_visible() and page.locator("#board").is_visible()
                 page.keyboard.press("Escape")
@@ -53,13 +53,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         ctx=browser.new_context(viewport={"width":1440,"height":1000})
         page=ctx.new_page()
         page.add_init_script("if(!localStorage.getItem('chesslab-appearance-v1'))localStorage.setItem('chesslab-appearance-v1',JSON.stringify({site:'purple',board:'purple',contrast:'medium',pieces:'cburnett'}))")
-        page.goto(base+"openings/drill.html?color=black&root=start&mode=exam")
+        page.goto(base+"openings/studio.html?manual=1&color=black&root=start")
         page.wait_for_function("document.querySelectorAll('#board button').length===64")
         assert page.evaluate("ChessLabAppearance.get().site")== "magenta"
         assert page.evaluate("ChessLabAppearance.get().board")== "magenta"
-        assert page.locator("#drill-color").input_value()=="black"
-        assert page.locator("#drill-root").input_value()=="start"
-        assert page.locator("#drill-mode").input_value()=="exam"
-        assert page.locator("#drill-abandon").is_disabled()
+        assert page.locator("#color").input_value()=="black"
+        assert page.locator("#board button").first.get_attribute("data-square")=="h1"
+        assert page.locator("a[href*='drill.html']").count()==0
         print("WORKSPACE_PASS",json.dumps(measurements),flush=True)
         browser.close()
