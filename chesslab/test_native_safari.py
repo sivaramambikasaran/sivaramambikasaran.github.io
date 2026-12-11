@@ -2,6 +2,7 @@
 import functools,http.server,threading,os,json
 from pathlib import Path
 from selenium import webdriver
+from selenium.common.exceptions import StaleElementReferenceException,NoSuchElementException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait,Select
 from selenium.webdriver.support import expected_conditions as EC
@@ -15,7 +16,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert d.capabilities.get("browserName","").lower()=="safari",d.capabilities
   print("NATIVE_SAFARI_VERSION",d.capabilities.get("browserVersion"),flush=True)
   d.set_window_size(1000,850)
-  w=WebDriverWait(d,30)
+  w=WebDriverWait(d,30,ignored_exceptions=(StaleElementReferenceException,NoSuchElementException))
   def js(s,*a):return d.execute_script(s,*a)
   def wait(s):return w.until(lambda _:js("return "+s))
   def go(s):d.get(base+s)
@@ -63,8 +64,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    wait("document.querySelector('#drill-status')?.textContent==='Your move.'");move(u)
   wait("document.querySelector('#drill-turn')?.textContent==='Drill complete'")
   go("openings/course.html?course=white&manage=1")
-  # Explicit button label, no positional assumptions.
-  w.until(EC.element_to_be_clickable((By.XPATH,"//section[@data-section='sec']//button[normalize-space()='Delete section']"))).click()
+  # Reacquire a stale handle during initial render; never repeat a successful destructive action.
+  wait("document.querySelector('#delete-course') && !document.querySelector('#management').hidden && document.querySelector('[data-section=sec]')")
+  def click_delete_section(driver):
+   target=driver.find_element(By.XPATH,"//section[@data-section='sec']//button[normalize-space()='Delete section']")
+   if not target.is_displayed() or not target.is_enabled():return False
+   target.click();return True
+  w.until(click_delete_section)
   w.until(EC.alert_is_present()).accept()
   wait("!document.querySelector('[data-section=sec]')")
   go("openings/course.html?course=white")
