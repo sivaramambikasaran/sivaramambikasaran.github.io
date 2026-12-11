@@ -32,16 +32,18 @@ jobs:
           cmp /tmp/pinned-facts.json chesslab/classics/capablanca/local-facts.json
           cmp /tmp/pinned-pgn.pgn chesslab/classics/capablanca/historical-study.pgn
       - run: node chesslab/classics/capablanca/test_oracle.mjs
-      - run: python chesslab/classics/capablanca/probe_larger.py
+      - run: python chesslab/classics/capablanca/verify_reference_facts.py /tmp/capablanca-syzygy
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/test_browser.py
       - run: python chesslab/classics/capablanca/test_recall.py
       - run: python chesslab/classics/capablanca/test_practice.py /tmp/capablanca-syzygy
+      - run: python chesslab/classics/capablanca/test_full_training.py /tmp/capablanca-syzygy
       - uses: actions/upload-artifact@v4
         with:
           name: capablanca-study-pilot
           path: |
             chesslab/classics/capablanca/local-facts.json
-            chesslab/classics/capablanca/remote-seed.json
+            chesslab/classics/capablanca/reference-facts.json
+            chesslab/classics/capablanca/modern-reference.pgn
             chesslab/classics/capablanca/historical-study.pgn
             chesslab/classics/capablanca/study-*.png
