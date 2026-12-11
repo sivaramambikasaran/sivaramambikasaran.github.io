@@ -5,7 +5,7 @@ from urllib.request import Request, urlopen
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://sivaramambikasaran.com/chesslab/"
-paths=["openings/"+p for p in ["index.html","style.css","app.mjs","model.mjs","sources.mjs","analysis-cache.mjs","knowledge-pack.mjs","multi-db.mjs","notices.html"]]
+paths=["openings/"+p for p in ["index.html","style.css","app.mjs","model.mjs","sources.mjs","analysis-cache.mjs","knowledge-pack.mjs","multi-db.mjs","notices.html","interchange.mjs","drill-core.mjs","drill.html","drill.mjs"]]
 paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/vendor").iterdir()) if p.is_file()]
 if (ROOT/"openings/packs").exists():paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/packs").iterdir()) if p.is_file()]
 if (ROOT/"openings/databases").exists():paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/databases").iterdir()) if p.is_file()]

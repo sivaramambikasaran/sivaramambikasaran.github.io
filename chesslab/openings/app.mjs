@@ -70,7 +70,7 @@ function renderTree(){
  const tree=$("tree"),info=walkRepertoire(graph,study,color(),root);
  const openPaths=new Set([...tree.querySelectorAll("details[open]")].map(n=>n.dataset.path));const scroll=tree.scrollTop;
  tree.replaceChildren();
- const c=coverageMetrics(graph,study,color(),root);
+ const c=coverageMetrics(graph,study,color(),root,{report:info});
  $("coverage").textContent=(c.observedReplies?c.savedReplies+"/"+c.observedReplies+" observed opponent replies saved":"No observed-reply denominator")+" · "+c.unknown+" unknown opponent positions · "+c.ownerGaps+" owner gaps · "+c.markedEndpoints+" reachable marked endpoints"+(c.truncated?" · traversal capped":"")+" (sampled, not exhaustive)";
  const visible=info.lines.slice(0,100),nodes=new Map();
  for(const entry of visible){

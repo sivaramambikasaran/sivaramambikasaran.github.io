@@ -68,8 +68,8 @@ export function exportRepertoirePGN(graph,color,root,{maxNodes=20000,maxLines=20
  return {pgn,lines:leaves.length,visited}
 }
 // Distinguish observed-reply coverage from unknown positions and user judgments.
-export function coverageMetrics(graph,study,color,root,{limit=400}={}){
- sideOK(color);const report=walkRepertoire(graph,study,color,root,{limit});
+export function coverageMetrics(graph,study,color,root,{limit=400,report=walkRepertoire(graph,study,color,root,{limit})}={}){
+ sideOK(color);
  const known=new Map(),unknown=new Set(),ownerGaps=new Set(),positions=new Set();
  let markedEndpoints=0,terminal=0,horizon=0,cycles=0;
  for(const l of report.lines){
