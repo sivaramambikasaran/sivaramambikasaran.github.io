@@ -384,6 +384,36 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert planner.evaluate("document.documentElement.scrollWidth<=innerWidth")
         print("DEEP_COVERAGE_PLANNER_PASS",json.dumps({"fixture_requests":len(requests),"saved_reply_ply":22}),flush=True)
         planner.close()
+        # Pointer drag tracks the hand, not native image-drag inertia; all chess
+        # actions still go through the legal move/PGN persistence paths.
+        responsive=browser.new_page(viewport={"width":1280,"height":900})
+        responsive.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['masters'],verify:false}));window.Worker=function(){throw Error('Masters-only must not launch engine')}""")
+        responsive.route("https://explorer.lichess.ovh/**",lambda route:route.fulfill(json={"white":30,"draws":20,"black":50,"moves":[]},headers={"Access-Control-Allow-Origin":"*"}))
+        responsive.goto(url+"?manual=1")
+        responsive.wait_for_function("document.querySelectorAll('#board button').length===64")
+        def center(s):
+            box=responsive.locator('#board [data-square="'+s+'"]').bounding_box()
+            return box["x"]+box["width"]/2,box["y"]+box["height"]/2
+        x,y=center("g8");tx,ty=center("f6")
+        responsive.mouse.move(x,y);responsive.mouse.down();responsive.mouse.move(tx,ty,steps=6)
+        assert responsive.locator(".cl-drag-piece").count()==1
+        ghost=responsive.locator(".cl-drag-piece").bounding_box()
+        assert abs(ghost["x"]+ghost["width"]/2-tx)<2 and abs(ghost["y"]+ghost["height"]/2-ty)<2
+        start=time.monotonic();responsive.mouse.up()
+        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 / 30')")
+        assert responsive.locator('#board [data-square=f6] img').count()==1
+        assert responsive.locator(".cl-drag-piece").count()==0
+        drag_ms=round(1000*(time.monotonic()-start),1)
+        responsive.locator("#back").click()
+        responsive.locator("#reply-speed").select_option("fast")
+        start=time.monotonic();responsive.locator("#auto").check()
+        responsive.wait_for_function("document.querySelector('#horizon').textContent.startsWith('6 / 30')")
+        reply_ms=round(1000*(time.monotonic()-start),1)
+        assert "Fast reply — saved repertoire" in responsive.locator("#last-reply").inner_text()
+        assert reply_ms<500,reply_ms
+        assert responsive.evaluate("getComputedStyle(document.querySelector('#board button')).transitionDuration==='0s'")
+        print("DIRECT_BOARD_INPUT_PASS",json.dumps({"drag_drop_ms":drag_ms,"fast_saved_reply_ms":reply_ms}),flush=True)
+        responsive.close()
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)
