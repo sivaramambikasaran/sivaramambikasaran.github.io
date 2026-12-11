@@ -2,7 +2,7 @@
   "chapter": 3,
   "edition": 1921,
   "source": "https://en.wikisource.org/wiki/Index:Chess_fundamentals_(IA_chessfundamental00capa).pdf",
-  "status": "candidate; original diagram cross-check outstanding for examples 43 and 46",
+  "status": "candidate; all seven diagrams visually cross-checked; independent legality and source audit pending",
   "sections": [
     {
       "number": 17,
@@ -24,7 +24,7 @@
       "section": 17,
       "page": 68,
       "title": "Double rooks on the open file",
-      "fen": "2kr4/ppp1qp2/4bQ2/6r1/4P3/N1P5/PP4P1/R1B2RK1 b - - 0 1",
+      "fen": "2kr4/ppp1qp2/4bQ2/8/3P2r1/N1P5/PP4P1/R1B2RK1 b - - 0 1",
       "line": [
         "Rdg8",
         "Rf2",
@@ -112,7 +112,7 @@
       "section": 18,
       "page": 71,
       "title": "Two knights attack the king",
-      "fen": "4r2r/p1pb1ppk/2ppn2p/1q3N1N/4PPP1/1P3Q2/4R2P/3R2K1 w - - 0 1",
+      "fen": "4r2r/p1pb1ppk/2ppn2p/1q3N1N/4PPP1/1P2Q3/4R2P/2R3K1 w - - 0 1",
       "line": [
         "Nfxg7",
         "Nc5",
