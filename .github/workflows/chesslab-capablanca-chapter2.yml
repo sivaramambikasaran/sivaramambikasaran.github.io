@@ -1,0 +1,21 @@
+name: ChessLab Capablanca Chapter II candidate
+on:
+  pull_request:
+    paths: ['chesslab/classics/capablanca/**','.github/workflows/chesslab-capablanca-chapter2.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-chess==1.999
+      - run: python chesslab/classics/capablanca/verify_chapter2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter2-candidate-pgn
+          path: chesslab/classics/capablanca/chapter2-historical.pgn

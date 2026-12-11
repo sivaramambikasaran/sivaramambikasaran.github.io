@@ -1,0 +1,883 @@
+{
+  "edition": "José R. Capablanca, Chess Fundamentals, New York: Harcourt, Brace and Company, 1921 (English original)",
+  "scanIndex": "https://en.wikisource.org/wiki/Index:Chess_fundamentals_(IA_chessfundamental00capa).pdf",
+  "scanSha1": "9f83ae386b05a34f443e5c4452008937e744a7fe",
+  "sections": [
+    {
+      "number": 9,
+      "title": "A Cardinal Principle",
+      "page": 35,
+      "recordCount": 1,
+      "status": "candidate"
+    },
+    {
+      "number": 10,
+      "title": "A Classical Ending",
+      "page": 37,
+      "recordCount": 1,
+      "status": "candidate"
+    },
+    {
+      "number": 11,
+      "title": "Obtaining a Passed Pawn",
+      "page": 40,
+      "recordCount": 2,
+      "status": "candidate"
+    },
+    {
+      "number": 12,
+      "title": "How to Find Out Which Pawn Will Be First to Queen",
+      "page": 41,
+      "recordCount": 1,
+      "status": "candidate"
+    },
+    {
+      "number": 13,
+      "title": "The Opposition",
+      "page": 43,
+      "recordCount": 3,
+      "status": "candidate"
+    },
+    {
+      "number": 14,
+      "title": "The Relative Value of Knight and Bishop",
+      "page": 50,
+      "recordCount": 11,
+      "status": "candidate"
+    },
+    {
+      "number": 15,
+      "title": "How to Mate with a Knight and a Bishop",
+      "page": 59,
+      "recordCount": 1,
+      "status": "candidate"
+    },
+    {
+      "number": 16,
+      "title": "Queen against Rook",
+      "page": 62,
+      "recordCount": 3,
+      "status": "candidate"
+    }
+  ],
+  "records": [
+    {
+      "id": "CF1921-II-9-22",
+      "example": 22,
+      "section": 9,
+      "pages": [
+        35
+      ],
+      "diagram": 51,
+      "title": "One pawn restrains two",
+      "fen": "8/p5p1/7p/6k1/8/7K/PP5P/8 w - - 0 1",
+      "line": [
+        "a4",
+        "a5",
+        "Kg2",
+        "Kf4",
+        "b4",
+        "axb4",
+        "a5",
+        "b3",
+        "a6",
+        "b2",
+        "a7",
+        "b1=Q",
+        "a8=Q",
+        "Qe4+",
+        "Qxe4+",
+        "Kxe4"
+      ],
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "b4"
+          ],
+          "note": "Drawing recommendation."
+        }
+      ],
+      "lesson": "Advance the unopposed pawn; the historical error allows a single pawn to restrain two.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-10-23",
+      "example": 23,
+      "section": 10,
+      "pages": [
+        37
+      ],
+      "diagram": 53,
+      "title": "Reserve tempi",
+      "fen": "8/6p1/7p/8/4k3/8/6KP/8 w - - 0 1",
+      "line": [
+        "Kg3",
+        "Ke3",
+        "Kg2",
+        "Kf4",
+        "Kf2",
+        "Kg4",
+        "Kg2",
+        "Kh4",
+        "Kg1",
+        "Kh3",
+        "Kh1",
+        "h5",
+        "Kg1",
+        "h4",
+        "Kh1",
+        "g5",
+        "Kg1",
+        "g4",
+        "Kh1",
+        "g3",
+        "hxg3",
+        "hxg3",
+        "Kg1",
+        "g2",
+        "Kf2",
+        "Kh2"
+      ],
+      "alternatives": [
+        {
+          "at": 2,
+          "line": [
+            "Kg4",
+            "Kf2",
+            "h4",
+            "g6"
+          ],
+          "note": "Alternative."
+        },
+        {
+          "at": 20,
+          "line": [
+            "Kg1",
+            "g2"
+          ],
+          "note": "Alternative to capture."
+        }
+      ],
+      "lesson": "Black uses king activity, advances the h-pawn, then times the g-pawn advance.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-11-24",
+      "example": 24,
+      "section": 11,
+      "pages": [
+        40
+      ],
+      "diagram": 56,
+      "title": "Central pawn breakthrough",
+      "fen": "8/ppp4k/8/PPP5/8/8/8/7K w - - 0 1",
+      "line": [
+        "b6",
+        "axb6",
+        "c6",
+        "bxc6",
+        "a6"
+      ],
+      "alternatives": [
+        {
+          "at": 1,
+          "line": [
+            "cxb6",
+            "a6"
+          ],
+          "note": "Other capture."
+        }
+      ],
+      "lesson": "The central pawn sacrifice creates a passed wing pawn.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-11-24-b",
+      "example": 24,
+      "section": 11,
+      "pages": [
+        40
+      ],
+      "diagram": 56,
+      "title": "Black to move — exchange",
+      "fen": "8/ppp4k/8/PPP5/8/8/8/7K b - - 0 1",
+      "line": [
+        "b6",
+        "cxb6",
+        "cxb6",
+        "axb6",
+        "axb6"
+      ],
+      "alternatives": [],
+      "lesson": "The central pawn sacrifice creates a passed wing pawn.",
+      "editorial": "Alternate side-to-move illustration.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-12-25",
+      "example": 25,
+      "section": 12,
+      "pages": [
+        41
+      ],
+      "diagram": 57,
+      "title": "Pawn race",
+      "fen": "8/p5kp/8/1P6/8/1K6/P7/8 w - - 0 1",
+      "line": [
+        "a4",
+        "h5",
+        "a5",
+        "h4",
+        "b6",
+        "axb6",
+        "a6",
+        "h3",
+        "a7",
+        "h2",
+        "a8=Q"
+      ],
+      "alternatives": [],
+      "lesson": "Count the promotion tempi and whether the new queen controls the opposing promotion square.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-13-26",
+      "example": 26,
+      "section": 13,
+      "pages": [
+        43
+      ],
+      "diagram": 59,
+      "title": "Close opposition",
+      "fen": "8/8/4k3/1p5p/1P2K2P/8/8/8 w - - 0 1",
+      "line": [
+        "Kd4",
+        "Kd6"
+      ],
+      "alternatives": [
+        {
+          "at": 1,
+          "line": [
+            "Kf5"
+          ],
+          "note": "Black passes instead."
+        }
+      ],
+      "lesson": "The king can deny passage through opposition.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-13-27",
+      "example": 27,
+      "section": 13,
+      "pages": [
+        45
+      ],
+      "diagram": 61,
+      "title": "Distant opposition",
+      "fen": "4k3/8/8/1p5p/1P5P/8/8/4K3 w - - 0 1",
+      "line": [
+        "Ke2",
+        "Ke7",
+        "Ke3",
+        "Ke6",
+        "Ke4",
+        "Kf6",
+        "Kf4",
+        "Kg6",
+        "Ke5",
+        "Kg7"
+      ],
+      "alternatives": [
+        {
+          "at": 7,
+          "line": [
+            "Ke6",
+            "Kg5"
+          ],
+          "note": "Alternative defence."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Kd8",
+            "Kf3",
+            "Ke7",
+            "Ke3"
+          ],
+          "note": "Waiting-move variation."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Kd8",
+            "Kd3",
+            "Kd7"
+          ],
+          "note": "Loss of opposition."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Kd8",
+            "Ke3",
+            "Ke7"
+          ],
+          "note": "Loss of opposition."
+        }
+      ],
+      "lesson": "Maintain opposition rather than rushing past the other king.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-13-28",
+      "example": 28,
+      "section": 13,
+      "pages": [
+        48
+      ],
+      "diagram": 64,
+      "title": "Defensive distant opposition",
+      "fen": "8/8/8/4p1p1/8/5P2/6K1/3k4 w - - 0 1",
+      "line": [
+        "Kh1",
+        "Kd2",
+        "Kh2",
+        "Kd3",
+        "Kh3",
+        "Ke2",
+        "Kg2",
+        "Ke3",
+        "Kg3",
+        "Kd4",
+        "Kg4"
+      ],
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Kf1",
+            "Kd2",
+            "Kf2",
+            "Kd3"
+          ],
+          "note": "Close opposition fails."
+        },
+        {
+          "at": 1,
+          "line": [
+            "g4",
+            "Kg2",
+            "Kd2",
+            "fxg4",
+            "e4"
+          ],
+          "note": "Alternative pawn advance."
+        },
+        {
+          "at": 1,
+          "line": [
+            "g4",
+            "Kg2",
+            "gxf3+",
+            "Kxf3"
+          ],
+          "note": "Exchange branch."
+        }
+      ],
+      "lesson": "Distant opposition holds the inferior pawn ending.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-29",
+      "example": 29,
+      "section": 14,
+      "pages": [
+        50
+      ],
+      "diagram": 66,
+      "title": "Two knights alone",
+      "fen": "k7/8/1K1NN3/8/8/8/8/8 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "Two knights cannot force mate against a lone king; this does not mean cooperative mate is impossible.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-29-pawn",
+      "example": 29,
+      "section": 14,
+      "pages": [
+        50
+      ],
+      "diagram": 66,
+      "title": "Two knights with a defending pawn",
+      "fen": "k7/8/1K1N4/7p/7N/8/8/8 w - - 0 1",
+      "line": [
+        "Ng6",
+        "h4",
+        "Ne5",
+        "h3",
+        "Nc6",
+        "h2",
+        "Nb5",
+        "h1=Q",
+        "Nc7#"
+      ],
+      "alternatives": [],
+      "lesson": "The pawn supplies a move that prevents stalemate.",
+      "editorial": "Second original diagram.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-30",
+      "example": 30,
+      "section": 14,
+      "pages": [
+        51
+      ],
+      "diagram": 67,
+      "title": "Wrong bishop and rook pawn",
+      "fen": "7k/8/8/6K1/8/3B4/7P/8 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "The bishop cannot control the promotion corner.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-31",
+      "example": 31,
+      "section": 14,
+      "pages": [
+        52
+      ],
+      "diagram": 68,
+      "title": "Knight mate with defending pawns",
+      "fen": "8/8/5Np1/8/8/7p/5K2/7k b - - 0 1",
+      "line": [
+        "Kh2",
+        "Ng4+",
+        "Kh1",
+        "Kf1",
+        "g5",
+        "Kf2",
+        "h2",
+        "Ne3",
+        "g4",
+        "Nf1",
+        "g3+",
+        "Nxg3#"
+      ],
+      "alternatives": [],
+      "lesson": "The opposing pawns supply waiting moves that avert stalemate.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-32",
+      "example": 32,
+      "section": 14,
+      "pages": [
+        53
+      ],
+      "diagram": 69,
+      "title": "Bishop restricts knight",
+      "fen": null,
+      "line": [],
+      "alternatives": [],
+      "lesson": "The source diagram has no kings: the bishop restricts knight mobility. It is not a legal game position.",
+      "editorial": "Original mobility diagram, not a game.",
+      "exact": false,
+      "diagramOnly": {
+        "a5": "wN",
+        "d5": "bB"
+      }
+    },
+    {
+      "id": "CF1921-II-14-33",
+      "example": 33,
+      "section": 14,
+      "pages": [
+        54
+      ],
+      "diagram": 70,
+      "title": "Blocked pawn structure",
+      "fen": "4k3/3n4/2p5/1pPp4/pP1P4/P7/8/2B1K3 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "Closed structures and pawns restricting a bishop can favour a knight.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-34",
+      "example": 34,
+      "section": 14,
+      "pages": [
+        55
+      ],
+      "diagram": 71,
+      "title": "Pawns on one wing",
+      "fen": "4k3/3n1ppp/8/8/8/8/5PPP/2B1K3 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "Capablanca considers this balanced ending drawable.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-35",
+      "example": 35,
+      "section": 14,
+      "pages": [
+        56
+      ],
+      "diagram": 72,
+      "title": "Pawns on both wings",
+      "fen": "4k3/pppn1ppp/8/8/8/8/PPP2PPP/2B1K3 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "Long-range mobility helps the bishop on both wings.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-36",
+      "example": 36,
+      "section": 14,
+      "pages": [
+        56
+      ],
+      "diagram": 72,
+      "title": "Opposing pawn majorities",
+      "fen": "4k3/pppn1pp1/8/8/8/8/1PP2PPP/2B1K3 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "The bishop can move between opposing majorities.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-37",
+      "example": 37,
+      "section": 14,
+      "pages": [
+        57
+      ],
+      "diagram": 73,
+      "title": "Distant passed pawns",
+      "fen": "4k3/pppn1p2/8/8/8/8/2P2PPP/2B1K3 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "Long-range control helps the bishop address passed pawns.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-14-38",
+      "example": 38,
+      "section": 14,
+      "pages": [
+        58
+      ],
+      "diagram": 74,
+      "title": "Asymmetric pawn structure",
+      "fen": "4k3/p1pn1p2/8/8/8/8/2P2P1P/2B1K3 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "Activate the king and calculate safe advances of passed pawns.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": false
+    },
+    {
+      "id": "CF1921-II-15-39",
+      "example": 39,
+      "section": 15,
+      "pages": [
+        59
+      ],
+      "diagram": 75,
+      "title": "Bishop and knight mate",
+      "fen": "4k3/8/8/8/8/8/8/2B1K1N1 w - - 0 1",
+      "line": [
+        "Ke2",
+        "Kd7",
+        "Kd3",
+        "Kc6",
+        "Bf4",
+        "Kd5",
+        "Ne2",
+        "Kc5",
+        "Nc3",
+        "Kb4",
+        "Kd4",
+        "Ka5",
+        "Kc5",
+        "Ka6",
+        "Kc6",
+        "Ka7",
+        "Nd5",
+        "Ka8",
+        "Nb6+",
+        "Ka7",
+        "Bc7",
+        "Ka6",
+        "Bb8",
+        "Ka5",
+        "Nd5",
+        "Ka4",
+        "Kc5",
+        "Kb3",
+        "Nb4",
+        "Kc3",
+        "Bf4",
+        "Kb3",
+        "Be5",
+        "Ka4",
+        "Kc4",
+        "Ka5",
+        "Bc7+",
+        "Ka4",
+        "Nd3",
+        "Ka3",
+        "Bb6",
+        "Ka4",
+        "Nb2+",
+        "Ka3",
+        "Kc3",
+        "Ka2",
+        "Kc2",
+        "Ka3",
+        "Bc5+",
+        "Ka2",
+        "Nd3",
+        "Ka1",
+        "Bb4",
+        "Ka2",
+        "Nc1+",
+        "Ka1",
+        "Bc3#"
+      ],
+      "alternatives": [
+        {
+          "at": 26,
+          "line": [
+            "Be5",
+            "Kb3",
+            "Ne3"
+          ],
+          "note": "Alternative on move 14."
+        }
+      ],
+      "lesson": "Drive the defender to an edge and then to a corner of the bishop's colour.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": true
+    },
+    {
+      "id": "CF1921-II-16-40",
+      "example": 40,
+      "section": 16,
+      "pages": [
+        62
+      ],
+      "diagram": 78,
+      "title": "Queen against rook — triangulation",
+      "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+      "line": [
+        "Qe5+",
+        "Ka8",
+        "Qa1+",
+        "Kb8",
+        "Qa5",
+        "Rb3",
+        "Qe5+",
+        "Ka8",
+        "Qh8+",
+        "Ka7",
+        "Qg7+",
+        "Ka8",
+        "Qg8+",
+        "Rb8",
+        "Qa2#"
+      ],
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Qa6",
+            "Rc7+",
+            "Kb6",
+            "Rc6+",
+            "Kxc6"
+          ],
+          "note": "Stalemate trap."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Ka7",
+            "Qa1+",
+            "Kb8",
+            "Qa5"
+          ],
+          "note": "Alternate king move."
+        },
+        {
+          "at": 5,
+          "line": [
+            "Rb1",
+            "Qe5+",
+            "Ka7"
+          ],
+          "note": "Question left to the student."
+        }
+      ],
+      "lesson": "Transfer the move to the defender and avoid stalemate.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": true
+    },
+    {
+      "id": "CF1921-II-16-41",
+      "example": 41,
+      "section": 16,
+      "pages": [
+        64
+      ],
+      "diagram": 80,
+      "title": "Queen against rook — detached rook",
+      "fen": "8/k7/2K5/4Q3/8/8/8/1r6 w - - 0 1",
+      "line": [],
+      "alternatives": [],
+      "lesson": "Restrict escape squares and prevent useful rook interpositions.",
+      "editorial": "No prescribed historical line; White-to-move is a display convention unless specified. Historical qualitative judgement is not an exact result.",
+      "exact": true
+    },
+    {
+      "id": "CF1921-II-16-42",
+      "example": 42,
+      "section": 16,
+      "pages": [
+        64
+      ],
+      "diagram": 80,
+      "title": "Queen against rook — difficult defence",
+      "fen": "8/5rk1/8/5Q1K/8/8/8/8 w - - 0 1",
+      "line": [
+        "Qg5+",
+        "Kh8",
+        "Qe5+",
+        "Kh7",
+        "Kg5",
+        "Rh7",
+        "Qe4+",
+        "Kg8",
+        "Qc4+",
+        "Kh7",
+        "Kf6",
+        "Rg7",
+        "Qh4+",
+        "Kg8",
+        "Qh5"
+      ],
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Qe5+",
+            "Kf8",
+            "Kg6",
+            "Rd7",
+            "Qe6",
+            "Rg7+",
+            "Kf6",
+            "Rg6+"
+          ],
+          "note": "Difficult checking sequence."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Kh7",
+            "Qg6+",
+            "Kh8",
+            "Kh6"
+          ],
+          "note": "Alternative retreat."
+        },
+        {
+          "at": 5,
+          "line": [
+            "Rg7+",
+            "Kf6"
+          ],
+          "note": "Alternate rook check."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Kf8",
+            "Qd8+",
+            "Kg7",
+            "Kg5",
+            "Rf3",
+            "Qd4+",
+            "Kf8",
+            "Kg6",
+            "Rg3+",
+            "Kf6",
+            "Rf3+",
+            "Ke6",
+            "Rh3",
+            "Qf4+"
+          ],
+          "note": "Second main branch."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Kf8",
+            "Qd8+",
+            "Kg7",
+            "Kg5",
+            "Kh7",
+            "Qd4",
+            "Rg7+",
+            "Kf6"
+          ],
+          "note": "Alternate king retreat."
+        },
+        {
+          "at": 1,
+          "line": [
+            "Kf8",
+            "Qd8+",
+            "Kg7",
+            "Kg5",
+            "Rf3",
+            "Qd4+",
+            "Kf8",
+            "Qd6+",
+            "Kg7",
+            "Qe5+",
+            "Kf8",
+            "Kg6"
+          ],
+          "note": "Alternative queen checks."
+        }
+      ],
+      "lesson": "Use long-range checks and constrain the rook.",
+      "editorial": "Transcribed historical illustration, not necessarily optimal.",
+      "exact": true
+    }
+  ]
+}
