@@ -31,7 +31,7 @@ function row(c,ch,s,v){const a=el("article",null,"variation-row");a.dataset.vari
 function addTraining(out,c,q={}){const a=el("div",null,"course-actions");a.append(learningLink(c,"learn",q),learningLink(c,"train",q),flashLink(c,q));out.append(a)}
 function render(){try{
  const c=locate(readCourses(),cid);$("course-name").textContent=c.name;$("course-count").textContent=c.color+" · "+c.chapters.length+" chapters · "+flatten(c).length+" saved variations";
- const p=ChessLabLearning.summary("repertoire:"+c.id,repertoireItems(c));$("learning-progress").textContent=p.learned+" learned · "+p.unlearned+" not learned · "+p.trained+" trained · "+p.untrained+" not trained";
+ try{const p=ChessLabLearning.summary("repertoire:"+c.id,repertoireItems(c));$("learning-progress").textContent=p.learned+" learned · "+p.unlearned+" not learned · "+p.trained+" trained · "+p.untrained+" not trained"}catch{$("learning-progress").textContent="Progress unavailable"}
  $("learning-actions").replaceChildren();if(!manage)$("learning-actions").append(learningLink(c,"learn"),learningLink(c,"train"),flashLink(c));
  $("manage-link").textContent=manage?"Return to learning":"Manage repertoire";$("manage-link").href="course.html?"+new URLSearchParams({course:cid,...(!manage?{manage:"1"}:{})});
  $("management").hidden=!manage;$("legacy").hidden=!manage;$("add-course-variation").href=addLink(c).href;
@@ -40,7 +40,7 @@ function render(){try{
  if(all&&manage){for(const {v,ch,s} of flatten(c))root.append(row(c,ch,s,v));if(!flatten(c).length)root.append(el("p","No saved variations yet."));return}
  if(c.variations?.length||manage){const loose=el("section",null,"course-chapter");loose.append(el("h2","Course-level variations"));if(manage)loose.append(addLink(c));for(const v of c.variations||[])loose.append(row(c,null,null,v));root.append(loose)}
  for(const ch of c.chapters){
-  const a=el("article",null,"course-chapter");a.dataset.chapter=ch.id;const n=ChessLabLearning.summary("repertoire:"+c.id,repertoireItems(c).filter(x=>x.chapterId===ch.id));a.append(el("h2",ch.name),el("p",n.learned+"/"+n.total+" learned · "+n.trained+"/"+n.total+" trained","progress-label"));
+  const a=el("article",null,"course-chapter");a.dataset.chapter=ch.id;let progress="Progress unavailable";try{const n=ChessLabLearning.summary("repertoire:"+c.id,repertoireItems(c).filter(x=>x.chapterId===ch.id));progress=n.learned+"/"+n.total+" learned · "+n.trained+"/"+n.total+" trained"}catch{}a.append(el("h2",ch.name),el("p",progress,"progress-label"));
   if(!manage)addTraining(a,c,{chapter:ch.id});
   else {const bar=el("div",null,"course-actions");bar.append(addLink(c,ch),button("Rename chapter",()=>{const n=ask("Chapter name",ch.name);if(n)edit(cc=>cc.chapters.find(x=>x.id===ch.id).name=n)}),button("Add section",()=>{const n=ask("Section name");if(n)edit(cc=>cc.chapters.find(x=>x.id===ch.id).sections.push({id:crypto.randomUUID(),name:n,variations:[]}))}),button("Delete chapter",()=>{if(confirm("Delete this chapter and its sections? All their variations will move to the course level."))edit((_,d)=>deleteChapter(d,cid,ch.id))}));a.append(bar)}
   for(const v of ch.variations||[])a.append(row(c,ch,null,v));

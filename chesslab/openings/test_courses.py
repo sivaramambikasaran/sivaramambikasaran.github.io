@@ -22,7 +22,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
   assert p.evaluate("localStorage.getItem('chesslab-opening-studio-v1')") is None
   p.locator("#course-save").click();p.locator("#save-name").fill("Main variation");p.locator("#save-form button[type=submit]").click()
-  p.locator("#course-return").click();p.locator("#manage-link").click();p.locator("#all-variations").click()
+  p.wait_for_url("**/studio.html?course=white&variation=**");p.locator("#course-return").click();p.locator("#manage-link").click();p.locator("#all-variations").click()
   assert p.locator(".variation-row").count()==1 and "Najdorf / English Attack" in p.locator(".variation-row").inner_text()
   assert "1. e4 c5 2. Nf3 d6" in p.locator(".variation-row").inner_text()
   vid=p.locator(".variation-row").get_attribute("data-variation")

@@ -1,0 +1,27 @@
+name: ChessLab flexible repertoire acceptance
+on:
+  pull_request:
+    paths: ['chesslab/openings/**','chesslab/learning/**','chesslab/catalogue.js']
+  push:
+    branches: [chesslab/flexible-repertoire]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node chesslab/openings/test-flexible-repertoire.mjs
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/openings/test_flexible_repertoire.py
+      - run: python chesslab/openings/test_courses.py
+      - run: python chesslab/learning/test_flashcards.py
+      - run: python chesslab/test_catalogue.py
