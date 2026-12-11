@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {TrainingEngine,PACK_VERSION} from "./middlegame-cache.mjs";
+const fen="7k/8/8/8/8/8/6Q1/6K1 w - - 0 1",a={depth:14,version:"Stockfish 19 test",kind:"cp",value:100,uci:"g2g7",pv:["g2g7"]};
+let calls=0;const backend={search:async(f,o)=>{calls++;return {...a,depth:o.depth,uci:o.restrict||a.uci,pv:[o.restrict||a.uci]}},dispose(){}};
+const e=new TrainingEngine({engine:backend,pack:{schema:PACK_VERSION,facts:[[fen,14,"",a]],policies:[]}});
+assert.equal((await e.search(fen,{depth:14})).uci,a.uci);assert.equal(calls,0);
+assert.equal((await e.grade(fen,"g2g7",{depth:14})).accepted,true);
+await e.search(fen,{depth:10});await e.search(fen,{depth:10});assert.equal(calls,1);
+await e.search(fen,{depth:14,restrict:"g2g6"});await e.search(fen,{depth:14,restrict:"g2g6"});assert.equal(calls,2);
+const abort=new AbortController();abort.abort();await assert.rejects(e.search(fen,{depth:14,signal:abort.signal}),/Cancelled/);
+assert.equal(e.stats().hits,4);assert.equal(e.stats().misses,2);
+console.log("MIDDLEGAME_CACHE_UNIT_PASS");

@@ -1,0 +1,414 @@
+{
+  "chapter": 3,
+  "edition": 1921,
+  "source": "https://en.wikisource.org/wiki/Index:Chess_fundamentals_(IA_chessfundamental00capa).pdf",
+  "status": "Independently verified selected historical lines; modern goals conditional on actual play.",
+  "sections": [
+    {
+      "number": 17,
+      "title": "Attacking without the aid of Knights",
+      "page": 68
+    },
+    {
+      "number": 18,
+      "title": "Attacking with Knights as a Prominent Force",
+      "page": 71
+    },
+    {
+      "number": 19,
+      "title": "Winning by Indirect Attack",
+      "page": 73
+    }
+  ],
+  "records": [
+    {
+      "id": "CF1921-III-17-43",
+      "example": 43,
+      "section": 17,
+      "page": 68,
+      "title": "Double rooks on the open file",
+      "fen": "2kr4/ppp1qp2/4bQ2/8/3P2r1/N1P5/PP4P1/R1B2RK1 b - - 0 1",
+      "line": [
+        "Rdg8",
+        "Rf2",
+        "Rxg2+",
+        "Kf1",
+        "Bc4+",
+        "Nxc4",
+        "Rg1#"
+      ],
+      "variations": [
+        [
+          "Rdg8",
+          "Qxe7",
+          "Rxg2+",
+          "Kh1",
+          "Bd5"
+        ]
+      ],
+      "lesson": "Coordinate both rooks and bishop; material deficit is secondary to mating threats.",
+      "goal": "mate",
+      "horizon": 4,
+      "materialGain": 2,
+      "pages": [
+        68
+      ],
+      "diagram": 84,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Rdg8",
+            "Qxe7",
+            "Rxg2+",
+            "Kh1",
+            "Bd5"
+          ]
+        }
+      ],
+      "editorial": "",
+      "goalText": "Complete checkmate if it can be forced; otherwise assess four decisions and preservation of the initial engine evaluation. A historical mating line is not a guarantee of mate against every defence."
+    },
+    {
+      "id": "CF1921-III-17-44",
+      "example": 44,
+      "section": 17,
+      "page": 69,
+      "title": "Deflect the queen before the rook attack",
+      "fen": "kr2r3/pRp3pp/Q1P5/5R2/Pp1q4/3pp2P/6PK/8 w - - 0 1",
+      "line": [
+        "Rxa7+",
+        "Qxa7",
+        "Ra5"
+      ],
+      "variations": [
+        [
+          "Ra5",
+          "Qf4+"
+        ]
+      ],
+      "lesson": "Remove the queen's checking resource before attacking the king. The source ends with an unspecified black move and mate.",
+      "goal": "mate",
+      "horizon": 3,
+      "materialGain": 2,
+      "pages": [
+        69
+      ],
+      "diagram": 85,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Ra5",
+            "Qf4+"
+          ]
+        }
+      ],
+      "editorial": "The source stops at Ra5, with the defender's next move unspecified.",
+      "goalText": "Complete the mating attack against modern replies; a horizon alone is not success."
+    },
+    {
+      "id": "CF1921-III-17-45",
+      "example": 45,
+      "section": 17,
+      "page": 70,
+      "title": "Exchange sacrifice and material recovery",
+      "fen": "3q1kn1/r5p1/1ppr1pQn/p2ppP2/P3P2R/1BPPB3/1P3PK1/7R w - - 0 1",
+      "line": [
+        "Rxh6",
+        "gxh6",
+        "Bxh6+",
+        "Ke7",
+        "Qh7+",
+        "Ke8",
+        "Qxg8+",
+        "Kd7",
+        "Qh7+",
+        "Qe7",
+        "Bf8",
+        "Qxh7",
+        "Rxh7+",
+        "Ke8",
+        "Rxa7"
+      ],
+      "variations": [
+        [
+          "Rxh6",
+          "gxh6",
+          "Bxh6+",
+          "Nxh6",
+          "Rxh6"
+        ]
+      ],
+      "lesson": "Use the exposed king to win material before the defence consolidates.",
+      "goal": "material",
+      "horizon": 8,
+      "materialGain": 2,
+      "pages": [
+        70
+      ],
+      "diagram": 86,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Rxh6",
+            "gxh6",
+            "Bxh6+",
+            "Nxh6",
+            "Rxh6"
+          ]
+        }
+      ],
+      "editorial": "",
+      "goalText": "Recover at least two material units with a favourable engine assessment after the defence responds."
+    },
+    {
+      "id": "CF1921-III-18-46",
+      "example": 46,
+      "section": 18,
+      "page": 71,
+      "title": "Two knights attack the king",
+      "fen": "4r2r/p1pb1ppk/2ppn2p/1q3N1N/4PPP1/1P2Q3/4R2P/2R3K1 w - - 0 1",
+      "line": [
+        "Nfxg7",
+        "Nc5",
+        "Nxe8"
+      ],
+      "variations": [
+        [
+          "Nfxg7",
+          "Nxg7",
+          "Nf6+",
+          "Kg6",
+          "Nxd7",
+          "f6",
+          "e5",
+          "Kf7",
+          "Nxf6",
+          "Re7",
+          "Ne4"
+        ]
+      ],
+      "lesson": "Keep the attack active despite the pawn deficit; compare the stronger defensive branch.",
+      "goal": "material",
+      "horizon": 6,
+      "materialGain": 2,
+      "pages": [
+        71
+      ],
+      "diagram": 87,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Nfxg7",
+            "Nxg7",
+            "Nf6+",
+            "Kg6",
+            "Nxd7",
+            "f6",
+            "e5",
+            "Kf7",
+            "Nxf6",
+            "Re7",
+            "Ne4"
+          ]
+        }
+      ],
+      "editorial": "The text describes the rook capture and gives a stronger defensive branch.",
+      "goalText": "Recover at least two material units with a favourable engine assessment, or finish the decision horizon with a separate precision assessment."
+    },
+    {
+      "id": "CF1921-III-18-47",
+      "example": 47,
+      "section": 18,
+      "page": 72,
+      "title": "The bishop sacrifice and knight check",
+      "fen": "r1bq1rk1/pp2nppp/4p3/2n5/8/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 1",
+      "line": [
+        "Bxh7+",
+        "Kxh7",
+        "Ng5+",
+        "Kg6",
+        "Qg4",
+        "f5",
+        "Qg3",
+        "Kh6"
+      ],
+      "variations": [
+        [
+          "Bxh7+",
+          "Kxh7",
+          "Ng5+",
+          "Kh6",
+          "Nxf7+"
+        ],
+        [
+          "Bxh7+",
+          "Kxh7",
+          "Ng5+",
+          "Kg8",
+          "Qh5"
+        ]
+      ],
+      "lesson": "Use the knight and queen to sustain the attack after the bishop sacrifice. The historical excerpt ends before the game result.",
+      "goal": "pressure",
+      "horizon": 4,
+      "materialGain": 2,
+      "pages": [
+        72
+      ],
+      "diagram": 88,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Bxh7+",
+            "Kxh7",
+            "Ng5+",
+            "Kh6",
+            "Nxf7+"
+          ]
+        },
+        {
+          "at": 0,
+          "line": [
+            "Bxh7+",
+            "Kxh7",
+            "Ng5+",
+            "Kg8",
+            "Qh5"
+          ]
+        }
+      ],
+      "editorial": "",
+      "goalText": "Sustain favourable attacking prospects, either a found forced mate or at least +100 cp while maintaining the initial evaluation. Strong defence may prevent this."
+    },
+    {
+      "id": "CF1921-III-19-48",
+      "example": 48,
+      "section": 19,
+      "page": 73,
+      "title": "Queenside pressure and the exchange",
+      "fen": "2r1r1k1/2p2pbp/2ppq1p1/8/2n1P3/2N2P2/PPPBQ1PP/1R3RK1 b - - 0 1",
+      "line": [
+        "Ra8",
+        "a4",
+        "Nxd2",
+        "Qxd2",
+        "Qc4",
+        "Rfd1",
+        "Reb8",
+        "Qe3",
+        "Rb4",
+        "Qg5",
+        "Bd4+",
+        "Kh1",
+        "Rab8",
+        "Rxd4",
+        "Qxd4",
+        "Rd1",
+        "Qc4"
+      ],
+      "variations": [
+        [
+          "Ra8",
+          "b3",
+          "Nxd2",
+          "Qxd2",
+          "Ra3"
+        ],
+        [
+          "Ra8",
+          "a4",
+          "Nxd2",
+          "Qxd2",
+          "Qc4",
+          "Rfd1",
+          "Bxc3"
+        ]
+      ],
+      "lesson": "Coordinate rooks, queen and bishop against queenside weaknesses; seek material recovery rather than an immediate mate.",
+      "goal": "material",
+      "horizon": 9,
+      "materialGain": 1,
+      "pages": [
+        73
+      ],
+      "diagram": 89,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Ra8",
+            "b3",
+            "Nxd2",
+            "Qxd2",
+            "Ra3"
+          ]
+        },
+        {
+          "at": 0,
+          "line": [
+            "Ra8",
+            "a4",
+            "Nxd2",
+            "Qxd2",
+            "Qc4",
+            "Rfd1",
+            "Bxc3"
+          ]
+        }
+      ],
+      "editorial": "",
+      "goalText": "Seek safe material improvement of at least one unit and a favourable evaluation; the historical exchange gain is not guaranteed against engine opposition."
+    },
+    {
+      "id": "CF1921-III-19-49",
+      "example": 49,
+      "section": 19,
+      "page": 75,
+      "title": "Exploit the exposed king and undeveloped rook",
+      "fen": "r4rk1/p3q1pp/1pb5/2pn1p2/8/3BPN2/PP2QPPP/2RR2K1 w - - 0 1",
+      "line": [
+        "Nd4",
+        "cxd4",
+        "Rxc6",
+        "Nb4",
+        "Bc4+",
+        "Kh8",
+        "Re6",
+        "d3",
+        "Rxd3"
+      ],
+      "variations": [
+        [
+          "Bc4",
+          "Rad8",
+          "b4"
+        ]
+      ],
+      "lesson": "Use tactical pressure to improve the position and gain a pawn.",
+      "goal": "material",
+      "horizon": 5,
+      "materialGain": 1,
+      "pages": [
+        75
+      ],
+      "diagram": 91,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Bc4",
+            "Rad8",
+            "b4"
+          ]
+        }
+      ],
+      "editorial": "",
+      "goalText": "Gain at least one material unit with a favourable engine evaluation."
+    }
+  ]
+}

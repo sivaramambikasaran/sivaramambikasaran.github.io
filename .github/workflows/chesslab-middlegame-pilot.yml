@@ -1,0 +1,57 @@
+name: ChessLab middlegame session pilot
+on:
+  pull_request:
+    paths:
+      - 'chesslab/classics/capablanca/**'
+      - 'chesslab/openings/**'
+      - '.github/workflows/chesslab-middlegame-pilot.yml'
+  push:
+    branches: ['chesslab/middlegame-training-pilot']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: for f in chesslab/classics/capablanca/middlegame-*.mjs; do node --check "$f"; done
+      - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
+      - run: node chesslab/classics/capablanca/test_middlegame_session.mjs
+      - run: node chesslab/classics/capablanca/test_middlegame_goals.mjs
+      - run: node chesslab/classics/capablanca/test_middlegame_cache.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/verify_chapter3_candidate.py
+      - run: python chesslab/classics/capablanca/test_middlegame_pilot.py
+      - run: python chesslab/classics/capablanca/test_chapter3_study.py
+      - run: python chesslab/classics/capablanca/test_chapter3_training.py
+      - run: python chesslab/classics/capablanca/test_chapter3_objectives.py
+      - run: python chesslab/classics/capablanca/test_chapter3_cached_full.py
+      - run: python chesslab/classics/capablanca/test_chapter3_recall_full.py
+      - run: python chesslab/classics/capablanca/test_chapter3_failures.py
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/benchmark_middlegame.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter3-modern-benchmark
+          path: ${{ runner.temp }}/chapter3-modern-benchmark.json
