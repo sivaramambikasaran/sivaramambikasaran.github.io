@@ -14,7 +14,7 @@ with sync_playwright() as pw:
   page=browser.new_page(viewport=viewport);errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
   page.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['masters','elite'],verify:true}));""")
   page.goto("https://sivaramambikasaran.com/chesslab/openings/?manual=1",wait_until="networkidle")
-  page.wait_for_function("document.querySelectorAll('#board button').length===64 && document.querySelector('.suggestion-frame')")
+  page.wait_for_function("document.querySelectorAll('#board button').length===64 && document.querySelector('.suggestion-frame') && document.querySelector('script[src*=studio19]')")
   assert not page.locator(".database-settings").evaluate("(e)=>e.open")
   assert not page.locator(".custom-controls").evaluate("(e)=>e.open")
   page.locator(".database-settings").evaluate("(e)=>e.open=true");page.locator("#elite-download").click()

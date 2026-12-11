@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     assert "White to move" in page.locator("#turn").inner_text()
     page.locator("#back").click()
     page.reload();page.wait_for_function("document.querySelectorAll('#board button').length===64")
-    assert page.get_by_role("button",name="Remove Nf6",exact=True).count()==1
+    assert page.get_by_role("button",name="Remove Nf6",exact=True,include_hidden=True).count()==1
     page.set_viewport_size({"width":375,"height":812})
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not errors,errors

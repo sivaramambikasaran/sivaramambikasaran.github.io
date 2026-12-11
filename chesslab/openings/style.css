@@ -148,3 +148,16 @@ button.danger:hover,.delete-branch:hover {background:#703d34;color:#fff}
 @media(prefers-reduced-motion:reduce){#board button{transition:none}.suggestion-enter{animation:none}}
 @media(max-width:760px){.suggestion-frame{padding:9px}.suggestion-body{min-height:160px}.suggestion-header select{max-width:190px}.recommendation-panel{gap:6px}#recommendations .move-option{grid-template-columns:minmax(54px,.8fr) minmax(62px,.8fr) minmax(90px,1.2fr) auto}.move-select{grid-column:auto;padding:4px 6px;font-size:.72rem;min-height:36px}.database-group{padding:6px}}
 @media(max-width:360px){#recommendations .move-option{grid-template-columns:minmax(50px,.8fr) minmax(58px,.8fr) minmax(82px,1.2fr)}.move-select{grid-column:1/-1}}
+
+/* The SAN is the action: no redundant Choose button for each move. */
+#recommendations .move-option {grid-template-columns:minmax(66px,.75fr) minmax(0,1.55fr) minmax(66px,.8fr);align-items:center;gap:5px 9px;padding:6px}
+#recommendations .move-select {grid-column:auto;justify-self:stretch;align-self:stretch;display:grid;place-content:center;justify-items:center;gap:1px;padding:4px 6px;text-align:center;min-height:44px;border-color:#829d75}
+#recommendations .move-select:hover .move-name,#recommendations .move-select:hover span {color:#172319}
+#recommendations .move-name {font-size:1.07rem}
+#recommendations .move-stats {gap:1px}
+#recommendations .move-stats strong {font-size:1rem}
+#recommendations .move-stats span {font-size:.74rem}
+#recommendations .move-wdl {font-variant-numeric:tabular-nums;overflow-wrap:normal;word-break:normal}
+#recommendations .move-eval {text-align:right}
+#recommendations .move-eval strong {font-size:.97rem}
+@media(max-width:760px){#recommendations .move-option {grid-template-columns:minmax(56px,.75fr) minmax(0,1.65fr) minmax(58px,.8fr);gap:5px 6px}#recommendations .move-eval span{font-size:.68rem}#recommendations .move-select{min-height:42px}.recommendation-panel>.position-details{margin:0}}
