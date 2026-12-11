@@ -31,3 +31,19 @@ jobs:
           CHESSLAB_INPUT_BROWSER: ${{ matrix.browser }}
           CHESSLAB_INPUT_PUBLIC: https://sivaramambikasaran.com/chesslab/
         run: python chesslab/appearance/test_board_input.py
+
+  native-input:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.27.1 python-chess==1.999
+      - run: sudo /usr/bin/safaridriver --enable
+      - run: python chesslab/appearance/test_native_board_input.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_INPUT_PUBLIC: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/appearance/test_native_board_input.py
