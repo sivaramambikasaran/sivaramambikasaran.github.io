@@ -85,3 +85,14 @@ html.cl-monk .cl-global-header{display:none!important}
 html{scroll-padding-top:calc(var(--cl-header-height,0px) + 8px)}
 @media(min-width:761px){html:not(.cl-monk) .opening-workspace{height:calc(100dvh - var(--cl-header-height,0px))}html:not(.cl-monk) .opening-workspace #board{max-width:min(640px,calc(100dvh - 220px - var(--cl-header-height,0px)))}} 
 @media(max-width:760px){.cl-global-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:5px 9px}.cl-global-brand{font-size:.98rem}.cl-global-brand img{width:23px;height:23px}.cl-global-nav{grid-row:2;grid-column:1/-1;gap:2px;justify-content:space-between}.cl-global-nav a{font-size:.75rem;min-height:30px;padding:4px 5px}.cl-global-inner .cl-appearance-trigger{grid-row:1;grid-column:2;min-height:28px}}
+
+/* Safari/WebKit: avoid intrinsic-size grid tracks and long native selects widening mobile pages. */
+@media(max-width:760px){
+ main.opening-workspace{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ main.opening-workspace>.layout{grid-template-columns:minmax(0,1fr);max-width:100%;min-width:0}
+ main.opening-workspace>header:has(+.quickbar){display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 8px;min-width:0;max-width:100%}
+ main.opening-workspace>header:has(+.quickbar)>h1,main.opening-workspace>header:has(+.quickbar)>span{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ main.opening-workspace:not(.focus-workspace)>.quickbar>label{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:6px;flex:1 1 100%;width:100%;min-width:0;max-width:100%}
+ main.opening-workspace:not(.focus-workspace)>.quickbar>label>select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+ main.opening-workspace .layout>section,main.opening-workspace .suggestion-frame{min-width:0;max-width:100%}
+}

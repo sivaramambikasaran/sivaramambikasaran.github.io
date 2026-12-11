@@ -48,7 +48,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     assert nav.locator(".cl-appearance-trigger").inner_text()=="Appearance",path
     assert p.title().strip() and p.locator("h1").count()>=1,path
     assert not p.locator("main header .cl-product-nav").count(),path
-    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(path,width,p.evaluate("document.documentElement.scrollWidth"))
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(path,width,p.evaluate("document.documentElement.scrollWidth"),p.evaluate("""()=>[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right),w:e.clientWidth,sw:e.scrollWidth}))"""))
     assert nav.evaluate("(n)=>getComputedStyle(n).position")== "sticky",path
     assert nav.evaluate("(n)=>n.getBoundingClientRect().height")<=(84 if width<760 else 54),path
     for label in ("Courses","Opening repertoire","Create variation"):

@@ -20,7 +20,7 @@ function mount(){
  const home=new URL("../",base),pathname=location.pathname,params=new URLSearchParams(location.search),opening=pathname.startsWith(new URL("openings/",home).pathname)||(pathname.startsWith(new URL("learning/",home).pathname)&&params.has("course")),creating=pathname===new URL("openings/studio.html",home).pathname&&params.has("draft");
  const variation=new URL("openings/studio.html?draft=1&root=start&manual=1",home);
  const bar=el("div",null,"cl-global-header");bar.setAttribute("role","banner");
- const inner=el("div",null,"cl-global-inner"),brand=el("a","ChessLab","cl-global-brand");
+ const inner=el("div",null,"cl-global-inner"),brand=el("a","ChessLab","cl-global-brand brand");
  brand.href=home.href;const knight=el("img");knight.src=new URL("v02/pieces/bN.svg",home).href;knight.alt="";brand.prepend(knight);
  const nav=el("nav",null,"cl-global-nav");nav.setAttribute("aria-label","Main navigation");
  for(const [label,url,current] of [["Courses",new URL("#courses",home),!opening],["Opening repertoire",new URL("openings/",home),opening&&!creating],["Create variation",variation,creating]]){

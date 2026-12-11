@@ -20,7 +20,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    for san,u in zip(r["san"].split(),r["path"],strict=True):
     m=b.parse_san(san);assert m.uci()==u;b.push(m)
    assert b.fen()==r["fen"],r["name"]
-  assert p.locator(".repertoire-card").count()==2 and p.locator(".brand img").evaluate("(i)=>i.complete&&i.naturalWidth>0")
+  assert p.locator(".repertoire-card").count()==2 and p.locator(".cl-global-brand img").evaluate("(i)=>i.complete&&i.naturalWidth>0")
   p.locator("#opening-search").fill("Najdorf");assert p.locator(".opening-card").count()==1
   p.locator("#opening-side").select_option("black")
   card=p.locator('[data-opening="najdorf"]')
