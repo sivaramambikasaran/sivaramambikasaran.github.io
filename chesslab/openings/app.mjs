@@ -1,3 +1,4 @@
+import {rootPath,rootId,rootLabel,opening} from "./opening-roots.mjs";
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=responsive28";
 import {analyze,masters} from "./sources.mjs?v=multi14";
 import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack10";
@@ -6,9 +7,10 @@ import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interch
 import {attachBoardDrag} from "./board-input.mjs?v=1";
 import {scanCoverage,LOOKUP_BUDGET} from "./coverage-planner.mjs?v=1";
 const $=id=>document.getElementById(id);
-let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
+const requested=new URLSearchParams(location.search),initialRoot=requested.get("root")==="start"||opening(requested.get("root"))?requested.get("root"):"pilot";
+let path=rootPath(initialRoot),game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
-let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
+let study=emptyStudy(),root=rootPath(initialRoot),excluded=[],completeUnion=false,providersSettled=false;
 let prefetchTimer=null,prefetchController=null,treeTimer=null,treeAbort=null;
 let packAvailable=false;
 const replyCache=new Map();let replyGeneration=0;
@@ -53,7 +55,7 @@ function render({boardOnly=false}={}){
  if(boardOnly)return;
  $("turn").textContent=(game.turn()==="w"?"White":"Black")+" to move"+(game.isCheck()?" · Check":"")+(over?" · Game over":"");
  $("history").textContent=game.history().map((s,i)=>(i%2===0?Math.floor(i/2)+1+". ":"")+s).join(" ");
- $("fen").textContent=game.fen();$("back").disabled=!path.length;
+ $("fen").textContent=game.fen();$("back").disabled=path.length<=root.length;
  const saved=$("saved");saved.replaceChildren();
  for(const e of graph[color()][identity(game)]||[]){const line=document.createElement("div");line.append(makeButton(e.san,()=>go([...path,e.uci])),makeButton("Remove "+e.san,()=>requestDelete([...path],e.uci,e.san)));saved.append(line)}
  $("stats").textContent=Object.keys(graph[color()]).length+" saved positions · "+Object.values(graph[color()]).flat().length+" continuations";
@@ -491,8 +493,8 @@ $("database-import").onchange=async()=>{
  }catch(e){$("database-status").textContent=e.message}finally{$("database-import").value=""}
 };
 function updateWorkspace(){
- const side=color(),kind=root.length?"pilot":"start";
- $("workspace-root").textContent=kind==="pilot"?"Three Knights · C46":"Starting position";
+ const side=color(),kind=rootId(root);
+ $("workspace-root").textContent=rootLabel(kind);
  $("workspace-saved-count").textContent=Object.keys(graph[side]).length+" saved positions";
  for(const a of document.querySelectorAll("[data-drill]"))a.href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:a.dataset.drill});
  $("workspace-drill-link").href="drill.html?"+new URLSearchParams({color:side,root:kind,mode:"practice"});
@@ -512,7 +514,7 @@ $("token").addEventListener("input",clearReplyCache);
 attachBoardDrag($("board"),{canStart:sq=>!atHorizon()&&!pending.length&&!game.isGameOver()&&game.get(sq)?.color===game.turn(),drop:(from,to)=>{selected=from;click(to)},cancel:()=>{}});
 updateProviderUI();
 let paused=false;try{paused=localStorage.getItem("chesslab-opening-auto-paused")==="yes"}catch{}
-$("auto").checked=!paused&&!new URLSearchParams(location.search).has("manual");render();
+if(["white","black"].includes(requested.get("color")))$("color").value=requested.get("color");$("auto").checked=!paused&&!requested.has("manual");render();
 const startupEpoch=epoch;
 Promise.all([restorePack(),restoreIndexes()]).then(([data])=>{clearReplyCache();updateProviderUI();if(data){packAvailable=true;$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally"}if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
 

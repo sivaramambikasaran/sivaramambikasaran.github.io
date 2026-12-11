@@ -1,3 +1,4 @@
+import {OPENINGS,rootPath} from "./opening-roots.mjs";
 import {PILOT,STORAGE,STUDY_STORAGE,loadGraph,loadStudy,makeGame,legal} from "./model.mjs";
 import {DrillSession,DRILL_STORAGE,readDrillHistory} from "./drill-core.mjs";
 import {attachBoardDrag} from "./board-input.mjs?v=1";
@@ -8,7 +9,7 @@ function showHistory(){
  const p=$("drill-history");p.textContent=history.slice(-12).reverse().map(a=>a.mode+" · "+a.color+" · "+a.outcome+" · "+a.decisions+" recalled decisions").join("\n")||"No completed attempts.";p.style.whiteSpace="pre-line"
 }
 function render(){
- const g=session?.game||makeGame(PILOT),black=session?.color==="black",board=$("board");
+ const g=session?.game||makeGame(rootPath($("drill-root").value)),black=session?.color==="black",board=$("board");
  const targets=selected&&session&&!session.outcome&&session.owner?[...legal(g).values()].filter(m=>m.from===selected).map(m=>m.to):[];
  for(let i=0;i<64;i++){
   const r=black?1+Math.floor(i/8):8-Math.floor(i/8),f=black?7-i%8:i%8,sq="abcdefgh"[f]+r,p=g.get(sq);
@@ -46,12 +47,13 @@ function click(sq){
 }
 $("drill-start").onclick=()=>{
  clearTimeout(timer);session=null;selected="";pending=[];recorded=false;$("drill-promote").hidden=true;$("drill-report").textContent="";
- try{session=new DrillSession(loadGraph(localStorage.getItem(STORAGE)),loadStudy(localStorage.getItem(STUDY_STORAGE)),$("drill-color").value,$("drill-root").value==="pilot"?PILOT:[],$("drill-mode").value,history);advance()}catch(e){status("Could not start: "+e.message);render()}
+ try{session=new DrillSession(loadGraph(localStorage.getItem(STORAGE)),loadStudy(localStorage.getItem(STUDY_STORAGE)),$("drill-color").value,rootPath($("drill-root").value),$("drill-mode").value,history);advance()}catch(e){status("Could not start: "+e.message);render()}
 };
 $("drill-hint").onclick=()=>{try{status("Saved alternatives: "+session.hint().join(", "))}catch(e){status(e.message)}};
 $("drill-confirm").onclick=()=>{const u=pending.find(u=>u.endsWith($("drill-piece").value));if(u)choose(u)};
 $("drill-cancel").onclick=()=>{pending=[];$("drill-promote").hidden=true};
 $("drill-abandon").onclick=()=>{clearTimeout(timer);session=null;selected="";pending=[];$("drill-promote").hidden=true;$("drill-report").textContent="Abandoned without recording a result.";status("Start a new drill when ready.");render()};
-const requested=new URLSearchParams(location.search);for(const [id,key,allowed] of [["drill-color","color",["white","black"]],["drill-root","root",["pilot","start"]],["drill-mode","mode",["practice","exam"]]])if(allowed.includes(requested.get(key)))$(id).value=requested.get(key);
+for(const r of OPENINGS)if(r.id!=="pilot")$("drill-root").append(new Option(r.name+" · "+r.eco,r.id));
+const requested=new URLSearchParams(location.search);for(const [id,key,allowed] of [["drill-color","color",["white","black"]],["drill-root","root",["start",...OPENINGS.map(r=>r.id)]],["drill-mode","mode",["practice","exam"]]])if(allowed.includes(requested.get(key)))$(id).value=requested.get(key);
 attachBoardDrag($("board"),{canStart:sq=>!!session&&!session.outcome&&session.owner&&!pending.length&&session.game.get(sq)?.color===session.game.turn(),drop:(from,to)=>{selected=from;click(to)}});
 render();showHistory();
