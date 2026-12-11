@@ -25,8 +25,14 @@ jobs:
             curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-dtz/$name.rtbz" -o "/tmp/capablanca-syzygy/$name.rtbz"
           done
       - run: python chesslab/classics/capablanca/verify.py /tmp/capablanca-syzygy
-      - run: python chesslab/classics/capablanca/build_local_facts.py /tmp/capablanca-syzygy
+      - run: |
+          cp chesslab/classics/capablanca/local-facts.json /tmp/pinned-facts.json
+          cp chesslab/classics/capablanca/historical-study.pgn /tmp/pinned-pgn.pgn
+          python chesslab/classics/capablanca/build_local_facts.py /tmp/capablanca-syzygy
+          cmp /tmp/pinned-facts.json chesslab/classics/capablanca/local-facts.json
+          cmp /tmp/pinned-pgn.pgn chesslab/classics/capablanca/historical-study.pgn
       - run: node chesslab/classics/capablanca/test_oracle.mjs
+      - run: python chesslab/classics/capablanca/probe_larger.py
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/test_browser.py
       - run: python chesslab/classics/capablanca/test_practice.py /tmp/capablanca-syzygy
@@ -35,5 +41,6 @@ jobs:
           name: capablanca-study-pilot
           path: |
             chesslab/classics/capablanca/local-facts.json
+            chesslab/classics/capablanca/remote-seed.json
             chesslab/classics/capablanca/historical-study.pgn
             chesslab/classics/capablanca/study-*.png

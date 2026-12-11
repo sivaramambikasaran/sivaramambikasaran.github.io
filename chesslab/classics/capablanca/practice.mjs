@@ -33,7 +33,7 @@ function finish(v,reason,{checkpoint=false,abandoned=false}={}){
  const summary={id:record.id,time:new Date().toISOString(),mode,result:v,success,unassisted:success&&!assisted&&!mistakes&&!errors.length,assisted,mistakes,decisions:ledger.length,reason,checkpoint,abandoned,elapsed:Math.round(performance.now()-started),moves:g.history(),ledger:ledger.slice()};
  store(summary);
  note(reason);$("report").textContent=(abandoned?"Attempt abandoned.":success?"Objective achieved.":"Objective not achieved.")+" "+ledger.length+" learner moves · "+(mistakes+errors.length)+" outcome-changing choices"+(assisted?" · assisted":"")+".";
- $("explain").hidden=false;$("review").replaceChildren();
+ $("explain").hidden=false;$("facts").hidden=false;$("review").replaceChildren();
  for(const x of ledger.filter(x=>x.error)){const p=document.createElement("p");p.textContent=x.san+": "+label(x.before)+" → "+label(x.after)+". Better: "+x.alternatives.join(", ");$("review").append(p)}
  if(!errors.length&&!abandoned)$("review").textContent="No deterioration in the best available result on played learner moves.";
  render()
@@ -47,6 +47,10 @@ async function prepare(){
   const response=await oracle.options(g,signal);if(epoch!==at||signal.aborted)return;
   rows=response.rows;$("facts").textContent=response.source;
   const sign=g.turn()==="w"?1:-1;
+  if(g.history().length===0&&g.turn()===learner){
+   const best=Math.max(...rows.map(a=>sign*a.v));
+   if(best!==objective){if(best<0)throw Error("Modern tablebase contradicts the historical winning objective; no scored attempt.");objective=best;$("objective").textContent=best===0?"Hold at least a draw — modern tablebase correction":"Convert the verified win";$("explain").textContent=record.lesson+" Modern verification differs from the historical objective."}
+  }
   if(g.turn()===learner){
    if(mode==="practice"&&record.example>=6&&!$("full-ending").checked){
     const material=g.board().flat().filter(Boolean).map(p=>p.color==="w"?p.type.toUpperCase():p.type);
@@ -74,7 +78,7 @@ function begin(){
  ctrl?.abort();epoch++;record=data.records.find(r=>r.id===$("example").value);if(!record)return;
  g=new Chess(record.fen);learner=record.example===5?"b":"w";objective=record.example===5?0:1;mode=$("mode").value;
  selected="";pending=[];done=false;busy=true;retry=false;mistakes=0;assisted=false;rows=[];ledger=[];frames=[];replay=-1;frame();started=performance.now();
- $("promotion").hidden=true;$("report").textContent=$("review").textContent=$("facts").textContent="";$("explain").hidden=mode==="exam";
+ $("promotion").hidden=true;$("report").textContent=$("review").textContent=$("facts").textContent="";$("explain").hidden=mode==="exam";$("facts").hidden=mode==="exam";
  $("objective").textContent=learner==="b"?"Hold at least a draw as Black":record.example<=4?"Deliver checkmate":"Convert the winning pawn ending";$("explain").textContent=record.lesson;
  note("Preparing exact move facts.");render();queuePrepare()
 }
@@ -90,6 +94,8 @@ try{
  // Optional independently generated pack. Failure is explicit, not disguised as local coverage.
  try{const p=await fetch("local-facts.json");if(p.ok)oracle.install(await p.json())}catch(e){$("pack-note").textContent="Local supplementary pack unavailable: "+e.message}
  $("pack-note").textContent=oracle.local.size+" supplementary local positions; unseen larger positions need exact tablebase access.";
+ try{const p=await fetch("remote-seed.json");if(p.ok)oracle.installSeeds(await p.json())}catch{}
+ $("pack-note").textContent=oracle.local.size+" independently generated local positions; "+oracle.seeds.size+" cached service positions. Unseen larger positions need exact tablebase access.";
  const req=new URLSearchParams(location.search);const id=req.get("example");if([...$("example").options].some(o=>o.value===id))$("example").value=id;
  if(req.get("mode")==="exam")$("mode").value="exam";
  begin()

@@ -68,17 +68,18 @@ function outcome(g,a){
  }finally{g.undo()}
 }
 export class Oracle{
- constructor(C,T,{fetcher=fetch,base="https://tablebase.lichess.ovh/standard",limit=2048}={}){this.C=C;this.T=T;this.fetcher=fetcher;this.base=base;this.limit=limit;this.cache=new Map();this.local=new Map();this.lastRequest=0}
+ constructor(C,T,{fetcher=fetch,base="https://tablebase.lichess.ovh/standard",limit=2048}={}){this.C=C;this.T=T;this.fetcher=fetcher;this.base=base;this.limit=limit;this.cache=new Map();this.local=new Map();this.seeds=new Map();this.lastRequest=-Infinity}
  install(pack){
   if(pack?.version!==1||typeof pack.rows!=="object"||Array.isArray(pack.rows)||Object.keys(pack.rows).length>20000)throw Error("Invalid local pack");
   const verified=new Map();
   for(const [k,rows] of Object.entries(pack.rows)){const g=new Chess(k+" 0 1");if(key(g)!==k||g.board().flat().filter(Boolean).length>7)throw Error("Bad pack position");verifyRows(g,rows);verified.set(k,rows)}
   this.local=verified
  }
+ installSeeds(pack){if(pack?.version!==1||!pack.rows||Object.keys(pack.rows).length>16)throw Error("Invalid service seed pack");const verified=new Map();for(const [k,rows] of Object.entries(pack.rows)){const g=new Chess(k+" 0 1");if(key(g)!==k)throw Error("Invalid service seed");verifyRows(g,rows);verified.set(k,rows)}this.seeds=verified}
  async raw(g,signal,{localOnly=false}={}){
   const own=localRows(g,this.C,this.T);if(own)return {rows:own,source:"Local three-piece solver"};
-  const k=key(g),stored=this.local.get(k)||this.cache.get(k);
-  if(stored)return {rows:verifyRows(g,stored),source:this.local.has(k)?"Verified local pack":"Session exact cache"};
+  const k=key(g),stored=this.local.get(k)||this.seeds.get(k)||this.cache.get(k);
+  if(stored)return {rows:verifyRows(g,stored),source:this.local.has(k)?"Verified local pack":this.seeds.has(k)?"Cached exact service facts":"Session exact cache"};
   if(localOnly)throw Error("Local exact fact missing");
   if(g.board().flat().filter(Boolean).length>7)throw Error("Outside seven-piece scope");
   if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
@@ -103,9 +104,11 @@ export class Oracle{
  // precision pressure. No extra remote probes solely for tie-breaking.
  async reply(g,rows,signal){
   const factor=g.turn()==="w"?1:-1,best=Math.max(...rows.map(a=>factor*a.v)),good=rows.filter(a=>factor*a.v===best);
-  const c=canonical(g);if(c){const counts=new Map();const hist=new Chess(g.history({verbose:true})[0]?.before||g.fen());for(const m of g.history({verbose:true})){const z=canonical(hist);if(z){const k=z.s.kind+":"+this.C.encode(z.s);counts.set(k,(counts.get(k)||0)+1)}hist.move(m)}const z=canonical(hist);if(z){const k=z.s.kind+":"+this.C.encode(z.s);counts.set(k,(counts.get(k)||0)+1)}const preferred=this.C.challenge7(c.s,this.T,counts);const a=good.find(x=>x.u===c.actual(preferred?.uci||""));if(a)return a}
-  const ranked=[];
+  const c=canonical(g);if(c){const counts=new Map();const hist=new Chess(g.history({verbose:true})[0]?.before||g.fen());for(const m of g.history({verbose:true})){const z=canonical(hist);if(z){const k=z.s.kind+":"+this.C.encode(z.s);counts.set(k,(counts.get(k)||0)+1)}hist.move(m)}const z=canonical(hist);if(z){const k=z.s.kind+":"+this.C.encode(z.s);counts.set(k,(counts.get(k)||0)+1)}const preferred=this.C.challenge7(c.s,this.T,counts);const a=preferred&&good.find(x=>x.u===c.actual(preferred.uci));if(a)return a}
+  const ranked=[];let slice=performance.now();
   for(const a of good){
+   if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
+   if(performance.now()-slice>=5){await new Promise(r=>setTimeout(r,0));slice=performance.now()}
    g.move(a.m);try{
     const end=terminal(g),zero=Number(g.fen().split(" ")[4])===0;let pressure=0;
     if(!end){try{const next=await this.options(g,signal,{localOnly:true});const sign=g.turn()==="w"?1:-1,top=Math.max(...next.rows.map(x=>sign*x.v));pressure=1-next.rows.filter(x=>sign*x.v===top).length/next.rows.length}catch{}}
