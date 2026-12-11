@@ -188,3 +188,5 @@ html {overflow-anchor:none;scrollbar-gutter:stable}
  .board-panel {overflow-anchor:none}
  .turnbar {min-height:3rem}
 }
+
+.coverage-planner p{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}.coverage-depth-table{border-collapse:collapse;width:100%;font-size:.72rem;table-layout:fixed}.coverage-depth-table th,.coverage-depth-table td{padding:5px 3px;border-bottom:1px solid var(--edge);text-align:left;overflow-wrap:anywhere}.coverage-gap button{margin:3px 3px 0 0;font-size:.78rem}.coverage-gap strong{font-size:.88rem}.coverage-planner .controls{align-items:center}

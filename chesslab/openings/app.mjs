@@ -3,12 +3,15 @@ import {analyze,masters} from "./sources.mjs?v=multi14";
 import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack10";
 import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=classiclocal18";
 import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=1";
+import {scanCoverage,LOOKUP_BUDGET} from "./coverage-planner.mjs?v=1";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
 let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
 let prefetchTimer=null,prefetchController=null,treeTimer=null;
 let packAvailable=false;
+let coverageController=null,coverageResult=null;
+const coverageMasters=new Map();
 let prefs=settings(null),providerRows=new Map(),providerStatus=new Map(),engineRows=[],scoreRows=[],selectionLabel="";
 try{prefs=settings(localStorage.getItem(PREF_KEY))}catch{}
 try{study=loadStudy(localStorage.getItem(STUDY_STORAGE))}catch(e){$("notice").textContent="Study metadata not loaded: "+e.message}
@@ -19,7 +22,7 @@ function saveStudy(){try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study
 function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
-function invalidate(){clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;providerRows=new Map();providerStatus=new Map();engineRows=[];scoreRows=[];selectionLabel="";completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("source-summary").textContent="Source status";clearSuggestions();$("promote").hidden=true;pending=[]}
+function invalidate(){clearCoveragePlan();clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;providerRows=new Map();providerStatus=new Map();engineRows=[];scoreRows=[];selectionLabel="";completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("source-summary").textContent="Source status";clearSuggestions();$("promote").hidden=true;pending=[]}
 function go(p,{follow=false,skip=[],nextGame=null}={}){invalidate();path=[...p];game=nextGame||makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
 function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");clearUndo();addEdge(graph,color(),game,u);const saved=persist(),san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
@@ -215,6 +218,77 @@ function renderRows(){
  const order=["engine",...DATABASES.map(d=>d.id)].filter(id=>groupNodes.has(id));
  for(let i=0;i<order.length;i++){const node=groupNodes.get(order[i]).node;if(target.children[i]!==node)target.insertBefore(node,target.children[i]||null)}
 }
+
+function rememberCoverageMasters(key,data){
+ coverageMasters.delete(key);coverageMasters.set(key,data);
+ if(coverageMasters.size>512)coverageMasters.delete(coverageMasters.keys().next().value)
+}
+function clearCoveragePlan(){
+ coverageController?.abort();coverageController=null;coverageResult=null;
+ $("coverage-plan-results").replaceChildren();$("coverage-plan-status").textContent="Scan the saved repertoire to find deep gaps.";
+ $("coverage-scan").disabled=false;$("coverage-query").disabled=true;$("coverage-stop").disabled=true
+}
+function coverageSources(p,g){
+ const databases=new Map(),key=identity(g),enabled=prefs.mode==="engine"?[]:prefs.ids;
+ for(const id of enabled){
+  if(id==="masters"){if(coverageMasters.has(key))databases.set(id,coverageMasters.get(key));continue}
+  if(id==="broadcast"){const data=lookupPack(p,1)?.broadcast;if(data)databases.set(id,data);continue}
+  if(LOCAL_IDS.includes(id)&&localInfo(id)){const data=localIndex(id,g);if(data)databases.set(id,data)}
+ }
+ return {databases,canQueryMasters:enabled.includes("masters"),mastersQueried:coverageMasters.has(key)}
+}
+const coverageName=id=>DATABASES.find(d=>d.id===id)?.short||id;
+const evidenceText=e=>e.map(x=>coverageName(x.source)+" #"+x.rank+" · "+x.games+"/"+x.total+" games ("+(100*x.games/x.total).toFixed(1)+"%)").join(" | ");
+function displayCoverage(report){
+ const target=$("coverage-plan-results");target.replaceChildren();
+ const summary=document.createElement("p");
+ summary.textContent=report.visited+" paths inspected · "+report.gaps.length+" deep gaps · "+report.stopped.prepared+" marked endpoints excluded"+(report.truncated?" · traversal capped; scan a narrower branch":"");
+ target.append(summary);
+ const table=document.createElement("table");table.className="coverage-depth-table";
+ const head=document.createElement("tr");for(const label of ["Move","Evidence / positions","Replies saved / observed","Owner gaps","Unknown opponent"]){const th=document.createElement("th");th.scope="col";th.textContent=label;head.append(th)}table.append(head);
+ for(const d of report.depths){const tr=document.createElement("tr");for(const value of [d.move,d.withEvidence+"/"+d.positions,d.savedReplies+"/"+d.observedReplies,d.ownerGaps,d.unknownOpponent]){const td=document.createElement("td");td.textContent=String(value);tr.append(td)}table.append(tr)}
+ target.append(table);
+ if(!report.depths.length){const p=document.createElement("p");p.textContent="No unmarked reachable positions in this move range. Extend an earlier saved branch, or choose an earlier start move.";target.append(p)}
+ for(const gap of report.gaps.slice(0,20)){
+  const card=document.createElement("article");card.className="coverage-gap";
+  const title=document.createElement("strong");title.textContent="Move "+gap.move+" · "+(gap.kind==="reply"?"Missing opponent "+gap.san:gap.kind==="owner"?"Choose your continuation":"Opponent replies not observed");card.append(title);
+  const line=document.createElement("p");line.textContent=makeGame(gap.path).history().join(" ");card.append(line);
+  const ev=document.createElement("p");ev.textContent=gap.kind==="reply"?evidenceText(gap.evidence):gap.kind==="owner"&&gap.candidates.length?gap.candidates.map(c=>c.san+": "+evidenceText(c.evidence)).join(" · "):"No database candidates observed in the scanned sources; not proof of no games.";card.append(ev);
+  card.append(makeButton("Open position",()=>go(gap.path)));
+  if(gap.kind==="reply")card.append(makeButton("Save "+gap.san+" and inspect next position",()=>{go(gap.path);choose(gap.uci,{computer:true,follow:false,provenance:"Coverage planner · "+gap.evidence.map(e=>coverageName(e.source)).join(" + ")})}));
+  target.append(card)
+ }
+ if(report.gaps.length>20){const p=document.createElement("p");p.textContent="Showing first 20 of "+report.gaps.length+" gaps; narrow the scope to inspect other branches.";target.append(p)}
+}
+async function runCoverage(query=false){
+ if(coverageController)return;
+ const previous=coverageResult,c=new AbortController(),signal=c.signal;coverageController=c;
+ $("coverage-scan").disabled=true;$("coverage-query").disabled=true;$("coverage-stop").disabled=false;
+ const side=color(),scope=$("coverage-scope").value==="branch"?path.slice():root.slice(),minMove=+$("coverage-min-move").value;
+ const scan=()=>scanCoverage(graph,study,side,scope,coverageSources,{minMove,signal});
+ try{
+  $("coverage-plan-status").textContent="Scanning enabled local sources and observed Masters replies…";
+  let report=query&&previous?previous:await scan();if(signal.aborted)return;
+  if(query){
+   let completed=0;const batch=report.lookups.slice(0,LOOKUP_BUDGET);
+   for(const item of batch){
+    if(signal.aborted)return;
+    $("coverage-plan-status").textContent="Masters lookup "+(completed+1)+" / "+batch.length+" · move "+item.move;
+    try{const data=await masters(item.path,{signal,token:$("token").value.trim()});if(signal.aborted)return;rememberCoverageMasters(item.key,data);completed++}
+    catch(e){if(signal.aborted)return;$("coverage-plan-status").textContent="Stopped after "+completed+" successful Masters lookups: "+e.message;report=await scan();if(signal.aborted)return;coverageResult=report;displayCoverage(report);return}
+   }
+   report=await scan();if(signal.aborted)return;
+   $("coverage-plan-status").textContent=completed+" Masters positions queried; "+report.lookups.length+" eligible unqueried positions remain in this scan.";
+  }else $("coverage-plan-status").textContent="Scan complete · "+report.lookups.length+" eligible unqueried Masters positions.";
+  coverageResult=report;displayCoverage(report)
+ }catch(e){if(!signal.aborted)$("coverage-plan-status").textContent=e.message}
+ finally{if(coverageController===c){coverageController=null;$("coverage-scan").disabled=false;$("coverage-query").disabled=!coverageResult?.lookups.length;$("coverage-stop").disabled=true}}
+}
+$("coverage-scan").onclick=()=>runCoverage();
+$("coverage-query").onclick=()=>runCoverage(true);
+$("coverage-stop").onclick=()=>{coverageController?.abort();coverageController=null;coverageResult=null;$("coverage-plan-status").textContent="Cancelled. Completed Masters results remain available for this session.";$("coverage-scan").disabled=false;$("coverage-query").disabled=true;$("coverage-stop").disabled=true;$("coverage-plan-results").replaceChildren()};
+$("coverage-scope").onchange=clearCoveragePlan;$("coverage-min-move").onchange=clearCoveragePlan;
+
 function recordUnion(){
  if(!completeUnion||ownerTurn()||!rows.length)return;
  clearUndo();study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();scheduleTree()
@@ -275,7 +349,7 @@ async function run(custom=null,{autoPlay=false}={}){
  }else{
   publish();
   const tasks=remote.map(id=>bounded(signal=>id==="classic"?classic(p,{signal}):masters(p,{signal,token:$("token").value.trim(),kind:id}),autoPlay?2600:20000).then(data=>{
-   if(epoch!==at)return;providerRows.set(id,data);providerStatus.set(id,data.total+" games");publish()
+   if(epoch!==at)return;providerRows.set(id,data);if(id==="masters")rememberCoverageMasters(identity(g),data);providerStatus.set(id,data.total+" games");publish()
   },e=>{if(epoch!==at)return;failures++;providerStatus.set(id,"unavailable — "+e.message);publish()}));
   if(useEngine&&!cached)tasks.push(analyze(p,opts).then(v=>{if(epoch!==at)return;engineRows=v;providerStatus.set("engine",v.length+" moves");publish()},e=>{if(epoch!==at)return;failures++;providerStatus.set("engine","unavailable — "+e.message);publish()}));
   await Promise.all(tasks);if(!finish())return
@@ -347,7 +421,7 @@ async function downloadOfficial(count){
   if(!response.ok)throw Error("Pack download failed");
   const bytes=await response.arrayBuffer();
   $("pack-status").textContent="Checking exact release bytes…";
-  const data=await installOfficialPack(bytes,count);packAvailable=true;
+  const data=await installOfficialPack(bytes,count);packAvailable=true;clearCoveragePlan();
   $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
  }catch(e){$("pack-status").textContent=e.message}finally{buttons.forEach(b=>b.disabled=false)}
 }
@@ -355,7 +429,7 @@ $("pack-download").onclick=()=>downloadOfficial(1000);
 $("pack-download-expanded").onclick=()=>downloadOfficial(10000);
 $("pack-import").onchange=async()=>{
  try{const f=$("pack-import").files[0];if(!f)return;if(f.size>25_000_000)throw Error("Pack exceeds 25 MB limit");
- const data=await installPack(JSON.parse(await f.text()));packAvailable=true;
+ const data=await installPack(JSON.parse(await f.text()));packAvailable=true;clearCoveragePlan();
  $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
  }catch(e){$("pack-status").textContent=e.message}finally{$("pack-import").value=""}
 };

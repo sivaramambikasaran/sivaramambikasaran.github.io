@@ -349,6 +349,41 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert not requests,requests
         private.close()
         print("PRIVATE_CLASSIC_LOCAL_FALLBACK_PASS",flush=True)
+        # Deep repertoire planner: independently generated legal move-11 fixture,
+        # explicit bounded Masters lookup, no implicit graph write, then user saves
+        # exactly one missing reply. No engine worker is allowed.
+        planner=browser.new_page(viewport={"width":390,"height":844})
+        planner.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['masters','elite'],verify:false}));window.Worker=function(){throw Error('Planner must not start an engine')}""")
+        requests=[]
+        def planner_fixture(route):
+            requests.append(route.request.url)
+            b=chess.Board(parse_qs(urlparse(route.request.url).query)["fen"][0])
+            legal_moves=sorted(m.uci() for m in b.legal_moves)[:3]
+            route.fulfill(json={"white":70,"draws":10,"black":20,"moves":[{"uci":u,"white":15-i,"draws":1,"black":3} for i,u in enumerate(legal_moves)]},headers={"Access-Control-Allow-Origin":"*"})
+        planner.route("https://explorer.lichess.ovh/**",planner_fixture)
+        planner.goto(url+"?manual=1");planner.wait_for_function("document.querySelectorAll('#board button').length===64")
+        pgn=b'[Event "Deep coverage"]\n\n1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bb4 5.O-O O-O 6.d3 d6 7.Bg5 Be6 8.Bxc6 bxc6 9.Ne2 h6 10.Bh4 Re8 11.Ng3 *'
+        planner.locator(".manage-repertoire").evaluate("(e)=>e.open=true")
+        planner.once("dialog",lambda d:d.accept())
+        planner.locator("#import-pgn").set_input_files({"name":"deep.pgn","mimeType":"application/x-chess-pgn","buffer":pgn})
+        planner.wait_for_function("document.querySelector('#notice').textContent.includes('Merged 21 PGN continuations')")
+        before=planner.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")
+        planner.locator(".coverage-planner").evaluate("(e)=>e.open=true")
+        planner.locator("#coverage-scan").click()
+        planner.wait_for_function("document.querySelector('#coverage-plan-status').textContent.startsWith('Scan complete')")
+        assert "Opponent replies not observed" in planner.locator("#coverage-plan-results").inner_text()
+        assert not requests
+        planner.locator("#coverage-query").click()
+        planner.wait_for_function("document.querySelector('#coverage-plan-status').textContent.includes('Masters positions queried')",timeout=30000)
+        assert 1<=len(requests)<=8,requests
+        assert "Missing opponent" in planner.locator("#coverage-plan-results").inner_text()
+        assert planner.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")==before
+        planner.locator(".coverage-gap").filter(has_text="Move 11").get_by_role("button",name="Save ",exact=False).first.click()
+        assert planner.evaluate("localStorage.getItem('chesslab-opening-studio-v1')")!=before
+        assert planner.locator("#horizon").inner_text().startswith("22 / 30")
+        assert planner.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        print("DEEP_COVERAGE_PLANNER_PASS",json.dumps({"fixture_requests":len(requests),"saved_reply_ply":22}),flush=True)
+        planner.close()
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)
