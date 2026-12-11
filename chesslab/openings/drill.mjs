@@ -1,5 +1,6 @@
 import {PILOT,STORAGE,STUDY_STORAGE,loadGraph,loadStudy,makeGame,legal} from "./model.mjs";
 import {DrillSession,DRILL_STORAGE,readDrillHistory} from "./drill-core.mjs";
+import {attachBoardDrag} from "./board-input.mjs?v=1";
 const $=id=>document.getElementById(id);let session=null,selected="",pending=[],timer=null,recorded=false,history=[];
 try{history=readDrillHistory(localStorage.getItem(DRILL_STORAGE))}catch{}
 function status(t){$("drill-status").textContent=t}
@@ -14,7 +15,7 @@ function render(){
   let b=board.children[i];if(!b){b=document.createElement("button");b.onclick=()=>click(b.dataset.square);board.append(b)}
   b.dataset.square=sq;b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"");
   b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));b.disabled=!session||!!session.outcome||!session.owner;
-  let img=b.querySelector("img");if(p){if(!img){img=document.createElement("img");img.alt="";b.append(img)}const src=ChessLabAppearance.piece(p.color+p.type.toUpperCase(),"../v02/pieces/"+p.color+p.type.toUpperCase()+".svg");if(img.getAttribute("src")!==src)img.src=src}else if(img)img.remove()
+  let img=b.querySelector("img");if(p){if(!img){img=document.createElement("img");img.alt="";img.draggable=false;b.append(img)}const src=ChessLabAppearance.piece(p.color+p.type.toUpperCase(),"../v02/pieces/"+p.color+p.type.toUpperCase()+".svg");if(img.getAttribute("src")!==src)img.src=src}else if(img)img.remove()
  }
  $("drill-turn").textContent=session?(session.outcome?"Drill complete":g.turn()==="w"?"White to move":"Black to move"):"Ready";
  $("drill-hint").hidden=session?.mode==="exam";$("drill-hint").disabled=!session||!!session.outcome||!session.owner;
@@ -31,7 +32,7 @@ function finish(){
 function advance(){
  render();if(!session)return;if(session.check()){finish();return}
  if(session.owner){status("Your move.");return}
- status("Opponent's saved reply.");timer=setTimeout(()=>{timer=null;if(!session||session.outcome)return;try{const san=session.opponent();status("Opponent played "+san);advance()}catch(e){status(e.message)}},180)
+ status("Opponent's saved reply.");timer=setTimeout(()=>{timer=null;if(!session||session.outcome)return;try{const san=session.opponent();status("Opponent played "+san);advance()}catch(e){status(e.message)}},0)
 }
 function choose(u){
  if(!session||session.outcome||!session.owner)return;
@@ -52,4 +53,5 @@ $("drill-confirm").onclick=()=>{const u=pending.find(u=>u.endsWith($("drill-piec
 $("drill-cancel").onclick=()=>{pending=[];$("drill-promote").hidden=true};
 $("drill-abandon").onclick=()=>{clearTimeout(timer);session=null;selected="";pending=[];$("drill-promote").hidden=true;$("drill-report").textContent="Abandoned without recording a result.";status("Start a new drill when ready.");render()};
 const requested=new URLSearchParams(location.search);for(const [id,key,allowed] of [["drill-color","color",["white","black"]],["drill-root","root",["pilot","start"]],["drill-mode","mode",["practice","exam"]]])if(allowed.includes(requested.get(key)))$(id).value=requested.get(key);
+attachBoardDrag($("board"),{canStart:sq=>!!session&&!session.outcome&&session.owner&&!pending.length&&session.game.get(sq)?.color===session.game.turn(),drop:(from,to)=>{selected=from;click(to)}});
 render();showHistory();

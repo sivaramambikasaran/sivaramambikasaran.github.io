@@ -73,12 +73,12 @@ export function coverageMetrics(graph,study,color,root,{limit=400,report=walkRep
  const known=new Map(),unknown=new Set(),ownerGaps=new Set(),positions=new Set();
  let markedEndpoints=0,terminal=0,horizon=0,cycles=0;
  for(const l of report.lines){
-  const g=makeGame(l.path),k=identity(g);positions.add(k);
+  const g=l.key?null:makeGame(l.path),k=l.key||identity(g);positions.add(k);
   if(l.prepared){markedEndpoints++;continue}
   if(l.terminal){terminal++;continue}
   if(l.bounded){horizon++;continue}
   if(l.cycle){cycles++;continue}
-  const e=edges(graph,color,g),owner=g.turn()===(color==="white"?"w":"b");
+  const e=graph[color][k]||[],owner=l.owner??(g.turn()===(color==="white"?"w":"b"));
   if(owner){if(!e.length)ownerGaps.add(k);continue}
   const rows=study[color].known[k];
   if(!rows||!rows.length){unknown.add(k);continue}

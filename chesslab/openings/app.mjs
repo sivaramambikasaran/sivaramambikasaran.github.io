@@ -1,15 +1,21 @@
-import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=multi14";
+import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=multi14";
 import {analyze,masters} from "./sources.mjs?v=multi14";
 import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack10";
 import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=classiclocal18";
 import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=1";
+import {attachBoardDrag} from "./board-input.mjs?v=1";
 import {scanCoverage,LOOKUP_BUDGET} from "./coverage-planner.mjs?v=1";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
 let study=emptyStudy(),root=[...PILOT],excluded=[],completeUnion=false,providersSettled=false;
-let prefetchTimer=null,prefetchController=null,treeTimer=null;
+let prefetchTimer=null,prefetchController=null,treeTimer=null,treeAbort=null;
 let packAvailable=false;
+const replyCache=new Map();let replyGeneration=0;
+function clearReplyCache(){replyCache.clear();replyGeneration++}
+function replyKey(p){return JSON.stringify([p,prefs.mode,prefs.ids,+$("depth").value,replyGeneration])}
+function fastReplies(){return $("reply-speed").value==="fast"}
+function afterPaint(fn){let done=false;const run=()=>{if(done)return;done=true;fn()};requestAnimationFrame(()=>setTimeout(run,0));setTimeout(run,50)}
 let coverageController=null,coverageResult=null;
 const coverageMasters=new Map();
 let prefs=settings(null),providerRows=new Map(),providerStatus=new Map(),engineRows=[],scoreRows=[],selectionLabel="";
@@ -23,8 +29,8 @@ function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
 function invalidate(){clearCoveragePlan();clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;providerRows=new Map();providerStatus=new Map();engineRows=[];scoreRows=[];selectionLabel="";completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("source-summary").textContent="Source status";clearSuggestions();$("promote").hidden=true;pending=[]}
-function go(p,{follow=false,skip=[],nextGame=null}={}){invalidate();path=[...p];game=nextGame||makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})}
-function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");clearUndo();addEdge(graph,color(),game,u);const saved=persist(),san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
+function go(p,{follow=false,skip=[],nextGame=null}={}){invalidate();path=[...p];game=nextGame||makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path)){const at=epoch;afterPaint(()=>{if(epoch===at&&automatic()&&!controller)run(null,{autoPlay:!ownerTurn()})})}}
+function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(atHorizon())throw Error("15-move repertoire horizon reached");if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");clearUndo();addEdge(graph,color(),game,u);const san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});const saved=persist();if(saved)notice((computer?"Opponent played "+san+". ":"")+"Saved continuation."+(atHorizon()?" 15-move horizon reached.":""));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
 function readCustom(){let s=$("custom").value.trim();if(legal(game).has(s))return s;const g=makeGame(path),m=g.move(s,{strict:true});return uci(m)}
 function makeButton(t,fn){let b=document.createElement("button");b.textContent=t;b.onclick=fn;return b}
 function render({boardOnly=false}={}){
@@ -36,11 +42,11 @@ function render({boardOnly=false}={}){
    if(r===1||f===0){const l=document.createElement("small");l.textContent=sq;b.append(l)}
   }
   const last=path.at(-1)||"";
-  b.className=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"")+(last&&(last.slice(0,2)===sq||last.slice(2,4)===sq)?" last-move":"");
-  b.disabled=end;b.setAttribute("aria-label",sq+(p?" "+p.color+" "+p.type:" empty"));
+  const cls=((8-r+f)%2?"dark":"light")+(sq===selected?" selected":"")+(targets.includes(sq)?" target":"")+(last&&(last.slice(0,2)===sq||last.slice(2,4)===sq)?" last-move":"");
+  if(b.className!==cls)b.className=cls;if(b.disabled!==end)b.disabled=end;const label=sq+(p?" "+p.color+" "+p.type:" empty");if(b.getAttribute("aria-label")!==label)b.setAttribute("aria-label",label);
   let img=b.querySelector("img");
   if(p){const src=ChessLabAppearance.piece(p.color+p.type.toUpperCase(),"../v02/pieces/"+p.color+p.type.toUpperCase()+".svg");
-   if(!img){img=document.createElement("img");img.alt="";b.prepend(img)}
+   if(!img){img=document.createElement("img");img.alt="";img.draggable=false;b.prepend(img)}
    if(img.getAttribute("src")!==src)img.setAttribute("src",src)
   }else if(img)img.remove();
  }
@@ -64,13 +70,13 @@ function lastOpponent(){
 // Coalesce secondary tree work after interactive board updates; next-gap
 // recomputes synchronously when explicitly requested, so stale display cannot choose a stale gap.
 function scheduleTree(){
- clearTimeout(treeTimer);
+ clearTimeout(treeTimer);treeAbort?.abort();
  $("coverage").textContent="Updating preparation coverage…";
  $("next-gap").disabled=true;
- treeTimer=setTimeout(()=>{treeTimer=null;renderTree()},180);
+ treeTimer=setTimeout(async()=>{treeTimer=null;const c=new AbortController();treeAbort=c;const side=color(),scope=root.slice();const info=await walkRepertoireAsync(graph,study,side,scope,{signal:c.signal});if(!info||c.signal.aborted||treeAbort!==c)return;renderTree(info)},180);
 }
-function renderTree(){
- const tree=$("tree"),info=walkRepertoire(graph,study,color(),root);
+function renderTree(info){
+ const tree=$("tree");
  const openPaths=new Set([...tree.querySelectorAll("details[open]")].map(n=>n.dataset.path));const scroll=tree.scrollTop;
  tree.replaceChildren();
  const c=coverageMetrics(graph,study,color(),root,{report:info});
@@ -78,7 +84,8 @@ function renderTree(){
  const n=c.observedReplies?Math.round(100*c.savedReplies/c.observedReplies):null;
  $("workspace-coverage-value").textContent=n===null?"—":n+"%";$("workspace-progress").hidden=n===null;$("workspace-progress").value=n??0;
  $("workspace-coverage-note").textContent=(n===null?"No observed replies":c.savedReplies+"/"+c.observedReplies+" observed replies saved")+" · "+c.unknown+" unknown · "+c.ownerGaps+" owner gaps"+(c.truncated?" · capped scan":"");
- const visible=info.lines.slice(0,100),nodes=new Map();
+ if(!$("tree").closest("details").open){tree.dataset.dirty="1";$("next-gap").disabled=!info.gaps.length;return}
+ delete tree.dataset.dirty;const visible=info.lines.slice(0,100),nodes=new Map();
  for(const entry of visible){
   const key=entry.path.join(" "),parent=entry.path.slice(0,-1).join(" "),last=entry.san.split(" ").at(-1)||"Starting position";
   const label=(entry.prepared?"✓ ":"")+(entry.path.length===root.length?(entry.san||"Starting position"):Math.ceil(entry.path.length/2)+(entry.path.length%2?". ":"... ")+last)+(entry.bounded?" · horizon":"");
@@ -292,6 +299,7 @@ $("coverage-query").onclick=()=>runCoverage(true);
 $("coverage-stop").onclick=()=>{coverageController?.abort();coverageController=null;coverageResult=null;$("coverage-plan-status").textContent="Cancelled. Completed Masters results remain available for this session.";$("coverage-scan").disabled=false;$("coverage-query").disabled=true;$("coverage-stop").disabled=true;$("coverage-plan-results").replaceChildren()};
 $("coverage-scope").onchange=clearCoveragePlan;$("coverage-min-move").onchange=clearCoveragePlan;
 
+$("tree").closest("details").addEventListener("toggle",()=>{if($("tree").closest("details").open&&$("tree").dataset.dirty)scheduleTree()});
 function recordUnion(){
  if(!completeUnion||ownerTurn()||!rows.length)return;
  clearUndo();study[color()].known[identity(game)]=rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank}));saveStudy();scheduleTree()
@@ -303,6 +311,8 @@ async function run(custom=null,{autoPlay=false}={}){
  if(custom){try{const v=await analyze(p,{...opts,restrict:[custom]});if(epoch===at&&v.length)notice("Custom "+legal(g).get(custom).san+": "+v[0].kind+" "+v[0].whiteValue+" (White perspective), depth "+v[0].depth)}catch(e){if(epoch===at)notice(e.message)}finally{if(epoch===at){controller=null;$("sources").textContent="Custom evaluation completed or stopped."}}return}
  $("source-summary").textContent="Looking up sources…";
  const useEngine=mode==="hybrid"||mode==="engine",ids=mode==="engine"?[]:prefs.ids;
+ const key=replyKey(p),memo=autoPlay&&!ownerTurn()?replyCache.get(key):null;
+ if(memo){rows=memo.rows;completeUnion=true;providersSettled=true;selectionLabel=memo.label+" · cached";controller=null;playOpponent();return}
  const statisticsPack=lookupPack(p,1),cached=statisticsPack?.engine.every(x=>x.depth>=depth)?statisticsPack:null;
  if(prefs.verify&&cached)scoreRows=cached.engine;
  let failures=0,uninstalled=0;
@@ -342,10 +352,17 @@ async function run(custom=null,{autoPlay=false}={}){
   // Preserve legacy provenance for single-source hybrid/fallback regression.
   if(engineRows.length&&!names.length&&mode==="hybrid")selectionLabel="Engine-only fallback — Masters unavailable";
   if(!engineRows.length&&names.length&&mode==="hybrid")selectionLabel="Masters-only fallback — engine unavailable";
-  controller=null;recordUnion();$("sources").textContent=status();$("source-summary").textContent=providerRows.size+" databases ready"+(useEngine&&engineRows.length?" · engine ready":"")+(failures?" · partial":"")+(uninstalled?" · some not installed":"");
+  controller=null;if(!ownerTurn()&&completeUnion&&rows.length){replyCache.set(key,{rows:rows.map(({uci,engineRank,mastersRank})=>({uci,engineRank,mastersRank})),label:selectionLabel});if(replyCache.size>256)replyCache.delete(replyCache.keys().next().value)}recordUnion();$("sources").textContent=status();$("source-summary").textContent=providerRows.size+" databases ready"+(useEngine&&engineRows.length?" · engine ready":"")+(failures?" · partial":"")+(uninstalled?" · some not installed":"");
   if(!ownerTurn()){if(autoPlay&&side===color())playOpponent();return false}
   renderRows();return true
  };
+ // Opt-in fast replies never record a partial union as complete, and never substitute an engine in Masters-only.
+ if(autoPlay&&!ownerTurn()&&fastReplies()&&(remote.length||useEngine&&!cached)){
+  const available=union(g,engineRows,providerRows,scoreRows),policy=$("opponent-mode").value;
+  const candidate=opponentMove(g,graph,side,available,policy==="engine"&&!useEngine?"explore":policy==="masters"&&mode==="engine"?"explore":policy,excluded);
+  if(candidate){controller=null;choose(candidate.uci,{computer:true,provenance:"Fast reply — available local sources (not full union)"});return}
+  if(policy==="explore"||policy==="random"){const saved=(graph[side][identity(g)]||[]).find(e=>!excluded.includes(e.uci)&&legal(g).has(e.uci));if(saved){controller=null;choose(saved.uci,{computer:true,provenance:"Fast reply — saved repertoire (not full union)"});return}}
+ }
  // Fast path: all requested sources are local; no engine worker/network.
  if(!remote.length&&(!useEngine||cached)){
   if(!finish())return;
@@ -424,7 +441,7 @@ async function downloadOfficial(count){
   if(!response.ok)throw Error("Pack download failed");
   const bytes=await response.arrayBuffer();
   $("pack-status").textContent="Checking exact release bytes…";
-  const data=await installOfficialPack(bytes,count);packAvailable=true;clearCoveragePlan();
+  const data=await installOfficialPack(bytes,count);packAvailable=true;clearReplyCache();clearCoveragePlan();
   $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
  }catch(e){$("pack-status").textContent=e.message}finally{buttons.forEach(b=>b.disabled=false)}
 }
@@ -432,7 +449,7 @@ $("pack-download").onclick=()=>downloadOfficial(1000);
 $("pack-download-expanded").onclick=()=>downloadOfficial(10000);
 $("pack-import").onchange=async()=>{
  try{const f=$("pack-import").files[0];if(!f)return;if(f.size>25_000_000)throw Error("Pack exceeds 25 MB limit");
- const data=await installPack(JSON.parse(await f.text()));packAvailable=true;clearCoveragePlan();
+ const data=await installPack(JSON.parse(await f.text()));packAvailable=true;clearReplyCache();clearCoveragePlan();
  $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
  }catch(e){$("pack-status").textContent=e.message}finally{$("pack-import").value=""}
 };
@@ -443,7 +460,7 @@ function updateProviderUI(){
  $("database-status").textContent=LOCAL_IDS.map(id=>{const d=DATABASES.find(x=>x.id===id),v=localInfo(id);return d.short+": "+(v?v.count.toLocaleString()+" indexed positions":id==="classic"?"local index not installed; live API opt-in":"not installed")}).join(" · ");
 }
 function changeProviders(){
- invalidate();clearUndo();
+ clearReplyCache();invalidate();clearUndo();
  prefs={mode:$("analysis-mode").value,ids:DATABASES.filter(d=>$("db-"+d.id).checked).map(d=>d.id),verify:$("precomputed-evals").checked};
  // Known coverage is source-dependent. Do not erase saved lines/prepared paths.
  study.white.known={};study.black.known={};saveStudy();
@@ -489,6 +506,10 @@ for(const b of document.querySelectorAll("[data-tool]"))b.addEventListener("clic
  focus?.focus({preventScroll:true})
 });
 for(const b of document.querySelectorAll("[data-side]"))b.onclick=()=>{if(color()===b.dataset.side)return;$("color").value=b.dataset.side;$("color").dispatchEvent(new Event("change"))};
+$("reply-speed").onchange=()=>{try{localStorage.setItem("chesslab-opening-reply-speed",$("reply-speed").value)}catch{}};
+try{if(localStorage.getItem("chesslab-opening-reply-speed")==="fast")$("reply-speed").value="fast"}catch{}
+$("token").addEventListener("change",clearReplyCache);
+attachBoardDrag($("board"),{canStart:sq=>!atHorizon()&&!pending.length&&!game.isGameOver()&&game.get(sq)?.color===game.turn(),drop:(from,to)=>{selected=from;click(to)},cancel:()=>{}});
 updateProviderUI();
 let paused=false;try{paused=localStorage.getItem("chesslab-opening-auto-paused")==="yes"}catch{}
 $("auto").checked=!paused&&!new URLSearchParams(location.search).has("manual");render();

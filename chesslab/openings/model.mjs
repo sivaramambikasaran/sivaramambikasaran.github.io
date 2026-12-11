@@ -106,12 +106,13 @@ export function loadStudy(raw){
 const samePath=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
 export function marked(study,color,path){return study[color].prepared.some(p=>samePath(p,path))}
 export function togglePrepared(study,color,path){if(marked(study,color,path))study[color].prepared=study[color].prepared.filter(p=>!samePath(p,path));else study[color].prepared.push([...path])}
-export function walkRepertoire(graph,study,color,root,{limit=400,maxPly=MAX_REPERTOIRE_PLY}={}){
+function* walkSteps(graph,study,color,root,{limit=400,maxPly=MAX_REPERTOIRE_PLY}={}){
  const queue=[{path:[...root],ancestors:[]}],lines=[],gaps=[];let inspected=0;
  while(queue.length&&inspected<limit){
   const item=queue.shift(),p=item.path,g=makeGame(p),key=identity(g);inspected++;
   const edges=graph[color][key]||[],done=marked(study,color,p),cycle=item.ancestors.includes(key),terminal=g.isGameOver(),bounded=p.length>=Math.min(maxPly,MAX_REPERTOIRE_PLY);
-  lines.push({path:p,san:g.history().join(" "),prepared:done,terminal,cycle,bounded});
+  lines.push({path:p,san:g.history().join(" "),prepared:done,terminal,cycle,bounded,key,owner:g.turn()===(color==="white"?"w":"b")});
+  yield;
   if(done||cycle||terminal||bounded)continue;
   const owner=g.turn()===(color==="white"?"w":"b");
   if(owner&&!edges.length)gaps.push({path:p,kind:"owner"});
@@ -123,6 +124,14 @@ export function walkRepertoire(graph,study,color,root,{limit=400,maxPly=MAX_REPE
   for(const e of edges)queue.push({path:[...p,e.uci],ancestors:[...item.ancestors,key]});
  }
  return {lines,gaps,truncated:queue.length>0};
+}
+export function walkRepertoire(graph,study,color,root,opts){const iterator=walkSteps(graph,study,color,root,opts);let step;do{step=iterator.next()}while(!step.done);return step.value}
+// Yield after a small wall-clock budget; cancel when the board moves or settings change.
+export async function walkRepertoireAsync(graph,study,color,root,{signal,...opts}={}){
+ const it=walkSteps(graph,study,color,root,opts);let start=performance.now();
+ for(;;){if(signal?.aborted)return null;const step=it.next();if(step.done)return step.value;
+  if(performance.now()-start>=5){await new Promise(r=>setTimeout(r,0));start=performance.now()}
+ }
 }
 
 
