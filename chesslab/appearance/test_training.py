@@ -57,6 +57,31 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   attempts=p.evaluate("JSON.parse(localStorage.getItem('chesslab-opening-drill-v1')).filter(x=>x.courseId==='qa')")
   assert [a["variationId"] for a in attempts]==["v1","v2","v3"] and all(a["success"] for a in attempts)
   p.keyboard.press("Escape")
+  # Explicit skip while active must not invoke a confirmation or create a solve.
+  p.goto(base+"openings/drill.html?course=qa&variation=v1&mode=exam")
+  prompts=[];p.on("dialog",lambda d:(prompts.append(d.message),d.dismiss()))
+  p.locator("#drill-start").click();p.wait_for_function("document.querySelector('#drill-status').textContent==='Your move.'")
+  p.locator(".cl-skip-item").click()
+  p.wait_for_function("new URLSearchParams(location.search).get('variation')==='v2' && document.querySelector('#drill-status').textContent==='Your move.'")
+  assert not prompts and p.evaluate("JSON.parse(localStorage.getItem('chesslab-opening-drill-v1')).filter(x=>x.courseId==='qa').length")==3
+  # Real KPK completion and explicit skip, including saved attempt before advance.
+  p.goto(base+"v02/");p.wait_for_function("document.querySelectorAll('#board button').length===64")
+  first=p.evaluate("p.id")
+  p.locator(".cl-auto-next input").check()
+  p.evaluate("()=>{for(let i=0;i<220&&!ended;i++)move(C.best(s,T));if(!ended)throw Error('KPK did not complete')}")
+  p.wait_for_function("(old)=>p.id!==old && !ended",arg=first)
+  assert p.evaluate("(old)=>store.reviews[old]?.success===true",first)
+  p.locator(".cl-auto-next input").uncheck();second=p.evaluate("p.id")
+  p.locator(".cl-skip-item").click();p.wait_for_function("(old)=>p.id!==old",arg=second)
+  assert p.evaluate("(old)=>store.reviews[old]?.success===false",second) and not prompts
+  # KPKP reference play uses the shipped audited cache, not external lookups.
+  p.route("https://tablebase.lichess.ovh/**",lambda r:r.abort())
+  p.goto(base+"kpkp/");p.wait_for_function("positions.length>0 && !!choices && !busy",timeout=30000)
+  first=p.evaluate("p.id");p.locator(".cl-auto-next input").check()
+  p.evaluate("""async old=>{for(let i=0;i<500&&p.id===old&&!ended;i++){const m=choices?.[0]?.m;if(!m)throw Error('Missing cached choice');submit(m);while(busy&&p.id===old)await new Promise(r=>setTimeout(r,0));if(p.id===old&&retryAction)throw Error('Unexpected uncached lookup')}if(p.id===old&&!ended)throw Error('KPKP did not complete')}""",first)
+  p.wait_for_function("(old)=>p.id!==old && !busy && !!choices",arg=first)
+  assert p.evaluate("(old)=>store.reviews[old]?.success===true",first)
+  p.locator(".cl-auto-next input").uncheck()
   p.goto(base+"classics/capablanca/chapter3.html")
   p.wait_for_function("document.querySelectorAll('#board button').length===64")
   p.locator(".cl-auto-next input").check();old=p.locator("#variation").input_value();p.locator("#end").click()
@@ -66,4 +91,4 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
   assert p.locator("#board").bounding_box()["width"]>=300
   browser.close()
-print("SHARED_TRAINING_PASS 15 routes; Black orientation; auto/manual next; exact examination history; historical replay; mobile",flush=True)
+print("SHARED_TRAINING_PASS 15 routes; Black orientation; auto/manual next; explicit skip; KPK and KPKP completion; exact examination history; historical replay; mobile",flush=True)
