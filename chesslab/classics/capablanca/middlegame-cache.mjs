@@ -56,8 +56,25 @@ export class TrainingEngine{
  stats(){return {hits:this.hits,misses:this.misses,policyHits:this.policyHits,policyMisses:this.policyMisses}}
  dispose(){this.engine.dispose?.()}
 }
-let published=null;
-export async function loadTrainingPack(){
- if(!published)published=fetch(new URL("chapter3-training-pack.json",import.meta.url)).then(r=>{if(!r.ok)throw Error("Pack unavailable");return r.json()}).catch(()=>null);
- return published;
+// Keep the small original release authoritative. Load only the current example's
+// supplement, never the full research pack. Missing/corrupt extensions cannot
+// replace previously audited facts. The base remains usable on its own.
+let published=null;const supplements=new Map();
+const readPack=path=>fetch(new URL(path,import.meta.url)).then(r=>{if(!r.ok)throw Error("Pack unavailable");return r.json()}).catch(()=>null);
+export function combineTrainingPacks(base,extra){
+ if(!base||!extra||extra.schema!==PACK_VERSION)return base;
+ const merged={schema:PACK_VERSION,facts:[...base.facts],policies:[...base.policies]};
+ for(const [name,n] of [["facts",3],["policies",2]]){
+  const keys=new Set(merged[name].map(x=>JSON.stringify(x.slice(0,n))));
+  for(const row of extra[name]){const k=JSON.stringify(row.slice(0,n));if(keys.has(k))throw Error("Supplement overlaps published cache");keys.add(k);merged[name].push(row)}
+ }
+ // Validate all keys and basic metadata before returning to the session.
+ new TrainingEngine({pack:merged}).dispose();return merged;
+}
+export async function loadTrainingPack(id){
+ if(!published)published=readPack("chapter3-training-pack.json");
+ if(!/^CF1921-III-(17|18|19)-4[3-9]$/.test(id||""))return published;
+ if(!supplements.has(id))supplements.set(id,readPack("cache3/"+id+".json"));
+ const [base,extra]=await Promise.all([published,supplements.get(id)]);
+ try{return combineTrainingPacks(base,extra)}catch{return base}
 }
