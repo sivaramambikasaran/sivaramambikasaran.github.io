@@ -30,6 +30,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
  base=PUBLIC.rstrip("/")+"/" if PUBLIC else f"http://127.0.0.1:{server.server_port}/"
  with sync_playwright() as pw:
   browser=pw.chromium.launch(channel="chrome") if BROWSER=="chrome" else getattr(pw,BROWSER).launch()
+  overflow=[]
   for width,height in [(1440,900),(375,812)]:
    ctx=browser.new_context(viewport={"width":width,"height":height})
    ctx.route("https://explorer.lichess.ovh/**",lambda r:r.abort())
@@ -48,14 +49,19 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     assert nav.locator(".cl-appearance-trigger").inner_text()=="Appearance",path
     assert p.title().strip() and p.locator("h1").count()>=1,path
     assert not p.locator("main header .cl-product-nav").count(),path
-    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),(path,width,p.evaluate("document.documentElement.scrollWidth"),p.evaluate("""()=>[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,15).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right),w:e.clientWidth,sw:e.scrollWidth}))"""))
+    p.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+    wide=p.evaluate("document.documentElement.scrollWidth>innerWidth")
+    if wide:
+     evidence=p.evaluate("""()=>({viewport:[innerWidth,document.documentElement.clientWidth,document.documentElement.scrollWidth,visualViewport?.width],overflow:[...document.querySelectorAll('body,body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||e.scrollWidth>e.clientWidth+2)}).slice(0,30).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right),w:e.clientWidth,sw:e.scrollWidth,overflow:getComputedStyle(e).overflowX}))})""")
+     overflow.append((path,width,evidence))
+     print("NAV_PAGE_OVERFLOW",BROWSER,width,path,evidence,flush=True)
     assert nav.evaluate("(n)=>getComputedStyle(n).position")== "sticky",path
     assert nav.evaluate("(n)=>n.getBoundingClientRect().height")<=(84 if width<760 else 54),path
     for label in ("Courses","Opening repertoire","Create variation"):
      assert nav.get_by_role("link",name=label,exact=True).is_visible(),(path,label)
     assert not errors,(path,errors)
     p.screenshot(path=str(out/(path.replace("/","_")+"-"+str(width)+".png")))
-    print("NAV_PAGE_PASS",BROWSER,width,path,p.title(),flush=True)
+    print("NAV_PAGE_CHECKED_WITH_OVERFLOW" if wide else "NAV_PAGE_PASS",BROWSER,width,path,p.title(),flush=True)
    # Actual navigation from the main page AND opening catalogue.
    for start in ["","openings/"]:
     p.goto(base+start)
@@ -75,4 +81,5 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p.keyboard.press("Escape");assert p.locator(".cl-global-header").is_visible()
    ctx.close()
   browser.close()
+assert not overflow,overflow
 print("NAVIGATION_ALL_PAGES_PASS",BROWSER,len(pages),2,flush=True)
