@@ -4,6 +4,11 @@
 
 This entry supersedes earlier pending-status and interface descriptions. Preserve historical evidence and existing saved data.
 
+
+### Integrated acceptance evidence update — 11 December 2026
+
+At exact PR #32 head 283b0b8dc93048c7d565ba0138801bf7ef9130a6, dedicated push acceptance [48818848881](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48818848881) and PR acceptance [48818862247](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48818862247) both passed, including lifecycle unit/browser, named examination and 42-ply PGN import, flashcards and catalogue tests. Additional PR checks passed: Flashcards 48818862310, catalogue 48818862307, shared appearance 48818862294, Opening Studio 48818862283, Learn/Train including hints 48818862192, middlegame 48818862357. Seven of nine PR workflows green; the remaining two failed at Syzygy network downloads (curl exit 56, connection reset by peer) and were restarted: KPK 48818862194 and KPKP 48818862225. No chess-verification failure was established by those download errors. Master KPKP audit 48818291734 also failed at the same network stage and was restarted. Master live deployment 48818291767, KPK 48818291788, catalogue, appearance and candidate Learn/Train checks passed; full named-repertoire live acceptance still requires the integrated correction. Do not merge PR #32 until all current-head required workflows complete successfully. Public flexible-repertoire and flashcard audits are configured to check bytes and real browser actions after master integration. Both docs now preserve the precise release and QA evidence; no absolute bug-free claim.
+
 ### Product contract
 
 Exactly three book types. Authored books and personal opening repertoires expose only Learn/Relearn, Train/Retrain and Flashcards as primary learning actions at course and chapter levels (and section/variation scopes where appropriate). Remove Study and advanced practice, Manage / advanced and other training dropdowns from the learning surfaces. Puzzle books retain Train/Retrain only, because their positions already test objective preservation. Legacy advanced routes and stored progress remain intact, but are not primary controls. Personal repertoire management is a separate page, not a training mode.
