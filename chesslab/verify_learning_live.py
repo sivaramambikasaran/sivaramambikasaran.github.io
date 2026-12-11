@@ -10,7 +10,7 @@ ASSETS = [
     "kpkp/app.js", "kpkp/index.html", "v02/app.js", "v02/index.html",
     "learning/arrow.mjs", "learning/book-evaluation.mjs", "learning/line-items.mjs",
     "learning/line.css", "learning/line.html", "learning/line.mjs",
-    "learning/progress.js", "learning/puzzle.css", "learning/puzzle.js",
+    "learning/progress.js", "learning/puzzle.css", "learning/puzzle.js", "learning/puzzle-hint.js",
     "openings/course.html", "openings/course.mjs", "openings/courses.css",
     "appearance/training.js", "appearance/training.css",
 ]
@@ -90,7 +90,7 @@ with sync_playwright() as pw:
                 assert arrow.count()==0
             page.locator(f'#board [data-square="{u[:2]}"]').click()
             page.locator(f'#board [data-square="{u[2:4]}"]').click()
-        page.wait_for_function("s=>document.querySelector('#status').textContent===s",arg=labels[phase])
+        page.wait_for_function("s=>document.querySelector('#status')?.textContent===s",arg=labels[phase])
         assert page.locator(".learning-arrow").count()==0
         state=page.evaluate("(item)=>ChessLabLearning.state('capablanca:1',item.id,item.revision)",item)
         assert state=={"learned":True,"trained":phase!="learn"},(phase,state)
