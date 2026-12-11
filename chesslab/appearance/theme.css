@@ -67,3 +67,6 @@ main p,main li,main code{overflow-wrap:anywhere}main code{white-space:normal}
 .cl-product-nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.82rem}.cl-product-nav a{padding:6px 9px;border-radius:6px;text-decoration:none;color:var(--muted);font-weight:600}.cl-product-nav a[aria-current=page]{background:var(--panel);color:var(--accent);box-shadow:inset 0 -2px var(--accent)}.cl-product-nav a:hover{color:var(--ink)}.cl-brand-link{font-size:1.15rem;font-weight:750;text-decoration:none;letter-spacing:-.03em;color:var(--ink)}
 @media(min-width:761px){.cl-course-header{flex-wrap:wrap}.cl-course-header .cl-product-nav{margin-left:auto}.cl-course-header .cl-appearance-trigger{margin-left:0}}
 @media(max-width:760px){.cl-product-nav{gap:1px}.cl-product-nav a{padding:4px 6px;font-size:.75rem}.cl-course-header .cl-product-nav{flex-basis:100%}}
+
+/* Older page headers must wrap after shared navigation is mounted. */
+.cl-course-header{flex-wrap:wrap;min-width:0}.cl-course-header>*{min-width:0;max-width:100%}.cl-course-header .cl-product-nav{min-width:0;max-width:100%}
