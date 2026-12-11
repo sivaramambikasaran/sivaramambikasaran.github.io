@@ -6,15 +6,18 @@
   "sections": [
     {
       "number": 17,
-      "title": "Attacking without the aid of Knights"
+      "title": "Attacking without the aid of Knights",
+      "page": 68
     },
     {
       "number": 18,
-      "title": "Attacking with Knights as a Prominent Force"
+      "title": "Attacking with Knights as a Prominent Force",
+      "page": 71
     },
     {
       "number": 19,
-      "title": "Winning by Indirect Attack"
+      "title": "Winning by Indirect Attack",
+      "page": 73
     }
   ],
   "records": [
@@ -46,7 +49,24 @@
       "lesson": "Coordinate both rooks and bishop; material deficit is secondary to mating threats.",
       "goal": "mate",
       "horizon": 4,
-      "materialGain": 2
+      "materialGain": 2,
+      "pages": [
+        68
+      ],
+      "diagram": 84,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Rdg8",
+            "Qxe7",
+            "Rxg2+",
+            "Kh1",
+            "Bd5"
+          ]
+        }
+      ],
+      "editorial": ""
     },
     {
       "id": "CF1921-III-17-44",
@@ -69,7 +89,21 @@
       "lesson": "Remove the queen's checking resource before attacking the king. The source ends with an unspecified black move and mate.",
       "goal": "mate",
       "horizon": 3,
-      "materialGain": 2
+      "materialGain": 2,
+      "pages": [
+        69
+      ],
+      "diagram": 85,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Ra5",
+            "Qf4+"
+          ]
+        }
+      ],
+      "editorial": "The source stops at Ra5, with the defender's next move unspecified."
     },
     {
       "id": "CF1921-III-17-45",
@@ -107,7 +141,24 @@
       "lesson": "Use the exposed king to win material before the defence consolidates.",
       "goal": "material",
       "horizon": 8,
-      "materialGain": 2
+      "materialGain": 2,
+      "pages": [
+        70
+      ],
+      "diagram": 86,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Rxh6",
+            "gxh6",
+            "Bxh6+",
+            "Nxh6",
+            "Rxh6"
+          ]
+        }
+      ],
+      "editorial": ""
     },
     {
       "id": "CF1921-III-18-46",
@@ -139,7 +190,30 @@
       "lesson": "Keep the attack active despite the pawn deficit; compare the stronger defensive branch.",
       "goal": "material",
       "horizon": 6,
-      "materialGain": 2
+      "materialGain": 2,
+      "pages": [
+        71
+      ],
+      "diagram": 87,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Nfxg7",
+            "Nxg7",
+            "Nf6+",
+            "Kg6",
+            "Nxd7",
+            "f6",
+            "e5",
+            "Kf7",
+            "Nxf6",
+            "Re7",
+            "Ne4"
+          ]
+        }
+      ],
+      "editorial": "The text describes the rook capture and gives a stronger defensive branch."
     },
     {
       "id": "CF1921-III-18-47",
@@ -177,7 +251,34 @@
       "lesson": "Use the knight and queen to sustain the attack after the bishop sacrifice. The historical excerpt ends before the game result.",
       "goal": "pressure",
       "horizon": 4,
-      "materialGain": 2
+      "materialGain": 2,
+      "pages": [
+        72
+      ],
+      "diagram": 88,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Bxh7+",
+            "Kxh7",
+            "Ng5+",
+            "Kh6",
+            "Nxf7+"
+          ]
+        },
+        {
+          "at": 0,
+          "line": [
+            "Bxh7+",
+            "Kxh7",
+            "Ng5+",
+            "Kg8",
+            "Qh5"
+          ]
+        }
+      ],
+      "editorial": ""
     },
     {
       "id": "CF1921-III-19-48",
@@ -226,7 +327,36 @@
       "lesson": "Coordinate rooks, queen and bishop against queenside weaknesses; seek material recovery rather than an immediate mate.",
       "goal": "material",
       "horizon": 9,
-      "materialGain": 1
+      "materialGain": 1,
+      "pages": [
+        73
+      ],
+      "diagram": 89,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Ra8",
+            "b3",
+            "Nxd2",
+            "Qxd2",
+            "Ra3"
+          ]
+        },
+        {
+          "at": 0,
+          "line": [
+            "Ra8",
+            "a4",
+            "Nxd2",
+            "Qxd2",
+            "Qc4",
+            "Rfd1",
+            "Bxc3"
+          ]
+        }
+      ],
+      "editorial": ""
     },
     {
       "id": "CF1921-III-19-49",
@@ -256,7 +386,22 @@
       "lesson": "Use tactical pressure to improve the position and gain a pawn.",
       "goal": "material",
       "horizon": 5,
-      "materialGain": 1
+      "materialGain": 1,
+      "pages": [
+        75
+      ],
+      "diagram": 91,
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "Bc4",
+            "Rad8",
+            "b4"
+          ]
+        }
+      ],
+      "editorial": ""
     }
   ]
 }

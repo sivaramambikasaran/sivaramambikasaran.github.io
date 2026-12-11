@@ -32,6 +32,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/verify_chapter3_candidate.py
       - run: python chesslab/classics/capablanca/test_middlegame_pilot.py
+      - run: python chesslab/classics/capablanca/test_chapter3_study.py
   benchmark:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
