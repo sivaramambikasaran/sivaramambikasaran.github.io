@@ -1,9 +1,9 @@
 /* Shared synchronous bootstrap; preferences never touch training state. */
 (function(){
 "use strict";
-const base=new URL("./",document.currentScript.src),key="chesslab-appearance-v1",palettes={green:"Classic Green",blue:"Blue Gray",wood:"Wood",purple:"ChessLab Purple"},values={board:palettes,site:palettes,contrast:{high:"High",medium:"Medium",low:"Low"},pieces:{cburnett:"Cburnett (Classic)",merida:"Merida",chessnut:"Chessnut",mpchess:"MPChess",rhosgfx:"RhosGFX"}};
+const base=new URL("./",document.currentScript.src),key="chesslab-appearance-v1",palettes={green:"Classic Green",blue:"Blue Gray",wood:"Wood",orange:"ChessLab Orange",magenta:"ChessLab Magenta"},values={board:palettes,site:palettes,contrast:{high:"High",medium:"Medium",low:"Low"},pieces:{cburnett:"Cburnett (Classic)",merida:"Merida",chessnut:"Chessnut",mpchess:"MPChess",rhosgfx:"RhosGFX"}};
 const defaults=Object.freeze({board:"green",site:"green",contrast:"medium",pieces:"cburnett"});
-function normalize(raw){const v={...defaults};for(const k of Object.keys(defaults))if(typeof raw?.[k]==="string"&&Object.hasOwn(values[k],raw[k]))v[k]=raw[k];return v}
+function normalize(raw){const v={...defaults};for(const k of Object.keys(defaults)){const x=(k==="site"||k==="board")&&raw?.[k]==="purple"?"magenta":raw?.[k];if(typeof x==="string"&&Object.hasOwn(values[k],x))v[k]=x};return v}
 function load(){try{return normalize(JSON.parse(localStorage.getItem(key)))}catch{return {...defaults}}}
 let prefs=load(),dialog=null,fields={};
 function piece(code,fallback){if(!/^[wb][KQRBNP]$/.test(code))throw Error("Invalid piece code");return prefs.pieces==="cburnett"?(fallback||new URL("../v02/pieces/"+code+".svg",base).href):new URL("pieces/"+prefs.pieces+"/"+code+".svg",base).href}
@@ -19,6 +19,11 @@ function mount(){
  const trigger=el("button","Appearance","cl-appearance-trigger");trigger.type="button";trigger.setAttribute("aria-haspopup","dialog");
  const anchor=document.querySelector(".topbar .wrap")||document.querySelector("main header")||document.querySelector("main")||document.body;
  if(anchor.tagName==="MAIN"||anchor===document.body)anchor.prepend(trigger);else anchor.append(trigger);
+ if(anchor.matches("main header")&&!anchor.closest(".opening-workspace")&&!anchor.querySelector(".cl-product-nav")){const nav=el("nav",null,"cl-product-nav");nav.setAttribute("aria-label","ChessLab navigation");const home=new URL("../",base);for(const [name,route] of [["Courses",""],["Openings","openings/"],["Drill","openings/drill.html"]]){const a=el("a",name);a.href=new URL(route,home).href;if(name==="Courses")a.setAttribute("aria-current","page");nav.append(a)}anchor.classList.add("cl-course-header");anchor.insertBefore(nav,trigger)}
+ if(prefs.pieces!=="cburnett")refresh();
+ trigger.onclick=()=>{if(!dialog)buildDialog(trigger);sync();dialog.showModal()};
+}
+function buildDialog(trigger){
  dialog=el("dialog",null,"cl-appearance-dialog");dialog.setAttribute("aria-labelledby","cl-appearance-title");
  const title=el("h2","Appearance");title.id="cl-appearance-title";dialog.append(title,el("p","Choose website and board independently. Contrast applies to both."));
  for(const [k,label] of [["site","Website theme"],["board","Board theme"],["contrast","Contrast"],["pieces","Piece set"]]){
@@ -29,7 +34,7 @@ function mount(){
  const status=el("p","Preferences apply throughout ChessLab on this browser.","cl-appearance-status");status.setAttribute("role","status");
  const credits=el("a","Piece artwork and licenses");credits.href=new URL("credits.html",base).href;
  const actions=el("div",null,"cl-appearance-actions"),reset=el("button","Restore defaults"),close=el("button","Done");reset.type=close.type="button";reset.onclick=()=>set(defaults);close.onclick=()=>dialog.close();actions.append(reset,close);
- dialog.append(preview,status,credits,actions);document.body.append(dialog);trigger.onclick=()=>{sync();dialog.showModal()};dialog.addEventListener("close",()=>trigger.focus());if(prefs.pieces!=="cburnett")refresh()
+ dialog.append(preview,status,credits,actions);document.body.append(dialog);dialog.addEventListener("close",()=>trigger.focus())
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount()
 })();

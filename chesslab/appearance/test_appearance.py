@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 ART=ROOT/"appearance"
 sets=["cburnett","merida","chessnut","mpchess","rhosgfx"]
-palettes=["green","blue","wood","purple"]
+palettes=["green","blue","wood","orange","magenta"]
 contrasts=["high","medium","low"]
 routes=["","v02/","kpkp/","openings/?manual=1","openings/drill.html","legacy.html","v02/lessons.html","openings/notices.html","appearance/credits.html","v02/pieces/credits.html"]
 boards=["v02/","kpkp/","openings/?manual=1","openings/drill.html","legacy.html"]
@@ -37,6 +37,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         defaults=styles(page);assert defaults["board-light"]=="#e7e5cb" and defaults["board-dark"]=="#799581"
         page.evaluate("window.originalSquare=document.querySelector('#board button')")
         before=page.evaluate("Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='chesslab-appearance-v1'))")
+        assert page.locator(".cl-appearance-dialog").count()==0
         page.locator(".cl-appearance-trigger").click()
         assert page.locator(".cl-appearance-dialog").is_visible()
         for site in palettes:
@@ -58,13 +59,13 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             for src in page.locator(".cl-preview img").evaluate_all("(a)=>a.map(i=>i.src)"):
                 assert ("/v02/pieces/" if piece=="cburnett" else "/appearance/pieces/"+piece+"/") in src
         page.locator("#cl-appearance-site").select_option("wood")
-        page.locator("#cl-appearance-board").select_option("purple")
+        page.locator("#cl-appearance-board").select_option("magenta")
         page.locator("#cl-appearance-contrast").select_option("high")
         page.locator("#cl-appearance-pieces").select_option("merida")
         page.get_by_role("button",name="Done",exact=True).click()
         assert page.evaluate("window.originalSquare===document.querySelector('#board button')")
         assert page.evaluate("Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='chesslab-appearance-v1'))")==before
-        chosen=styles(page);expected={"board":"purple","site":"wood","contrast":"high","pieces":"merida"}
+        chosen=styles(page);expected={"board":"magenta","site":"wood","contrast":"high","pieces":"merida"}
         assert page.evaluate("ChessLabAppearance.get()")==expected
         for route in routes:
             page.goto(base+route);board_ready(page,route)
@@ -95,5 +96,5 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.locator(".cl-appearance-trigger").click()
         page.screenshot(path=str(ROOT/"appearance-desktop-qa.png"))
         assert not errors,errors
-        print("APPEARANCE_PASS 48 board/site/contrast combinations, 60 decoded SVGs, 10 routes, cross-tab sync/reset, mobile/desktop dialog",flush=True)
+        print("APPEARANCE_PASS 75 board/site/contrast combinations, 60 decoded SVGs, 10 routes, cross-tab sync/reset, mobile/desktop dialog",flush=True)
         browser.close()
