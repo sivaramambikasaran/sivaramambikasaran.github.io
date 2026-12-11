@@ -29,7 +29,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             card=page.locator('[data-course="'+course+'"]')
             assert card.locator("progress").get_attribute("max")==str(count)
             assert card.locator("progress").get_attribute("value")=="0"
-            assert card.get_by_role("link",name="Learn",exact=True).count()==1 and card.get_by_role("link",name="Train",exact=True).count()==1
+            assert card.get_by_role("link",name="Learn",exact=True).count()==0 and card.get_by_role("link",name="Train",exact=True).count()==1
             card.locator(".catalogue-advanced").evaluate("(e)=>e.open=true")
             assert card.get_by_role("link",name="Start course").count()==1
             assert card.get_by_role("link",name=f"Review due / new ({count})").count()==1
@@ -126,8 +126,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         # Storage denied/corrupt must not be confused with zero progress or block opening.
         page.evaluate("localStorage.setItem('chesslab-v2','broken json')")
         page.reload();page.wait_for_function("document.querySelectorAll('progress').length===1")
-        assert "Progress unavailable" in page.locator('[data-course="kpk"]').inner_text()
-        assert page.locator('[data-course="kpk"] a').count()==4
+        assert "Progress unavailable" in page.locator('[data-course="kpk"] .catalogue-advanced').text_content()
+        assert page.locator('[data-course="kpk"] a').count()==3
         assert not errors,errors
         assert not external,external
         browser.close()

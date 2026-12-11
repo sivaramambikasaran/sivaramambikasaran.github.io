@@ -246,7 +246,7 @@ $("pause").onclick=()=>{if(examActive)return;let c=store.cycle;if(!c||c.complete
 // Catalogue links choose the next root, never resume a partial game or alter review records.
 function openCourse(){
  const mode=new URLSearchParams(location.search).get("mode");
- if(window.ChessLabPuzzlePhase){try{ChessLabPuzzlePhase.configure("kpkp",positions);$("mode").value="all";list=ChessLabPuzzlePhase.queue(filtered());idx=0;reset();ChessLabPuzzlePhase.update();if(!list.length)note(ChessLabPuzzlePhase.phase==="learn"?"All exercises learned. Switch to Train.":"No learned exercises yet. Start with Learn.");return}catch(e){list=[];idx=0;reset();note("Progress unavailable: "+e.message);return}}
+ if(window.ChessLabPuzzlePhase){try{ChessLabPuzzlePhase.configure("kpkp",positions);$("mode").value="all";list=ChessLabPuzzlePhase.queue(filtered());idx=0;reset();ChessLabPuzzlePhase.update();if(!list.length)note(ChessLabPuzzlePhase.phase==="train"?"All exercises trained. Return to Courses to Retrain.":"No trained exercises available to repeat.");return}catch(e){list=[];idx=0;reset();note("Progress unavailable: "+e.message);return}}
  if(mode==="exam"){$("mode").value="exam";refresh();return}
  if(mode==="due"){$("mode").value="due";list=filtered().filter(due).sort((a,b)=>Number(!!store.reviews[b.id])-Number(!!store.reviews[a.id]));idx=0;reset();return}
  if(mode==="continue"){list=filtered();idx=list.findIndex(a=>store.reviews[a.id]?.success!==true);if(idx<0)idx=list.findIndex(due);if(idx<0)idx=0;reset();return}
