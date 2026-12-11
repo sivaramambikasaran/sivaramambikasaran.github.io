@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {checkpoint,precision} from "./middlegame-goals.mjs";
+const root="7k/8/8/8/8/8/6Q1/6K1 w - - 0 1",fen="7k/8/8/8/8/8/6Q1/6K1 w - - 0 1";
+const records=[{grade:{accepted:true,loss:20}},{grade:{accepted:true,loss:40}}];
+assert.equal(precision(records).meanLoss,30);
+assert.equal(checkpoint({goal:"pressure",root,fen,side:"w",records,positionScore:{kind:"mate",value:2}}).achieved,true);
+assert.equal(checkpoint({goal:"mate",root,fen,side:"w",records,positionScore:{kind:"mate",value:2}}).achieved,false);
+assert.equal(checkpoint({goal:"material",root,fen,side:"w",records,positionScore:{kind:"cp",value:500}}).achieved,false);
+assert.equal(checkpoint({goal:"pressure",root,fen,side:"w",records:[...records,{grade:{accepted:false,loss:100}}],positionScore:{kind:"mate",value:2}}).achieved,false);
+console.log("MIDDLEGAME_GOALS_UNIT_PASS");

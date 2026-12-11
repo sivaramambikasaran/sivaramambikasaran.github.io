@@ -4,6 +4,7 @@
  * Finite-depth evaluation is not a proof of the game's theoretical result. */
 import {Chess} from "../../openings/vendor/chess.mjs";
 import {PositionEngine,uci} from "./engine-assessment.mjs";
+import {checkpoint,precision} from "./middlegame-goals.mjs";
 function move(g,u){
  if(typeof u!=="string"||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(u))throw Error("Invalid UCI move");
  return g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
@@ -14,17 +15,17 @@ function terminal(g,side){
  return null;
 }
 export class MiddlegameSession {
- #engine; #root; #game; #moves=[]; #records=[]; #side; #depth; #limit; #mode; #busy=false; #ended=null; #generation=0; #controller=null;
- constructor({fen,engine=new PositionEngine(),depth=14,decisions=4,mode="practice"}){
+ #engine; #root; #game; #moves=[]; #records=[]; #side; #depth; #limit; #mode; #busy=false; #ended=null; #generation=0; #controller=null; #goal; #checkpoint=null;
+ constructor({fen,engine=new PositionEngine(),depth=14,decisions=4,mode="practice",goal=null}){
   if(!Number.isInteger(decisions)||decisions<1||decisions>12||!Number.isInteger(depth)||depth<6||depth>20||!["practice","exam"].includes(mode))throw Error("Invalid session configuration");
   const g=new Chess(fen);
   if(g.isGameOver())throw Error("Starting position is terminal");
-  this.#root=g.fen();this.#game=g;this.#side=g.turn();this.#engine=engine;this.#depth=depth;this.#limit=decisions;this.#mode=mode;
+  this.#root=g.fen();this.#game=g;this.#side=g.turn();this.#engine=engine;this.#depth=depth;this.#limit=decisions;this.#mode=mode;this.#goal=goal;
  }
  #clone(){const g=new Chess(this.#root);for(const u of this.#moves)move(g,u);return g}
  snapshot(){
   const reveal=this.#mode==="practice"||!!this.#ended;
-  return {fen:this.#game.fen(),root:this.#root,side:this.#side,mode:this.#mode,depth:this.#depth,limit:this.#limit,completed:this.#records.length,busy:this.#busy,ended:this.#ended,legal:this.#busy||this.#ended?[]:this.#game.moves({verbose:true}).map(uci),moves:[...this.#moves],records:reveal?structuredClone(this.#records):[],accepted:reveal?this.#records.filter(r=>r.grade.accepted).length:null};
+  return {fen:this.#game.fen(),root:this.#root,side:this.#side,mode:this.#mode,depth:this.#depth,limit:this.#limit,completed:this.#records.length,busy:this.#busy,ended:this.#ended,legal:this.#busy||this.#ended?[]:this.#game.moves({verbose:true}).map(uci),moves:[...this.#moves],records:reveal?structuredClone(this.#records):[],accepted:reveal?this.#records.filter(r=>r.grade.accepted).length:null,precision:reveal?precision(this.#records):null,checkpoint:reveal?this.#checkpoint:null};
  }
  cancel(){this.#generation++;this.#controller?.abort();this.#controller=null;this.#busy=false}
  async submit(u){
@@ -43,9 +44,11 @@ export class MiddlegameSession {
    }
    const result=terminal(g,this.#side);
    const record={root,uci:u,san:chosen.san,grade,reply,replySAN,after:g.fen()};
+   const prospective=[...this.#records,record];let achieved=null;
+   if(this.#goal){let positionScore=null;if(!result&&prospective.length>=2&&prospective.every(r=>r.grade.accepted)&&this.#goal!=="mate")positionScore=await this.#engine.search(g.fen(),opts);check();achieved=checkpoint({goal:this.#goal,root:this.#root,fen:g.fen(),side:this.#side,records:prospective,positionScore,terminal:result});}
    check();this.#moves.push(u);if(reply)this.#moves.push(reply);
-   this.#game=g;this.#records.push(record);
-   if(result)this.#ended=result;else if(this.#records.length===this.#limit)this.#ended="horizon";
+   this.#game=g;this.#records.push(record);this.#checkpoint=achieved;
+   if(result)this.#ended=result;else if(achieved?.achieved)this.#ended="educational";else if(this.#records.length===this.#limit)this.#ended="horizon";
   }finally{if(gen===this.#generation){this.#busy=false;this.#controller=null}}
   return this.snapshot();
  }
