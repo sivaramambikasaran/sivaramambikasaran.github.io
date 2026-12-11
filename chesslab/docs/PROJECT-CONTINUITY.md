@@ -1,5 +1,18 @@
 # ChessLab — project handover and continuity
 
+## Mandatory classical-course hierarchy — one book, one course (11 December 2026)
+
+For every public-domain classic, **one book = one course**, with chapters, sections and exercises organised within it. This is a standing design requirement, not a Capablanca-specific exception.
+
+- The main catalogue contains one entry per book, linked to a course landing page with the author, edition, source provenance and available chapters. Count books, not chapters, in the available-course total.
+- Preserve the original book's chapter, section and example numbering. Organise individual exercises and historical variations under the appropriate chapter and section; make new ChessLab exercises distinguishable from the historical source.
+- Add subsequent chapters to the existing book's course hub. Do not create separate top-level catalogue cards for individual chapters, sections or training modes.
+- Provide chapter-specific study, practice, examination and recall where supported; keep historical reproduction distinct from independently verified modern opposition and assessment.
+- Retain stable course, chapter and exercise identifiers, direct links and existing learner progress across incremental releases. Report chapter progress using its actual assessment semantics rather than combining incompatible measures into a misleading mastery percentage.
+- Before releasing a new book or chapter, test the catalogue hierarchy, chapter navigation, mobile layout, progress preservation, source attribution and existing training regression. Unreleased chapters must not be presented as available.
+
+The first implementation is Capablanca's *Chess Fundamentals* in [PR #24](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/pull/24), merged at `e18333259938e2821a09da80bbe01cd1dc5cc0c8`. Apply the same hierarchy to all future public-domain classics.
+
 ## Course hierarchy — Capablanca consolidated — 11 December 2026
 
 [PR #24](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/pull/24): Chess Fundamentals is **one course**, not one course per chapter. The catalogue opens `classics/capablanca/course.html`, containing Chapters I–III (19 sections, 49 historical examples), separate study/practice/examination/recall links, and chapter-specific read-only progress using the original localStorage keys. Existing chapter and exercise URLs, historical data and training engines remain unchanged. Three available courses (two original endgame courses, one classical course); 473 original exercises unchanged. Future Capablanca chapters belong within this course hub. Earlier release records reporting five courses describe the prior catalogue structure. The alternative-cache work in PR #23 is independent and must not be treated as released by this navigation change.

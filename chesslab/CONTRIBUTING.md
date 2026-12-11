@@ -1,5 +1,18 @@
 # Contributing to ChessLab
 
+## Mandatory classical-course hierarchy — one book, one course (11 December 2026)
+
+For every public-domain classic, **one book = one course**, with chapters, sections and exercises organised within it. This is a standing design requirement, not a Capablanca-specific exception.
+
+- The main catalogue contains one entry per book, linked to a course landing page with the author, edition, source provenance and available chapters. Count books, not chapters, in the available-course total.
+- Preserve the original book's chapter, section and example numbering. Organise individual exercises and historical variations under the appropriate chapter and section; make new ChessLab exercises distinguishable from the historical source.
+- Add subsequent chapters to the existing book's course hub. Do not create separate top-level catalogue cards for individual chapters, sections or training modes.
+- Provide chapter-specific study, practice, examination and recall where supported; keep historical reproduction distinct from independently verified modern opposition and assessment.
+- Retain stable course, chapter and exercise identifiers, direct links and existing learner progress across incremental releases. Report chapter progress using its actual assessment semantics rather than combining incompatible measures into a misleading mastery percentage.
+- Before releasing a new book or chapter, test the catalogue hierarchy, chapter navigation, mobile layout, progress preservation, source attribution and existing training regression. Unreleased chapters must not be presented as available.
+
+The first implementation is Capablanca's *Chess Fundamentals* in [PR #24](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/pull/24), merged at `e18333259938e2821a09da80bbe01cd1dc5cc0c8`. Apply the same hierarchy to all future public-domain classics.
+
 ## Capablanca — Chapter III accepted release — 11 December 2026
 
 [PR #22](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/pull/22) merged at [0d82e63](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/commit/0d82e63ba644fe2aec886fb0da6835865c43795d). [Live chapter](https://sivaramambikasaran.github.io/chesslab/classics/capablanca/chapter3.html), [modern training](https://sivaramambikasaran.github.io/chesslab/classics/capablanca/middlegame-pilot.html?example=CF1921-III-17-43), [historical recall](https://sivaramambikasaran.github.io/chesslab/classics/capablanca/recall3.html). Sections 17–19, examples 43–49, printed pp. 68–76: seven verified roots, sixteen historical lines and 110 plies. Diagrams rechecked against the Cornell scan of the original text. Historical study is separate from modern assessment; unspecified continuations are not invented. Five courses available; original 473-exercise endgame corpus and prior progress unchanged. Classical courses contain 49 historical examples, 14 exact classical endgames and seven Chapter III multi-move positions (overlapping counts).
