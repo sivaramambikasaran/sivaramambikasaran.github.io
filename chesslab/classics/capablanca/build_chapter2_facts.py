@@ -32,25 +32,41 @@ def pressure(tb,b,x):
 # The rounded DTZ50 boundary is resolved by native minimax over the
 # remaining clock. Zeroing moves restart the exact clock; nonzeroing moves
 # strictly decrease the remaining horizon. No heuristic evaluation.
-def clock_value(tb,b):
- if b.is_checkmate():return 1 if not b.turn else -1
- if b.is_stalemate() or b.is_insufficient_material() or b.halfmove_clock>=100:return 0
+def clock_bound(tb,b):
+ if b.is_checkmate():return (1 if not b.turn else -1,0)
+ if b.is_stalemate() or b.is_insufficient_material() or b.halfmove_clock>=100:return (0,0)
  w=tb.probe_wdl(b)
- if abs(w)!=2:return 0
+ if abs(w)!=2:return (0,0)
  absolute=(1 if w>0 else -1)*(1 if b.turn else -1)
+ if b.halfmove_clock==0:return (absolute,0)
  t=b.halfmove_clock+abs(tb.probe_dtz(b))
- if t<100:return absolute
- if t>100:return 0
+ if t<100:return (absolute,0)
+ if t>100:return (0,0)
+ return (None,absolute)
+def clock_value(tb,b):
+ v,winner=clock_bound(tb,b)
+ if v is not None:return v
  k=b.epd()+" "+str(b.halfmove_clock)
  if k in memo:return memo[k]
- v=-2 if b.turn else 2
+ attacker=(winner==1)==b.turn
+ target=winner if attacker else 0
+ uncertain=[]
  for m in b.legal_moves:
   b.push(m)
-  try:x=clock_value(tb,b)
+  try:known,who=clock_bound(tb,b)
   finally:b.pop()
-  v=max(v,x) if b.turn else min(v,x)
-  if (b.turn and v==1) or (not b.turn and v==-1):break
- memo[k]=v;return v
+  if known==target:memo[k]=target;return target
+  if known is None:uncertain.append(m)
+ # If a side is theoretically losing it cannot force a win; any draw
+ # suffices. If winning, any proven winning move suffices. Explore only
+ # unresolved successors, never the entire game tree.
+ for m in uncertain:
+  b.push(m)
+  try:value=clock_value(tb,b)
+  finally:b.pop()
+  if value==target:memo[k]=target;return target
+ value=0 if attacker else winner
+ memo[k]=value;return value
 def clock_facts(tb,b,a):
  k=b.epd()+" "+str(b.halfmove_clock);out={}
  for u,s,w,dtz in a:
@@ -83,7 +99,7 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
    else:chosen=min(choices,key=lambda x:x[0])
    m=b.parse_uci(chosen[0]);node=node.add_variation(m);b.push(m);path.append(chosen[0])
   assert b.is_checkmate() and not b.turn,(r["id"],len(path),b.fen())
-  paths[r["id"]]=path;pgn.append(str(game));print("CHAPTER2_MODERN_REFERENCE",r["id"],len(path),flush=True)
+  paths[r["id"]]=path;pgn.append(str(game));print("CHAPTER2_MODERN_REFERENCE",r["id"],len(path),"clock boundary states",len(memo),flush=True)
  for k,a in rows.items():
   b=chess.Board(k+" 0 1")
   assert len(a)==b.legal_moves.count() and {x[0] for x in a}=={m.uci() for m in b.legal_moves}
