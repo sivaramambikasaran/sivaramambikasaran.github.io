@@ -14,6 +14,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install python-chess==1.999 playwright==1.51.0
+      - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
       - run: python chesslab/classics/capablanca/verify_chapter2.py
       - name: Native Syzygy WDL and DTZ
         run: |
