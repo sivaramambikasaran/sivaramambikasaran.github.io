@@ -20,6 +20,7 @@ jobs:
       - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
       - run: node chesslab/classics/capablanca/test_middlegame_session.mjs
       - run: node chesslab/classics/capablanca/test_middlegame_goals.mjs
+      - run: node chesslab/classics/capablanca/test_middlegame_cache.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

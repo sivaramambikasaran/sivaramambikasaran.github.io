@@ -25,9 +25,9 @@ export class MiddlegameSession {
   this.#root=g.fen();this.#game=g;this.#side=g.turn();this.#engine=engine;this.#depth=depth;this.#limit=decisions;this.#mode=mode;this.#goal=goal;this.#opposition=opposition;
  }
  #clone(){const g=new Chess(this.#root);for(const u of this.#moves)move(g,u);return g}
- snapshot(){
+ snapshot({detail=true}={}){
   const reveal=this.#mode==="practice"||!!this.#ended;
-  return {fen:this.#game.fen(),root:this.#root,side:this.#side,mode:this.#mode,opposition:this.#opposition,depth:this.#depth,limit:this.#limit,completed:this.#records.length,busy:this.#busy,ended:this.#ended,legal:this.#busy||this.#ended?[]:this.#game.moves({verbose:true}).map(uci),moves:[...this.#moves],records:reveal?structuredClone(this.#records):[],accepted:reveal?this.#records.filter(r=>r.grade.accepted).length:null,precision:reveal?precision(this.#records):null,checkpoint:reveal?this.#checkpoint:null};
+  return {fen:this.#game.fen(),root:this.#root,side:this.#side,mode:this.#mode,opposition:this.#opposition,depth:this.#depth,limit:this.#limit,completed:this.#records.length,busy:this.#busy,ended:this.#ended,legal:!detail||this.#busy||this.#ended?[]:this.#game.moves({verbose:true}).map(uci),moves:[...this.#moves],records:reveal&&detail?structuredClone(this.#records):[],accepted:reveal?this.#records.filter(r=>r.grade.accepted).length:null,precision:reveal?precision(this.#records):null,checkpoint:reveal?this.#checkpoint:null};
  }
  cancel(){this.#generation++;this.#controller?.abort();this.#controller=null;this.#busy=false}
  async submit(u){
