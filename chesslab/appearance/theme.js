@@ -17,9 +17,22 @@ function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textCont
 function mount(){
  if(document.querySelector(".cl-appearance-trigger"))return;
  const trigger=el("button","Appearance","cl-appearance-trigger");trigger.type="button";trigger.setAttribute("aria-haspopup","dialog");
- const anchor=document.querySelector(".topbar .wrap")||document.querySelector("main header")||document.querySelector("main")||document.body;
- if(anchor.tagName==="MAIN"||anchor===document.body)anchor.prepend(trigger);else anchor.append(trigger);
- if(anchor.matches("main header")&&!anchor.closest(".opening-workspace")&&!anchor.querySelector(".cl-product-nav")){const nav=el("nav",null,"cl-product-nav");nav.setAttribute("aria-label","ChessLab navigation");const home=new URL("../",base);for(const [name,route] of [["Courses",""],["Openings","openings/"],["Drill","openings/drill.html"]]){const a=el("a",name);a.href=new URL(route,home).href;if(name==="Courses")a.setAttribute("aria-current","page");nav.append(a)}anchor.classList.add("cl-course-header");anchor.insertBefore(nav,trigger)}
+ const home=new URL("../",base),pathname=location.pathname,opening=pathname.startsWith(new URL("openings/",home).pathname);
+ const variation=new URL("openings/studio.html?draft=1&root=start&manual=1",home);
+ const bar=el("div",null,"cl-global-header");bar.setAttribute("role","banner");
+ const inner=el("div",null,"cl-global-inner"),brand=el("a","ChessLab","cl-global-brand");
+ brand.href=home.href;const knight=el("img");knight.src=new URL("v02/pieces/bN.svg",home).href;knight.alt="";brand.prepend(knight);
+ const nav=el("nav",null,"cl-global-nav");nav.setAttribute("aria-label","Main navigation");
+ for(const [label,url,current] of [["Courses",new URL("#courses",home),!opening&&!pathname.includes("/learning/")],["Opening repertoire",new URL("openings/",home),opening],["Create variation",variation,pathname===variation.pathname&&new URLSearchParams(location.search).has("draft")]]){
+  const a=el("a",label);a.href=url.href;if(current)a.setAttribute("aria-current","page");nav.append(a)
+ }
+ if(pathname===home.pathname||pathname===new URL("index.html",home).pathname){const learn=el("a","How to learn","cl-local-guide");learn.href="#method";nav.append(learn)}
+ // Preserve contextual controls (course return, exam, lessons, Monk Mode); replace only duplicated global navigation.
+ const old=document.querySelector("header.topbar");if(old)old.replaceWith(bar);else document.body.prepend(bar);
+ for(const h of document.querySelectorAll("main header")){h.querySelectorAll(".cl-product-nav,.cl-brand-link,.opening-catalogue-link").forEach(n=>n.remove());for(const a of h.querySelectorAll("a")){if(["All courses","Courses","Openings","Opening repertoire","Opening catalogue","ChessLab home"].includes(a.textContent.trim()))a.remove()}for(const n of h.querySelectorAll("nav:empty"))n.remove()}
+ inner.append(brand,nav,trigger);bar.append(inner);
+ const measure=()=>document.documentElement.style.setProperty("--cl-header-height",bar.getBoundingClientRect().height+"px");
+ if("ResizeObserver" in window)new ResizeObserver(measure).observe(bar);measure();
  if(prefs.pieces!=="cburnett")refresh();
  trigger.onclick=()=>{if(!dialog)buildDialog(trigger);sync();dialog.showModal()};
 }

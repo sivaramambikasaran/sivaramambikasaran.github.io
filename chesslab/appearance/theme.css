@@ -70,3 +70,18 @@ main p,main li,main code{overflow-wrap:anywhere}main code{white-space:normal}
 
 /* Older page headers must wrap after shared navigation is mounted. */
 .cl-course-header{flex-wrap:wrap;min-width:0}.cl-course-header>*{min-width:0;max-width:100%}.cl-course-header .cl-product-nav{min-width:0;max-width:100%}
+
+/* One global sticky navigation. Context controls stay in their own page header. */
+.cl-global-header{position:sticky;top:0;z-index:15;width:100%;box-sizing:border-box;background:var(--bg);border-bottom:1px solid var(--edge);font:600 .88rem/1.25 system-ui,sans-serif;color:var(--ink)}
+.cl-global-inner{display:flex;align-items:center;gap:14px;max-width:1280px;margin:0 auto;padding:6px 20px;box-sizing:border-box}
+.cl-global-brand{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-size:1.12rem;font-weight:800;letter-spacing:-.035em;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.cl-global-brand img{display:block;width:27px;height:27px;border-radius:6px;background:var(--accent);padding:2px;box-sizing:border-box}
+.cl-global-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;flex:1}
+.cl-global-nav a{display:inline-flex;align-items:center;min-height:34px;padding:4px 8px;color:var(--muted);text-decoration:none;border-radius:5px;white-space:nowrap}
+.cl-global-nav a[aria-current="page"]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.cl-global-nav a:hover{color:var(--ink);background:var(--panel)}
+.cl-global-inner .cl-appearance-trigger{margin:0 0 0 auto;flex-shrink:0;min-height:34px;font-size:.78rem;padding:4px 8px}
+html.cl-monk .cl-global-header{display:none!important}
+html{scroll-padding-top:calc(var(--cl-header-height,0px) + 8px)}
+@media(min-width:761px){html:not(.cl-monk) .opening-workspace{height:calc(100dvh - var(--cl-header-height,0px))}html:not(.cl-monk) .opening-workspace #board{max-width:min(640px,calc(100dvh - 220px - var(--cl-header-height,0px)))}} 
+@media(max-width:760px){.cl-global-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:5px 9px}.cl-global-brand{font-size:.98rem}.cl-global-brand img{width:23px;height:23px}.cl-global-nav{grid-row:2;grid-column:1/-1;gap:2px;justify-content:space-between}.cl-global-nav a{font-size:.75rem;min-height:30px;padding:4px 5px}.cl-global-inner .cl-appearance-trigger{grid-row:1;grid-column:2;min-height:28px}.cl-global-nav .cl-local-guide{display:none}}
