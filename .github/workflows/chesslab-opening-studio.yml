@@ -42,6 +42,7 @@ jobs:
           print("PYTHON_CHESS_PILOT_ROOT_PASS")
           PY
       - run: python test_focus.py
+      - run: python test_courses.py
       - run: python test_browser.py
       - uses: actions/upload-artifact@v4
         with:

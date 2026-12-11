@@ -46,17 +46,23 @@ test("reported Three Knights castling position, aliases and duplicates",()=>{
  assert.throws(()=>parseMasters({...raw,moves:[m("e8h8"),m("e8g8",5)]},g),/Conflicting/);
 });
 
-test("absolute 30-ply horizon, legacy graph preserved, no beyond-horizon gaps",()=>{
- assert.equal(MAX_REPERTOIRE_PLY,30);
- const p=[...PILOT],g=makeGame(p),graph=emptyGraph(),study=emptyStudy();
- while(p.length<31&&!g.isGameOver()){
-  const u=[...legal(g).keys()].find(u=>{const next=makeGame([...p,u]);return !next.isGameOver()});
-  assert(u);addEdge(graph,"white",g,u);p.push(u);g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});
- }
- assert.equal(p.length,31);assert(withinHorizon(p.slice(0,29)));assert(!withinHorizon(p.slice(0,30)));assert(!withinHorizon(p));
- const before=JSON.stringify(graph),walk=walkRepertoire(graph,study,"white",PILOT,{maxPly:100});
- assert(walk.lines.every(x=>x.path.length<=30));assert(walk.gaps.every(x=>x.path.length<=30));
- assert.deepEqual(loadGraph(before),JSON.parse(before));
+test("no fixed repertoire horizon; long paths retained by graph, PGN and named courses",async()=>{
+ const {importRepertoirePGN}=await import("./interchange.mjs");
+ const {defaults,saveVariation,flatten,courseGraph,loadCourses,notation}=await import("./repertoire-courses.mjs");
+ const {DrillSession}=await import("./drill-core.mjs");
+ const g=makeGame(),path=[],graph=emptyGraph();
+ // deterministic nonrepeating legal 50-ply line
+ const seen=new Set([identity(g)]);
+ while(path.length<50){const u=[...legal(g).keys()].find(u=>{const n=makeGame([...path,u]);return !n.isGameOver()&&!seen.has(identity(n))});assert(u);addEdge(graph,"white",g,u);path.push(u);g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});seen.add(identity(g))}
+ assert(withinHorizon(path));assert.equal(MAX_REPERTOIRE_PLY,Infinity);
+ const imported=importRepertoirePGN(emptyGraph(),"white",notation(path)+" *");assert.equal(imported.added,50);assert.deepEqual(imported.variations,[path]);
+ assert(walkRepertoire(graph,emptyStudy(),"white",[]).lines.some(x=>x.path.length===50));
+ const d=defaults();saveVariation(d,"white","white-main","white-general","Long line",path);
+ const c=loadCourses(JSON.stringify(d)).courses[0];assert.equal(flatten(c)[0].v.path.length,50);
+ const cg=courseGraph(c),s=new DrillSession(cg.graph,cg.study,"white",[],"exam",[],path);
+ for(const u of path){if(s.owner)assert(s.learner(u));else s.opponent()}
+ assert.equal(s.report().outcome,"variation complete");assert(s.report().success);
+ assert.equal(flatten(d.courses[1]).length,0);
 });
 
 test("knowledge pack validates legal transposition-aware data, rejects corrupt rows",async()=>{
