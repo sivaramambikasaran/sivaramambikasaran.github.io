@@ -1,0 +1,34 @@
+name: Stage verified Chapter II release data
+on:
+  push:
+    branches: [chesslab/capablanca-II-pack-stage]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm independently successful run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${GITHUB_REPOSITORY}/actions/runs/48753578485 --jq '.head_sha+" "+.conclusion' | grep -Fx '7d6941b8445ab984d9f7ae581cfbb68bc7491f95 success'
+      - uses: actions/download-artifact@v4
+        with:
+          name: chapter2-candidate-pgn
+          run-id: 48753578485
+          github-token: ${{ github.token }}
+          path: /tmp/chapter2
+      - name: Stage exact verified bytes
+        run: |
+          cd chesslab/classics/capablanca
+          cp /tmp/chapter2/chapter2-facts.json /tmp/chapter2/chapter2-historical.pgn /tmp/chapter2/chapter2-modern.pgn .
+          python -c 'import json; p=json.load(open("chapter2-facts.json")); print("Pack top-level fields:",list(p));'
+          sha256sum chapter2-facts.json chapter2-historical.pgn chapter2-modern.pgn
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add chapter2-facts.json chapter2-historical.pgn chapter2-modern.pgn
+          git commit -m 'Stage verified Chapter II data from audit 48753578485'
+          git push origin HEAD:chesslab/capablanca-II-pack-stage
