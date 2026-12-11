@@ -35,6 +35,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.goto(base+"openings/?manual=1");board_ready(page,"openings/?manual=1")
         assert page.locator("#board").bounding_box()["y"]<240
         defaults=styles(page);assert defaults["board-light"]=="#e7e5cb" and defaults["board-dark"]=="#799581"
+        page.evaluate("window.originalSquare=document.querySelector('#board button')")
+        before=page.evaluate("Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='chesslab-appearance-v1'))")
         page.locator(".cl-appearance-trigger").click()
         assert page.locator(".cl-appearance-dialog").is_visible()
         for site in palettes:
@@ -60,6 +62,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.locator("#cl-appearance-contrast").select_option("high")
         page.locator("#cl-appearance-pieces").select_option("merida")
         page.get_by_role("button",name="Done",exact=True).click()
+        assert page.evaluate("window.originalSquare===document.querySelector('#board button')")
+        assert page.evaluate("Object.fromEntries(Object.entries(localStorage).filter(([k])=>k!=='chesslab-appearance-v1'))")==before
         chosen=styles(page);expected={"board":"purple","site":"wood","contrast":"high","pieces":"merida"}
         assert page.evaluate("ChessLabAppearance.get()")==expected
         for route in routes:
@@ -67,6 +71,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             page.wait_for_selector(".cl-appearance-trigger")
             assert page.evaluate("ChessLabAppearance.get()")==expected,route
             assert styles(page)==chosen,route
+            if route=="kpkp/":
+                assert page.evaluate("getComputedStyle(document.querySelector('.promotion-options button')).backgroundColor===getComputedStyle(document.querySelector('#board .light')).backgroundColor")
             if route in boards:
                 wait_images(page,"#board img")
                 assert all("/appearance/pieces/merida/" in s for s in page.locator("#board img").evaluate_all("(a)=>a.map(i=>i.src)")),route

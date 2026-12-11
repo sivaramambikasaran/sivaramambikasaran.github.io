@@ -26,7 +26,7 @@
 :root[data-cl-board="purple"][data-cl-contrast="low"]{--board-light:#e3dbec;--board-dark:#b6a6c8}
 
 body{background:var(--bg);color:var(--ink)}a,summary{color:var(--accent)}
-button:not(.sq):not(.danger):not(.delete-branch),select,input:not([type=checkbox]):not([type=radio]),.action{background:var(--deep);color:var(--ink);border-color:var(--edge)}
+button:where(:not(.sq,.danger,.delete-branch)),select,input:not([type=checkbox]):not([type=radio]),.action{background:var(--deep);color:var(--ink);border-color:var(--edge)}
 .primary,#analyze,#add,button.primary,.action.primary{background:var(--accent);color:var(--action-ink);border-color:var(--accent)}
 button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--focus)}
 #feedback,#alternatives div,.suggestion-frame,#recommendations .move-option,.database-group{background:var(--deep);border-color:var(--edge)}
