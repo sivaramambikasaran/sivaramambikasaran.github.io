@@ -48,3 +48,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,su
 .cl-preview{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:100%;width:330px;border:1px solid var(--edge);border-radius:5px;overflow:hidden;margin:12px auto}.cl-preview span{display:grid;place-items:center;aspect-ratio:1;min-width:0}.cl-preview img{width:94%;height:94%;object-fit:contain}
 .cl-appearance-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}.cl-appearance-actions button{font:inherit;min-height:40px;border:1px solid var(--edge);border-radius:6px;padding:6px 12px;cursor:pointer}
 @media(max-width:760px){.cl-appearance-trigger{font-size:.75rem;min-height:32px!important}.cl-appearance-dialog{padding:14px}}
+
+/* Keep long upstream commit IDs and source URLs readable on mobile. */
+main p,main li,main code{overflow-wrap:anywhere}main code{white-space:normal}
+.feedback,.move,.progress{background:var(--deep)}

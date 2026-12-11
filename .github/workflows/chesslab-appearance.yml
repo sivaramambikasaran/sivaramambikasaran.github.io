@@ -1,10 +1,10 @@
 name: ChessLab shared appearance audit
 on:
   pull_request:
-    paths: ['chesslab/appearance/**', 'chesslab/**/index.html', 'chesslab/openings/drill.html', 'chesslab/index.html', '.github/workflows/chesslab-appearance.yml']
+    paths: ['chesslab/appearance/**', 'chesslab/**/index.html', 'chesslab/openings/drill.html', 'chesslab/v02/pieces/credits.html', 'chesslab/index.html', '.github/workflows/chesslab-appearance.yml']
   push:
     branches: [master]
-    paths: ['chesslab/appearance/**', 'chesslab/**/index.html', 'chesslab/openings/drill.html', 'chesslab/index.html', '.github/workflows/chesslab-appearance.yml']
+    paths: ['chesslab/appearance/**', 'chesslab/**/index.html', 'chesslab/openings/drill.html', 'chesslab/v02/pieces/credits.html', 'chesslab/index.html', '.github/workflows/chesslab-appearance.yml']
   workflow_dispatch:
 permissions:
   contents: read

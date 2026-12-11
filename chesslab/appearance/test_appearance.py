@@ -7,7 +7,7 @@ ART=ROOT/"appearance"
 sets=["cburnett","merida","chessnut","mpchess","rhosgfx"]
 palettes=["green","blue","wood","purple"]
 contrasts=["high","medium","low"]
-routes=["","v02/","kpkp/","openings/?manual=1","openings/drill.html","legacy.html","v02/lessons.html","openings/notices.html","appearance/credits.html"]
+routes=["","v02/","kpkp/","openings/?manual=1","openings/drill.html","legacy.html","v02/lessons.html","openings/notices.html","appearance/credits.html","v02/pieces/credits.html"]
 boards=["v02/","kpkp/","openings/?manual=1","openings/drill.html","legacy.html"]
 def luminance(rgb):
     c=[v/255 for v in rgb]
@@ -66,7 +66,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             page.wait_for_selector(".cl-appearance-trigger")
             assert page.evaluate("ChessLabAppearance.get()")==expected,route
             assert styles(page)==chosen,route
-            if route in boards and route!="openings/drill.html":
+            if route in boards:
                 wait_images(page,"#board img")
                 assert all("/appearance/pieces/merida/" in s for s in page.locator("#board img").evaluate_all("(a)=>a.map(i=>i.src)")),route
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),route
@@ -88,5 +88,5 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.locator(".cl-appearance-trigger").click()
         page.screenshot(path=str(ROOT/"appearance-desktop-qa.png"))
         assert not errors,errors
-        print("APPEARANCE_PASS 48 board/site/contrast combinations, 60 decoded SVGs, 9 routes, cross-tab sync/reset, mobile/desktop dialog",flush=True)
+        print("APPEARANCE_PASS 48 board/site/contrast combinations, 60 decoded SVGs, 10 routes, cross-tab sync/reset, mobile/desktop dialog",flush=True)
         browser.close()
