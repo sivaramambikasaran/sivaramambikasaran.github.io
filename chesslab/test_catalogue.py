@@ -20,10 +20,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         page.goto(url)
         page.wait_for_function("document.querySelectorAll('progress').length===2")
         assert page.url==url
-        assert page.locator(".course-card").count()==6
-        assert page.locator(".cover-board span").count()==384
+        assert page.locator(".course-card").count()==7
+        assert page.locator(".cover-board span").count()==448
         page.wait_for_function("Array.from(document.querySelectorAll('.cover-board img')).every(i=>i.complete&&i.naturalWidth>0)")
-        assert page.locator("#course-total").inner_text()=="4"
+        assert page.locator("#course-total").inner_text()=="5"
         assert page.locator("#exercise-total").inner_text()=="473"
         for course,count in (("kpk",218),("kpkp",255)):
             card=page.locator('[data-course="'+course+'"]')
@@ -47,11 +47,15 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             assert "67%" in card.locator(".accuracy").inner_text()
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
         page.locator("#origin-filter").select_option("classic")
-        assert page.locator(".course-card").count()==2
+        assert page.locator(".course-card").count()==3
         classic=page.locator('[data-course="capablanca-chapter1"]')
         assert classic.get_by_role("link",name="Historical study").get_attribute("href")=="classics/capablanca/"
         assert classic.get_by_role("link",name="Modern practice / exam").get_attribute("href")=="classics/capablanca/practice.html"
         assert classic.get_by_role("link",name="Historical recall").get_attribute("href")=="classics/capablanca/recall.html"
+        iii=page.locator('[data-course="capablanca-chapter3"]')
+        assert iii.get_by_role("link",name="Historical study").get_attribute("href")=="classics/capablanca/chapter3.html"
+        assert iii.get_by_role("link",name="Modern practice / exam").get_attribute("href").endswith("example=CF1921-III-17-43")
+        assert iii.get_by_role("link",name="Historical recall").get_attribute("href")=="classics/capablanca/recall3.html"
         page.locator("#origin-filter").select_option("all")
         page.locator("#course-search").fill("two pawns")
         assert page.locator(".course-card").count()==2

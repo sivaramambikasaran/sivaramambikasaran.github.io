@@ -2,7 +2,7 @@
   "chapter": 3,
   "edition": 1921,
   "source": "https://en.wikisource.org/wiki/Index:Chess_fundamentals_(IA_chessfundamental00capa).pdf",
-  "status": "candidate; all seven diagrams visually cross-checked; independent legality and source audit pending",
+  "status": "Independently verified selected historical lines; modern goals conditional on actual play.",
   "sections": [
     {
       "number": 17,
@@ -66,7 +66,8 @@
           ]
         }
       ],
-      "editorial": ""
+      "editorial": "",
+      "goalText": "Complete checkmate if it can be forced; otherwise assess four decisions and preservation of the initial engine evaluation. A historical mating line is not a guarantee of mate against every defence."
     },
     {
       "id": "CF1921-III-17-44",
@@ -103,7 +104,8 @@
           ]
         }
       ],
-      "editorial": "The source stops at Ra5, with the defender's next move unspecified."
+      "editorial": "The source stops at Ra5, with the defender's next move unspecified.",
+      "goalText": "Complete the mating attack against modern replies; a horizon alone is not success."
     },
     {
       "id": "CF1921-III-17-45",
@@ -158,7 +160,8 @@
           ]
         }
       ],
-      "editorial": ""
+      "editorial": "",
+      "goalText": "Recover at least two material units with a favourable engine assessment after the defence responds."
     },
     {
       "id": "CF1921-III-18-46",
@@ -213,7 +216,8 @@
           ]
         }
       ],
-      "editorial": "The text describes the rook capture and gives a stronger defensive branch."
+      "editorial": "The text describes the rook capture and gives a stronger defensive branch.",
+      "goalText": "Recover at least two material units with a favourable engine assessment, or finish the decision horizon with a separate precision assessment."
     },
     {
       "id": "CF1921-III-18-47",
@@ -278,7 +282,8 @@
           ]
         }
       ],
-      "editorial": ""
+      "editorial": "",
+      "goalText": "Sustain favourable attacking prospects, either a found forced mate or at least +100 cp while maintaining the initial evaluation. Strong defence may prevent this."
     },
     {
       "id": "CF1921-III-19-48",
@@ -356,7 +361,8 @@
           ]
         }
       ],
-      "editorial": ""
+      "editorial": "",
+      "goalText": "Seek safe material improvement of at least one unit and a favourable evaluation; the historical exchange gain is not guaranteed against engine opposition."
     },
     {
       "id": "CF1921-III-19-49",
@@ -401,7 +407,8 @@
           ]
         }
       ],
-      "editorial": ""
+      "editorial": "",
+      "goalText": "Gain at least one material unit with a favourable engine evaluation."
     }
   ]
 }

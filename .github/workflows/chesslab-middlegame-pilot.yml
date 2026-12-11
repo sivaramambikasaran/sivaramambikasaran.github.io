@@ -24,7 +24,7 @@ jobs:
       - run: node chesslab/classics/capablanca/test_middlegame_cache.mjs
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +36,10 @@ jobs:
       - run: python chesslab/classics/capablanca/test_middlegame_pilot.py
       - run: python chesslab/classics/capablanca/test_chapter3_study.py
       - run: python chesslab/classics/capablanca/test_chapter3_training.py
+      - run: python chesslab/classics/capablanca/test_chapter3_objectives.py
+      - run: python chesslab/classics/capablanca/test_chapter3_cached_full.py
+      - run: python chesslab/classics/capablanca/test_chapter3_recall_full.py
+      - run: python chesslab/classics/capablanca/test_chapter3_failures.py
   benchmark:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
