@@ -13,7 +13,7 @@ function validate(fen,depth,restrict,a){
 }
 export class TrainingEngine{
  constructor({engine=new PositionEngine(),pack=null,record=false}={}){
-  this.engine=engine;this.facts=new Map();this.policies=new Map();this.recent=new Map();this.recentPolicies=new Map();this.record=record;this.hot=new Set();this.hits=0;this.misses=0;this.policyHits=0;this.policyMisses=0;
+  this.engine=engine;this.facts=new Map();this.policies=new Map();this.recent=new Map();this.recentPolicies=new Map();this.record=record;this.hot=new Set();this.hits=0;this.misses=0;this.policyHits=0;this.policyMisses=0;this.preparation=null;
   if(pack)this.install(pack);
  }
  install(pack){
@@ -32,6 +32,19 @@ export class TrainingEngine{
   }
   this.facts=facts;this.policies=policies;
  }
+ hasSearch(fen,depth,restrict=""){const k=key(fen,depth,restrict);return this.facts.has(k)||this.recent.has(k)}
+ // Exact-depth, non-speculative baseline preparation. No worker for cached
+ // roots; no grading or reply based on a shallower result. A user submission
+ // waits for the existing preparation rather than starting a competing search.
+ prepare(fen,depth=14){
+  if(this.hasSearch(fen,depth))return Promise.resolve(null);
+  const k=key(fen,depth);if(this.preparation)return this.preparation.key===k?this.preparation.promise:Promise.resolve(null);
+  const controller=new AbortController(),task={key:k,controller,promise:null};this.preparation=task;
+  task.promise=this.search(fen,{depth,signal:controller.signal}).catch(()=>null).finally(()=>{if(this.preparation===task)this.preparation=null});
+  return task.promise;
+ }
+ async awaitPreparation(fen,depth){const task=this.preparation;if(task&&task.key===key(fen,depth))await task.promise}
+ cancelPreparation(){this.preparation?.controller.abort()}
  async search(fen,opts={}){
   const {depth=14,restrict="",signal}=opts;
   if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
@@ -54,7 +67,7 @@ export class TrainingEngine{
  }
  export({full=false}={}){return {schema:PACK_VERSION,facts:[...this.facts].filter(([k])=>full||this.hot.has(k)).map(([k,a])=>[...JSON.parse(k),a]),policies:[...this.policies].map(([k,a])=>[...JSON.parse(k),a])}}
  stats(){return {hits:this.hits,misses:this.misses,policyHits:this.policyHits,policyMisses:this.policyMisses}}
- dispose(){this.engine.dispose?.()}
+ dispose(){this.cancelPreparation();this.engine.dispose?.()}
 }
 // Keep the small original release authoritative. Load only the current example's
 // supplement, never the full research pack. Missing/corrupt extensions cannot

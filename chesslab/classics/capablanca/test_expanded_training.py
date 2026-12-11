@@ -2,6 +2,7 @@
 on selected non-reference alternatives. No engine factory permitted in exhaustive
 test; preserve full-depth grades, legal opposition and checkpoint behavior."""
 import functools,http.server,threading,json,statistics
+import chess
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 D=Path(__file__).parent;ROOT=D.parents[1]
@@ -62,6 +63,36 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
      assert not any("stockfish" in r or ".wasm" in r for r in req),req
      assert not err and p.evaluate("document.documentElement.scrollWidth<=innerWidth"),err
      p.close()
+  # Natural misses after an unselected first move: root and reply are cached,
+  # second learner alternative is genuinely absent from the supplemental pack.
+  misses=[]
+  for root in cov["roots"]:
+   known={tuple(x[:3]):x[3] for x in base["facts"]+shards[root["id"]]["facts"]}
+   covered={x["fen"] for x in cov["branches"] if x["id"]==root["id"]}
+   first=None;second=None
+   for x in root["rows"]:
+    if x["uci"] in root["selected"] or not x["reply"] or not x["endpoint"] or x["after"] in covered:continue
+    b=chess.Board(x["after"]);best=known.get((b.fen(),14,""))
+    if not best:continue
+    options=[m.uci() for m in b.legal_moves if m.uci()!=best["uci"] and (b.fen(),14,m.uci()) not in known]
+    if options:first=x;second=options[0];break
+   if not first:continue
+   p=browser.new_page(viewport={"width":390,"height":844})
+   p.goto(url+"middlegame-pilot.html?example="+root["id"]);p.wait_for_function("document.querySelector('#board').dataset.packReady==='ready'")
+   p.locator("#limit").select_option("2");p.locator("#start").click();p.wait_for_function("document.querySelector('#board').dataset.packReady==='ready'")
+   for i,u in enumerate([first["uci"],second]):
+    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
+    p.wait_for_function("document.querySelector('#turn').textContent!=='Engine analysing'",timeout=120000)
+    assert "Decision not recorded" not in p.locator("#status").inner_text()
+    if i==0:assert p.locator("#board").get_attribute("data-last-cached")=="true"
+    else:
+     assert p.locator("#board").get_attribute("data-last-cached")=="false"
+     misses.append(float(p.locator("#board").get_attribute("data-last-action-ms")))
+   saved=p.evaluate("JSON.parse(localStorage.getItem('chesslab-middlegame-practice-pilot-v1')).at(-1)")
+   assert saved["records"][-1]["grade"]["best"]["depth"]==14 and saved["records"][-1]["grade"]["played"]["depth"]==14
+   p.close()
+  assert len(misses)>=5
+  print("NATURAL_DEFAULT14_MISS",len(misses),"median",round(statistics.median(misses),1),"max",round(max(misses),1),flush=True)
   browser.close()
 q=sorted(times)
 print("ALTERNATIVE_CACHE_UI",len(q),"median",round(statistics.median(q),1),"p95",round(q[int(.95*(len(q)-1))],1),"max",round(max(q),1),"under100",sum(x<100 for x in q),"next-frame-max",round(max(frames),1),flush=True)
