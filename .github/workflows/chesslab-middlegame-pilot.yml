@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: for f in chesslab/classics/capablanca/middlegame-*.mjs; do node --check "$f"; done
       - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
       - run: node chesslab/classics/capablanca/test_middlegame_session.mjs
       - run: node chesslab/classics/capablanca/test_middlegame_goals.mjs
