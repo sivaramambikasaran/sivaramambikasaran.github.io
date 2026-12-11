@@ -37,7 +37,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.keyboard.press("Escape")
   assert p.locator(".recommendation-panel").is_visible()
   assert p.evaluate("({fen:document.querySelector('#fen').textContent,storage:localStorage.getItem('chesslab-opening-studio-v1')})")==before
-  p.wait_for_function("document.querySelector(\'.opening-brand img\').complete && document.querySelector(\'.opening-brand img\').naturalWidth>0")
+  p.wait_for_function("document.querySelector(\'.cl-global-brand img\')?.complete && document.querySelector(\'.cl-global-brand img\').naturalWidth>0")
   assert not p.locator(".workspace-sidebar").is_visible()
   assert not p.locator(".overview-tools").evaluate("(e)=>e.open")
   # Link propagates exact opening root and colour. No saved lines are invented.

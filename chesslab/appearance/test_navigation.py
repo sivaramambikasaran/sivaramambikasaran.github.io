@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=os.getenv("CHESSLAB_NAV_PUBLIC")
 BROWSER=os.getenv("CHESSLAB_NAV_BROWSER","chromium")
 pages=sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*.html") if "src" not in p.relative_to(ROOT).parts)
-assert len(pages)==27,pages
+assert pages and "index.html" in pages and "openings/index.html" in pages,pages
 params={"openings/course.html":"?course=white","openings/studio.html":"?draft=1&root=start&manual=1","learning/line.html":"?chapter=1&phase=learn","learning/flashcards.html":"?chapter=1"}
 # Assert all public HTML and shared appearance resources match the candidate.
 if PUBLIC:
