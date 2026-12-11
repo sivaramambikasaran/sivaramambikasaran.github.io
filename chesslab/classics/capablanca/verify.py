@@ -11,7 +11,7 @@ assert len({r["id"] for r in data["records"]})==21
 assert [s["number"] for s in data["sections"]]==list(range(1,9))
 assert [s["recordCount"] for s in data["sections"]]==[4,2,4,6,0,1,2,2]
 assert len(data["sections"][4]["concept"]["questions"])==3
-total=0;variants=0;alt_plies=0;pgns=[]
+total=0;variants=0;alt_plies=0;pgns=[];errors=[]
 def push(b,san):
     m=b.parse_san(san)
     actual=b.san(m)
@@ -40,10 +40,11 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
                     m=push(b,san);p=p.add_variation(m);alt_plies+=1
                 variants+=1
         except Exception as e:
-            raise AssertionError((r["id"],str(e),b.fen())) from e
+            errors.append((r["id"],str(e),b.fen()));print("CAPABLANCA_ERROR",errors[-1],flush=True);continue
         pgn=str(game);reparsed=chess.pgn.read_game(io.StringIO(pgn))
         assert not reparsed.errors and len(list(reparsed.mainline_moves()))==len(r["line"])
         pgns.append(pgn)
         print("CAPABLANCA_EXAMPLE_PASS",r["id"],len(r["line"]),flush=True)
+assert not errors,errors
 (ROOT/"historical-study.pgn").write_text("\n\n".join(pgns)+"\n")
 print("CAPABLANCA_CHAPTER_REPLAY_PASS",json.dumps({"examples":21,"sections":8,"mainline_plies":total,"alternative_lines":variants,"alternative_plies":alt_plies,"elementary_exact_roots":6}),flush=True)

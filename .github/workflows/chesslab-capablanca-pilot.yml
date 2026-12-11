@@ -18,12 +18,16 @@ jobs:
       - name: Retrieve independent exact WDL tables
         run: |
           mkdir -p /tmp/capablanca-syzygy
-          for name in KQvK KRvK KBvK KBBvK; do
+          for name in KQvK KRvK KBvK KNvK KPvK KBBvK; do
             curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-wdl/$name.rtbw" -o "/tmp/capablanca-syzygy/$name.rtbw"
+          done
+          for name in KQvK KRvK KPvK; do
+            curl --fail --location --retry 3 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-dtz/$name.rtbz" -o "/tmp/capablanca-syzygy/$name.rtbz"
           done
       - run: python chesslab/classics/capablanca/verify.py /tmp/capablanca-syzygy
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/test_browser.py
+      - run: python chesslab/classics/capablanca/test_practice.py /tmp/capablanca-syzygy
       - uses: actions/upload-artifact@v4
         with:
           name: capablanca-study-pilot

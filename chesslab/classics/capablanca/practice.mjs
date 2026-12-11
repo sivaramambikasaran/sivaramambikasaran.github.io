@@ -12,12 +12,12 @@ function remember(){const id=stateId();seen.set(id,(seen.get(id)||0)+1)}
 function result(){if(g.isCheckmate())return g.turn()==="b"?1:-1;if(g.isStalemate()||g.isInsufficientMaterial()||g.isThreefoldRepetition()||g.isDrawByFiftyMoves())return 0;return null}
 function choiceValue(m){const state=codes(g),candidate=C.legal(state).find(x=>x.uci===uci(m));if(!candidate)throw Error("Independent move-list mismatch");return C.score(candidate.s,T)>1?1:0}
 function render(){
- const board=$("board"),can=!done&&g.turn()===learner,targets=can&&selected?moves().filter(m=>m.from===selected).map(m=>m.to):[];
+ const board=$("board");board.dataset.fen=g.fen();const can=!done&&g.turn()===learner,targets=can&&selected?moves().filter(m=>m.from===selected).map(m=>m.to):[];
  for(let i=0;i<64;i++){
   const square="abcdefgh"[i%8]+(8-Math.floor(i/8)),p=g.get(square);let b=board.children[i];
   if(!b){b=document.createElement("button");b.type="button";b.dataset.square=square;b.onclick=()=>click(square);board.append(b)}
   const cls=((Math.floor(i/8)+i%8)%2?"dark":"light")+(square===selected?" selected":"")+(targets.includes(square)?" target":"");if(b.className!==cls)b.className=cls;
-  b.disabled=!can;b.setAttribute("aria-label",square+(p?" "+p.color+" "+p.type:" empty"));
+  if(b.disabled!==!can)b.disabled=!can;b.setAttribute("aria-label",square+(p?" "+p.color+" "+p.type:" empty"));
   let img=b.querySelector("img");if(p){const code=p.color+p.type.toUpperCase(),src=ChessLabAppearance.piece(code,"../../v02/pieces/"+code+".svg");if(!img){img=document.createElement("img");img.alt="";img.draggable=false;b.append(img)}if(img.getAttribute("src")!==src)img.src=src}else if(img)img.remove()
  }
  $("turn").textContent=done?"Attempt finished":g.turn()===learner?"Your turn — "+(learner==="w"?"White":"Black"):"Computer to move";
