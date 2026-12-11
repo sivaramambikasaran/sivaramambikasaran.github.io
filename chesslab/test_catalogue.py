@@ -20,10 +20,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         page.goto(url)
         page.wait_for_function("document.querySelectorAll('progress').length===2")
         assert page.url==url
-        assert page.locator(".course-card").count()==7
-        assert page.locator(".cover-board span").count()==448
+        assert page.locator(".course-card").count()==5
+        assert page.locator(".cover-board span").count()==320
         page.wait_for_function("Array.from(document.querySelectorAll('.cover-board img')).every(i=>i.complete&&i.naturalWidth>0)")
-        assert page.locator("#course-total").inner_text()=="5"
+        assert page.locator("#course-total").inner_text()=="3"
         assert page.locator("#exercise-total").inner_text()=="473"
         for course,count in (("kpk",218),("kpkp",255)):
             card=page.locator('[data-course="'+course+'"]')
@@ -47,15 +47,32 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             assert "67%" in card.locator(".accuracy").inner_text()
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
         page.locator("#origin-filter").select_option("classic")
-        assert page.locator(".course-card").count()==3
-        classic=page.locator('[data-course="capablanca-chapter1"]')
-        assert classic.get_by_role("link",name="Historical study").get_attribute("href")=="classics/capablanca/"
-        assert classic.get_by_role("link",name="Modern practice / exam").get_attribute("href")=="classics/capablanca/practice.html"
-        assert classic.get_by_role("link",name="Historical recall").get_attribute("href")=="classics/capablanca/recall.html"
-        iii=page.locator('[data-course="capablanca-chapter3"]')
-        assert iii.get_by_role("link",name="Historical study").get_attribute("href")=="classics/capablanca/chapter3.html"
-        assert iii.get_by_role("link",name="Modern practice / exam").get_attribute("href").endswith("example=CF1921-III-17-43")
-        assert iii.get_by_role("link",name="Historical recall").get_attribute("href")=="classics/capablanca/recall3.html"
+        assert page.locator(".course-card").count()==1
+        classic=page.locator('[data-course="capablanca"]')
+        assert classic.get_by_role("link",name="Open course").get_attribute("href")=="classics/capablanca/course.html"
+        assert "3 available chapters" in classic.inner_text()
+        page.locator("#course-search").fill("opposition")
+        assert page.locator(".course-card").count()==1
+        page.locator("#course-search").fill("")
+        classic.get_by_role("link",name="Open course").click()
+        assert page.locator(".chapter").count()==3
+        for n,study,practice,recall in [(1,"./","practice.html","recall.html"),(2,"chapter2.html","practice2.html","recall2.html"),(3,"chapter3.html","middlegame-pilot.html?example=CF1921-III-17-43","recall3.html")]:
+            ch=page.locator(f'[data-chapter="{n}"]')
+            assert ch.get_by_role("link",name="Historical study").get_attribute("href")==study
+            assert ch.get_by_role("link",name="Modern practice / exam").get_attribute("href")==practice
+            assert ch.get_by_role("link",name="Historical recall").get_attribute("href")==recall
+        assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
+        page.set_viewport_size({"width":375,"height":812})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.screenshot(path=str(ROOT/"catalogue-capablanca-qa.png"),full_page=True)
+        for n in (1,2,3):
+            page.locator(f'[data-chapter="{n}"]').get_by_role("link",name="Historical study").click()
+            page.wait_for_function("document.querySelectorAll('#board button').length===64")
+            page.get_by_role("link",name="Course chapters").click()
+            assert page.locator(".chapter").count()==3
+        page.get_by_role("link",name="All courses").click()
+        page.wait_for_function("document.querySelectorAll('progress').length===2")
+        page.set_viewport_size({"width":1280,"height":900})
         page.locator("#origin-filter").select_option("all")
         page.locator("#course-search").fill("two pawns")
         assert page.locator(".course-card").count()==2
