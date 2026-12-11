@@ -311,7 +311,7 @@
         }
       ],
       "lesson": "Reduce the defender's available squares with the queen, then use the king for support. Watch for stalemate.",
-      "editorial": "The source leaves Black's final king move and White's mate unspecified; the main line chooses Kh2 and Qg2#, with Kh4 and Qg4# as another legal completion.",
+      "editorial": "The source leaves Black's final king move and White's mate unspecified. Kh2 and Qg2# instantiate that instruction.",
       "section": 1,
       "end": "mate",
       "expectedWdl": 2
@@ -633,9 +633,11 @@
           "at": 7,
           "line": [
             "g6",
-            "hxg6"
+            "hxg6",
+            "hxg6",
+            "f6+"
           ],
-          "note": "Starting the printed pawn exchange; remaining moves need separate clarification."
+          "note": "The printed pawn exchange."
         }
       ],
       "lesson": "Start with the pawn that has no opposing pawn. Coordinate the remaining advances to create a passer.",

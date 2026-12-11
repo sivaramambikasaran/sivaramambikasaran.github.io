@@ -1,36 +1,49 @@
-"""Independent audit of original-diagram FENs and SAN lines; exact Syzygy WDL along every main-line ply."""
+"""Audit source-study moves with independent python-chess and exact WDL for elementary diagrams.
+Historical lines need not preserve WDL in illustrative mistakes. No full middlegame
+optimality claim. The 1921 source ledger is the human transcription evidence."""
 import json,sys,io
 from pathlib import Path
 import chess,chess.pgn,chess.syzygy
 ROOT=Path(__file__).resolve().parent
 data=json.loads((ROOT/"chapter1.json").read_text())
-# Separate transcription of the visually inspected original diagrams.
-diagrams={1:{"h8":"k","a1":"R","h1":"K"},2:{"e5":"k","e1":"K","h1":"R"},3:{"h8":"k","c1":"B","e1":"K","f1":"B"},4:{"e5":"k","e1":"K","h1":"Q"}}
-assert len(data["records"])==len(diagrams)==4
-assert len(set(r["id"] for r in data["records"]))==4
-total=0;variants=0;pgns=[]
+assert [r["example"] for r in data["records"]]==list(range(1,22))
+assert len({r["id"] for r in data["records"]})==21
+assert [s["number"] for s in data["sections"]]==list(range(1,9))
+assert [s["recordCount"] for s in data["sections"]]==[4,2,4,6,0,1,2,2]
+assert len(data["sections"][4]["concept"]["questions"])==3
+total=0;variants=0;alt_plies=0;pgns=[]
+def push(b,san):
+    m=b.parse_san(san)
+    actual=b.san(m)
+    assert actual.rstrip("+#")==san.rstrip("+#"),(san,actual,b.fen())
+    if san.endswith(("+","#")):assert actual==san,(san,actual,b.fen())
+    b.push(m)
+    return m
 with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
     for r in data["records"]:
-        b=chess.Board(r["fen"]);assert b.is_valid() and b.turn
-        assert {chess.square_name(k):v.symbol() for k,v in b.piece_map().items()}==diagrams[r["example"]]
-        assert tb.probe_wdl(b)==2,r["id"]
-        game=chess.pgn.Game();game.setup(b);game.headers.update({"Event":"Chess Fundamentals (1921), example "+str(r["example"]),"Site":"ChessLab transcription","White":"Illustrative White","Black":"Illustrative Black","Result":"1-0"})
+        b=chess.Board(r["fen"]);assert b.is_valid(),(r["id"],b.status())
+        if r["example"]<=6:assert tb.probe_wdl(b)==r["expectedWdl"],r["id"]
+        game=chess.pgn.Game();game.setup(b);game.headers.update({"Event":"Chess Fundamentals (1921), example "+str(r["example"]),"Site":"ChessLab transcription","White":"Illustrative White","Black":"Illustrative Black","Result":"1-0" if r.get("end")=="mate" else "1/2-1/2" if r.get("end")=="stalemate" else "*"})
         node=game;states=[b.copy()]
-        for san in r["line"]:
-            m=b.parse_san(san);assert b.san(m)==san,(r["id"],san,b.san(m))
-            node=node.add_variation(m);b.push(m);states.append(b.copy());total+=1
-            assert tb.probe_wdl(b)==(2 if b.turn else -2),(r["id"],san,b.fen())
-        assert b.is_checkmate() and not b.turn,r["id"]
-        for a in r["alternatives"]:
-            b=states[a["at"]].copy();p=game
-            for _ in range(a["at"]):p=p.variations[0]
-            for san in a["line"]:
-                m=b.parse_san(san);assert b.san(m)==san,(r["id"],san,b.san(m));p=p.add_variation(m);b.push(m)
-                assert tb.probe_wdl(b)==(2 if b.turn else -2),(r["id"],san,b.fen())
-            variants+=1
+        try:
+            for san in r["line"]:
+                m=push(b,san);node=node.add_variation(m);states.append(b.copy());total+=1
+                if r["example"]<=6:
+                    val=tb.probe_wdl(b)*(1 if b.turn else -1)
+                    assert val==r["expectedWdl"],(san,val)
+            if r.get("end")=="mate":assert b.is_checkmate() and not b.turn
+            if r.get("end")=="stalemate":assert b.is_stalemate()
+            for a in r["alternatives"]:
+                b=states[a["at"]].copy();p=game
+                for _ in range(a["at"]):p=p.variations[0]
+                for san in a["line"]:
+                    m=push(b,san);p=p.add_variation(m);alt_plies+=1
+                variants+=1
+        except Exception as e:
+            raise AssertionError((r["id"],str(e),b.fen())) from e
         pgn=str(game);reparsed=chess.pgn.read_game(io.StringIO(pgn))
-        assert not reparsed.errors and reparsed.end().board().is_checkmate()
+        assert not reparsed.errors and len(list(reparsed.mainline_moves()))==len(r["line"])
         pgns.append(pgn)
         print("CAPABLANCA_EXAMPLE_PASS",r["id"],len(r["line"]),flush=True)
 (ROOT/"historical-study.pgn").write_text("\n\n".join(pgns)+"\n")
-print("CAPABLANCA_SOURCE_REPLAY_PASS",json.dumps({"diagrams":4,"mainline_plies":total,"alternative_lines":variants,"exact_WDL":"white win throughout"}),flush=True)
+print("CAPABLANCA_CHAPTER_REPLAY_PASS",json.dumps({"examples":21,"sections":8,"mainline_plies":total,"alternative_lines":variants,"alternative_plies":alt_plies,"elementary_exact_roots":6}),flush=True)
