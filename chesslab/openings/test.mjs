@@ -143,3 +143,31 @@ test("private Classic index remains a distinct source",async()=>{
  const g=makeGame(PILOT),raw={schema:1,source:"classic",attribution:"Private fixture",maxPly:30,games:1,entries:[{key:identity(g),path:PILOT,moves:[{uci:"g8f6",white:1,draws:0,black:0}]}]};
  assert.equal(validateIndex(raw).id,"classic")
 });
+
+test("deep coverage scans actual saved branches, retains source evidence and respects endpoint/horizon",async()=>{
+ const {scanCoverage}=await import("./coverage-planner.mjs");
+ const graph=emptyGraph(),study=emptyStudy(),g=makeGame(),p=[];
+ for(const san of "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Be6 Bxc6 bxc6 Ne2 h6 Bh4 Re8 Ng3".split(" ")){
+  const mv=g.move(san),u=mv.from+mv.to+(mv.promotion||"");addEdge(graph,"white",makeGame(p),u);p.push(u)
+ }
+ const deep=makeGame(p),key=identity(deep);assert.equal(p.length,21);assert.equal(deep.turn(),"b");
+ const moves=[...legal(deep).keys()].slice(0,4);
+ const data=(us)=>({total:100,top:us.map((uci,i)=>({uci,games:30-i*5}))});
+ const before=JSON.stringify({graph,study});
+ const report=await scanCoverage(graph,study,"white",PILOT,(path,g)=>({databases:identity(g)===key?new Map([["broadcast",data(moves.slice(0,3))],["elite",data(moves.slice(1))]]):new Map(),canQueryMasters:true,mastersQueried:false}));
+ assert.equal(report.gaps.filter(x=>x.kind==="reply").length,4);
+ assert.equal(report.gaps[0].ply,21);
+ assert.equal(report.gaps.find(x=>x.uci===moves[1]).evidence.length,2);
+ assert(report.depths.some(d=>d.move===11&&d.observedReplies===4));
+ assert(report.lookups[0].missing);
+ assert.equal(JSON.stringify({graph,study}),before);
+ addEdge(graph,"white",deep,moves[0]);
+ const next=await scanCoverage(graph,study,"white",PILOT,(path,g)=>({databases:identity(g)===key?new Map([["broadcast",data(moves.slice(0,3))],["elite",data(moves.slice(1))]]):new Map()}));
+ assert.equal(next.gaps.filter(x=>x.kind==="reply").length,3);
+ assert(next.gaps.some(x=>x.kind==="owner"&&x.ply===22));
+ togglePrepared(study,"white",p);
+ const stopped=await scanCoverage(graph,study,"white",PILOT,()=>({databases:new Map()}));
+ assert.equal(stopped.stopped.prepared,1);assert(!stopped.gaps.some(x=>x.ply>=21));
+ const capped=await scanCoverage(graph,study,"white",PILOT,()=>({databases:new Map()}),{limit:2});assert(capped.truncated);
+ const aborter=new AbortController();aborter.abort();await assert.rejects(scanCoverage(graph,study,"white",PILOT,()=>({}),{signal:aborter.signal}),{name:"AbortError"})
+});
