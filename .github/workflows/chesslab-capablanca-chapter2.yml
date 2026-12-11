@@ -15,6 +15,8 @@ jobs:
           python-version: '3.12'
       - run: pip install python-chess==1.999 playwright==1.51.0
       - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
+      - name: Preserve committed release artifacts
+        run: mkdir /tmp/chapter2-release && cp chesslab/classics/capablanca/chapter2-{facts.json,historical.pgn,modern.pgn} /tmp/chapter2-release/
       - run: python chesslab/classics/capablanca/verify_chapter2.py
       - name: Native Syzygy WDL and DTZ
         run: |
@@ -25,6 +27,8 @@ jobs:
             done
           done
       - run: python chesslab/classics/capablanca/build_chapter2_facts.py /tmp/capablanca-II
+      - name: Independently compare regenerated data with release bytes
+        run: for f in /tmp/chapter2-release/*; do cmp "$f" "chesslab/classics/capablanca/$(basename "$f")"; done
       - run: python -m playwright install --with-deps chromium
       - run: python chesslab/classics/capablanca/test_chapter2.py /tmp/capablanca-II
       - run: python chesslab/classics/capablanca/test_assessment.py
