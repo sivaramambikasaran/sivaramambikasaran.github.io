@@ -1,0 +1,22 @@
+name: ChessLab KPK pedagogical curation
+on:
+  pull_request:
+    paths: ['chesslab/**','.github/workflows/chesslab-kpk-curation.yml']
+  push:
+    branches: ['chesslab/kpk-curation']
+    paths: ['chesslab/**','.github/workflows/chesslab-kpk-curation.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/test_kpk_curation.py
+      - run: python chesslab/test_catalogue.py
+      - run: python chesslab/learning/test_browser.py

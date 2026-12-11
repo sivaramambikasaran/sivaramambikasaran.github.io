@@ -78,6 +78,9 @@ function classifyDifficulty(rows){
 }
 function matchesCollection(a,collection=$("collection").value){
  
+ if(collection==="archive")return true;
+ if(collection==="warmup")return ChessLabKpkCuration.isWarmup(a);
+ if(ChessLabKpkCuration.isWarmup(a))return false;
  return Difficulty.matches(difficultyProfiles.get(a.id),collection,!!a.t);
 }
 function matchesDifficulty(a){return ($("difficulty").value==="all"||difficultyProfiles.get(a.id)?.level===$("difficulty").value)&&matchesCollection(a)}
@@ -136,8 +139,9 @@ $("pause").onclick=()=>{if(examActive)return;let c=store.cycle;if(!c||c.complete
 $("clear").onclick=()=>{if(examActive)return;if(confirm("Clear all ChessLab v0.2 progress in this browser?")){store=blank();$("mode").value="all";save();refresh()}};
 // Catalogue links are read only at initial entry; ordinary filter changes retain their behaviour.
 function openCourse(){
- const mode=new URLSearchParams(location.search).get("mode");
- if(window.ChessLabPuzzlePhase){try{ChessLabPuzzlePhase.configure("kpk",POSITIONS);$("mode").value="all";list=ChessLabPuzzlePhase.queue(filters());idx=0;reset();ChessLabPuzzlePhase.update();if(!list.length)note(ChessLabPuzzlePhase.phase==="train"?"All exercises trained. Return to Courses to Retrain.":"No trained exercises available to repeat.");return}catch(e){list=[];idx=0;reset();note("Progress unavailable: "+e.message);return}}
+ const query=new URLSearchParams(location.search),mode=query.get("mode");
+ if(!window.ChessLabPuzzlePhase&&["archive","warmup"].includes(query.get("collection")))$("collection").value=query.get("collection");
+ if(window.ChessLabPuzzlePhase){try{ChessLabPuzzlePhase.configure("kpk",ChessLabKpkCuration.active(POSITIONS));$("mode").value="all";list=ChessLabPuzzlePhase.queue(filters());idx=0;reset();ChessLabPuzzlePhase.update();if(!list.length)note(ChessLabPuzzlePhase.phase==="train"?"All exercises trained. Return to Courses to Retrain.":"No trained exercises available to repeat.");return}catch(e){list=[];idx=0;reset();note("Progress unavailable: "+e.message);return}}
  if(mode==="exam"){$("mode").value="exam";refresh();return}
  if(mode==="due"){$("mode").value="due";list=filters().filter(a=>due(a)).sort((a,b)=>Number(!!store.reviews[b.id])-Number(!!store.reviews[a.id]));idx=0;reset();return}
  if(mode==="continue"){list=filters();idx=list.findIndex(a=>store.reviews[a.id]?.success!==true);if(idx<0)idx=list.findIndex(a=>due(a));if(idx<0)idx=0;reset();return}
