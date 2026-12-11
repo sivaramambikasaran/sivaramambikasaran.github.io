@@ -18,3 +18,9 @@ jobs:
         run: python chesslab/research/verify_opening_beta_live.py
       - name: Benchmark actual public installed pack
         run: python chesslab/research/benchmark_actual_pack.py --live --skip-coverage
+
+      - name: Benchmark actual expanded public installed pack
+        run: |
+          if test -f chesslab/openings/packs/three-knights-10000.json; then
+            python chesslab/research/benchmark_actual_pack.py --live --skip-coverage --pack chesslab/openings/packs/three-knights-10000.json --require-under-100
+          fi

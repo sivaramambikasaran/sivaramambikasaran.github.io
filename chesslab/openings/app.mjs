@@ -1,6 +1,6 @@
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=multi14";
 import {analyze,masters} from "./sources.mjs?v=multi14";
-import {lookupPack,installPack,restorePack} from "./knowledge-pack.mjs?v=pack9";
+import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack10";
 import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=classiclocal18";
 import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=1";
 const $=id=>document.getElementById(id);
@@ -335,25 +335,24 @@ $("export-pgn").onclick=()=>{try{const v=exportRepertoirePGN(graph,color(),root)
 $("import-pgn").onchange=async()=>{const f=$("import-pgn").files[0];if(!f)return;const side=color();try{if(f.size>5_000_000)throw Error("PGN exceeds the 5 MB study limit");const raw=await f.text();if(color()!==side)throw Error("Repertoire colour changed; retry import");const v=importRepertoirePGN(graph,side,raw);if(!v.added){notice("All in-horizon moves already saved; no change.");return}if(!confirm("Merge "+v.games+" PGN game(s), adding "+v.added+" continuations to "+side+" repertoire? "+(v.beyond?v.beyond+" plies beyond move 15 will not be imported. ":"")+"Existing lines and prepared markers remain."))return;saveEdit(v.graph,structuredClone(study),path,"Merged "+v.added+" PGN continuations.")}catch(e){notice(e.message)}finally{$("import-pgn").value=""}};
 // The official pack is a same-origin, independently verified release. Never
 // install incomplete downloads, and leave manually installed packs untouched on failure.
-$("pack-download").onclick=async()=>{
- const button=$("pack-download");button.disabled=true;
+async function downloadOfficial(count){
+ const release=OFFICIAL_RELEASES[count],buttons=[$("pack-download"),$("pack-download-expanded")];buttons.forEach(b=>b.disabled=true);
  try{
-  $("pack-status").textContent="Downloading verified Three Knights pack…";
-  const manifestResponse=await fetch("./packs/manifest.json",{cache:"no-cache",signal:AbortSignal.timeout(15000)});
+  $("pack-status").textContent="Downloading verified "+count.toLocaleString()+"-position pack…";
+  const manifestResponse=await fetch("./packs/"+release.manifest,{cache:"no-cache",signal:AbortSignal.timeout(15000)});
   if(!manifestResponse.ok)throw Error("Official pack not yet available; live analysis remains available");
   const m=await manifestResponse.json();
-  if(m.schema!==1||m.file!=="three-knights-1000.json"||m.count!==1000||m.depth!==24||m.sha256!=="fdfd2162170bb1937327dcfaff0dfede39cad3ca174113937f384f1b6d825855"||!Number.isSafeInteger(m.bytes)||m.bytes<1||m.bytes>25_000_000)throw Error("Unrecognised release manifest");
-  const response=await fetch("./packs/"+m.file,{signal:AbortSignal.timeout(30000)});
+  if(m.schema!==1||["file","count","depth","sha256","bytes"].some(key=>m[key]!==release[key]))throw Error("Unrecognised release manifest");
+  const response=await fetch("./packs/"+release.file,{signal:AbortSignal.timeout(90000)});
   if(!response.ok)throw Error("Pack download failed");
   const bytes=await response.arrayBuffer();
-  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
-  if(bytes.byteLength!==m.bytes||hash!==m.sha256)throw Error("Pack checksum mismatch");
-  $("pack-status").textContent="Validating all positions and variations…";
-  await new Promise(resolve=>setTimeout(resolve,0));
-  const data=await installPack(JSON.parse(new TextDecoder().decode(bytes)));packAvailable=true;
+  $("pack-status").textContent="Checking exact release bytes…";
+  const data=await installOfficialPack(bytes,count);packAvailable=true;
   $("pack-status").textContent=data.count+" validated positions · depth "+data.depth+(data.persisted?" · saved locally":" · session only");
- }catch(e){$("pack-status").textContent=e.message}finally{button.disabled=false}
-};
+ }catch(e){$("pack-status").textContent=e.message}finally{buttons.forEach(b=>b.disabled=false)}
+}
+$("pack-download").onclick=()=>downloadOfficial(1000);
+$("pack-download-expanded").onclick=()=>downloadOfficial(10000);
 $("pack-import").onchange=async()=>{
  try{const f=$("pack-import").files[0];if(!f)return;if(f.size>25_000_000)throw Error("Pack exceeds 25 MB limit");
  const data=await installPack(JSON.parse(await f.text()));packAvailable=true;

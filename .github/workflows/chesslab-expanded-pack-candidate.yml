@@ -1,0 +1,59 @@
+name: ChessLab expanded pack release candidate
+on:
+  push:
+    branches: [chesslab/expanded-pack-release]
+    paths: ['.github/workflows/chesslab-expanded-pack-candidate.yml','chesslab/openings/**','chesslab/research/benchmark_actual_pack.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chesslab/expanded-pack-release
+      - name: Require exact successful independent stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/${GITHUB_REPOSITORY}/actions/runs/48699783641 --jq .conclusion)" = success
+      - uses: actions/download-artifact@v4
+        with:
+          name: staged-three-knights-10000
+          run-id: 48699783641
+          github-token: ${{ github.token }}
+          path: pack-build
+      - name: Prepare immutable expanded release
+        run: |
+          echo '56113aec1798e80914d5afbe2d616af982a798b2d41d9958f451fe27f53998a8  pack-build/three-knights.json' | sha256sum -c -
+          test "$(wc -c < pack-build/three-knights.json)" -eq 10882751
+          cp pack-build/three-knights.json chesslab/openings/packs/three-knights-10000.json
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("chesslab/openings/packs/manifest-10000.json")
+          m=dict(schema=1,file="three-knights-10000.json",count=10000,depth=24,bytes=10882751,sha256="56113aec1798e80914d5afbe2d616af982a798b2d41d9958f451fe27f53998a8",verification_run=48699783641,source="Lichess Broadcast",license="CC BY-SA 4.0")
+          p.write_text(json.dumps(m,indent=2)+"\n")
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test chesslab/openings/test.mjs
+      - run: python -m pip install playwright==1.51.0 python-chess==1.999 zstandard==0.23.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Benchmark actual official install, restore and replies
+        run: python chesslab/research/benchmark_actual_pack.py --pack chesslab/openings/packs/three-knights-10000.json --official --skip-coverage --require-under-100
+      - name: Preserve original pack and seal candidate data on release branch only
+        run: |
+          echo 'fdfd2162170bb1937327dcfaff0dfede39cad3ca174113937f384f1b6d825855  chesslab/openings/packs/three-knights-1000.json' | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chesslab/openings/packs/three-knights-10000.json chesslab/openings/packs/manifest-10000.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Stage exact independently verified 10000-position pack"
+            git push origin HEAD:refs/heads/chesslab/expanded-pack-release
+          else
+            echo 'Exact pack already staged'
+          fi

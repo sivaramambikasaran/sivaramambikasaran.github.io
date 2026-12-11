@@ -1,9 +1,9 @@
 """Measure held-out broadcast coverage and actual browser move latency."""
-import argparse,collections,functools,hashlib,http.server,io,json,statistics,threading,urllib.request
+import argparse,collections,functools,hashlib,http.server,io,json,statistics,threading,time,urllib.request
 from pathlib import Path
 import chess,chess.pgn,zstandard
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--skip-coverage",action="store_true");p.add_argument("--pack",default="chesslab/openings/packs/three-knights-1000.json");p.add_argument("--heldout",default="2025-07");a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--skip-coverage",action="store_true");p.add_argument("--pack",default="chesslab/openings/packs/three-knights-1000.json");p.add_argument("--heldout",default="2025-07");p.add_argument("--official",action="store_true");p.add_argument("--require-under-100",action="store_true");a=p.parse_args()
 f=Path(a.pack);raw=json.loads(f.read_text());keys={x["key"]:x for x in raw["entries"]}
 assert raw["count"]==len(keys) and raw["count"] in (1000,10000)
 ROOT=Path("chesslab").resolve()
@@ -55,15 +55,20 @@ with sync_playwright() as pw:
  page.wait_for_function("document.querySelectorAll('#board button').length===64")
  # Install exactly the published file through the user-facing importer.
  page.locator("#pack-import").evaluate("(e)=>e.closest('details').open=true")
- if a.live:page.locator("#pack-download").click()
+ started=time.monotonic()
+ if a.live or a.official:page.locator("#pack-download-expanded" if raw["count"]==10000 else "#pack-download").click()
  else:page.locator("#pack-import").set_input_files(str(f.resolve()))
  page.wait_for_function("(n)=>document.querySelector('#pack-status').textContent.includes(n+' validated positions')",arg=str(raw["count"]),timeout=600000)
+ install_seconds=time.monotonic()-started
  page.locator("#analysis-mode").select_option("hybrid")
  page.locator(".database-settings").evaluate("(e)=>e.open=true")
  for id in ("masters","classic","lumbra","pgnmentor","elite","online"):page.locator("#db-"+id).uncheck()
  page.locator("#db-broadcast").check()
+ started=time.monotonic()
  page.reload(wait_until="networkidle")
  page.wait_for_function("document.querySelector('#pack-status').textContent.includes('saved locally')",timeout=600000)
+ restore_seconds=time.monotonic()-started
+ print("PACK_INSTALL_RESTORE",json.dumps({"count":raw["count"],"official":a.official or a.live,"install_seconds":round(install_seconds,3),"restore_seconds":round(restore_seconds,3)}),flush=True)
  assert page.locator("#db-broadcast").is_checked()
  page.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
  # Stratify over all available ply levels and both sides, using actual pack paths.
@@ -95,5 +100,6 @@ with sync_playwright() as pw:
  assert not external,external
  assert not errors,errors
  print("ACTUAL_PACK_BROWSER_LATENCY",json.dumps({"live":a.live,"all":quant(times),"paint_proxy":quant(paints),"by_color":{k:quant(v) for k,v in bycolor.items()},"external_requests":len(external)}),flush=True)
+ if a.require_under_100:assert len(times)>=90 and max(times)<100 and quant(paints)["p95"]<100,(quant(times),quant(paints))
  browser.close()
 server.shutdown()
