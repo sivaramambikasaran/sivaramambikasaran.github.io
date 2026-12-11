@@ -9,49 +9,94 @@
       "number": 1,
       "title": "Some Simple Mates",
       "page": 3,
-      "status": "candidate"
+      "status": "study candidate",
+      "recordCount": 4
     },
     {
       "number": 2,
       "title": "Pawn Promotion",
       "page": 9,
-      "status": "not transcribed"
+      "status": "study candidate",
+      "recordCount": 2
     },
     {
       "number": 3,
       "title": "Pawn Endings",
       "page": 13,
-      "status": "not transcribed"
+      "status": "study candidate",
+      "recordCount": 4
     },
     {
       "number": 4,
       "title": "Some Winning Positions in the Middle-game",
       "page": 19,
-      "status": "not transcribed"
+      "status": "study candidate",
+      "recordCount": 6
     },
     {
       "number": 5,
       "title": "Relative Value of the Pieces",
       "page": 24,
-      "status": "not transcribed"
+      "status": "study candidate",
+      "recordCount": 0,
+      "concept": {
+        "title": "Relative value is positional",
+        "pages": [
+          24,
+          25
+        ],
+        "text": "Capablanca compares bishops and knights, rooks and minor pieces plus pawns, two rooks and the queen, and the king's changing role in endgames. Treat these as practical comparisons rather than an invariant numeric ordering.",
+        "questions": [
+          {
+            "q": "Are bishop and knight exactly equal in every position?",
+            "options": [
+              "Yes, always",
+              "No: their relative strength depends on the position"
+            ],
+            "answer": 1,
+            "feedback": "The comparison is approximate; pawn structure, mobility and coordination matter."
+          },
+          {
+            "q": "What changes about the king in the endgame?",
+            "options": [
+              "It can become an active attacking piece",
+              "It must always remain hidden"
+            ],
+            "answer": 0,
+            "feedback": "With fewer pieces, king activity can become decisive."
+          },
+          {
+            "q": "Does a material comparison alone prove a position won?",
+            "options": [
+              "Yes",
+              "No: concrete tactics and position determine the result"
+            ],
+            "answer": 1,
+            "feedback": "The book explicitly rejects an exact universal table of piece values."
+          }
+        ]
+      }
     },
     {
       "number": 6,
       "title": "General Strategy of the Opening",
       "page": 25,
-      "status": "not transcribed"
+      "status": "study candidate",
+      "recordCount": 1
     },
     {
       "number": 7,
       "title": "Control of the Centre",
       "page": 28,
-      "status": "not transcribed"
+      "status": "study candidate",
+      "recordCount": 2
     },
     {
       "number": 8,
       "title": "Traps",
       "page": 32,
-      "status": "not transcribed"
+      "status": "study candidate",
+      "recordCount": 2
     }
   ],
   "records": [
@@ -104,7 +149,10 @@
           "note": "Capablanca's alternative on Black's fifth move."
         }
       ],
-      "lesson": "Restrict the defending king with the rook, then bring your king forward. Coordinate the two pieces to take away the final escape squares."
+      "lesson": "Restrict the defending king with the rook, then bring your king forward. Coordinate the two pieces to take away the final escape squares.",
+      "section": 1,
+      "end": "mate",
+      "expectedWdl": 2
     },
     {
       "id": "CF1921-I-01-002",
@@ -158,7 +206,10 @@
         }
       ],
       "lesson": "When the defender begins centrally, activate your king before restricting the defender with your rook. Keep the rook defended or out of reach.",
-      "editorial": "The book permits any suitable rook waiting move on move 10; this replay instantiates Ra5."
+      "editorial": "The book permits any suitable rook waiting move on move 10; this replay instantiates Ra5.",
+      "section": 1,
+      "end": "mate",
+      "expectedWdl": 2
     },
     {
       "id": "CF1921-I-01-003",
@@ -201,7 +252,10 @@
         "Bf6#"
       ],
       "alternatives": [],
-      "lesson": "Use the bishops to restrict adjacent diagonals and bring the king into supporting range. Unlike rook mate, the two-bishop mate requires the defender to be driven to a corner."
+      "lesson": "Use the bishops to restrict adjacent diagonals and bring the king into supporting range. Unlike rook mate, the two-bishop mate requires the defender to be driven to a corner.",
+      "section": 1,
+      "end": "mate",
+      "expectedWdl": 2
     },
     {
       "id": "CF1921-I-01-004",
@@ -257,7 +311,774 @@
         }
       ],
       "lesson": "Reduce the defender's available squares with the queen, then use the king for support. Watch for stalemate.",
-      "editorial": "The source leaves Black's final king move and White's mate unspecified; the main line chooses Kh2 and Qg2#, with Kh4 and Qg4# as another legal completion."
+      "editorial": "The source leaves Black's final king move and White's mate unspecified; the main line chooses Kh2 and Qg2#, with Kh4 and Qg4# as another legal completion.",
+      "section": 1,
+      "end": "mate",
+      "expectedWdl": 2
+    },
+    {
+      "id": "CF1921-I-02-005",
+      "example": 5,
+      "section": 2,
+      "pages": [
+        9,
+        10
+      ],
+      "diagram": 25,
+      "title": "Drawing opposition",
+      "fen": "8/8/8/8/4k3/8/3KP3/8 w - - 0 1",
+      "line": [
+        "e3",
+        "Ke5",
+        "Kd3",
+        "Kd5",
+        "e4+",
+        "Ke5",
+        "Ke3",
+        "Ke6",
+        "Kf4",
+        "Kf6",
+        "e5+",
+        "Ke6",
+        "Ke4",
+        "Ke7",
+        "Kd5",
+        "Kd7",
+        "e6+",
+        "Ke7",
+        "Ke5",
+        "Ke8",
+        "Kd6",
+        "Kd8",
+        "e7+",
+        "Ke8",
+        "Ke6"
+      ],
+      "alternatives": [],
+      "lesson": "The defending king stays in front of the pawn or opposes the other king. White cannot force promotion.",
+      "expectedWdl": 0,
+      "end": "stalemate",
+      "editorial": "The final three half-moves instantiate the stalemate described in prose."
+    },
+    {
+      "id": "CF1921-I-02-006",
+      "example": 6,
+      "section": 2,
+      "pages": [
+        11,
+        12,
+        13
+      ],
+      "diagram": 27,
+      "title": "King ahead of the pawn",
+      "fen": "8/8/5k2/8/5K2/8/4P3/8 w - - 0 1",
+      "line": [
+        "Ke4",
+        "Ke6",
+        "e3",
+        "Kf6",
+        "Kd5",
+        "Ke7",
+        "Ke5",
+        "Kd7",
+        "Kf6",
+        "Ke8",
+        "e4",
+        "Kd7",
+        "e5",
+        "Ke8",
+        "Ke6",
+        "Kf8",
+        "Kd7"
+      ],
+      "alternatives": [
+        {
+          "at": 5,
+          "line": [
+            "Kf5",
+            "e4"
+          ],
+          "note": "The pawn must advance if Black threatens to capture it."
+        },
+        {
+          "at": 14,
+          "line": [
+            "e6",
+            "Kf8"
+          ],
+          "note": "Premature advance: the win becomes a draw."
+        }
+      ],
+      "lesson": "Advance the king while the pawn remains safe. Use a pawn tempo only when it is necessary.",
+      "expectedWdl": 2,
+      "editorial": "The printed variation stops with Kd7 and describes the ensuing promotion in prose."
+    },
+    {
+      "id": "CF1921-I-03-007",
+      "example": 7,
+      "section": 3,
+      "pages": [
+        13,
+        14
+      ],
+      "diagram": 29,
+      "title": "Two pawns against one",
+      "fen": "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 0 1",
+      "line": [
+        "Kd7",
+        "Kg8",
+        "Ke7",
+        "Kh8",
+        "f6",
+        "gxf6",
+        "Kf7",
+        "f5",
+        "g7+",
+        "Kh7",
+        "g8=Q+",
+        "Kh6",
+        "Qg6#"
+      ],
+      "alternatives": [
+        {
+          "at": 5,
+          "line": [
+            "Kg8",
+            "f7+",
+            "Kh8",
+            "f8=Q#"
+          ],
+          "note": "Alternate defence after f6."
+        },
+        {
+          "at": 0,
+          "line": [
+            "f6",
+            "Kg8",
+            "fxg7",
+            "Kxg7"
+          ],
+          "note": "Premature pawn advance leads to a draw."
+        },
+        {
+          "at": 0,
+          "line": [
+            "f6",
+            "Kg8",
+            "f7+",
+            "Kf8"
+          ],
+          "note": "The pawn cannot queen safely."
+        },
+        {
+          "at": 0,
+          "line": [
+            "f6",
+            "Kg8",
+            "Ke7",
+            "gxf6",
+            "Kxf6",
+            "Kf8"
+          ],
+          "note": "The exchange leaves a drawn pawn ending."
+        }
+      ],
+      "lesson": "Bring the king to the critical square before advancing the f-pawn.",
+      "expectedWdl": 2,
+      "end": "mate"
+    },
+    {
+      "id": "CF1921-I-03-008",
+      "example": 8,
+      "section": 3,
+      "pages": [
+        14,
+        15
+      ],
+      "diagram": 30,
+      "title": "Opposition and pawn sacrifice",
+      "fen": "8/6p1/3k4/8/3K1PP1/8/8/8 w - - 0 1",
+      "line": [
+        "Ke4",
+        "Ke6",
+        "f5+",
+        "Kf6",
+        "Kf4",
+        "g6",
+        "g5+",
+        "Kf7",
+        "f6",
+        "Ke6",
+        "Ke4",
+        "Kf7",
+        "Ke5",
+        "Kf8",
+        "f7",
+        "Kxf7",
+        "Kd6",
+        "Kf8",
+        "Ke6",
+        "Kg7",
+        "Ke7",
+        "Kg8",
+        "Kf6",
+        "Kh7",
+        "Kf7",
+        "Kh8",
+        "Kxg6",
+        "Kg8",
+        "Kh6",
+        "Kh8",
+        "g6",
+        "Kg8",
+        "g7",
+        "Kf7",
+        "Kh7"
+      ],
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "f5",
+            "g6"
+          ],
+          "note": "Black can draw after the premature f-pawn move."
+        },
+        {
+          "at": 0,
+          "line": [
+            "g5",
+            "g6"
+          ],
+          "note": "Black can draw after the premature g-pawn move."
+        },
+        {
+          "at": 1,
+          "line": [
+            "g6",
+            "Kd4",
+            "Ke6",
+            "Kc5",
+            "Kf6",
+            "Kd6",
+            "Kf7",
+            "g5",
+            "Kg7",
+            "Ke7",
+            "Kg8",
+            "Kf6",
+            "Kh7",
+            "Kf7"
+          ],
+          "note": "Alternative on Black's first move."
+        }
+      ],
+      "lesson": "Use opposition, then sacrifice the advanced pawn to win the other pawn. The last king move secures promotion.",
+      "expectedWdl": 2
+    },
+    {
+      "id": "CF1921-I-03-009",
+      "example": 9,
+      "section": 3,
+      "pages": [
+        16,
+        17
+      ],
+      "diagram": 32,
+      "title": "Advance the unopposed pawn",
+      "fen": "8/6pp/3k4/8/3K1PPP/8/8/8 w - - 0 1",
+      "line": [
+        "f5",
+        "Ke7",
+        "Ke5",
+        "Kf7",
+        "g5",
+        "Ke7",
+        "h5"
+      ],
+      "alternatives": [
+        {
+          "at": 1,
+          "line": [
+            "g6",
+            "f6"
+          ],
+          "note": "First alternative."
+        },
+        {
+          "at": 1,
+          "line": [
+            "h6",
+            "g5"
+          ],
+          "note": "Second alternative."
+        },
+        {
+          "at": 5,
+          "line": [
+            "g6",
+            "f6"
+          ],
+          "note": "Alternative on Black's third move."
+        },
+        {
+          "at": 5,
+          "line": [
+            "h6",
+            "g6+"
+          ],
+          "note": "Alternative on Black's third move."
+        },
+        {
+          "at": 7,
+          "line": [
+            "g6",
+            "hxg6"
+          ],
+          "note": "Starting the printed pawn exchange; remaining moves need separate clarification."
+        }
+      ],
+      "lesson": "Start with the pawn that has no opposing pawn. Coordinate the remaining advances to create a passer.",
+      "expectedWdl": 2
+    },
+    {
+      "id": "CF1921-I-03-010",
+      "example": 10,
+      "section": 3,
+      "pages": [
+        17,
+        18
+      ],
+      "diagram": 33,
+      "title": "Majority on one wing",
+      "fen": "8/p6p/4k3/8/4K3/8/P5PP/8 w - - 0 1",
+      "line": [
+        "g4",
+        "a5",
+        "a4",
+        "Kf6",
+        "h4",
+        "Ke6",
+        "g5",
+        "Kf7",
+        "Kf5",
+        "Kg7",
+        "h5",
+        "Kf7",
+        "Ke5"
+      ],
+      "alternatives": [
+        {
+          "at": 5,
+          "line": [
+            "Kg6"
+          ],
+          "note": "Black's alternative king route."
+        },
+        {
+          "at": 11,
+          "line": [
+            "h6",
+            "g6"
+          ],
+          "note": "Connected pawns protect each other."
+        }
+      ],
+      "lesson": "Advance on the stronger wing, then use the king to attack the isolated pawn on the other side.",
+      "expectedWdl": 2
+    },
+    {
+      "id": "CF1921-I-04-011",
+      "example": 11,
+      "section": 4,
+      "pages": [
+        19
+      ],
+      "diagram": 35,
+      "title": "Queen sacrifice and rook mate",
+      "fen": "5rk1/1b3p1p/ppq3p1/2p5/8/1P1P1R1Q/PBP3PP/7K b - - 0 1",
+      "line": [
+        "Re8",
+        "Qxh7+",
+        "Kxh7",
+        "Rh3+",
+        "Kg8",
+        "Rh8#"
+      ],
+      "alternatives": [],
+      "lesson": "The back-rank threat distracts from a queen sacrifice that opens the h-file.",
+      "end": "mate"
+    },
+    {
+      "id": "CF1921-I-04-012",
+      "example": 12,
+      "section": 4,
+      "pages": [
+        20
+      ],
+      "diagram": 36,
+      "title": "Recover material through a mating threat",
+      "fen": "5rk1/1bq1bp1p/p1n3p1/1p6/3N4/1P1PR2Q/PBP3PP/7K w - - 0 1",
+      "line": [
+        "Nxc6",
+        "Bg5",
+        "Ne7+",
+        "Qxe7",
+        "Rxe7",
+        "Bxe7",
+        "Qd7"
+      ],
+      "alternatives": [
+        {
+          "at": 3,
+          "line": [
+            "Bxe7",
+            "Qxh7+",
+            "Kxh7",
+            "Rh3+",
+            "Kg8",
+            "Rh8#"
+          ],
+          "note": "Alternative bishop recapture."
+        }
+      ],
+      "lesson": "The threatened mating pattern makes the knight's capture and fork effective."
+    },
+    {
+      "id": "CF1921-I-04-013",
+      "example": 13,
+      "section": 4,
+      "pages": [
+        21
+      ],
+      "diagram": 37,
+      "title": "Knight sacrifice exposes the king",
+      "fen": "2q2rk1/1b3ppp/pp6/2p5/2P1N3/PP1Q4/1B3PPP/6K1 w - - 0 1",
+      "line": [
+        "Nf6+",
+        "gxf6",
+        "Qg3+",
+        "Kh8",
+        "Bxf6#"
+      ],
+      "alternatives": [],
+      "lesson": "The knight sacrifice opens the g-file and the bishop completes the mate.",
+      "end": "mate"
+    },
+    {
+      "id": "CF1921-I-04-014",
+      "example": 14,
+      "section": 4,
+      "pages": [
+        21,
+        22
+      ],
+      "diagram": 38,
+      "title": "Clear the way for a rook attack",
+      "fen": "2q1rrk1/1bpn1ppp/pp1p4/1B6/4N3/1P1QR3/PBP2PPP/6K1 w - - 0 1",
+      "line": [
+        "Bxd7",
+        "Qxd7",
+        "Nf6+",
+        "gxf6",
+        "Rg3+",
+        "Kh8",
+        "Bxf6#"
+      ],
+      "alternatives": [
+        {
+          "at": 1,
+          "line": [
+            "Bxd7",
+            "Qc3"
+          ],
+          "note": "The queen attacks the black queen and threatens mate."
+        }
+      ],
+      "lesson": "Eliminate the knight, sacrifice the remaining knight and transfer the rook to the g-file.",
+      "end": "mate"
+    },
+    {
+      "id": "CF1921-I-04-015",
+      "example": 15,
+      "section": 4,
+      "pages": [
+        22,
+        23
+      ],
+      "diagram": 38,
+      "title": "Bishop sacrifice on h7",
+      "fen": "r3qrk1/1pp2ppp/p1np4/3Q4/8/P2B1N2/1PP2PPP/3R2K1 w - - 0 1",
+      "line": [
+        "Bxh7+",
+        "Kxh7",
+        "Qh5+",
+        "Kg8",
+        "Ng5"
+      ],
+      "alternatives": [
+        {
+          "at": 1,
+          "line": [
+            "Kh8",
+            "Qh5",
+            "g6",
+            "Qh6"
+          ],
+          "note": "Alternative refusal of the sacrifice."
+        },
+        {
+          "at": 5,
+          "line": [
+            "Qe4"
+          ],
+          "note": "The queen can be sacrificed to prevent mate."
+        }
+      ],
+      "lesson": "The bishop sacrifice removes the h-pawn and prepares queen and knight coordination."
+    },
+    {
+      "id": "CF1921-I-04-016",
+      "example": 16,
+      "section": 4,
+      "pages": [
+        23,
+        24
+      ],
+      "diagram": 39,
+      "title": "Extended h-file attack",
+      "fen": "2nb1rk1/1pqrnppp/p2p4/2pQ1N2/6P1/1P1B1N1P/P3RP2/3R2K1 w - - 0 1",
+      "line": [
+        "Nxe7+",
+        "Bxe7",
+        "Rxe7",
+        "Nxe7",
+        "Bxh7+",
+        "Kxh7",
+        "Qh5+",
+        "Kg8",
+        "Ng5",
+        "Rc8",
+        "Qh7+",
+        "Kf8",
+        "Qh8+",
+        "Ng8",
+        "Nh7+",
+        "Ke7",
+        "Re1+",
+        "Kd8",
+        "Qxg8#"
+      ],
+      "alternatives": [
+        {
+          "at": 5,
+          "line": [
+            "Kh8",
+            "Qh5",
+            "g6",
+            "Bxg6+",
+            "Kg7",
+            "Qh7+",
+            "Kf6",
+            "g5+",
+            "Ke6",
+            "Bxf7+",
+            "Rxf7",
+            "Qe4#"
+          ],
+          "note": "Alternative refusal of the bishop sacrifice."
+        }
+      ],
+      "lesson": "First clear the bishop's diagonal and remove the defending bishop. Then bring the knight, queen and rook into the attack.",
+      "end": "mate"
+    },
+    {
+      "id": "CF1921-I-06-017",
+      "example": 17,
+      "section": 6,
+      "pages": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "diagram": 43,
+      "title": "Rapid development in the Four Knights",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "line": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Nc3",
+        "Nf6",
+        "Bb5",
+        "Bb4",
+        "O-O",
+        "O-O",
+        "d3",
+        "d6",
+        "Bg5"
+      ],
+      "alternatives": [],
+      "lesson": "Combine development and threats, castle, and deploy the remaining bishop. The historical text recommends ...Bxc3; this is a historical assessment, not proof of a unique best move.",
+      "editorial": "Starting from the initial position; the source diagram is the position after 7.Bg5."
+    },
+    {
+      "id": "CF1921-I-07-018",
+      "example": 18,
+      "section": 7,
+      "pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "diagram": 45,
+      "title": "Control of the centre against the Philidor",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "line": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d6",
+        "d4",
+        "Nd7",
+        "Bc4",
+        "h6",
+        "Nc3",
+        "Ngf6",
+        "Be3",
+        "Be7",
+        "Qe2",
+        "c6",
+        "Rd1",
+        "Qc7",
+        "O-O"
+      ],
+      "alternatives": [
+        {
+          "at": 7,
+          "line": [
+            "Be7",
+            "dxe5",
+            "Nxe5",
+            "Nxe5",
+            "dxe5",
+            "Qh5"
+          ],
+          "note": "Capablanca's illustrative alternative."
+        },
+        {
+          "at": 7,
+          "line": [
+            "Be7",
+            "dxe5",
+            "dxe5",
+            "Qd5"
+          ],
+          "note": "Alternative pawn recapture."
+        }
+      ],
+      "lesson": "Observe how White's central pawns and developed pieces create room while Black's pieces are restricted.",
+      "editorial": "Modern opening theory does not regard every historical criticism as an absolute rule."
+    },
+    {
+      "id": "CF1921-I-07-019",
+      "example": 19,
+      "section": 7,
+      "pages": [
+        31,
+        32
+      ],
+      "diagram": 48,
+      "title": "Development advantage against an early queen",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "line": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d6",
+        "d4",
+        "Bg4",
+        "dxe5",
+        "Bxf3",
+        "Qxf3",
+        "dxe5",
+        "Bc4",
+        "Qf6",
+        "Qb3",
+        "b6",
+        "Nc3",
+        "c6",
+        "Nd5"
+      ],
+      "alternatives": [
+        {
+          "at": 11,
+          "line": [
+            "Nf6",
+            "Qb3"
+          ],
+          "note": "Alternative to the early queen move."
+        }
+      ],
+      "lesson": "Use the lead in development to generate threats against the opposing queen and king.",
+      "editorial": "The diagram is after 8...c6. The text proposes 9.Nd5 and leaves its continuations for the student."
+    },
+    {
+      "id": "CF1921-I-08-020",
+      "example": 20,
+      "section": 8,
+      "pages": [
+        33
+      ],
+      "diagram": 49,
+      "title": "Legal's mate trap",
+      "fen": "r2qkbnr/ppp2pp1/2np3p/4p3/2BPP1b1/2N2N2/PPP2PPP/R1BQK2R w - - 0 1",
+      "line": [
+        "dxe5",
+        "Nxe5",
+        "Nxe5",
+        "Bxd1",
+        "Bxf7+",
+        "Ke7",
+        "Nd5#"
+      ],
+      "alternatives": [],
+      "lesson": "Do not assume a pinned piece cannot move: a mating attack can outweigh a queen.",
+      "end": "mate"
+    },
+    {
+      "id": "CF1921-I-08-021",
+      "example": 21,
+      "section": 8,
+      "pages": [
+        33,
+        34
+      ],
+      "diagram": 49,
+      "title": "A fork after bishop sacrifice",
+      "fen": "rn1qkbnr/ppp1pppp/8/8/2B3b1/2N2N2/PPPP1PPP/R1BQK2R b - - 0 1",
+      "line": [
+        "Nf6",
+        "Bxf7+",
+        "Kxf7",
+        "Ne5+",
+        "Kg8",
+        "Nxg4"
+      ],
+      "alternatives": [
+        {
+          "at": 0,
+          "line": [
+            "e6"
+          ],
+          "note": "Recommended defensive move in the source."
+        }
+      ],
+      "lesson": "The sacrifice draws the king out and a knight fork recovers material.",
+      "editorial": "The book says the king moves; Kg8 is an explicit illustrative instantiation, not a unique defence."
     }
   ]
 }
