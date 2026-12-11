@@ -38,6 +38,26 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   move("d7d5");p.wait_for_function("document.querySelector('#status').textContent==='Line trained.'")
   p.keyboard.press("Escape");assert "2 trained" in p.locator("#summary").inner_text()
   p.locator(".cl-auto-next input").uncheck()
+  # Real bad alternative: after 1.e4 e5 2.Qh5 Nc6 3.Bc4, Black's
+  # 3...Nf6?? permits Qxf7#. The prescribed 3...g6 prevents that mate.
+  p.evaluate("""()=>{const d=JSON.parse(localStorage.getItem('chesslab-repertoire-courses-v1'));d.courses.push({id:'badqa',name:'Tactical QA',color:'black',chapters:[{id:'badch',name:'Main',sections:[{id:'badsec',name:'Lines',variations:[{id:'badline',name:'Defend mate',path:['e2e4','e7e5','d1h5','b8c6','f1c4','g7g6']}]}]}]});localStorage.setItem('chesslab-repertoire-courses-v1',JSON.stringify(d))}""")
+  p.goto(base+"learning/line.html?course=badqa&phase=learn")
+  for u in ["e7e5","b8c6"]:
+   p.wait_for_function("document.querySelector('#status').textContent==='Your move — Black.'");move(u)
+  p.wait_for_function("document.querySelector('#status').textContent==='Your move — Black.'")
+  fen=p.locator("#board").get_attribute("data-fen");move("g8f6")
+  p.wait_for_function("!document.querySelector('#status').textContent.startsWith('Checking')",timeout=90000)
+  assert "Bad move" in p.locator("#status").inner_text(),p.locator("#status").inner_text()
+  assert p.locator("#board").get_attribute("data-fen")==fen
+  # Unavailable analysis must not grade the move or change the board.
+  p.goto(base+"learning/line.html?course=badqa&phase=learn")
+  p.route("**/stockfish-19-lite-single.js",lambda r:r.abort())
+  p.wait_for_function("document.querySelector('#status').textContent==='Your move — Black.'")
+  fen=p.locator("#board").get_attribute("data-fen");move("a7a6")
+  p.wait_for_function("!document.querySelector('#status').textContent.startsWith('Checking')",timeout=90000)
+  assert "Analysis unavailable" in p.locator("#status").inner_text() and p.locator("#board").get_attribute("data-fen")==fen
+  assert "0 learned" in p.locator("#summary").inner_text()
+  p.unroute("**/stockfish-19-lite-single.js")
   # Exact objective engines still decide every puzzle move. New phase counts
   # update only after actual completion, then Train contains learned IDs.
   for route,scope in (("v02/","kpk"),("kpkp/","kpkp")):

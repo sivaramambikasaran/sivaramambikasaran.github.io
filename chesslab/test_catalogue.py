@@ -75,9 +75,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
           'chesslab-middlegame-practice-pilot-v1':[{id:'CF1921-III-17-43',ended:'horizon'},{id:'CF1921-III-17-43',ended:'win'},{id:'CF1921-III-18-47',ended:'horizon'},{id:'CF1921-I-05-012',ended:'horizon'}]};
           const out={};for(const [k,v] of Object.entries(rows)){out[k]=JSON.stringify(v);localStorage.setItem(k,out[k])}return out}""")
         page.reload()
-        assert page.locator("#chapter-1-progress").inner_text().startswith("1 / 10")
-        assert page.locator("#chapter-2-progress").inner_text().startswith("1 / 4")
-        assert page.locator("#chapter-3-progress").inner_text().startswith("2 / 7")
+        assert page.locator("#chapter-1-progress").text_content().strip().startswith("1 / 10")
+        assert page.locator("#chapter-2-progress").text_content().strip().startswith("1 / 4")
+        assert page.locator("#chapter-3-progress").text_content().strip().startswith("2 / 7")
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==dict(seed,**classic_seed)
         page.evaluate("keys=>keys.forEach(k=>localStorage.removeItem(k))",list(classic_seed))
         page.reload()
