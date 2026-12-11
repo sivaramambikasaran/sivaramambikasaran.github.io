@@ -1,0 +1,26 @@
+name: ChessLab Chapter III reference cache build
+on:
+  push:
+    branches: ['chesslab/middlegame-training-pilot']
+    paths: ['chesslab/classics/capablanca/build_training_pack.py','chesslab/classics/capablanca/middlegame-cache.mjs','.github/workflows/chesslab-chapter3-pack.yml']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/build_training_pack.py
+      - run: python chesslab/classics/capablanca/audit_training_pack.py "$RUNNER_TEMP/chapter3-training-pack.json" "$RUNNER_TEMP/chapter3-training-traces.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter3-training-cache
+          path: |
+            ${{ runner.temp }}/chapter3-training-pack.json
+            ${{ runner.temp }}/chapter3-training-traces.json

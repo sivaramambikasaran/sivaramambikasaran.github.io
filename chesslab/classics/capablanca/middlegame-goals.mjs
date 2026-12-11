@@ -14,7 +14,7 @@ export function checkpoint({goal,root,fen,side,records,positionScore,terminal}){
  if(terminal)return {achieved:terminal==="win",reason:"Formal "+terminal,gain,precision:q};
  if(!goal||q.decisions<2||q.failures>0)return {achieved:false,gain,precision:q};
  // For material goals, require both material recovery and independently evaluated safety.
- const target=goal==="material"&&gain>=threshold&&(winningMate||score>=100);
+ const target=goal==="material"&&Number.isFinite(threshold)&&gain>=threshold&&(winningMate||score>=100);
  // For sustained attack, require an engine-found mate from the actual next position.
  const attack=goal==="pressure"&&winningMate;
  return {achieved:!!(target||attack),reason:target?"Material recovered with a favourable engine evaluation":attack?"Engine finds a forced mate from the current position":"Goal not yet established",gain,precision:q};

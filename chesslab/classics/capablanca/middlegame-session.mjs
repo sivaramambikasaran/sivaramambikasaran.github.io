@@ -3,7 +3,8 @@
  * Chess.js retains the played history; engine scores currently use FEN only.
  * Finite-depth evaluation is not a proof of the game's theoretical result. */
 import {Chess} from "../../openings/vendor/chess.mjs";
-import {PositionEngine,uci} from "./engine-assessment.mjs";
+import {uci} from "./engine-assessment.mjs";
+import {TrainingEngine} from "./middlegame-cache.mjs";
 import {checkpoint,precision} from "./middlegame-goals.mjs";
 import {practicalReply} from "./middlegame-policy.mjs";
 function move(g,u){
@@ -17,7 +18,7 @@ function terminal(g,side){
 }
 export class MiddlegameSession {
  #engine; #root; #game; #moves=[]; #records=[]; #side; #depth; #limit; #mode; #busy=false; #ended=null; #generation=0; #controller=null; #goal; #checkpoint=null; #opposition;
- constructor({fen,engine=new PositionEngine(),depth=14,decisions=4,mode="practice",goal=null,opposition="strongest"}){
+ constructor({fen,engine=new TrainingEngine(),depth=14,decisions=4,mode="practice",goal=null,opposition="strongest"}){
   if(!Number.isInteger(decisions)||decisions<1||decisions>12||!Number.isInteger(depth)||depth<6||depth>20||!["practice","exam"].includes(mode)||!["strongest","practical"].includes(opposition))throw Error("Invalid session configuration");
   const g=new Chess(fen);
   if(g.isGameOver())throw Error("Starting position is terminal");
@@ -40,7 +41,7 @@ export class MiddlegameSession {
    const endAfterLearner=terminal(g,this.#side);
    let reply=null,replySAN=null,resistance=null;
    if(!endAfterLearner){
-    const a=this.#opposition==="practical"?(resistance=await practicalReply(this.#engine,g.fen(),{...opts,depth:Math.min(10,this.#depth)})).selected:await this.#engine.search(g.fen(),opts);check();
+    const a=this.#opposition==="practical"?(resistance=await (this.#engine.practical?this.#engine.practical(g.fen(),{...opts,depth:Math.min(10,this.#depth)}):practicalReply(this.#engine,g.fen(),{...opts,depth:Math.min(10,this.#depth)}))).selected:await this.#engine.search(g.fen(),opts);check();
     reply=a.uci;replySAN=move(g,reply).san;
    }
    const result=terminal(g,this.#side);
