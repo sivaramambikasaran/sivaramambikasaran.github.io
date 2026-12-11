@@ -1,0 +1,39 @@
+name: ChessLab consistent navigation acceptance
+on:
+  push:
+    branches: [chesslab/consistent-navigation,master]
+    paths: ['chesslab/**','.github/workflows/chesslab-navigation.yml']
+  pull_request:
+    paths: ['chesslab/**','.github/workflows/chesslab-navigation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - env:
+          CHESSLAB_NAV_BROWSER: ${{ matrix.browser }}
+        run: python chesslab/appearance/test_navigation.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_NAV_BROWSER: ${{ matrix.browser }}
+          CHESSLAB_NAV_PUBLIC: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/appearance/test_navigation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: navigation-audit-${{ matrix.browser }}
+          path: chesslab/navigation-audit/
+          if-no-files-found: warn
