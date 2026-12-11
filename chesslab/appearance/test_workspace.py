@@ -29,17 +29,19 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             if width<761:assert page.locator("#board").bounding_box()["y"]<240
             if width>=1150:
-                assert page.locator(".workspace-sidebar").is_visible()
-                page.locator(".workspace-sidebar [data-tool='.coverage-planner']").click()
+                assert not page.locator(".workspace-sidebar").is_visible()
+                page.locator(".coverage-planner summary").click()
                 assert page.locator(".coverage-planner").evaluate("(e)=>e.open")
-                page.locator(".workspace-sidebar [data-tool='.manage-repertoire']").click()
+                page.locator(".manage-repertoire summary").click()
                 assert page.locator(".manage-repertoire").evaluate("(e)=>e.open")
                 page.locator("#auto").evaluate("(e)=>e.checked=false")
-                page.locator(".workspace-sidebar [data-side=black]").click()
+                page.locator("#color").select_option("black")
                 assert page.locator("#color").input_value()=="black"
-                assert page.locator(".workspace-sidebar [data-side=black]").get_attribute("aria-pressed")=="true"
                 assert "color=black" in page.locator(".workspace-training [data-drill=exam]").get_attribute("href")
-                page.locator(".workspace-sidebar [data-tool='#workspace-moves']").click()
+                page.locator(".monk-toggle").click()
+                assert not page.locator(".recommendation-panel").is_visible() and page.locator("#board").is_visible()
+                page.keyboard.press("Escape")
+                assert page.locator(".recommendation-panel").is_visible()
                 page.screenshot(path=str(ROOT/"appearance-workspace-desktop-qa.png"))
             elif width==390:
                 page.screenshot(path=str(ROOT/"appearance-workspace-mobile-qa.png"))

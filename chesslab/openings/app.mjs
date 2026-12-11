@@ -412,7 +412,7 @@ function playOpponent(){
 }
 $("pilot").onclick=()=>{root=[...PILOT];go(root,{follow:true})};
 $("start").onclick=()=>{root=[];go(root,{follow:true})};
-$("back").onclick=()=>go(path.slice(0,-1));
+$("back").onclick=()=>{if(path.length>root.length)go(path.slice(0,-1))};
 $("color").onchange=()=>go(root,{follow:true});
 $("auto").onchange=()=>{if(automatic()){clearUndo();try{localStorage.removeItem("chesslab-opening-auto-paused")}catch{}}invalidate();render();if(automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path))run(null,{autoPlay:!ownerTurn()})};
 $("opponent-play").onclick=()=>playOpponent();

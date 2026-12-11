@@ -10,3 +10,16 @@ html.cl-monk .focus-workspace .turnbar{min-height:30px}
 html.cl-monk .focus-workspace .board-actions{justify-content:center}
 html.cl-monk .focus-workspace #notice,html.cl-monk .focus-workspace #drill-status{font-size:.82rem;margin:4px 0}
 @media(max-width:760px){.focus-workspace:not(.drill-workspace) .layout{grid-template-columns:1fr;grid-template-areas:"board" "tools"}.focus-workspace header{display:flex!important;gap:5px 8px;align-items:center}.focus-workspace header h1{font-size:1rem}.focus-workspace header .cl-brand-link{font-size:.88rem}.focus-workspace header #workspace-root{flex-basis:100%;order:5}.focus-workspace .opening-brand img{width:24px;height:24px}.focus-workspace .layout>section{padding:4px}.focus-workspace .monk-exit{position:static;align-self:center;order:-1;margin:0 auto 4px;display:block}.focus-workspace:has(.monk-exit:not([hidden])){display:flex;flex-direction:column}.focus-workspace .monk-exit[hidden]{display:none!important}html.cl-monk .focus-workspace header{display:none!important}html.cl-monk .focus-workspace .board-panel{width:100%}}
+
+/* Retain a simple shared palette, remove duplicate product navigation, and
+ * keep the board's layout invariant under changing source results. */
+.focus-workspace header .cl-product-nav{display:none!important}
+.focus-workspace:not(.drill-workspace) header>a:first-of-type{margin-right:4px}
+.focus-workspace #workspace-root{margin-right:auto}
+.focus-workspace #workspace-drill-link{white-space:nowrap}
+.focus-workspace .layout>section{background:var(--panel)}
+.focus-workspace .board-panel{border:0;background:var(--bg)}
+.focus-workspace .suggestion-body{min-height:100px}
+html.cl-monk .focus-workspace .board-panel{background:transparent}
+@media(min-width:761px){.focus-workspace #board{max-width:min(640px,calc(100dvh - 220px))}html.cl-monk .focus-workspace #board{max-width:100%}}
+@media(max-width:760px){.focus-workspace header #workspace-root{flex-basis:auto;order:0}.focus-workspace header h1{display:none}.focus-workspace header .cl-appearance-trigger{margin-left:auto}.focus-workspace .quickbar{margin:3px 0}.focus-workspace .turnbar{min-height:2rem}}

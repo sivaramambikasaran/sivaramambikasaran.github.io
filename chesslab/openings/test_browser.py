@@ -17,7 +17,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.goto(url+"?manual=1");page.wait_for_function("document.querySelectorAll('#board button').length===64")
         assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")== "dark"
         assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 28, 27)"
-        assert page.evaluate("getComputedStyle(document.querySelector('.layout>section')).backgroundColor") == "rgb(32, 44, 41)"
+        assert page.evaluate("getComputedStyle(document.querySelector('.recommendation-panel')).backgroundColor") == "rgb(32, 44, 41)"
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(231, 229, 203)"
         assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(121, 149, 129)"
         print("OPENING_DARK_THEME_PASS",flush=True)
