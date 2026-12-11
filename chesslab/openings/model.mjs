@@ -1,6 +1,6 @@
 import {Chess} from "./vendor/chess.mjs";
 export const PILOT=["e2e4","e7e5","g1f3","b8c6","b1c3"];
-export const MAX_REPERTOIRE_PLY=30;
+export const MAX_REPERTOIRE_PLY=Infinity;
 export const withinHorizon=path=>path.length<MAX_REPERTOIRE_PLY;
 export const STORAGE="chesslab-opening-studio-v1";
 export const uci=m=>m.from+m.to+(m.promotion||"");
@@ -94,7 +94,7 @@ export function loadStudy(raw){
  const data=JSON.parse(raw);
  for(const color of ["white","black"]){
   const d=data[color];if(!d||!Array.isArray(d.prepared)||!d.known||typeof d.known!=="object")throw Error("Invalid study metadata");
-  for(const p of d.prepared){if(!Array.isArray(p)||p.length>160)throw Error("Invalid prepared path");makeGame(p);result[color].prepared.push(p)}
+  for(const p of d.prepared){if(!Array.isArray(p))throw Error("Invalid prepared path");makeGame(p);result[color].prepared.push(p)}
   for(const [fen,rows] of Object.entries(d.known)){
    const g=new Chess(fen+" 0 1"),moves=legal(g);
    if(identity(g)!==fen||!Array.isArray(rows)||rows.length>24)throw Error("Invalid observed union");
