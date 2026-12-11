@@ -62,6 +62,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             assert ch.get_by_role("link",name="Modern practice / exam").get_attribute("href")==practice
             assert ch.get_by_role("link",name="Historical recall").get_attribute("href")==recall
         assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==seed
+        # Existing classical keys are read unchanged; latest completed exact
+        # result and distinct attempted middlegame roots have different meanings.
+        classic_seed=page.evaluate("""()=>{const rows={
+          'chesslab-capablanca-practice-v1':[{id:'CF1921-I-03-009',success:true,unassisted:true}],
+          'chesslab-capablanca-II-practice-v1':[{id:'CF1921-II-15-39',success:true,unassisted:true},{id:'CF1921-II-16-40',success:true,unassisted:true},{id:'CF1921-II-16-40',success:false,unassisted:false}],
+          'chesslab-middlegame-practice-pilot-v1':[{id:'CF1921-III-17-43',ended:'horizon'},{id:'CF1921-III-17-43',ended:'win'},{id:'CF1921-III-18-47',ended:'horizon'},{id:'CF1921-I-05-012',ended:'horizon'}]};
+          const out={};for(const [k,v] of Object.entries(rows)){out[k]=JSON.stringify(v);localStorage.setItem(k,out[k])}return out}""")
+        page.reload()
+        assert page.locator("#chapter-1-progress").inner_text().startswith("1 / 10")
+        assert page.locator("#chapter-2-progress").inner_text().startswith("1 / 4")
+        assert page.locator("#chapter-3-progress").inner_text().startswith("2 / 7")
+        assert page.evaluate("Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))")==dict(seed,**classic_seed)
+        page.evaluate("keys=>keys.forEach(k=>localStorage.removeItem(k))",list(classic_seed))
+        page.reload()
         page.set_viewport_size({"width":375,"height":812})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.screenshot(path=str(ROOT/"catalogue-capablanca-qa.png"),full_page=True)
