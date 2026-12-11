@@ -3,15 +3,16 @@ import argparse,collections,functools,hashlib,http.server,io,json,statistics,thr
 from pathlib import Path
 import chess,chess.pgn,zstandard
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--skip-coverage",action="store_true");p.add_argument("--pack",default="chesslab/openings/packs/three-knights-1000.json");a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument("--live",action="store_true");p.add_argument("--skip-coverage",action="store_true");p.add_argument("--pack",default="chesslab/openings/packs/three-knights-1000.json");p.add_argument("--heldout",default="2025-07");a=p.parse_args()
 f=Path(a.pack);raw=json.loads(f.read_text());keys={x["key"]:x for x in raw["entries"]}
-assert raw["count"]==len(keys)==1000
+assert raw["count"]==len(keys) and raw["count"] in (1000,10000)
 ROOT=Path("chesslab").resolve()
 def get(url):
  with urllib.request.urlopen(url,timeout=120) as r:return r.read()
 # July 2025 is outside the January-June training corpus.
-base="https://database.lichess.org/broadcast/";name="lichess_db_broadcast_2025-07.pgn.zst"
+base="https://database.lichess.org/broadcast/";name=f"lichess_db_broadcast_{a.heldout}.pgn.zst"
 if not a.skip_coverage:
+ assert not any(m["url"].endswith("/"+name) for m in raw["months"]), "Held-out archive overlaps training corpus"
  sums={l.split()[1].lstrip("*"):l.split()[0] for l in get(base+"sha256sums.txt").decode().splitlines() if len(l.split())==2}
  payload=get(base+name);assert hashlib.sha256(payload).hexdigest()==sums[name]
  root=chess.Board()
@@ -56,13 +57,13 @@ with sync_playwright() as pw:
  page.locator("#pack-import").evaluate("(e)=>e.closest('details').open=true")
  if a.live:page.locator("#pack-download").click()
  else:page.locator("#pack-import").set_input_files(str(f.resolve()))
- page.wait_for_function("document.querySelector('#pack-status').textContent.includes('1000 validated positions') || document.querySelector('#pack-status').textContent.includes('1,000 validated positions')",timeout=120000)
+ page.wait_for_function("(n)=>document.querySelector('#pack-status').textContent.includes(n+' validated positions')",arg=str(raw["count"]),timeout=600000)
  page.locator("#analysis-mode").select_option("hybrid")
  page.locator(".database-settings").evaluate("(e)=>e.open=true")
  for id in ("masters","classic","lumbra","pgnmentor","elite","online"):page.locator("#db-"+id).uncheck()
  page.locator("#db-broadcast").check()
  page.reload(wait_until="networkidle")
- page.wait_for_function("document.querySelector('#pack-status').textContent.includes('saved locally')",timeout=120000)
+ page.wait_for_function("document.querySelector('#pack-status').textContent.includes('saved locally')",timeout=600000)
  assert page.locator("#db-broadcast").is_checked()
  page.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
  # Stratify over all available ply levels and both sides, using actual pack paths.
