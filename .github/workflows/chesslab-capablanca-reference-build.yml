@@ -1,0 +1,39 @@
+name: ChessLab Capablanca targeted reference pack
+on:
+  push:
+    branches: [chesslab/capablanca-reference-build]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-chess==1.999
+      - name: Native tables for independently checked material
+        run: |
+          mkdir -p /tmp/capablanca-syzygy
+          for name in KQvK KRvK KBvK KNvK KPvK KBBvK KPPvK KPvKP KPPvKP; do
+            for pair in wdl:rtbw dtz:rtbz; do
+              curl --fail --location --retry 2 --max-time 120 -sS "https://tablebase.lichess.ovh/tables/standard/3-4-5-${pair%:*}/$name.${pair#*:}" -o "/tmp/capablanca-syzygy/$name.${pair#*:}"
+            done
+          done
+      - run: python chesslab/classics/capablanca/build_reference_facts.py /tmp/capablanca-syzygy
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capablanca-reference-facts
+          path: |
+            chesslab/classics/capablanca/reference-facts.json
+            chesslab/classics/capablanca/modern-reference.pgn
+      - name: Stage exact generated files only
+        run: |
+          sha256sum chesslab/classics/capablanca/reference-facts.json chesslab/classics/capablanca/modern-reference.pgn
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chesslab/classics/capablanca/reference-facts.json chesslab/classics/capablanca/modern-reference.pgn
+          git commit -m "Stage exact targeted modern reference facts"
+          git push origin HEAD:chesslab/capablanca-reference-build
