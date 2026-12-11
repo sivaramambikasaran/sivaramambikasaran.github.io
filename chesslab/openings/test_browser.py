@@ -288,6 +288,67 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             assert geo.evaluate("document.documentElement.scrollWidth<=innerWidth")
             print("BOARD_GEOMETRY_PASS",json.dumps({"width":width,"height":height,"frames":len(samples),"drift_css_px":drift}),flush=True)
             geo.close()
+        # Independent python-chess PGN replay and read-only drill regression.
+        import io
+        import chess.pgn
+        drill=browser.new_page(viewport={"width":390,"height":844},accept_downloads=True)
+        drill.goto(url+"?manual=1")
+        drill.wait_for_function("document.querySelectorAll('#board button').length===64")
+        drill.locator(".manage-repertoire").evaluate("(e)=>e.open=true")
+        pgn=b'[Event "Study"]\n\n1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 (4.d4) *'
+        drill.once("dialog",lambda d:d.accept())
+        drill.locator("#import-pgn").set_input_files({"name":"study.pgn","mimeType":"application/x-chess-pgn","buffer":pgn})
+        drill.wait_for_function("document.querySelector('#notice').textContent.includes('Merged 8 PGN continuations')")
+        with drill.expect_download() as download:
+            drill.locator("#export-pgn").click()
+        downloaded=download.value.path().read_text()
+        pg=io.StringIO(downloaded);paths=[]
+        while (game:=chess.pgn.read_game(pg)) is not None:
+            assert not game.errors
+            paths.append([m.uci() for m in game.mainline_moves()])
+        assert len(paths)==2 and {p[-1] for p in paths}=={"f1b5","d2d4"}
+        drill.evaluate("""()=>{const k='chesslab-opening-study-v1';const s=JSON.parse(localStorage.getItem(k));const p=['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6'];s.white.prepared=[p.concat('f1b5'),p.concat('d2d4')];localStorage.setItem(k,JSON.stringify(s))}""")
+        before=drill.evaluate("""()=>[localStorage.getItem('chesslab-opening-studio-v1'),localStorage.getItem('chesslab-opening-study-v1')]""")
+        drill.goto(url+"drill.html")
+        drill.locator("#drill-mode").select_option("practice");drill.locator("#drill-start").click()
+        drill.wait_for_function("document.querySelector('#drill-status').textContent==='Your move.'")
+        drill.locator("#drill-hint").click()
+        assert "Bb5" in drill.locator("#drill-status").inner_text() and "d4" in drill.locator("#drill-status").inner_text()
+        for sq in ["a2","a3"]:drill.locator('#board [data-square="'+sq+'"]').click()
+        assert "not in your saved repertoire" in drill.locator("#drill-status").inner_text()
+        for sq in ["d2","d4"]:drill.locator('#board [data-square="'+sq+'"]').click()
+        assert "marked endpoint" in drill.locator("#drill-report").inner_text()
+        assert "Assisted" in drill.locator("#drill-report").inner_text()
+        drill.locator("#drill-mode").select_option("exam");drill.locator("#drill-start").click()
+        drill.wait_for_function("document.querySelector('#drill-status').textContent==='Your move.'")
+        assert drill.locator("#drill-hint").is_hidden()
+        for sq in ["a2","a3"]:drill.locator('#board [data-square="'+sq+'"]').click()
+        assert "repertoire deviation" in drill.locator("#drill-report").inner_text()
+        assert "First deviation: a3" in drill.locator("#drill-report").inner_text()
+        assert drill.evaluate("""()=>[localStorage.getItem('chesslab-opening-studio-v1'),localStorage.getItem('chesslab-opening-study-v1')]""")==before
+        assert drill.evaluate("JSON.parse(localStorage.getItem('chesslab-opening-drill-v1')).length")==2
+        assert drill.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        print("PGN_DRILL_BROWSER_PASS",flush=True)
+        drill.close()
+        private=browser.new_page()
+        private.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['classic'],verify:false}))""")
+        requests=[]
+        private.route("https://classicchess.com/**",lambda route:(requests.append(route.request.url),route.abort()))
+        private.goto(url+"?manual=1")
+        private.wait_for_function("document.querySelectorAll('#board button').length===64")
+        p=["e2e4","e7e5","g1f3","b8c6","b1c3"]
+        b=chess.Board()
+        for u in p:b.push_uci(u)
+        index={"schema":1,"source":"classic","maxPly":30,"attribution":"Synthetic fixture only","games":1,"entries":[{"key":b.epd(),"path":p,"moves":[{"uci":"g8f6","white":1,"draws":0,"black":0}]}]}
+        private.locator(".database-settings").evaluate("(e)=>e.open=true")
+        private.locator("#database-import").set_input_files({"name":"classic.json","mimeType":"application/json","buffer":json.dumps(index).encode()})
+        private.wait_for_function("document.querySelector('#database-status').textContent.includes('classic: 1 positions')")
+        private.locator("#opponent-play").click()
+        private.wait_for_function("document.querySelector('#turn').textContent.startsWith('White to move')")
+        assert "Classic Chess union" in private.locator("#last-reply").inner_text()
+        assert not requests,requests
+        private.close()
+        print("PRIVATE_CLASSIC_LOCAL_FALLBACK_PASS",flush=True)
         page.unroute("https://explorer.lichess.ovh/**")
         result=page.evaluate("""async()=>{const {masters}=await import('./sources.mjs');try{const data=await masters(['e2e4','e7e5','g1f3','b8c6','b1c3','g8f6']);return {available:true,total:data.total,top:data.top.map(x=>x.uci)}}catch(e){return {available:false,error:e.message}}}""")
         print("LIVE_MASTERS_PROBE",json.dumps(result),flush=True)

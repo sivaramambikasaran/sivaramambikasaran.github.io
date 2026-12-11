@@ -5,7 +5,7 @@ import argparse,collections,hashlib,json
 from pathlib import Path
 import chess,chess.pgn
 p=argparse.ArgumentParser()
-p.add_argument("--source",choices=["lumbra","pgnmentor","elite"],required=True)
+p.add_argument("--source",choices=["lumbra","pgnmentor","elite","classic"],required=True)
 p.add_argument("--attribution",required=True)
 p.add_argument("--output",required=True)
 p.add_argument("--all-openings",action="store_true")

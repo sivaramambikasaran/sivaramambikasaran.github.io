@@ -1,7 +1,8 @@
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire} from "./model.mjs?v=multi14";
 import {analyze,masters} from "./sources.mjs?v=multi14";
 import {lookupPack,installPack,restorePack} from "./knowledge-pack.mjs?v=pack9";
-import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=elite17";
+import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=classiclocal18";
+import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=1";
 const $=id=>document.getElementById(id);
 let path=[...PILOT],game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
@@ -69,7 +70,8 @@ function renderTree(){
  const tree=$("tree"),info=walkRepertoire(graph,study,color(),root);
  const openPaths=new Set([...tree.querySelectorAll("details[open]")].map(n=>n.dataset.path));const scroll=tree.scrollTop;
  tree.replaceChildren();
- $("coverage").textContent=info.gaps.length+" known preparation gaps · "+study[color()].prepared.length+" marked endpoints"+(info.truncated?" · traversal capped":"")+" (not exhaustive coverage)";
+ const c=coverageMetrics(graph,study,color(),root,{report:info});
+ $("coverage").textContent=(c.observedReplies?c.savedReplies+"/"+c.observedReplies+" observed opponent replies saved":"No observed-reply denominator")+" · "+c.unknown+" unknown opponent positions · "+c.ownerGaps+" owner gaps · "+c.markedEndpoints+" reachable marked endpoints"+(c.truncated?" · traversal capped":"")+" (sampled, not exhaustive)";
  const visible=info.lines.slice(0,100),nodes=new Map();
  for(const entry of visible){
   const key=entry.path.join(" "),parent=entry.path.slice(0,-1).join(" "),last=entry.san.split(" ").at(-1)||"Starting position";
@@ -238,7 +240,7 @@ async function run(custom=null,{autoPlay=false}={}){
  // not a zero-game result from a loaded corpus.
  const remote=[];
  for(const id of ids){
-  if(LOCAL_IDS.includes(id)||id==="broadcast"){
+  if((LOCAL_IDS.includes(id)&&(id!=="classic"||localInfo("classic")))||id==="broadcast"){
    const data=id==="broadcast"?statisticsPack?.broadcast:localIndex(id,g);
    if(data){providerRows.set(id,data);providerStatus.set(id,data.total+" games")}
    else{
@@ -328,6 +330,9 @@ $("promote-go").onclick=()=>{const u=pending.find(u=>u.endsWith($("piece").value
 $("promote-cancel").onclick=()=>{$("promote").hidden=true;pending=[]};
 $("export").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({...graph,study,studyRoot:root},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="chesslab-repertoire.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $("import").onchange=async()=>{try{const f=$("import").files[0];if(!f)return;if(f.size>5_000_000)throw Error("File exceeds pilot limit");const raw=await f.text(),next=loadGraph(raw),data=JSON.parse(raw),nextStudy=loadStudy(data.study?JSON.stringify(data.study):null);if(!confirm("Replace both local repertoires with this file?"))return;clearUndo();invalidate();graph=next;study=nextStudy;persist();saveStudy();render()}catch(e){notice(e.message)}finally{$("import").value=""}};
+
+$("export-pgn").onclick=()=>{try{const v=exportRepertoirePGN(graph,color(),root);const url=URL.createObjectURL(new Blob([v.pgn],{type:"application/x-chess-pgn"}));const a=document.createElement("a");a.href=url;a.download="chesslab-"+color()+"-repertoire.pgn";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notice("Exported "+v.lines+" bounded lines; JSON remains the full backup.")}catch(e){notice(e.message)}};
+$("import-pgn").onchange=async()=>{const f=$("import-pgn").files[0];if(!f)return;const side=color();try{if(f.size>5_000_000)throw Error("PGN exceeds the 5 MB study limit");const raw=await f.text();if(color()!==side)throw Error("Repertoire colour changed; retry import");const v=importRepertoirePGN(graph,side,raw);if(!v.added){notice("All in-horizon moves already saved; no change.");return}if(!confirm("Merge "+v.games+" PGN game(s), adding "+v.added+" continuations to "+side+" repertoire? "+(v.beyond?v.beyond+" plies beyond move 15 will not be imported. ":"")+"Existing lines and prepared markers remain."))return;saveEdit(v.graph,structuredClone(study),path,"Merged "+v.added+" PGN continuations.")}catch(e){notice(e.message)}finally{$("import-pgn").value=""}};
 // The official pack is a same-origin, independently verified release. Never
 // install incomplete downloads, and leave manually installed packs untouched on failure.
 $("pack-download").onclick=async()=>{
@@ -359,7 +364,7 @@ function updateProviderUI(){
  $("analysis-mode").value=prefs.mode;$("precomputed-evals").checked=prefs.verify;
  for(const d of DATABASES){const el=$("db-"+d.id);el.checked=prefs.ids.includes(d.id);el.disabled=prefs.mode==="engine"}
  $("precomputed-evals").disabled=prefs.mode==="engine";
- $("database-status").textContent=LOCAL_IDS.map(id=>{const d=DATABASES.find(x=>x.id===id),v=localInfo(id);return d.short+": "+(v?v.count.toLocaleString()+" indexed positions":"not installed")}).join(" · ");
+ $("database-status").textContent=LOCAL_IDS.map(id=>{const d=DATABASES.find(x=>x.id===id),v=localInfo(id);return d.short+": "+(v?v.count.toLocaleString()+" indexed positions":id==="classic"?"local index not installed; live API opt-in":"not installed")}).join(" · ");
 }
 function changeProviders(){
  invalidate();clearUndo();

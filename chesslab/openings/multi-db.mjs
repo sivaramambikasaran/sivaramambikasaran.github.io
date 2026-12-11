@@ -1,14 +1,14 @@
 import {makeGame,identity,legal,parseMasters} from "./model.mjs?v=multi14";
 export const DATABASES=[
  {id:"masters",name:"Lichess Masters",short:"Masters"},
- {id:"classic",name:"Classic Chess · master database",short:"Classic Chess"},
+ {id:"classic",name:"Classic Chess · master database / private index",short:"Classic Chess"},
  {id:"lumbra",name:"Lumbra's Gigabase · local import",short:"Lumbra"},
  {id:"broadcast",name:"Lichess Broadcast · 2200+",short:"Broadcast 2200+"},
  {id:"pgnmentor",name:"PGN Mentor · local import",short:"PGN Mentor"},
  {id:"elite",name:"Lichess Elite · local import",short:"Lichess Elite"},
  {id:"online",name:"Lichess online · 2500+ rating group (blitz/rapid/classical)",short:"Online 2500+"}
 ];
-export const LOCAL_IDS=["lumbra","pgnmentor","elite"],DEFAULT_IDS=["masters","lumbra","broadcast","pgnmentor","elite"];
+export const LOCAL_IDS=["lumbra","pgnmentor","elite","classic"],DEFAULT_IDS=["masters","lumbra","broadcast","pgnmentor","elite"];
 export const MODES=["masters","safeguard","hybrid","engine"];
 export const PREF_KEY="chesslab-opening-provider-settings-v1";
 export function settings(raw){
