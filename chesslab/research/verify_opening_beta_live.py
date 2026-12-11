@@ -10,6 +10,7 @@ paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/vendor").iter
 if (ROOT/"openings/packs").exists():paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/packs").iterdir()) if p.is_file()]
 if (ROOT/"openings/databases").exists():paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"openings/databases").iterdir()) if p.is_file()]
 paths += ["v02/pieces/"+c+p+".svg" for c in "wb" for p in "KQRBNP"]
+paths += [str(p.relative_to(ROOT)) for p in sorted((ROOT/"appearance").rglob("*")) if p.is_file()]
 for attempt in range(12):
     failed=[]
     for path in paths:
@@ -34,8 +35,8 @@ with sync_playwright() as pw:
     assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")== "dark"
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 28, 27)"
     assert page.evaluate("getComputedStyle(document.querySelector('.layout>section')).backgroundColor") == "rgb(32, 44, 41)"
-    assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(240, 217, 181)"
-    assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
+    assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(231, 229, 203)"
+    assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(121, 149, 129)"
     print("OPENING_DARK_THEME_PASS",flush=True)
     page.evaluate("""()=>{window.opponentOptionInsertions=0;const target=document.querySelector('#recommendations');const append=target.append.bind(target);target.append=(...nodes)=>{const owner=document.querySelector('#color').value;const turn=document.querySelector('#turn').textContent.toLowerCase();if(!turn.startsWith(owner+' to move'))window.opponentOptionInsertions+=nodes.length;return append(...nodes)}}""")
     page.locator("#color").select_option("black")

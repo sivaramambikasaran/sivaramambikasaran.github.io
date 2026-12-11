@@ -17,7 +17,7 @@ class ReleaseTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name);self.repo=self.root/"source";self.repo.mkdir()
         git(self.repo,"init","-b","master")
-        for p in COMMON:write(self.repo,p,"shared release infrastructure")
+        for p in COMMON:write(self.repo,p+"/theme.css" if p=="chesslab/appearance" else p,"shared release infrastructure")
         for course,c in COURSES.items():
             for p in output_paths(course):write(self.repo,p,"old "+p)
             write(self.repo,c["directory"]+"/app.js","old app")
@@ -60,6 +60,9 @@ class ReleaseTests(unittest.TestCase):
         self.assert_guard_rejects("kpkp",self.change("chesslab/kpkp/data/cache-races.json","other release"))
     def test_shared_release_infrastructure(self):
         head=self.change(COMMON[0],"new helper")
+        for course in COURSES:self.assert_guard_rejects(course,head)
+    def test_shared_appearance_dependency(self):
+        head=self.change("chesslab/appearance/theme.css","new palette")
         for course in COURSES:self.assert_guard_rejects(course,head)
     def test_seal_rejects_changed_roots_and_source(self):
         write(self.repo,"chesslab/v02/positions.json",json.dumps([{"id":"changed","fen":"root","t":0}]))

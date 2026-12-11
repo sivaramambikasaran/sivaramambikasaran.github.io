@@ -1,0 +1,27 @@
+name: ChessLab shared appearance audit
+on:
+  pull_request:
+    paths: ['chesslab/appearance/**', 'chesslab/**/index.html', 'chesslab/openings/drill.html', 'chesslab/v02/pieces/credits.html', 'chesslab/index.html', '.github/workflows/chesslab-appearance.yml']
+  push:
+    branches: [master]
+    paths: ['chesslab/appearance/**', 'chesslab/**/index.html', 'chesslab/openings/drill.html', 'chesslab/v02/pieces/credits.html', 'chesslab/index.html', '.github/workflows/chesslab-appearance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  appearance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/appearance/test_appearance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: appearance-qa
+          path: chesslab/appearance-*-qa.png

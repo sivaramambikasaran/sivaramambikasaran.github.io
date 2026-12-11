@@ -18,8 +18,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.evaluate("getComputedStyle(document.documentElement).colorScheme")== "dark"
         assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(20, 28, 27)"
         assert page.evaluate("getComputedStyle(document.querySelector('.layout>section')).backgroundColor") == "rgb(32, 44, 41)"
-        assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(240, 217, 181)"
-        assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(181, 136, 99)"
+        assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=h1]')).backgroundColor") == "rgb(231, 229, 203)"
+        assert page.evaluate("getComputedStyle(document.querySelector('#board [data-square=a1]')).backgroundColor") == "rgb(121, 149, 129)"
         print("OPENING_DARK_THEME_PASS",flush=True)
         assert page.locator("#depth").input_value()=="12"
         timings=page.evaluate("""async()=>{const {analyze}=await import('./sources.mjs?v=multi14');const p=['e2e4','e7e5','g1f3','b8c6','b1c3'];const run=async(depth)=>{const t=performance.now(),r=await analyze(p,{depth});return {ms:performance.now()-t,depth:r[0].depth,count:r.length}};return {fast:await run(12),cached:await run(12),detailed:await run(18)}}""")

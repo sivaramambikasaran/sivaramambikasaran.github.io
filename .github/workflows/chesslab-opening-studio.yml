@@ -2,9 +2,9 @@ name: ChessLab Opening Studio pilot audit
 on:
   push:
     branches: [chesslab/opening-studio-pilot, master]
-    paths: ['chesslab/openings/**', '.github/workflows/chesslab-opening-studio.yml']
+    paths: ['chesslab/appearance/**', 'chesslab/openings/**', '.github/workflows/chesslab-opening-studio.yml']
   pull_request:
-    paths: ['chesslab/openings/**', '.github/workflows/chesslab-opening-studio.yml']
+    paths: ['chesslab/appearance/**', 'chesslab/openings/**', '.github/workflows/chesslab-opening-studio.yml']
   workflow_dispatch:
 permissions:
   contents: read
