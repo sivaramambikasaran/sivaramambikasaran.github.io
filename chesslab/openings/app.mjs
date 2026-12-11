@@ -1,4 +1,4 @@
-import {readCourses,changeCourses,locate,flatten,courseGraph,saveVariation,notation} from "./repertoire-courses.mjs";
+import {readCourses,changeCourses,locate,flatten,allVariations,courseGraph,saveVariation,notation} from "./repertoire-courses.mjs";
 import {rootPath,rootId,rootLabel,opening} from "./opening-roots.mjs";
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=courses1";
 import {analyze,masters} from "./sources.mjs?v=multi14";
@@ -9,8 +9,9 @@ import {attachBoardDrag} from "./board-input.mjs?v=1";
 import {scanCoverage,LOOKUP_BUDGET} from "./coverage-planner.mjs?v=1";
 const $=id=>document.getElementById(id);
 const requested=new URLSearchParams(location.search),initialRoot=requested.get("root")==="start"||opening(requested.get("root"))?requested.get("root"):"pilot";
-let courseContext=null,editing=null;
+let courseContext=null,editing=null;const standalone=requested.has("draft")||requested.has("unassigned");
 if(requested.has("course")){try{const course=locate(readCourses(),requested.get("course"));courseContext=course;editing=flatten(course).find(x=>x.v.id===requested.get("variation"))||null;if(requested.has("variation")&&!editing)throw Error("Variation not found")}catch(e){alert(e.message);location.replace("./");throw e}}
+if(requested.has("unassigned")){editing=allVariations(readCourses()).find(x=>x.inbox&&x.v.id===requested.get("unassigned"))||null;if(!editing)throw Error("Unassigned variation not found")}
 let path=editing?[...editing.v.path]:rootPath(initialRoot),game=makeGame(path),graph=emptyGraph(),selected="",pending=[],epoch=0,controller=null,rows=[],db=null;
 try{graph=loadGraph(localStorage.getItem(STORAGE))}catch(e){$("notice").textContent="Saved repertoire could not be loaded: "+e.message}
 let study=emptyStudy(),root=editing?[]:rootPath(initialRoot),excluded=[],completeUnion=false,providersSettled=false;
@@ -30,10 +31,10 @@ if(courseContext){({graph,study}=courseGraph(courseContext))}
 function atHorizon(){return false}
 function ownerTurn(){return game.turn()===(color()==="white"?"w":"b")}
 function automatic(){return $("auto").checked}
-function saveStudy(){if(courseContext)return true;try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study));return true}catch(e){notice("Study metadata not saved: "+e.message);return false}}
+function saveStudy(){if(courseContext||standalone)return true;try{localStorage.setItem(STUDY_STORAGE,JSON.stringify(study));return true}catch(e){notice("Study metadata not saved: "+e.message);return false}}
 function color(){return $("color").value}
 function notice(t){$("notice").textContent=t}
-function persist(){if(courseContext)return true;try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
+function persist(){if(courseContext||standalone)return true;try{localStorage.setItem(STORAGE,JSON.stringify(graph));return true}catch(e){notice("Repertoire not saved: "+e.message);return false}}
 function invalidate(){clearCoveragePlan();clearTimeout(prefetchTimer);prefetchController?.abort();prefetchController=null;epoch++;controller?.abort();controller=null;rows=[];db=null;providerRows=new Map();providerStatus=new Map();engineRows=[];scoreRows=[];selectionLabel="";completeUnion=false;providersSettled=false;$("sources").textContent="Select Analyse for this position.";$("source-summary").textContent="Source status";clearSuggestions();$("promote").hidden=true;pending=[]}
 function go(p,{follow=false,skip=[],nextGame=null}={}){invalidate();path=[...p];game=nextGame||makeGame(path);selected="";excluded=skip;render();if(follow&&automatic()&&!atHorizon()&&!game.isGameOver()&&!marked(study,color(),path)){const at=epoch;afterPaint(()=>{if(epoch===at&&automatic()&&!controller)run(null,{autoPlay:!ownerTurn()})})}}
 function choose(u,{computer=false,follow=true,provenance=""}={}){try{if(game.isGameOver())throw Error("Game over — go back to continue");const m=legal(game).get(u);if(!m)throw Error("Illegal move");clearUndo();addEdge(graph,color(),game,u);const san=m.san;play(game,u);go([...path,u],{follow,nextGame:game});const saved=persist();if(saved)notice((computer?"Opponent played "+san+". ":"")+(courseContext?"Draft move — save variation to retain this line.":"Exploration continuation saved (not a named variation)."));if(computer)$("last-reply").textContent="Opponent played "+san+(provenance?" · "+provenance:"")+"."}catch(e){notice(e.message)}}
@@ -126,7 +127,7 @@ function saveEdit(nextGraph,nextStudy,nextPath,message){
  const before={graph,study,path:[...path],color:color()};
  const oldGraph=JSON.stringify(graph),oldStudy=JSON.stringify(study);
  try{
-  if(!courseContext){localStorage.setItem(STORAGE,JSON.stringify(nextGraph));
+  if(!courseContext&&!standalone){localStorage.setItem(STORAGE,JSON.stringify(nextGraph));
   localStorage.setItem(STUDY_STORAGE,JSON.stringify(nextStudy));}
  }catch(e){
   try{localStorage.setItem(STORAGE,oldGraph);localStorage.setItem(STUDY_STORAGE,oldStudy)}catch{}
@@ -524,19 +525,22 @@ $("token").addEventListener("input",clearReplyCache);
 attachBoardDrag($("board"),{canStart:sq=>!atHorizon()&&!pending.length&&!game.isGameOver()&&game.get(sq)?.color===game.turn(),drop:(from,to)=>{selected=from;click(to)},cancel:()=>{}});
 updateProviderUI();
 let paused=false;try{paused=localStorage.getItem("chesslab-opening-auto-paused")==="yes"}catch{}
-if(courseContext){$("color").value=courseContext.color;$("color").disabled=true;$("auto").checked=false;setupCourseSave()}else{if(["white","black"].includes(requested.get("color")))$("color").value=requested.get("color");$("auto").checked=!paused&&!requested.has("manual")}render();
+if(courseContext||standalone){$("color").value=courseContext?.color||editing?.v.color||(["white","black"].includes(requested.get("color"))?requested.get("color"):"white");$("color").disabled=!!courseContext;$("auto").checked=false}else{if(["white","black"].includes(requested.get("color")))$("color").value=requested.get("color");$("auto").checked=!paused&&!requested.has("manual")}setupCourseSave();render();
 const startupEpoch=epoch;
 Promise.all([restorePack(),restoreIndexes()]).then(([data])=>{clearReplyCache();updateProviderUI();if(data){packAvailable=true;$("pack-status").textContent=data.count+" validated positions · depth "+data.depth+" · saved locally"}if(epoch===startupEpoch&&automatic()&&!atHorizon()&&!game.isGameOver())run(null,{autoPlay:!ownerTurn()})});
 
 
 function setupCourseSave(){
- const q=$("course-save"),dialog=$("save-dialog"),chapter=$("save-chapter"),section=$("save-section"),name=$("save-name");
- q.hidden=false;$("course-return").hidden=false;$("course-return").href="course.html?"+new URLSearchParams({course:courseContext.id});
- for(const id of ["reset-current","reset-both","import","import-pgn","export","export-pgn"])$(id).disabled=true;
- $("mark").hidden=true;$("reset-current").closest("details").hidden=true;
- $("course-note").textContent="Exploration is a draft. Save a variation explicitly into a chapter and section.";
- function sections(){const c=courseContext.chapters.find(x=>x.id===chapter.value);section.replaceChildren(...c.sections.map(s=>new Option(s.name,s.id)));const want=editing?.s.id||requested.get("section");if(c.sections.some(s=>s.id===want))section.value=want}
- q.onclick=()=>{if(!path.length){notice("Play at least one move before saving.");return}try{courseContext=locate(readCourses(),courseContext.id);chapter.replaceChildren(...courseContext.chapters.map(ch=>new Option(ch.name,ch.id)));const want=editing?.ch.id||requested.get("chapter");if(courseContext.chapters.some(ch=>ch.id===want))chapter.value=want;sections();name.value=editing?.v.name||notation(path).slice(0,100);$("save-as-new").checked=false;$("save-as-new-label").hidden=!editing;$("save-line-preview").textContent=notation(path);$("save-dialog-status").textContent="";dialog.showModal()}catch(e){notice(e.message)}};
- chapter.onchange=sections;$("save-cancel").onclick=()=>dialog.close();
- $("save-form").onsubmit=e=>{e.preventDefault();try{const v=changeCourses(d=>saveVariation(d,courseContext.id,chapter.value,section.value,name.value,path,$("save-as-new").checked?null:editing?.v.id||null));courseContext=locate(readCourses(),courseContext.id);editing=flatten(courseContext).find(x=>x.v.id===v.id);dialog.close();updateWorkspace();notice("Saved: "+editing.ch.name+" / "+editing.s.name+" / "+v.name)}catch(e){$("save-dialog-status").textContent=e.message}};
+ const q=$("course-save"),dialog=$("save-dialog"),course=$("save-course"),chapter=$("save-chapter"),section=$("save-section"),name=$("save-name");
+ q.hidden=false;
+ function returnLink(){if(courseContext){$("course-return").hidden=false;$("course-return").href="course.html?"+new URLSearchParams({course:courseContext.id})}else if(standalone){$("course-return").hidden=false;$("course-return").href="inbox.html"}}
+ returnLink();
+ if(courseContext||standalone){for(const id of ["reset-current","reset-both","import","import-pgn","export","export-pgn"])$(id).disabled=true;$("mark").hidden=true;$("reset-current").closest("details").hidden=true}
+ $("course-note").textContent="Save the current variation independently or assign it to a course, chapter or section.";
+ let data;
+ function sections(want=""){const c=data.courses.find(x=>x.id===course.value),ch=c?.chapters.find(x=>x.id===chapter.value);section.replaceChildren(new Option("No section",""),...(ch?.sections||[]).map(s=>new Option(s.name,s.id)));section.value=[...section.options].some(o=>o.value===want)?want:"";section.disabled=!ch}
+ function chapters(want="",sec=""){const c=data.courses.find(x=>x.id===course.value);chapter.replaceChildren(new Option("No chapter",""),...(c?.chapters||[]).map(ch=>new Option(ch.name,ch.id)));chapter.value=[...chapter.options].some(o=>o.value===want)?want:"";chapter.disabled=!c;sections(sec)}
+ q.onclick=()=>{if(!path.length){notice("Play at least one move before saving.");return}try{data=readCourses();course.replaceChildren(new Option("Unassigned variation",""),...data.courses.map(c=>new Option(c.name+" ("+c.color+")",c.id)));const want=courseContext?.id||"";course.value=want;chapters(editing?.ch?.id||(!editing&&requested.get("chapter"))||"",editing?.s?.id||(!editing&&requested.get("section"))||"");name.value=editing?.v.name||notation(path).slice(0,100);$("save-as-new").checked=false;$("save-as-new-label").hidden=!editing;$("save-line-preview").textContent=notation(path);$("save-dialog-status").textContent="";dialog.showModal()}catch(e){notice(e.message)}};
+ course.onchange=()=>chapters();chapter.onchange=()=>sections();$("save-cancel").onclick=()=>dialog.close();
+ $("save-form").onsubmit=e=>{e.preventDefault();try{const v=changeCourses(d=>saveVariation(d,course.value,chapter.value,section.value,name.value,path,$("save-as-new").checked?null:editing?.v.id||null,color()));data=readCourses();courseContext=course.value?locate(data,course.value):null;editing=allVariations(data).find(x=>x.v.id===v.id);dialog.close();const url=courseContext?"studio.html?"+new URLSearchParams({course:courseContext.id,variation:v.id,manual:"1"}):"studio.html?"+new URLSearchParams({unassigned:v.id,manual:"1"});location.replace(url)}catch(e){$("save-dialog-status").textContent=e.message}};
 }

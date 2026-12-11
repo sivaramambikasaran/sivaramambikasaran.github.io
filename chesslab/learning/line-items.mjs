@@ -12,5 +12,5 @@ export function historicalItems(data,chapter){
  }return items
 }
 export async function bookItems(chapter){const r=await fetch(new URL("../classics/capablanca/chapter"+chapter+".json",import.meta.url));if(!r.ok)throw Error("Book unavailable");return historicalItems(await r.json(),chapter)}
-export function repertoireItems(course){return flatten(course).map(({v,ch,s})=>({id:v.id,revision:JSON.stringify([course.color,v.path]),fen:new Chess().fen(),side:course.color==="white"?"w":"b",path:[...v.path],title:v.name,chapter:ch.name,section:s.name,chapterId:ch.id,sectionId:s.id})).filter(x=>x.path.some((_,i)=>i%2===(x.side==="w"?0:1)))}
+export function repertoireItems(course){return flatten(course).map(({v,ch,s})=>({id:v.id,revision:JSON.stringify([course.color,v.path]),fen:new Chess().fen(),side:course.color==="white"?"w":"b",path:[...v.path],title:v.name,chapter:ch?.name||null,section:s?.name||null,chapterId:ch?.id||null,sectionId:s?.id||null})).filter(x=>x.path.some((_,i)=>i%2===(x.side==="w"?0:1)))}
 export function selectedCourse(id){return locate(readCourses(),id)}
