@@ -1,5 +1,9 @@
 # ChessLab v0.2 beta — 9 December 2026
 
+## Repertoire courses release — 11 December 2026
+
+[PR #26](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/pull/26) merged at `9b7d9a787404cf4fde0332c02c5e29e3e3ea4e92`. No fixed 30-ply authoring or recall cap; the original knowledge-pack coverage remains 30 plies. Explicit named variations are authoritative, not graph paths; draft exploration does not mutate courses until Save variation. Default White/Black courses plus additional user-created courses, chapters and sections; named exact-line recall, all-variations view, section PGN import and course export. Legacy graph is retained and recovery candidates require explicit assignment; historical graph paths cannot uniquely establish original named lines. Pre-merge [opening audit](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48787505227) passed all unit tests, 50-ply exact-line test, 42-ply PGN/browser import, 36-ply mobile authoring, 608 zero-displacement frames and legacy graph/database regressions. [Appearance](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48787505192) and [middlegame regression](https://github.com/sivaramambikasaran/sivaramambikasaran.github.io/actions/runs/48787505278) passed. Public identity and end-to-end named-course verification have a dedicated workflow; do not claim deployment until it succeeds. PGN import into a chosen section does not automatically recreate the chapter/section hierarchy from export tags. Local browser storage remains the persistence mechanism.
+
 ## Mandatory classical-course hierarchy — one book, one course (11 December 2026)
 
 For every public-domain classic, **one book = one course**, with chapters, sections and exercises organised within it. This is a standing design requirement, not a Capablanca-specific exception.

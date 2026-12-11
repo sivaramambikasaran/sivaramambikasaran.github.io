@@ -1,12 +1,12 @@
 """Browser end-to-end named course workflow and long-line import."""
-import functools,http.server,threading,json
+import functools,http.server,threading,json,sys
 from pathlib import Path
 import chess
 from playwright.sync_api import sync_playwright
 D=Path(__file__).parent;ROOT=D.parent
 handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
 with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
- threading.Thread(target=server.serve_forever,daemon=True).start();url=f"http://127.0.0.1:{server.server_port}/openings/"
+ threading.Thread(target=server.serve_forever,daemon=True).start();url=sys.argv[1] if len(sys.argv)>1 else f"http://127.0.0.1:{server.server_port}/openings/"
  with sync_playwright() as pw:
   browser=pw.chromium.launch();p=browser.new_page(viewport={"width":1440,"height":900});err=[];p.on("pageerror",lambda e:err.append(str(e)))
   p.route("https://explorer.lichess.ovh/**",lambda r:r.abort())
