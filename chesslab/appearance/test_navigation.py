@@ -1,0 +1,85 @@
+"""Audit each published ChessLab HTML route; source template is not a user page."""
+import functools,http.server,threading,os,re,time,urllib.request
+from pathlib import Path
+from urllib.parse import urljoin,urlparse
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+PUBLIC=os.getenv("CHESSLAB_NAV_PUBLIC")
+BROWSER=os.getenv("CHESSLAB_NAV_BROWSER","chromium")
+pages=sorted(str(p.relative_to(ROOT)) for p in ROOT.rglob("*.html") if "src" not in p.relative_to(ROOT).parts)
+assert pages and "index.html" in pages and "openings/index.html" in pages,pages
+params={"openings/course.html":"?course=white","openings/studio.html":"?draft=1&root=start&manual=1","learning/line.html":"?chapter=1&phase=learn","learning/flashcards.html":"?chapter=1"}
+# Assert all public HTML and shared appearance resources match the candidate.
+if PUBLIC:
+ base=PUBLIC.rstrip("/")+"/"
+ files=pages+["appearance/theme.js","appearance/theme.css","openings/course.mjs"]
+ deadline=time.monotonic()+600
+ while True:
+  try:
+   for path in files:
+    with urllib.request.urlopen(base+path+"?audit="+str(time.time_ns()),timeout=20) as res:assert res.read()==(ROOT/path).read_bytes(),path
+   break
+  except Exception:
+   if time.monotonic()>=deadline:raise
+   time.sleep(10)
+ print("NAVIGATION_PUBLIC_ASSETS_PASS",len(files),flush=True)
+out=ROOT/"navigation-audit";out.mkdir(exist_ok=True)
+handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
+with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
+ threading.Thread(target=server.serve_forever,daemon=True).start()
+ base=PUBLIC.rstrip("/")+"/" if PUBLIC else f"http://127.0.0.1:{server.server_port}/"
+ with sync_playwright() as pw:
+  browser=pw.chromium.launch(channel="chrome") if BROWSER=="chrome" else getattr(pw,BROWSER).launch()
+  overflow=[]
+  for width,height in [(1440,900),(375,812)]:
+   ctx=browser.new_context(viewport={"width":width,"height":height})
+   ctx.route("https://explorer.lichess.ovh/**",lambda r:r.abort())
+   p=ctx.new_page();errors=[];p.on("pageerror",lambda e:errors.append(str(e)))
+   for path in pages:
+    errors.clear()
+    url=base+path+params.get(path,"")
+    response=p.goto(url,wait_until="domcontentloaded")
+    assert response and response.ok,(path,response.status if response else None)
+    nav=p.locator(".cl-global-header");nav.wait_for(state="visible")
+    assert nav.count()==1 and p.locator(".cl-appearance-trigger").count()==1,path
+    assert nav.locator(".cl-global-brand").inner_text()=="ChessLab",path
+    assert nav.locator("nav a").all_inner_texts()==["Courses","Opening repertoire","Create variation"],path
+    assert nav.locator("nav a[aria-current=page]").count()==1,path
+    assert nav.locator("nav a").evaluate_all("(els)=>els.map(e=>e.href)")==[base+"#courses",base+"openings/",base+"openings/studio.html?draft=1&root=start&manual=1"],path
+    assert nav.locator(".cl-appearance-trigger").inner_text()=="Appearance",path
+    assert p.title().strip() and p.locator("h1").count()>=1,path
+    assert not p.locator("main header .cl-product-nav").count(),path
+    p.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+    wide=p.evaluate("document.documentElement.scrollWidth>innerWidth")
+    if wide:
+     evidence=p.evaluate("""()=>({viewport:[innerWidth,document.documentElement.clientWidth,document.documentElement.scrollWidth,visualViewport?.width],overflow:[...document.querySelectorAll('body,body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||e.scrollWidth>e.clientWidth+2)}).slice(0,30).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right),w:e.clientWidth,sw:e.scrollWidth,overflow:getComputedStyle(e).overflowX}))})""")
+     overflow.append((path,width,evidence))
+     print("NAV_PAGE_OVERFLOW",BROWSER,width,path,evidence,flush=True)
+    assert nav.evaluate("(n)=>getComputedStyle(n).position")== "sticky",path
+    assert nav.evaluate("(n)=>n.getBoundingClientRect().height")<=(84 if width<760 else 54),path
+    for label in ("Courses","Opening repertoire","Create variation"):
+     assert nav.get_by_role("link",name=label,exact=True).is_visible(),(path,label)
+    assert not errors,(path,errors)
+    p.screenshot(path=str(out/(path.replace("/","_")+"-"+str(width)+".png")))
+    print("NAV_PAGE_CHECKED_WITH_OVERFLOW" if wide else "NAV_PAGE_PASS",BROWSER,width,path,p.title(),flush=True)
+   # Actual navigation from the main page AND opening catalogue.
+   for start in ["","openings/"]:
+    p.goto(base+start)
+    p.locator(".cl-global-nav").get_by_role("link",name="Create variation",exact=True).click()
+    p.wait_for_url("**/openings/studio.html?draft=1&root=start&manual=1")
+    p.wait_for_function("document.querySelectorAll('#board button').length===64")
+    assert p.locator("#course-save").is_visible()
+    p.locator(".cl-global-nav").get_by_role("link",name="Opening repertoire",exact=True).click()
+    p.wait_for_url("**/openings/")
+    p.locator(".cl-global-nav").get_by_role("link",name="Courses",exact=True).click()
+    p.wait_for_url("**/#courses")
+   # Training keeps the global bar out of Monk Mode; returning restores it.
+   p.goto(base+"learning/line.html?chapter=1&phase=learn")
+   p.wait_for_function("document.querySelectorAll('#board button').length===64")
+   p.locator(".monk-toggle").click()
+   assert p.locator(".cl-global-header").is_hidden() and p.locator("#board").is_visible()
+   p.keyboard.press("Escape");assert p.locator(".cl-global-header").is_visible()
+   ctx.close()
+  browser.close()
+assert not overflow,overflow
+print("NAVIGATION_ALL_PAGES_PASS",BROWSER,len(pages),2,flush=True)

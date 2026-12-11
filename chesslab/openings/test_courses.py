@@ -16,7 +16,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   ch=p.locator("[data-chapter]").nth(1)
   p.once("dialog",lambda d:d.accept("Najdorf"));ch.get_by_role("button",name="Rename chapter").click()
   p.once("dialog",lambda d:d.accept("English Attack"));ch.get_by_role("button",name="Add section").click()
-  sec=ch.locator(".course-section").nth(1);sec.get_by_role("link",name="Add variation").click()
+  sec=ch.locator(".course-section").nth(1);sec.get_by_role("link",name="Create variation").click()
   p.wait_for_function("document.querySelectorAll('#board button').length===64")
   for u in ["e2e4","c7c5","g1f3","d7d6"]:
    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:4]}"]').click()
