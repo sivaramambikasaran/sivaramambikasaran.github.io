@@ -13,7 +13,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert p.locator("#learning-actions a").all_inner_texts()==["Learn","Train","Flashcards"]
   assert p.locator("details").count()==0
   assert p.locator("#management").is_hidden()
-  p.locator("#manage-link").click()
+  p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible")
   assert p.locator("#delete-course").is_visible()
   def save(name,u):
    p.wait_for_function("document.querySelectorAll('#board button').length===64")
@@ -22,20 +22,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p.locator("#save-form button[type=submit]").click()
    p.wait_for_url("**/studio.html?**variation=**" if name!="Global" else "**/studio.html?unassigned=**")
   p.locator("#add-course-variation").click();save("Course","e2e4")
-  p.locator("#course-return").click();p.locator("#manage-link").click()
+  p.locator("#course-return").click();p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible")
   ch=p.locator('[data-chapter="white-main"]')
   ch.locator(".course-actions").get_by_role("link",name="Add variation").click();save("Chapter","d2d4")
-  p.locator("#course-return").click();p.locator("#manage-link").click()
+  p.locator("#course-return").click();p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible")
   p.locator('[data-section="white-general"]').get_by_role("link",name="Add variation").click();save("Section","g1f3")
   p.goto(base+"openings/studio.html?draft=1&root=start&manual=1");save("Global","c2c4")
-  p.locator("#course-return").click()
+  p.locator("#course-return").click();p.locator("[data-variation]").first.wait_for()
   card=p.locator("[data-variation]");vid=card.get_attribute("data-variation");card.get_by_role("link",name="Edit / assign").click()
   p.locator("#course-save").click();p.locator("#save-course").select_option("white");p.locator("#save-chapter").select_option("white-main");p.locator("#save-section").select_option("white-general");p.locator("#save-form button[type=submit]").click();p.wait_for_url("**/studio.html?course=white&variation="+vid+"**")
   p.goto(base+"openings/course.html?course=white")
   assert "4 saved variations" in p.locator("#course-count").inner_text()
   assert p.locator('[data-variation="'+vid+'"]').count()==1
   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
-  p.locator("#manage-link").click();p.once("dialog",lambda d:d.accept());p.locator('[data-section="white-general"]').get_by_role("button",name="Delete section").click()
+  p.locator("#manage-link").click();p.locator("#delete-course").wait_for(state="visible");p.once("dialog",lambda d:d.accept());p.locator('[data-section="white-general"]').get_by_role("button",name="Delete section").click()
   assert p.locator('[data-section="white-general"]').count()==0 and p.locator('[data-variation]').count()==4
   p.once("dialog",lambda d:d.accept());p.locator('[data-chapter="white-main"]').get_by_role("button",name="Delete chapter").click()
   assert p.locator('[data-chapter]').count()==0 and p.locator('[data-variation]').count()==4
