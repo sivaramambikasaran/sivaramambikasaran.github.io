@@ -254,7 +254,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         saved=multi.evaluate("Object.values(JSON.parse(localStorage.getItem('chesslab-opening-studio-v1')).white).map(x=>x.length)")
         assert max(saved)==6,saved
         assert multi.evaluate("window.firstSquare===document.querySelector('#board button') && window.frame===document.querySelector('.suggestion-frame') && location.href===window.startUrl")
-        assert multi.locator(".suggestion-frame").evaluate("(e)=>parseFloat(getComputedStyle(e).borderTopWidth)>0")
+        multi.wait_for_function("document.querySelectorAll('#recommendations .database-group').length===2")
+        assert multi.locator("#recommendations .database-group").evaluate_all("(groups)=>groups.every(e=>parseFloat(getComputedStyle(e).borderTopWidth)>0 && parseFloat(getComputedStyle(e).borderBottomWidth)>0)")
+        assert multi.locator("[data-source=masters]").count()==1 and multi.locator("[data-source=classic]").count()==1
         print("STABLE_BOARD_AND_SUGGESTION_FRAME_PASS",flush=True)
         print("MULTI_DATABASE_OPPONENT_ALL_SIX_PASS",flush=True)
         multi.locator("#color").select_option("black")
