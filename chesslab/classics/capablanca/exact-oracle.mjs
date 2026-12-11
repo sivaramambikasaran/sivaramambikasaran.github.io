@@ -49,12 +49,14 @@ export function localRows(g,C,T){
   return {u:uci(m),m,w,d,conservative:true}
  })
 }
-function outcome(g,a){
+function outcome(g,a,clockFacts){
+ const known=clockFacts?.get(key(g)+" "+g.fen().split(" ")[4])?.[a.u];
  g.move(a.m);
  try{
   const end=terminal(g);if(end)return end.v;
   let v=Math.abs(a.w)===2?Math.sign(a.w)*(g.turn()==="w"?1:-1):0;
-  if(v&&g.fen().split(" ")[4]!=="0"){
+  if(Number.isInteger(known))v=known;
+  else if(v&&g.fen().split(" ")[4]!=="0"){
    const total=Number(g.fen().split(" ")[4])+Math.abs(a.d);
    // At the rounded-DTZ boundary we cannot certify a result from a raw row.
    if(total===100)throw Error("Clock boundary needs a history-specific exact lookup; attempt paused.");
@@ -68,7 +70,7 @@ function outcome(g,a){
  }finally{g.undo()}
 }
 export class Oracle{
- constructor(C,T,{fetcher=fetch,base="https://tablebase.lichess.ovh/standard",limit=2048}={}){this.C=C;this.T=T;this.fetcher=fetcher;this.base=base;this.limit=limit;this.cache=new Map();this.local=new Map();this.seeds=new Map();this.references=new Map();this.lastRequest=-Infinity}
+ constructor(C,T,{fetcher=fetch,base="https://tablebase.lichess.ovh/standard",limit=2048}={}){this.C=C;this.T=T;this.fetcher=fetcher;this.base=base;this.limit=limit;this.cache=new Map();this.local=new Map();this.seeds=new Map();this.references=new Map();this.clockFacts=new Map();this.preferNativePack=false;this.lastRequest=-Infinity}
  install(pack){
   if(pack?.version!==1||typeof pack.rows!=="object"||Array.isArray(pack.rows)||Object.keys(pack.rows).length>20000)throw Error("Invalid local pack");
   const verified=new Map();
@@ -88,7 +90,7 @@ export class Oracle{
   this.local=native;this.seeds=service;this.references=refs
  }
  async raw(g,signal,{localOnly=false}={}){
-  const own=localRows(g,this.C,this.T);if(own)return {rows:own,source:"Local three-piece solver"};
+  const own=this.preferNativePack&&this.local.has(key(g))?null:localRows(g,this.C,this.T);if(own)return {rows:own,source:"Local three-piece solver"};
   const k=key(g),stored=this.local.get(k)||this.seeds.get(k)||this.cache.get(k);
   if(stored)return {rows:verifyRows(g,stored),source:this.local.has(k)?"Verified local pack":this.seeds.has(k)?"Cached exact service facts":"Session exact cache"};
   if(localOnly)throw Error("Local exact fact missing");
@@ -108,13 +110,15 @@ export class Oracle{
  }
  async options(g,signal,opts){
   const raw=await this.raw(g,signal,opts);
-  return {source:raw.source,rows:raw.rows.map(a=>({...a,v:outcome(g,a)}))}
+  return {source:raw.source,rows:raw.rows.map(a=>({...a,v:outcome(g,a,this.clockFacts)}))}
  }
  // Preserve actual best result first. In three-piece endings retain Policy 7
  // where admissible; elsewhere use mate/zeroing progress, resistance and local
  // precision pressure. No extra remote probes solely for tie-breaking.
  async reply(g,rows,signal){
   const factor=g.turn()==="w"?1:-1,best=Math.max(...rows.map(a=>factor*a.v)),good=rows.filter(a=>factor*a.v===best);
+  const preferredNative=good.find(a=>a.u===this.references.get(key(g)));
+  if(this.preferNativePack&&best<0&&preferredNative&&Math.abs(preferredNative.d)===Math.max(...good.map(a=>Math.abs(a.d))))return preferredNative;
   const c=canonical(g);if(c){const counts=new Map();const hist=new Chess(g.history({verbose:true})[0]?.before||g.fen());for(const m of g.history({verbose:true})){const z=canonical(hist);if(z){const k=z.s.kind+":"+this.C.encode(z.s);counts.set(k,(counts.get(k)||0)+1)}hist.move(m)}const z=canonical(hist);if(z){const k=z.s.kind+":"+this.C.encode(z.s);counts.set(k,(counts.get(k)||0)+1)}const preferred=this.C.challenge7(c.s,this.T,counts);const a=preferred&&good.find(x=>x.u===c.actual(preferred.uci));if(a)return a}
   // Precomputed native/service reference is a modern DTZ/pressure choice,
   // not a historical script. Use only within today's best-outcome and

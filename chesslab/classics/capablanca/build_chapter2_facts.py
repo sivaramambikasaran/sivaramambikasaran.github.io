@@ -5,7 +5,7 @@ import json,sys,hashlib,io
 from pathlib import Path
 import chess,chess.syzygy,chess.pgn
 D=Path(__file__).parent;d=json.loads((D/"chapter2.json").read_text())
-rows={};refs={};paths={};pgn=[];pressure_rows={}
+rows={};refs={};paths={};pgn=[];pressure_rows={};clock_rows={};memo={}
 def facts(tb,b):
  k=b.epd()
  if k in rows:return rows[k]
@@ -29,6 +29,38 @@ def pressure(tb,b,x):
   top=min(y[2] for y in a)
   return 1-sum(y[2]==top for y in a)/len(a)
  finally:b.pop()
+# The rounded DTZ50 boundary is resolved by native minimax over the
+# remaining clock. Zeroing moves restart the exact clock; nonzeroing moves
+# strictly decrease the remaining horizon. No heuristic evaluation.
+def clock_value(tb,b):
+ if b.is_checkmate():return 1 if not b.turn else -1
+ if b.is_stalemate() or b.is_insufficient_material() or b.halfmove_clock>=100:return 0
+ w=tb.probe_wdl(b)
+ if abs(w)!=2:return 0
+ absolute=(1 if w>0 else -1)*(1 if b.turn else -1)
+ t=b.halfmove_clock+abs(tb.probe_dtz(b))
+ if t<100:return absolute
+ if t>100:return 0
+ k=b.epd()+" "+str(b.halfmove_clock)
+ if k in memo:return memo[k]
+ v=-2 if b.turn else 2
+ for m in b.legal_moves:
+  b.push(m)
+  try:x=clock_value(tb,b)
+  finally:b.pop()
+  v=max(v,x) if b.turn else min(v,x)
+  if (b.turn and v==1) or (not b.turn and v==-1):break
+ memo[k]=v;return v
+def clock_facts(tb,b,a):
+ k=b.epd()+" "+str(b.halfmove_clock);out={}
+ for u,s,w,dtz in a:
+  b.push_uci(u)
+  try:
+   # Recompute at actual halfmove clock, including terminal precedence.
+   v=clock_value(tb,b)
+   out[u]=v
+  finally:b.pop()
+ clock_rows[k]=out
 with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
  for r in d["records"]:
   if not r.get("exact"):continue
@@ -41,7 +73,7 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
    facts(tb,q)
   for _ in range(160):
    if b.is_game_over(claim_draw=True):break
-   a=facts(tb,b);assert min(x[2] for x in a)==(-2 if b.turn else 2),(r["id"],b.fen())
+   a=facts(tb,b);clock_facts(tb,b,a);assert min(x[2] for x in a)==(-2 if b.turn else 2),(r["id"],b.fen())
    choices=tier(b,a)
    if not b.turn:
     candidates=[(pressure(tb,b,x),x) for x in choices]
@@ -61,9 +93,9 @@ with chess.syzygy.open_tablebase(sys.argv[1]) as tb:
   if not r.get("exact"):continue
   b=chess.Board(r["fen"])
   for u in paths[r["id"]]:
-   a=rows[b.epd()];assert any(x[0]==u for x in tier(b,a));b.push_uci(u)
+   a=rows[b.epd()];assert any(x[0]==u for x in tier(b,a));assert clock_rows[b.epd()+" "+str(b.halfmove_clock)][u]==1;b.push_uci(u)
   assert b.is_checkmate()
-out={"version":1,"source":"native Syzygy WDL/DTZ, all legal moves independently replayed and re-probed","rows":rows,"references":refs,"paths":paths,"pressure":pressure_rows}
+out={"version":1,"source":"native Syzygy WDL/DTZ, all legal moves independently replayed and re-probed","rows":rows,"references":refs,"paths":paths,"pressure":pressure_rows,"clockRows":clock_rows}
 (D/"chapter2-facts.json").write_text(json.dumps(out,separators=(",",":"))+"\n")
 (D/"chapter2-modern.pgn").write_text("\n\n".join(pgn)+"\n")
 print("CHAPTER2_FACTS_PASS",len(rows),sum(map(len,rows.values())),len(refs),sum(map(len,paths.values())),flush=True)
