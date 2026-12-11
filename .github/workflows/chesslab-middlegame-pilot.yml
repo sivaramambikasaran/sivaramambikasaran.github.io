@@ -19,3 +19,14 @@ jobs:
           node-version: '22'
       - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
       - run: node chesslab/classics/capablanca/test_middlegame_session.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps chromium
+      - run: python chesslab/classics/capablanca/test_middlegame_pilot.py
