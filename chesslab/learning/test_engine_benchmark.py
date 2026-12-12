@@ -54,7 +54,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     }return results
    }""",{"fen":fen,"moves":moves,"i":i})
    for v in data.values():verify(fen,v["rows"],moves,14);assert v["ms"]>0 and v["frames"]>=0,v
-  for phase in ("cold","warm"):
+   for phase in ("cold","warm"):
     a,b=data["1-"+phase],data["2-"+phase]
     # Same pinned single-thread engine, fresh game reset and identical hash.
     assert a["verdict"]==b["verdict"],(fen,a,b)
