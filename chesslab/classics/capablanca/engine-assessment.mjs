@@ -18,13 +18,13 @@ export function assess(best,played,{tolerance=50}={}){
  return {accepted:loss<=tolerance,loss,reason:loss<=tolerance?"Within "+tolerance+" centipawns of the preferred evaluation":"Evaluation falls by "+loss+" centipawns"}
 }
 export class PositionEngine{
- constructor({factory=()=>new Worker(workerURL),timeout=60000}={}){this.factory=factory;this.timeout=timeout;this.worker=null;this.cancel=null}
+ constructor({factory=()=>new Worker(workerURL),timeout=60000,hashMb=null}={}){if(hashMb!==null&&![16,32].includes(hashMb))throw Error("Unsupported hash budget");this.factory=factory;this.timeout=timeout;this.hashMb=hashMb;this.worker=null;this.cancel=null}
  dispose(){this.cancel?.();this.worker?.terminate();this.worker=null}
  search(fen,{depth=14,restrict="",signal}={}){
   const g=new Chess(fen),legal=new Set(g.moves({verbose:true}).map(uci));
   if(!Number.isInteger(depth)||depth<6||depth>20||!legal.size||restrict&&!legal.has(restrict))return Promise.reject(Error("Invalid position analysis request"));
   if(signal?.aborted)return Promise.reject(new DOMException("Cancelled","AbortError"));
-  const key=JSON.stringify([fen,depth,restrict,"stockfish-19-lite-single-19.0.1"]);
+  const key=JSON.stringify([fen,depth,restrict,"stockfish-19-lite-single-19.0.1",...(this.hashMb===null?[]:[this.hashMb])]);
   if(cache.has(key))return Promise.resolve(cache.get(key));
   if(this.cancel)return Promise.reject(Error("Another engine search is active"));
   return new Promise((resolve,reject)=>{
@@ -36,7 +36,7 @@ export class PositionEngine{
    w.onerror=e=>end(Error(e.message||"Engine failed"));
    w.onmessage=event=>{try{for(const line of String(event.data).split(/\r?\n/)){
     if(done)break;if(line.startsWith("id name "))version=line.slice(8);
-    if(phase==="uci"&&line==="uciok"){phase="ready";w.postMessage("setoption name MultiPV value 1");w.postMessage("ucinewgame");w.postMessage("isready");continue}
+    if(phase==="uci"&&line==="uciok"){phase="ready";w.postMessage("setoption name MultiPV value 1");if(this.hashMb!==null)w.postMessage("setoption name Hash value "+this.hashMb);w.postMessage("ucinewgame");w.postMessage("isready");continue}
     if(phase==="ready"&&line==="readyok"){phase="search";w.postMessage("position fen "+fen);w.postMessage("go depth "+depth+(restrict?" searchmoves "+restrict:""));continue}
     if(phase!=="search")continue;
     const p=parseInfo(line);if(p&&p.rank===1&&p.depth===depth)row=p;
