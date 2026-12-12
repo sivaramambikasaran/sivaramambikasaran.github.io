@@ -37,7 +37,7 @@ export class PositionEngine{
   return new Promise((resolve,reject)=>{
    let w;try{w=this.worker||this.factory();this.worker=w}catch(e){reject(e);return}
    let done=false,phase="uci",version="",row=null;
-   const end=(error,result)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",abort);this.cancel=null;w.onmessage=null;w.onerror=null;if(error){w.terminate();this.worker=null;reject(error)}else{if(this.memoryCache){cache.set(key,result);if(cache.size>LIMIT)cache.delete(cache.keys().next().value)}if(this.persistent&&/^Stockfish 19(?:\\b|$)/.test(result.version))void writeEngine(key,[result]);resolve(result)}};
+   const end=(error,result)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",abort);this.cancel=null;w.onmessage=null;w.onerror=null;if(error){w.terminate();this.worker=null;reject(error)}else{if(this.memoryCache){cache.set(key,result);if(cache.size>LIMIT)cache.delete(cache.keys().next().value)}if(this.persistent&&/^Stockfish 19(?:\\b|$)/.test(result.version)){this.lastWrite=writeEngine(key,[result]);Promise.race([this.lastWrite,new Promise(r=>setTimeout(r,75))]).then(()=>resolve(result))}else resolve(result)}};
    const abort=()=>end(new DOMException("Cancelled","AbortError"));this.cancel=abort;
    const timer=setTimeout(()=>end(Error("Engine search timed out")),this.timeout);signal?.addEventListener("abort",abort,{once:true});
    w.onerror=e=>end(Error(e.message||"Engine failed"));
