@@ -11,6 +11,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
  with sync_playwright() as pw:
   browser=pw.chromium.launch();p=browser.new_page(viewport={"width":1440,"height":900});errors=[];requests=[]
   p.on("pageerror",lambda e:errors.append(str(e)));p.on("request",lambda r:requests.append(r.url))
+  # Verify the explicit Masters-only opt-out still never launches Stockfish;
+  # fresh creator hybrid/auto-analysis defaults are exercised in test_browser.py.
+  p.add_init_script("""localStorage.setItem('chesslab-opening-provider-settings-v1',JSON.stringify({mode:'masters',ids:['masters'],verify:false}))""")
   p.route("https://explorer.lichess.ovh/**",lambda r:r.abort())
   p.goto(url);p.wait_for_function("document.querySelectorAll('.opening-card').length>=30")
   roots=p.evaluate("async()=> (await import('./opening-roots.mjs')).OPENINGS")
@@ -30,6 +33,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert "Najdorf" in p.locator("#workspace-root").inner_text() and p.locator("#color").input_value()=="black"
   assert p.locator("#fen").text_content().strip()==next(r["fen"] for r in roots if r["id"]=="najdorf"),(p.locator("#fen").text_content(),next(r["fen"] for r in roots if r["id"]=="najdorf"))
   assert p.locator("#back").is_disabled()
+  assert p.locator("#analysis-mode").input_value()=="masters"
+  assert p.locator("#auto-analyse").is_checked() and not p.locator("#auto").is_checked()
   before=p.evaluate("({fen:document.querySelector('#fen').textContent,storage:localStorage.getItem('chesslab-opening-studio-v1')})")
   p.locator(".monk-toggle").click()
   assert p.locator("#board").is_visible() and not p.locator(".recommendation-panel").is_visible() and not p.locator(".quickbar").is_visible()
