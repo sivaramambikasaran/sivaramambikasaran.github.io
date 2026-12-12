@@ -1,21 +1,30 @@
-import functools,http.server,threading,os,time,urllib.request,re
+import functools,http.server,threading,os,time,urllib.request,urllib.error,re
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=os.getenv("CHESSLAB_FLEXIBLE_PUBLIC")
+# The retired drill is a compatibility redirect, not an interactive module.
+retired="openings/drill.mjs"
+assert not (ROOT/retired).exists(),retired
 if PUBLIC:
  base=PUBLIC.rstrip("/")+"/"
- files=["index.html","catalogue.js","openings/course.html","openings/course.mjs","openings/courses.css","openings/index.html","openings/library.mjs","openings/studio.html","openings/app.mjs","openings/repertoire-courses.mjs","openings/inbox.html","openings/inbox.mjs","openings/drill.mjs","learning/line-items.mjs","learning/flashcards.html","learning/flashcards.mjs","learning/flashcard-items.mjs","classics/capablanca/course.html"]
+ files=["index.html","catalogue.js","openings/course.html","openings/course.mjs","openings/courses.css","openings/index.html","openings/library.mjs","openings/studio.html","openings/app.mjs","openings/repertoire-courses.mjs","openings/inbox.html","openings/inbox.mjs","openings/drill.html","learning/line-items.mjs","learning/flashcards.html","learning/flashcards.mjs","learning/flashcard-items.mjs","classics/capablanca/course.html"]
  deadline=time.monotonic()+600
  while True:
   try:
    for path in files:
     with urllib.request.urlopen(base+path+"?audit="+str(time.time_ns()),timeout=20) as response:assert response.read()==(ROOT/path).read_bytes(),path
+   path=retired
+   try:
+    with urllib.request.urlopen(base+retired+"?audit="+str(time.time_ns()),timeout=20) as response:raise AssertionError((retired,response.status,"retired module still served"))
+   except urllib.error.HTTPError as exc:
+    assert exc.code in (404,410),(retired,exc.code)
    break
-  except Exception:
-   if time.monotonic()>=deadline:raise
+  except Exception as exc:
+   if time.monotonic()>=deadline:raise AssertionError(("public asset audit failed",path)) from exc
    time.sleep(10)
  print("FLEXIBLE_PUBLIC_ASSETS_PASS",len(files),flush=True)
+ print("RETIRED_DRILL_MODULE_ABSENT_PASS",flush=True)
 handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
 with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
  threading.Thread(target=server.serve_forever,daemon=True).start()
