@@ -12,7 +12,7 @@ params={"openings/course.html":"?course=white","openings/studio.html":"?draft=1&
 # Assert all public HTML and shared appearance resources match the candidate.
 if PUBLIC:
  base=PUBLIC.rstrip("/")+"/"
- files=pages+["openings/drill.html","appearance/theme.js","appearance/theme.css","openings/course.mjs"]
+ files=pages+["openings/drill.html","appearance/theme.js","appearance/theme.css","openings/course.mjs","catalogue.css","catalogue.js","openings/library.css","openings/library.mjs","openings/courses.css","classics/capablanca/course.css"]
  deadline=time.monotonic()+600
  while True:
   try:
@@ -66,6 +66,49 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     assert nav.evaluate("(n)=>n.getBoundingClientRect().height")<=(84 if width<760 else 54),path
     for label in ("Courses","Opening repertoire","Create variation"):
      assert nav.get_by_role("link",name=label,exact=True).is_visible(),(path,label)
+    if path=="openings/index.html":
+     p.wait_for_function("document.querySelectorAll('.repertoire-card').length===2 && document.querySelectorAll('.opening-card').length===31")
+     assert p.locator("#inbox-count").inner_text()=="0"
+     assert p.locator(".repertoire-card[data-side=white]").count()==1 and p.locator(".repertoire-card[data-side=black]").count()==1
+     assert p.locator(".repertoire-card .repertoire-stat").count()==4
+     assert p.locator(".repertoire-card .repertoire-icon img").evaluate_all("(a)=>a.every(e=>e.alt==='')")
+     assert p.locator(".library-toolbar .button").count()==2
+     for selector in (".library-toolbar>a", "#create-course"):
+      b=p.locator(selector).bounding_box()
+      assert b and 36<=b["height"]<=48 and b["width"]<250,(width,selector,b)
+     assert p.locator(".opening-filter-bar #opening-search").is_visible()
+     assert p.locator(".opening-filter-bar #opening-side").is_visible()
+     assert p.locator(".opening-filter-bar #opening-course").is_visible()
+     if width>=1000:
+      heading=p.locator("#my-title").bounding_box(); toolbar=p.locator(".library-toolbar").bounding_box()
+      assert heading and toolbar and abs(heading["y"]-toolbar["y"])<35,(heading,toolbar)
+      a,b=p.locator(".repertoire-card").evaluate_all("(a)=>a.map(e=>({y:e.getBoundingClientRect().y,h:e.getBoundingClientRect().height}))")
+      assert abs(a["y"]-b["y"])<1 and abs(a["h"]-b["h"])<1,(a,b)
+     print("PROFESSIONAL_REPERTOIRE_LIBRARY_PASS",BROWSER,width,flush=True)
+    if path=="index.html":
+     p.wait_for_function("document.querySelectorAll('.course-card').length===5")
+     assert p.locator("#catalogue-heading").inner_text()=="Courses and books"
+     assert p.locator(".course-card[data-status=classic]").count()==1
+     assert p.locator(".course-card[data-status=planned]").count()==2
+     assert p.locator(".course-card[data-status=planned] a").count()==0
+     assert p.locator(".course-card[data-status=planned]").evaluate_all("(a)=>a.every(e=>getComputedStyle(e).borderTopStyle==='dashed')")
+     if width>=1000:
+      classic=p.locator(".course-card[data-status=classic]").bounding_box()
+      regular=p.locator(".course-card[data-status=available]").first.bounding_box()
+      assert classic["width"]>regular["width"]*1.8,(classic,regular)
+     print("PROFESSIONAL_COURSE_CATALOGUE_PASS",BROWSER,width,flush=True)
+    if path=="classics/capablanca/course.html":
+     assert p.locator(".book-cover").is_visible()
+     assert p.locator(".book-home .chapter").count()==3
+     assert p.locator(".book-home .chapter-actions a").count()==9
+     print("PROFESSIONAL_BOOK_HOME_PASS",BROWSER,width,flush=True)
+    if path=="openings/course.html":
+     p.wait_for_function("document.querySelector('#course-name').textContent.length>0")
+     assert p.locator(".repertoire-course-intro #course-name").is_visible()
+     assert p.locator("#repertoire-chapters-title").is_visible()
+     assert p.locator("#learning-actions a").count()==3
+     assert p.locator("#management").is_hidden()
+     print("PROFESSIONAL_REPERTOIRE_COURSE_PASS",BROWSER,width,flush=True)
     if path=="openings/studio.html":
      p.wait_for_function("document.querySelectorAll('#board button').length===64")
      assert p.locator("#course-assign").is_visible()
