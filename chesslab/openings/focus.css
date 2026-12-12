@@ -29,3 +29,31 @@ html.cl-monk .focus-workspace .board-panel{background:transparent}
 .focus-workspace .advanced-tools>details{margin:8px 0 0;border:1px solid var(--edge);padding:8px;background:var(--panel);font-size:.86rem}.focus-workspace .advanced-tools>summary{font-weight:650;color:var(--ink)}.focus-workspace .advanced-tools>details>summary{color:var(--muted)}.focus-workspace .opening-catalogue-link{white-space:nowrap}
 
 #course-save{background:var(--accent);color:var(--action-ink)}#course-note{font-size:.8rem;color:var(--muted)}#save-dialog{max-width:min(480px,92vw);border:1px solid var(--edge);border-radius:10px;background:var(--panel);color:var(--ink)}#save-form label{display:grid;gap:4px;margin:8px 0}#save-line-preview{overflow-wrap:anywhere;max-height:140px;overflow:auto}html.cl-monk #course-note{display:none}
+
+/* Compact per-source panels. No large card or duplicate rank/engine labels. */
+.focus-workspace #workspace-moves{border:0;background:transparent;padding:0}
+.focus-workspace .suggestion-body{min-height:0}
+.focus-workspace #recommendations{display:grid;gap:8px}
+.focus-workspace #recommendations .database-group{border:1px solid var(--edge);border-radius:7px;padding:6px;background:var(--panel);min-width:0}
+.focus-workspace .compact-source-heading{display:flex;gap:6px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;font-size:.9rem;margin:0 0 3px!important}
+.focus-workspace .compact-source-meta{font-weight:400;color:var(--muted);font-size:.7rem}
+.focus-workspace .compact-column-key{font-size:.64rem;color:var(--muted);margin:0 0 3px}
+.focus-workspace #recommendations .move-option{grid-template-columns:minmax(42px,.52fr) minmax(0,2.65fr) minmax(48px,.64fr);gap:5px;align-items:center;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;padding:3px 0;margin:0!important;min-height:38px;box-sizing:border-box}
+.focus-workspace #recommendations .move-select{min-height:32px;border:0;border-radius:4px;padding:3px;display:flex;align-items:center;justify-content:center;gap:0;background:transparent}
+.focus-workspace #recommendations .move-select:hover{background:var(--accent)}
+.focus-workspace #recommendations .move-ranks{display:none}
+.focus-workspace #recommendations .move-name{font-size:.94rem}
+.focus-workspace #recommendations .move-stats{display:grid;grid-template-columns:minmax(62px,.7fr) minmax(0,1.4fr);gap:4px;align-items:center}
+.focus-workspace .compact-count{display:flex;flex-wrap:wrap;gap:2px 5px;align-items:baseline;white-space:nowrap}
+.focus-workspace #recommendations .compact-count span{font-size:.7rem;font-variant-numeric:tabular-nums}
+.focus-workspace #recommendations .compact-wdl{display:flex;min-width:0;overflow:hidden;border-radius:3px;height:18px;align-items:stretch;gap:0}
+.focus-workspace #recommendations .compact-wdl span{flex-basis:0;min-width:0;display:flex;align-items:center;justify-content:center;font-size:.64rem;overflow:hidden;white-space:nowrap;font-variant-numeric:tabular-nums}
+.focus-workspace #recommendations .wdl-white{background:#e3e4df;color:#252525}
+.focus-workspace #recommendations .wdl-draw{background:#777b7a;color:#fff}
+.focus-workspace #recommendations .wdl-black{background:#292c30;color:#fff}
+.focus-workspace #recommendations [data-source=engine] .move-stats{display:block;min-width:0}
+.focus-workspace #recommendations .compact-pv{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:.72rem}
+.focus-workspace #recommendations .move-eval{gap:0}
+.focus-workspace #recommendations .move-eval strong{font-size:.86rem}
+.focus-workspace #recommendations .move-eval span{font-size:.62rem}
+@media(max-width:420px){.focus-workspace #recommendations .move-stats{grid-template-columns:minmax(0,1fr);gap:1px}.focus-workspace #recommendations .move-option{min-height:40px}.focus-workspace .compact-column-key{font-size:.6rem}.focus-workspace #recommendations .compact-wdl{height:15px}}

@@ -1,5 +1,5 @@
 import {Chess} from "../../openings/vendor/chess.mjs";
-import {attachBoardDrag} from "../../openings/board-input.mjs?v=1";
+import {attachBoardDrag} from "../../openings/board-input.mjs?v=2";
 const $=id=>document.getElementById(id),uci=m=>m.from+m.to+(m.promotion||"");
 let data,r,g,line=[],cursor=0,mode="practice",done=true,selected="",pending=[],errors=0,hints=0,decisions=0,frames=[],review=-1,epoch=0;
 function render(){queueMicrotask(()=>ChessLabTraining.sync());
@@ -38,7 +38,7 @@ $("example").onchange=variants;$("start").onclick=begin;$("hint").onclick=()=>{i
 $("promote").onclick=()=>{const m=pending.find(m=>m.promotion===$("piece").value);if(m)choose(m)};$("cancel").onclick=()=>{pending=[];$("promotion").hidden=true};
 function seek(i){if(!done)return;review=Math.max(0,Math.min(frames.length-1,i));render()}
 $("review-line").onclick=()=>seek(0);$("prev").onclick=()=>seek(review-1);$("next").onclick=()=>seek(review+1);
-attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!pending.length&&g.turn()==="w"&&g.get(sq)?.color==="w",drop:(from,to)=>{selected=from;click(to)}});
+attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!pending.length&&review<0&&g.turn()==="w"&&g.get(sq)?.color==="w",drop:(from,to)=>{selected=from;click(to)}});
 try{const res=await fetch("chapter1.json");if(!res.ok)throw Error("Source unavailable");data=await res.json();for(const x of data.records)$("example").append(new Option("Example "+x.example+" · "+x.title,x.id));const id=new URLSearchParams(location.search).get("example");if(data.records.some(x=>x.id===id))$("example").value=id;variants();begin()}catch(e){$("status").textContent=e.message}
 
 function hasNextTrainingItem(){return !!data&&($("variation").selectedIndex+1<$("variation").options.length||$("example").selectedIndex+1<$("example").options.length)}

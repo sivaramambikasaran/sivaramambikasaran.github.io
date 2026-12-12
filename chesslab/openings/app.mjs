@@ -3,9 +3,9 @@ import {rootPath,rootId,rootLabel,opening} from "./opening-roots.mjs";
 import {PILOT,MAX_REPERTOIRE_PLY,withinHorizon,STORAGE,makeGame,play,legal,identity,uci,emptyGraph,loadGraph,addEdge,removeEdge,deleteBranch,resetRepertoire,combine,opponentMove,STUDY_STORAGE,emptyStudy,loadStudy,marked,togglePrepared,walkRepertoire,walkRepertoireAsync} from "./model.mjs?v=courses1";
 import {analyze,masters} from "./sources.mjs?v=multi14";
 import {lookupPack,installPack,installOfficialPack,restorePack,OFFICIAL_RELEASES} from "./knowledge-pack.mjs?v=pack11";
-import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=classiclocal18";
+import {DATABASES,LOCAL_IDS,settings,PREF_KEY,union,classic,localIndex,localInfo,installIndex,installOfficialElite,restoreIndexes} from "./multi-db.mjs?v=compact1";
 import {importRepertoirePGN,exportRepertoirePGN,coverageMetrics} from "./interchange.mjs?v=3";
-import {attachBoardDrag} from "./board-input.mjs?v=1";
+import {attachBoardDrag} from "./board-input.mjs?v=2";
 import {scanCoverage,LOOKUP_BUDGET} from "./coverage-planner.mjs?v=1";
 const $=id=>document.getElementById(id);
 const requested=new URLSearchParams(location.search),initialRoot=requested.get("root")==="start"||opening(requested.get("root"))?requested.get("root"):"pilot";
@@ -188,9 +188,9 @@ function renderRows(){
   const signature=JSON.stringify([name,status,items.map(m=>[m,options.get(m.uci)?.evaluation]),prefs.mode]);
   const previous=groupNodes.get(id);
   if(previous?.signature===signature)return;
-  const section=document.createElement("section"),heading=document.createElement("h3");section.className="database-group";section.dataset.source=id;heading.textContent=name;section.append(heading);
+  const section=document.createElement("section"),heading=document.createElement("h3");section.className="database-group";section.dataset.source=id;heading.textContent=name;section.append(heading);heading.className="compact-source-heading";const details=document.createElement("span");details.className="compact-source-meta";details.textContent=id==="engine"?"White perspective"+(items.every(m=>m.depth===items[0].depth)?" · depth "+items[0].depth:"") :status;heading.append(details);if(id!=="engine"){const key=document.createElement("p");key.className="compact-column-key";key.textContent="Move · games · White / Draw / Black · eval (White)";section.append(key)}
   const renderedAt=epoch;
-  if(status){const p=document.createElement("p");p.className="database-status";p.textContent=status;section.append(p)}
+
   for(const [i,m] of items.entries()){
    const row=options.get(m.uci);if(!row)continue;
    const a=document.createElement("article"),label=document.createElement("strong");a.className="move-option";a.dataset.uci=row.uci;label.className="move-name";label.textContent=row.san;
@@ -198,7 +198,7 @@ function renderRows(){
    const title=makeButton("",()=>{if(epoch===renderedAt&&ownerTurn()&&rows.some(x=>x.uci===row.uci))choose(row.uci)});title.className="move-heading move-select";title.setAttribute("aria-label","Choose "+row.san);title.append(label,ranks);
    const evaluation=document.createElement("div");evaluation.className="move-eval";const v=row.evaluation,value=document.createElement("strong"),meta=document.createElement("span");
    value.textContent=v?(v.kind==="mate"?"Mate "+v.whiteValue:(v.whiteValue>0?"+":"")+(v.whiteValue/100).toFixed(2)):"—";
-   meta.textContent=v?(v.pack?"Pack · ":"White · ")+"depth "+v.depth:"Not evaluated";if(v)meta.title=v.version;
+   meta.textContent=v?(v.pack?"Pack · ":"")+"d"+v.depth:"—";if(v)meta.title=(v.version||"Stockfish")+" · White perspective · depth "+v.depth;
    if(prefs.mode==="safeguard"&&v){
     // Flag a materially worse scored move without suppressing a database candidate.
     const sign=game.turn()==="w"?1:-1,scored=rows.map(x=>x.evaluation).filter(x=>x&&x.kind==="cp");
@@ -207,11 +207,18 @@ function renderRows(){
     if(losingMate||(v.kind==="cp"&&best-sign*v.whiteValue>=150)){meta.textContent+=" · tactical caution";meta.className="tactical-caution"}
    }
    evaluation.append(value,meta);
-   const stats=document.createElement("div");stats.className="move-stats";const freq=document.createElement("strong"),detail=document.createElement("span");
-   freq.textContent=source?.total?(100*m.games/source.total).toFixed(2)+"%":"—";
-   detail.textContent=source?m.games.toLocaleString()+" games":"Engine ranking";
-   stats.append(freq,detail);
-   if(source){const wdl=document.createElement("span");wdl.className="move-wdl";wdl.textContent="W/D/L "+m.white+"/"+m.draws+"/"+m.black;stats.append(wdl)}
+   const stats=document.createElement("div");stats.className="move-stats";
+   if(source){
+    const count=document.createElement("div");count.className="compact-count";const freq=document.createElement("span"),detail=document.createElement("span");
+    freq.textContent=source.total?(100*m.games/source.total).toFixed(1)+"%":"—";detail.textContent=m.games.toLocaleString();detail.title=m.games.toLocaleString()+" games";count.append(freq,detail);stats.append(count);
+    const wdl=document.createElement("div");wdl.className="move-wdl compact-wdl";wdl.setAttribute("role","img");
+    wdl.setAttribute("aria-label","White "+m.white+" wins, "+m.draws+" draws, Black "+m.black+" wins");
+    wdl.title="White / Draw / Black: "+m.white+" / "+m.draws+" / "+m.black;
+    for(const [k,n] of [["white",m.white],["draw",m.draws],["black",m.black]]){if(!n)continue;const part=document.createElement("span"),pct=100*n/m.games;part.className="wdl-"+k;part.style.flexGrow=String(n);part.textContent=pct>=19?Math.round(pct)+"%":"";wdl.append(part)}
+    stats.append(wdl)
+   }else{
+    const pv=document.createElement("span");pv.className="compact-pv";const line=Array.isArray(v?.sanPV)?v.sanPV.slice(1).join(" "):"";pv.textContent=line;pv.title=line;stats.append(pv)
+   }
    a.append(title,stats,evaluation);section.append(a)
   }
   if(previous){
@@ -224,6 +231,7 @@ function renderRows(){
       if(old.outerHTML!==fresh.outerHTML)old.replaceWith(fresh)
      }
     }
+    const oldHeading=previous.node.querySelector("h3"),newHeading=section.querySelector("h3");if(oldHeading.outerHTML!==newHeading.outerHTML)oldHeading.replaceWith(newHeading);
     groupNodes.set(id,{node:previous.node,signature});return
    }
    previous.node.replaceWith(section)

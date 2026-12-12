@@ -1,5 +1,5 @@
 import {Chess} from "../../openings/vendor/chess.mjs";
-import {attachBoardDrag} from "../../openings/board-input.mjs?v=1";
+import {attachBoardDrag} from "../../openings/board-input.mjs?v=2";
 import {Oracle,terminal,uci,key,canonical} from "./exact-oracle.mjs?v=1";
 const $=id=>document.getElementById(id),C=core(),T={P:TABLE_P,Q:TABLE_Q,R:TABLE_R},oracle=new Oracle(C,T);
 const storage="chesslab-capablanca-practice-v1",examStorage="chesslab-capablanca-exam-v1";
@@ -90,7 +90,7 @@ $("hint").onclick=()=>{if(done||busy||retry||mode==="exam"||g.turn()!==learner)r
 $("promote").onclick=()=>{const m=pending.find(m=>m.promotion===$("piece").value);if(m)choose(m)};$("cancel").onclick=()=>{pending=[];$("promotion").hidden=true};
 function seek(i){if(!done)return;replay=Math.max(0,Math.min(frames.length-1,i));render();const x=ledger.find(x=>x.ply===replay+1);note(x?x.san+": "+label(x.before)+" → "+label(x.after)+". Best alternatives: "+x.alternatives.join(", "):"Played variation · half-move "+replay)}
 $("review-line").onclick=()=>seek(0);$("prev").onclick=()=>seek(replay-1);$("next").onclick=()=>seek(replay+1);$("first-error").onclick=()=>{const x=ledger.find(x=>x.error);if(x)seek(x.ply-1)};
-attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!busy&&!retry&&!pending.length&&g.turn()===learner&&g.get(sq)?.color===learner,drop:(from,to)=>{selected=from;click(to)}});
+attachBoardDrag($("board"),{canStart:sq=>!!g&&!done&&!busy&&!retry&&!pending.length&&replay<0&&g.turn()===learner&&g.get(sq)?.color===learner,drop:(from,to)=>{selected=from;click(to)}});
 try{
  const res=await fetch("chapter1.json");if(!res.ok)throw Error("Source data unavailable");data=await res.json();
  for(const r of data.records.filter(r=>r.example<=10))$("example").append(new Option("Example "+r.example+" · "+r.title,r.id));

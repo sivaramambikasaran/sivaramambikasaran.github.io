@@ -1,0 +1,49 @@
+name: ChessLab unified board input acceptance
+on:
+  push:
+    branches: [master,chesslab/compact-panels-unified-input]
+    paths: ['chesslab/**','.github/workflows/chesslab-board-input.yml']
+  pull_request:
+    paths: ['chesslab/**','.github/workflows/chesslab-board-input.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  input:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - env:
+          CHESSLAB_INPUT_BROWSER: ${{ matrix.browser }}
+        run: python chesslab/appearance/test_board_input.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_INPUT_BROWSER: ${{ matrix.browser }}
+          CHESSLAB_INPUT_PUBLIC: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/appearance/test_board_input.py
+
+  native-input:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install selenium==4.27.1 python-chess==1.999
+      - run: sudo /usr/bin/safaridriver --enable
+      - run: python chesslab/appearance/test_native_board_input.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_INPUT_PUBLIC: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/appearance/test_native_board_input.py

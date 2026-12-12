@@ -8,7 +8,7 @@ export const DATABASES=[
  {id:"elite",name:"Lichess Elite · local import",short:"Lichess Elite"},
  {id:"online",name:"Lichess online · 2500+ rating group (blitz/rapid/classical)",short:"Online 2500+"}
 ];
-export const LOCAL_IDS=["lumbra","pgnmentor","elite","classic"],DEFAULT_IDS=["masters","lumbra","broadcast","pgnmentor","elite"];
+export const LOCAL_IDS=["lumbra","pgnmentor","elite","classic"],DEFAULT_IDS=["masters"];
 export const MODES=["masters","safeguard","hybrid","engine"];
 export const PREF_KEY="chesslab-opening-provider-settings-v1";
 export function settings(raw){

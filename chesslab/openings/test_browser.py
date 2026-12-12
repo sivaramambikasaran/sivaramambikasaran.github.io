@@ -39,7 +39,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
         page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
         assert page.locator("#recommendations article").count()==6
-        assert page.locator("#recommendations").inner_text().count("depth 12")>=3
+        assert page.locator("[data-source=engine] .move-eval span").all_inner_texts()==["d12"]*3
+        assert page.locator("[data-source=masters] .compact-wdl").count()==3
+        assert page.locator("[data-source=engine] .compact-pv").count()==3
+        assert page.locator("[data-source=engine]").bounding_box()["height"]<200
+        assert page.locator("[data-source=masters]").bounding_box()["height"]<220
+        assert all(x["height"]<=55 for x in page.locator("#recommendations article").evaluate_all("(rows)=>rows.map(r=>({height:r.getBoundingClientRect().height}))"))
         assert page.locator("#recommendations .move-name").count()==page.locator("#recommendations article").count()
         assert "PV:" not in page.locator("#recommendations").inner_text()
         assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
@@ -249,7 +254,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         saved=multi.evaluate("Object.values(JSON.parse(localStorage.getItem('chesslab-opening-studio-v1')).white).map(x=>x.length)")
         assert max(saved)==6,saved
         assert multi.evaluate("window.firstSquare===document.querySelector('#board button') && window.frame===document.querySelector('.suggestion-frame') && location.href===window.startUrl")
-        assert multi.locator(".suggestion-frame").evaluate("(e)=>parseFloat(getComputedStyle(e).borderTopWidth)>0")
+        # Manual mode deliberately clears recommendations after the opponent reply.
+        assert not multi.locator("#auto").is_checked()
+        multi.locator("#analyze").click()
+        multi.wait_for_function("document.querySelectorAll('#recommendations .database-group').length===2")
+        assert multi.locator("#recommendations .database-group").evaluate_all("(groups)=>groups.every(e=>parseFloat(getComputedStyle(e).borderTopWidth)>0 && parseFloat(getComputedStyle(e).borderBottomWidth)>0)")
+        assert multi.locator("[data-source=masters]").count()==1 and multi.locator("[data-source=classic]").count()==1
         print("STABLE_BOARD_AND_SUGGESTION_FRAME_PASS",flush=True)
         print("MULTI_DATABASE_OPPONENT_ALL_SIX_PASS",flush=True)
         multi.locator("#color").select_option("black")

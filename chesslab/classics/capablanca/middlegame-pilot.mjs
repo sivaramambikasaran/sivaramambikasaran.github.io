@@ -1,5 +1,5 @@
 import {Chess} from "../../openings/vendor/chess.mjs";
-import {attachBoardDrag} from "../../openings/board-input.mjs?v=1";
+import {attachBoardDrag} from "../../openings/board-input.mjs?v=2";
 import {MiddlegameSession} from "./middlegame-session.mjs";
 import {uci} from "./engine-assessment.mjs";
 import {TrainingEngine,loadTrainingPack} from "./middlegame-cache.mjs?v=expanded1";
@@ -38,7 +38,7 @@ async function choose(m){if(locked)return;const started=performance.now(),statsB
 }
 $("example").onchange=()=>{const r=data.find(x=>x.id===$("example").value);if(r?.horizon)$("limit").value=String(r.horizon)};$("start").onclick=begin;$("abort").onclick=()=>{epoch++;session.cancel();trainingEngine.cancelPreparation();locked=false;preview=null;$("status").textContent="Analysis cancelled. No decision recorded.";render()};function seek(i){const s=session.snapshot({detail:false});if(!s.ended)return;reviewPly=Math.max(0,Math.min(s.moves.length,i));const g=new Chess(s.root);for(const u of s.moves.slice(0,reviewPly))g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});review=g.fen();render()}
 $("continue").onclick=()=>{review=null;reviewPly=-1;render()};$("replay").onclick=()=>seek(0);$("prev-ply").onclick=()=>seek(reviewPly-1);$("next-ply").onclick=()=>seek(reviewPly+1);$("promote").onclick=()=>{const m=pending.find(x=>x.promotion===$("piece").value);if(m)choose(m)};$("cancel-promotion").onclick=()=>{pending=[];$("promotion").hidden=true};
-attachBoardDrag($("board"),{canStart:sq=>!!session&&!locked&&!pending.length&&!review&&!session.snapshot({detail:false}).ended&&new Chess(session.snapshot({detail:false}).fen).get(sq)?.color===session.snapshot({detail:false}).side,drop:(from,to)=>{selected=from;click(to)}});
+attachBoardDrag($("board"),{canStart:sq=>!!session&&!locked&&!pending.length&&!review&&!session.snapshot({detail:false}).ended&&!session.snapshot({detail:false}).busy&&new Chess(session.snapshot({detail:false}).fen).get(sq)?.color===session.snapshot({detail:false}).side,drop:(from,to)=>{selected=from;click(to)}});
 try{const response=await fetch("chapter1.json");if(!response.ok)throw Error("Chapter data unavailable");data=(await response.json()).records.filter(r=>[12,13,14,15,16].includes(r.example)&&r.fen);const chapter3=await fetch("chapter3.json");if(!chapter3.ok)throw Error("Chapter III candidate unavailable");data.push(...(await chapter3.json()).records.map(r=>({...r,chapter:3})));for(const r of data)$("example").append(new Option("Example "+r.example+" — "+r.title,r.id));const id=new URLSearchParams(location.search).get("example");if(data.some(r=>r.id===id))$("example").value=id;$("example").onchange();begin()}catch(e){$("status").textContent=e.message}
 
 function nextTrainingItem(skip=false){$("example").selectedIndex++;$("example").onchange();begin(skip)}

@@ -107,3 +107,11 @@ html{scroll-padding-top:calc(var(--cl-header-height,0px) + 8px)}
   background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat
  }
 }
+
+/* Shared board input: all interactive boards, independent of course layout. */
+#board[data-cl-drag="ready"]{touch-action:none}
+#board[data-cl-drag="ready"] button{touch-action:none;user-select:none;-webkit-user-select:none}
+#board[data-cl-drag="ready"] button:not(:disabled):has(img){cursor:grab}
+#board[data-cl-drag="ready"] button:not(:disabled):active{cursor:grabbing}
+body>.cl-drag-piece{position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;pointer-events:none!important;z-index:9999;will-change:transform;object-fit:contain;user-select:none;margin:0!important;max-width:none!important;max-height:none!important}
+#board img.cl-drag-source{opacity:0!important}

@@ -1,6 +1,6 @@
 import {showArrow} from "./arrow.mjs";
 import {Chess} from "../openings/vendor/chess.mjs";
-import {attachBoardDrag} from "../openings/board-input.mjs?v=1";
+import {attachBoardDrag} from "../openings/board-input.mjs?v=2";
 import {BookEvaluator} from "./book-evaluation.mjs";
 import {bookItems,repertoireItems,selectedCourse} from "./line-items.mjs";
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),phase=["learn","relearn","train","retrain"].includes(q.get("phase"))?q.get("phase"):"learn",P=ChessLabLearning,guided=phase==="learn"||phase==="relearn";
