@@ -41,7 +41,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    actions.move_to_element(dst).pause(.15).release().perform()
    wait("!document.querySelector('.cl-drag-piece')")
   d.get(base+"openings/studio.html?draft=1&root=start&manual=1");ready()
-  assert js("return document.querySelector('#analysis-mode').value")== "masters"
+  assert js("return document.querySelector('#analysis-mode').value")== "hybrid"
+  assert js("return document.querySelector('#auto-analyse').checked && !document.querySelector('#auto').checked")
   assert js("return [...document.querySelectorAll('input[id^=db-]:checked')].map(e=>e.id)")==["db-masters"]
   initial=js("return document.querySelector('#fen').textContent")
   drag("e2","e2",cancel=True)

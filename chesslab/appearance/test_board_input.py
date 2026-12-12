@@ -92,10 +92,11 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p=browser.new_page();p.goto(base+route);p.wait_for_function("document.querySelectorAll('#board button').length===64")
    assert p.locator("#board button:disabled").count()==64 and p.locator("#board").get_attribute("data-cl-drag") is None
    p.close()
-  # Fresh source settings: only Masters; existing deliberate source choices are preserved.
+  # Creator defaults: automatic hybrid analysis, sole Masters database, manual replies.
   p=browser.new_page();p.goto(base+"openings/studio.html?draft=1&root=start&manual=1")
   p.wait_for_function("document.querySelector('#board')?.dataset.clDrag==='ready'")
-  assert p.locator("#analysis-mode").input_value()=="masters"
+  assert p.locator("#analysis-mode").input_value()=="hybrid"
+  assert p.locator("#auto-analyse").is_checked() and not p.locator("#auto").is_checked()
   assert p.locator("input[id^=db-]:checked").evaluate_all("(a)=>a.map(x=>x.id)")==["db-masters"]
   p.close()
   if BROWSER in ("chrome","chromium"):

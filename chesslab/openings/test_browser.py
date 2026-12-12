@@ -60,12 +60,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
         print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
         page.locator("#color").select_option("white")
-        page.locator("#analyze").click()
-        page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
+        page.locator("#analyze-position").click()
+        page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+        assert page.locator("#recommendations [data-source=engine] article").first.is_visible() and page.locator("#recommendations [data-source=masters] article").first.is_visible()
+        assert page.locator("#recommendations [data-source=engine] article").count()==3
+        assert page.locator("#recommendations [data-source=masters] article").count()==3
+        assert page.locator("#recommendation-heading").inner_text()=="Choose opponent reply"
+        assert page.locator("#recommendations [data-uci=g8f6] .move-select").last.is_enabled()
+        page.locator("#recommendations [data-source=masters] [data-uci=g8f6] .move-select").click()
+        assert "White to move" in page.locator("#turn").inner_text()
+        assert page.locator("#history").inner_text().endswith("Nf6")
         assert page.locator("#recommendations article").count()==0
-        assert page.locator("#recommendations").is_hidden()
-        assert page.evaluate("window.opponentOptionInsertions")==0
-        print("OPPONENT_MANUAL_ANALYSIS_HIDDEN_PASS",flush=True)
+        page.locator("#back").click()
+        assert "Black to move" in page.locator("#turn").inner_text()
+        print("OPPONENT_MANUAL_ANALYSIS_VISIBLE_AND_PLAYABLE_PASS",flush=True)
         page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         page.locator(".custom-controls").evaluate("(e)=>e.open=true")
         page.locator("#custom").fill("a8a1");page.locator("#add").click();assert "Illegal" in page.locator("#notice").inner_text() or "Invalid" in page.locator("#notice").inner_text()
@@ -336,6 +344,38 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assign.locator("#course-return").wait_for(state="visible")
         assign.close()
         print("DIRECT_STUDIO_COURSE_ASSIGNMENT_PASS",flush=True)
+        # Fresh creator: actual Stockfish and deterministic, position-specific Masters,
+        # independent of automatic reply play. Verify both sides and Back navigation.
+        creator=browser.new_page(viewport={"width":1440,"height":900})
+        creator.route("https://explorer.lichess.ovh/**",fixture)
+        creator_errors=[];creator.on("pageerror",lambda e:creator_errors.append(str(e)))
+        creator.goto(url+"studio.html?draft=1&root=start&manual=1")
+        creator.wait_for_function("document.querySelectorAll('#board button').length===64")
+        assert creator.locator("#analysis-mode").input_value()=="hybrid"
+        assert creator.locator("#auto-analyse").is_checked()
+        assert not creator.locator("#auto").is_checked()
+        assert creator.locator("input[id^=db-]:checked").evaluate_all("(a)=>a.map(x=>x.id)")==["db-masters"]
+        def creator_ready(fen):
+            creator.wait_for_function("""()=>document.querySelectorAll('#recommendations [data-source=engine] article').length===3 && document.querySelectorAll('#recommendations [data-source=masters] article').length===3 && !/loading|cross-evaluating/.test(document.querySelector('#sources').textContent)""",timeout=120000)
+            assert creator.locator("#fen").text_content().split()[:4]==fen.split()[:4]
+            position=chess.Board(fen)
+            for u in creator.locator("#recommendations article").evaluate_all("(a)=>a.map(e=>e.dataset.uci)"):
+                assert chess.Move.from_uci(u) in position.legal_moves,u
+            assert not creator.locator("#auto").is_checked()
+        cb=chess.Board();creator_ready(cb.fen())
+        for u in ("e2e4","e7e5"):
+            for sq in (u[:2],u[2:]):creator.locator('#board [data-square="'+sq+'"]').click()
+            cb.push_uci(u);creator_ready(cb.fen())
+        creator.locator("#back").click();cb.pop();creator_ready(cb.fen())
+        creator.locator("#auto-analyse").uncheck()
+        creator.locator("#analysis-mode").select_option("masters")
+        creator.reload();creator.wait_for_function("document.querySelectorAll('#board button').length===64")
+        assert not creator.locator("#auto-analyse").is_checked()
+        assert creator.locator("#analysis-mode").input_value()=="masters"
+        assert creator.locator("#recommendations article").count()==0
+        assert not creator_errors,creator_errors
+        creator.close()
+        print("CREATOR_AUTO_ANALYSIS_BOTH_TURNS_AND_PREFERENCES_PASS",flush=True)
         # Independent python-chess PGN replay and retired-route storage preservation.
         import io
         import chess.pgn

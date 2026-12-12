@@ -56,6 +56,12 @@ with sync_playwright() as pw:
     assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
     print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
     page.locator("#color").select_option("white")
+    page.locator("#analyze-position").click()
+    page.wait_for_function("document.querySelectorAll('#recommendations [data-source=engine] article').length===3 && document.querySelectorAll('#recommendations [data-source=masters] article').length>0 && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+    assert page.locator("#recommendation-heading").inner_text()=="Choose opponent reply"
+    assert page.locator("#recommendations [data-source=masters] .move-select").first.is_enabled()
+    assert page.locator("#recommendations [data-source=engine] article").first.is_visible() and page.locator("#recommendations [data-source=masters] article").first.is_visible()
+    print("LIVE_OPPONENT_MANUAL_ANALYSIS_VISIBLE_PASS",flush=True)
     page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
     page.locator(".custom-controls").evaluate("(e)=>e.open=true")
     page.locator("#custom").fill("Nf6");page.locator("#add").click()
@@ -128,4 +134,26 @@ with sync_playwright() as pw:
     assert not manage.locator("#auto").is_checked()
     assert manage.evaluate("Object.keys(JSON.parse(localStorage.getItem('chesslab-opening-studio-v1')).white).length")==0
     print("LIVE_REPERTOIRE_MANAGEMENT_PASS",flush=True)
+    # Actual public creator, fresh context, no explicit Analyse or Play opponent.
+    creator=browser.new_page(viewport={"width":1440,"height":900})
+    creator_errors=[];creator.on("pageerror",lambda e:creator_errors.append(str(e)))
+    creator.goto(BASE+"openings/studio.html?draft=1&root=start&manual=1")
+    creator.wait_for_function("document.querySelectorAll('#board button').length===64")
+    assert creator.locator("#auto-analyse").is_checked() and not creator.locator("#auto").is_checked()
+    assert creator.locator("#analysis-mode").input_value()=="hybrid"
+    assert creator.locator("input[id^=db-]:checked").evaluate_all("(a)=>a.map(x=>x.id)")==["db-masters"]
+    def live_creator_ready(turn,plies):
+        creator.wait_for_function("""()=>document.querySelectorAll('#recommendations [data-source=engine] article').length===3 && document.querySelectorAll('#recommendations [data-source=masters] article').length>0 && !/loading|cross-evaluating/.test(document.querySelector('#sources').textContent)""",timeout=120000)
+        assert creator.locator("#turn").inner_text().startswith(turn)
+        assert creator.locator("#horizon").inner_text().startswith(str(plies)+" plies")
+        assert creator.locator("#recommendations [data-source=engine] article").first.is_visible()
+        assert creator.locator("#recommendations [data-source=masters] article").first.is_visible()
+    live_creator_ready("White to move",0)
+    for sq in ("e2","e4"):creator.locator('#board [data-square="'+sq+'"]').click()
+    live_creator_ready("Black to move",1)
+    for sq in ("e7","e5"):creator.locator('#board [data-square="'+sq+'"]').click()
+    live_creator_ready("White to move",2)
+    assert not creator_errors,creator_errors
+    creator.close()
+    print("LIVE_CREATOR_DEFAULT_AUTO_ANALYSIS_BOTH_TURNS_PASS",flush=True)
     browser.close()

@@ -133,3 +133,13 @@ html.cl-monk .studio-fixed .variation-secondary,html.cl-monk .studio-fixed .vari
 /* On narrow laptops and unusually short windows prefer one page scroll over
    overlapping fixed slots; the large desktop workspace stays viewport-sized. */
 @media(min-width:761px) and (max-width:999px) and (min-height:620px){html:not(.cl-monk) main.studio-fixed{height:auto;min-height:calc(100dvh - var(--cl-header-height,0px))}html:not(.cl-monk) .studio-fixed>.layout{grid-template-rows:auto auto}html:not(.cl-monk) .studio-fixed .board-panel{container-type:normal;position:sticky;top:calc(var(--cl-header-height,0px) + 8px);align-self:start}html:not(.cl-monk) .studio-fixed #board{width:100%;max-width:min(100%,calc(100dvh - var(--cl-header-height,0px) - 60px))}html:not(.cl-monk) .studio-fixed .variation-panel{overflow:visible}html:not(.cl-monk) .studio-fixed .suggestion-body{grid-template-rows:22px 156px 180px auto}html:not(.cl-monk) .studio-fixed .studio-extra-sources{overflow:visible}}
+
+/* Keep the source slots invariant as the turn heading changes length. */
+.studio-fixed .suggestion-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px}
+.studio-fixed .suggestion-header h2{grid-column:1/-1;min-width:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio-fixed .suggestion-header label{display:flex;align-items:center;gap:4px;min-width:0}
+.studio-fixed .suggestion-header select{min-width:0;width:100%;margin:0}
+.studio-fixed #analyze-position{font-size:.75rem;min-height:34px;padding:4px 7px;color:var(--action-ink);background:var(--accent);border-color:var(--accent);white-space:nowrap}
+
+.studio-fixed .suggestion-header .auto-analyse-control{grid-column:1/-1;white-space:nowrap;font-size:.78rem;min-height:22px}
+.studio-fixed .auto-analyse-control input{min-height:0;width:auto;accent-color:var(--accent)}

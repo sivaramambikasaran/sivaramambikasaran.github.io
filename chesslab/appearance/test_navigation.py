@@ -69,13 +69,15 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
     if path=="openings/studio.html":
      p.wait_for_function("document.querySelectorAll('#board button').length===64")
      assert p.locator("#course-assign").is_visible()
+     assert p.locator("#auto-analyse").is_checked() and not p.locator("#auto").is_checked()
+     assert p.locator("#analysis-mode").input_value()=="hybrid"
      board=p.locator("#board").bounding_box()
      assert board and abs(board["width"]-board["height"])<=1,(path,board)
      if width>=1000:
       assert board["y"]+board["height"]<=height+1,(path,board)
       assert p.locator("#workspace-board").evaluate("(e)=>getComputedStyle(e).overflowY")=="visible"
       assert p.locator("#workspace-variation").bounding_box()["x"]>board["x"]
-      e=p.locator(".studio-engine-empty").bounding_box();m=p.locator(".studio-masters-empty").bounding_box()
+      e=p.locator(".studio-engine-empty:visible, #recommendations > [data-source=engine]:visible").bounding_box();m=p.locator(".studio-masters-empty:visible, #recommendations > [data-source=masters]:visible").bounding_box()
       assert e and m and e["y"]+e["height"]<=m["y"]+1 and m["y"]+m["height"]<=height+1,(e,m)
       assert p.locator("#workspace-tools").evaluate("(e)=>getComputedStyle(e).overflowY")=="visible"
      print("STUDIO_WORKSPACE_NAV_PASS",BROWSER,width,flush=True)
