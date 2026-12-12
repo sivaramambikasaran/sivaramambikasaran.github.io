@@ -37,7 +37,7 @@ function metric(label,value){let d=element("div","metric");d.append(element("str
 function card(c){
  let art=element("div","cover");art.append(board(c.fen));
  let tag=element("span","cover-label",c.status==="available"?"COURSE "+c.number:c.status==="classic"?"CLASSICAL COURSE":"PLANNED");art.append(tag);
- let a=element("article","course-card");a.dataset.course=c.id;a.append(art);
+ let a=element("article","course-card");a.dataset.course=c.id;a.dataset.status=c.status;a.dataset.origin=c.origin;a.append(art);
  let body=element("div","course-body"),meta=element("p","meta",c.level+" · "+(c.origin==="original"?"Original ChessLab":"Public-domain classic"));
  body.append(meta,element("h3","",c.title),element("p","description",c.description),element("p","course-count",c.status==="classic"?"3 available chapters · 49 historical examples":c.count+" "+(c.status==="available"?"exercises · "+c.themes+" themes":"planned exercises")));
  if(c.status==="classic"){
@@ -62,7 +62,7 @@ function render(){
  let root=$("catalogue");root.replaceChildren();let groups=new Map();
  for(let c of courses){if(!groups.has(c.academy))groups.set(c.academy,[]);groups.get(c.academy).push(c)}
  for(let [academy,items] of groups){
-  let section=element("section","academy");section.append(element("h2","",academy));
+  let section=element("section","academy");const heading=element("div","academy-heading");heading.append(element("h2","",academy),element("span","progress-label",items.filter(c=>c.status!=="planned").length+" available"));section.append(heading);
   for(let [status,title] of [["available","Available courses"],["classic","Public-domain classical courses"],["planned","Upcoming courses"]]){
    let rows=items.filter(c=>c.status===status);if(!rows.length)continue;
    section.append(element("h3","section-label",title));let grid=element("div","course-grid");rows.forEach(c=>grid.append(card(c)));section.append(grid);
