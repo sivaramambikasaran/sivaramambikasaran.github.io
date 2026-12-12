@@ -30,18 +30,19 @@ export class BookEvaluator{
   try{
    let rows;
    if(this.resources.workers===2){
-    let jobs=[];
+    let jobs=[],failed=null;
     try{
      this.secondary??=this.factory({hashMb:this.resources.hashMb});
+     const secondary=this.secondary;
      // Promise.allSettled drains both workers before reuse or fallback.
-     jobs=[Promise.resolve().then(()=>this.engine.search(fen,{...opts,restrict:expected})),Promise.resolve().then(()=>this.secondary.search(fen,{...opts,restrict:played}))];
+     jobs=[Promise.resolve().then(()=>this.engine.search(fen,{...opts,restrict:expected})),Promise.resolve().then(()=>secondary.search(fen,{...opts,restrict:played}))];
      // A failure in either lane cancels the other; no half-result is graded.
-     const stopOnFailure=p=>p.catch(e=>{ctrl.abort();throw e});
+     const stopOnFailure=p=>p.catch(e=>{failed??=e;ctrl.abort();throw e});
      rows=await Promise.all(jobs.map(stopOnFailure));
     }catch(e){
      ctrl.abort();await Promise.allSettled(jobs);
      this.secondary?.dispose();this.secondary=null;
-     if(signal?.aborted||this.active!==ctrl||e?.name==="AbortError")throw e;
+     if(signal?.aborted||this.active!==ctrl||(failed||e)?.name==="AbortError")throw abortError();
      // Resource/load failure: same depth, same engine and hash. Never lower depth.
      const retry=new AbortController();this.active=retry;signal?.removeEventListener("abort",abort);
      const cancelRetry=()=>retry.abort();signal?.addEventListener("abort",cancelRetry,{once:true});
