@@ -1,0 +1,35 @@
+name: ChessLab optional engine variant experiment
+on:
+  pull_request:
+    paths: ['chesslab/learning/engine-variants.mjs','chesslab/learning/test_engine_variants.py','.github/workflows/chesslab-engine-variants.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  optional-engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Stage pinned official npm package for experiment only
+        run: |
+          npm view stockfish@19.0.1 dist.integrity dist.tarball
+          npm pack stockfish@19.0.1 --ignore-scripts
+          mkdir -p chesslab/engine-assets/19.0.1
+          tar -xzf stockfish-19.0.1.tgz --strip-components=2 -C chesslab/engine-assets/19.0.1 package/bin/stockfish-19-lite.js package/bin/stockfish-19-lite.wasm package/bin/stockfish-19-single.js package/bin/stockfish-19-single.wasm
+          sha256sum chesslab/engine-assets/19.0.1/*
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - env:
+          CHESSLAB_ENGINE_BROWSER: ${{ matrix.browser }}
+        run: python chesslab/learning/test_engine_variants.py
