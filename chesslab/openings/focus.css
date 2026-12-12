@@ -57,3 +57,75 @@ html.cl-monk .focus-workspace .board-panel{background:transparent}
 .focus-workspace #recommendations .move-eval strong{font-size:.86rem}
 .focus-workspace #recommendations .move-eval span{font-size:.62rem}
 @media(max-width:420px){.focus-workspace #recommendations .move-stats{grid-template-columns:minmax(0,1fr);gap:1px}.focus-workspace #recommendations .move-option{min-height:40px}.focus-workspace .compact-column-key{font-size:.6rem}.focus-workspace #recommendations .compact-wdl{height:15px}}
+
+/* Fixed Studio workspace: only secondary tools and optional extra sources
+   may scroll. The default board, Stockfish and Masters never share a scroller. */
+.studio-fixed .variation-panel{min-width:0;background:var(--panel);padding:10px!important;border-radius:8px!important}
+.studio-fixed .variation-panel h2{font-size:1rem;margin:0 0 8px}
+.studio-fixed .variation-save-actions{display:flex;flex-wrap:wrap;gap:6px}
+.studio-fixed .variation-save-actions button{min-height:34px;font-size:.8rem;padding:5px 9px}
+.studio-fixed #course-assign{color:var(--accent);border-color:var(--accent)}
+.studio-fixed #course-note{flex-basis:100%;margin:0 0 4px;line-height:1.35}
+.studio-fixed #role{margin:6px 0}
+.studio-fixed .reply-speed{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:.78rem}
+.studio-fixed .reply-speed select{font-size:.78rem;min-height:32px;padding:4px 6px;min-width:0}
+.studio-fixed #history{line-height:1.5;overflow-wrap:anywhere;margin:8px 0;border-top:1px solid var(--edge);padding-top:8px}
+.studio-fixed .board-actions{gap:5px;margin:6px 0}
+.studio-fixed .board-actions button{font-size:.75rem;min-height:32px;padding:4px 7px}
+.studio-fixed .variation-secondary>details{background:transparent;border:0;border-top:1px solid var(--edge);border-radius:0;padding:8px 0;margin:6px 0;font-size:.82rem}
+.studio-fixed .variation-secondary>details>summary{color:var(--muted);font-weight:600}
+.studio-fixed .variation-secondary #tree{max-height:none;overflow:visible}
+.studio-fixed .variation-secondary .controls{max-width:100%;min-width:0}
+.studio-fixed .variation-secondary .controls label{min-width:0;max-width:100%}
+.studio-fixed .save-destination-help{font-size:.85rem;color:var(--muted);margin:0}
+.studio-fixed #save-dialog{width:min(460px,92vw);max-height:calc(100dvh - 30px);overflow:auto}
+.studio-fixed #save-dialog select,.studio-fixed #save-dialog input:not([type=checkbox]){width:100%;min-width:0}
+.studio-fixed .studio-slot-empty{display:none}
+.studio-fixed .studio-extra-sources{display:grid;gap:8px;min-width:0}
+.studio-fixed .suggestion-header{gap:6px}
+.studio-fixed .suggestion-header h2{font-size:1rem}
+@media(min-width:761px) and (min-height:620px){
+ html:not(.cl-monk) main.studio-fixed{max-width:none;width:100%;padding:8px 16px;height:calc(100dvh - var(--cl-header-height,0px));min-height:0;display:flex;flex-direction:column}
+ html:not(.cl-monk) .studio-fixed>.layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"board tools" "board variation";grid-template-rows:minmax(365px,1.8fr) minmax(120px,1fr);gap:10px;min-height:0;align-items:stretch}
+ html:not(.cl-monk) .studio-fixed .board-panel{grid-area:board;position:static;overflow:visible;scrollbar-gutter:auto;display:flex;flex-direction:column;align-items:center;container-type:size;padding:0!important;min-height:0}
+ html:not(.cl-monk) .studio-fixed .turnbar{width:100%;height:40px;min-height:40px;flex:none;gap:5px}
+ html:not(.cl-monk) .studio-fixed #board{width:min(100%,calc(100dvh - var(--cl-header-height,0px) - 145px));width:min(100cqw,calc(100cqh - 42px));max-width:none;margin:0 auto;flex:none}
+ html:not(.cl-monk) .studio-fixed .variation-panel{grid-area:variation;overflow:auto;scrollbar-gutter:auto;min-height:0;overscroll-behavior:contain}
+ html:not(.cl-monk) .studio-fixed .recommendation-panel{grid-area:tools;overflow:visible;scrollbar-gutter:auto;min-height:0;padding:6px!important}
+ html:not(.cl-monk) .studio-fixed #workspace-moves{display:flex;flex-direction:column;flex:1;min-height:0}
+ html:not(.cl-monk) .studio-fixed .source-details{margin:2px 0;padding:2px 0}
+ html:not(.cl-monk) .studio-fixed .suggestion-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:22px 142px 168px minmax(0,1fr);gap:5px;min-height:0;flex:1;padding:0}
+ html:not(.cl-monk) .studio-fixed #suggestion-empty{grid-row:1;font-size:.75rem;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ html:not(.cl-monk) .studio-fixed #suggestion-empty[hidden]{display:block;visibility:hidden}
+ html:not(.cl-monk) .studio-fixed #recommendations:not([hidden]){display:contents}
+ html:not(.cl-monk) .studio-fixed #recommendations[hidden]{display:none}
+ html:not(.cl-monk) .studio-fixed .studio-slot-empty{display:flex;flex-direction:column;gap:5px;justify-content:flex-start;border:1px solid var(--edge);border-radius:7px;padding:8px;background:var(--panel);color:var(--muted);font-size:.78rem}
+ html:not(.cl-monk) .studio-fixed .studio-slot-empty strong{color:var(--accent);font-size:.9rem}
+ html:not(.cl-monk) .studio-fixed .studio-engine-empty,html:not(.cl-monk) .studio-fixed #recommendations>[data-source=engine]{grid-column:1;grid-row:2}
+ html:not(.cl-monk) .studio-fixed .studio-masters-empty,html:not(.cl-monk) .studio-fixed #recommendations>[data-source=masters]{grid-column:1;grid-row:3}
+ html:not(.cl-monk) .studio-fixed .suggestion-body:has(#recommendations:not([hidden])>[data-source=engine]) .studio-engine-empty,html:not(.cl-monk) .studio-fixed .suggestion-body:has(#recommendations:not([hidden])>[data-source=masters]) .studio-masters-empty{display:none}
+ html:not(.cl-monk) .studio-fixed #recommendations>.database-group{margin:0;animation:none;min-height:0;align-self:stretch}
+ html:not(.cl-monk) .studio-fixed #recommendations>.database-group .move-option{min-height:36px}
+ html:not(.cl-monk) .studio-fixed .studio-extra-sources{grid-row:4;grid-column:1;overflow:auto;align-content:start;overscroll-behavior:contain}
+ html:not(.cl-monk) .studio-fixed .studio-extra-sources:empty{display:none}
+ /* When optional sources are selected, give their own slot enough room on
+    shorter desktop screens without scrolling the primary Stockfish/Masters. */
+ html:not(.cl-monk) .studio-fixed:has(.studio-extra-sources) .suggestion-body{grid-template-rows:22px 142px 168px minmax(65px,1fr)}
+ html:not(.cl-monk) .studio-fixed .source-details[open]{max-height:100px;overflow:auto}
+}
+@media(min-width:1180px) and (min-height:620px){
+ html:not(.cl-monk) .studio-fixed>.layout{grid-template-columns:minmax(0,1.42fr) minmax(190px,.51fr) minmax(345px,1fr);grid-template-areas:"board variation tools";grid-template-rows:minmax(0,1fr)}
+}
+@media(max-width:760px),(max-height:619px){
+ html:not(.cl-monk) main.studio-fixed{height:auto;min-height:0;max-width:none}
+ html:not(.cl-monk) .studio-fixed>.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"board" "variation" "tools";grid-template-rows:auto}
+ html:not(.cl-monk) .studio-fixed .layout>section{overflow:visible;max-height:none}
+ html:not(.cl-monk) .studio-fixed .board-panel{grid-area:board;position:static}
+ html:not(.cl-monk) .studio-fixed #board{width:100%;max-width:min(100%,640px)}
+ html:not(.cl-monk) .studio-fixed .variation-panel{grid-area:variation}
+ html:not(.cl-monk) .studio-fixed .recommendation-panel{grid-area:tools}
+ html:not(.cl-monk) .studio-fixed .variation-secondary{margin-top:6px}
+}
+html.cl-monk .studio-fixed .layout{flex-direction:column;align-items:center}
+html.cl-monk .studio-fixed .variation-panel{width:min(100%,760px);background:transparent;overflow:visible;padding:0!important}
+html.cl-monk .studio-fixed .variation-secondary,html.cl-monk .studio-fixed .variation-panel h2{display:none}
