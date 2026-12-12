@@ -57,9 +57,28 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
      overflow.append((path,width,evidence))
      print("NAV_PAGE_OVERFLOW",BROWSER,width,path,evidence,flush=True)
     assert nav.evaluate("(n)=>getComputedStyle(n).position")== "sticky",path
+    assert nav.locator(".cl-global-inner").evaluate("(n)=>parseFloat(getComputedStyle(n).paddingTop)") >= (7 if width<760 else 8),path
+    assert nav.locator(".cl-global-nav").evaluate("(n)=>parseFloat(getComputedStyle(n).columnGap)") >= (5 if width<760 else 12),path
+    p.evaluate("window.scrollTo(0,120)")
+    p.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+    assert abs(nav.evaluate("(n)=>n.getBoundingClientRect().top"))<=1,path
+    p.evaluate("window.scrollTo(0,0)")
     assert nav.evaluate("(n)=>n.getBoundingClientRect().height")<=(84 if width<760 else 54),path
     for label in ("Courses","Opening repertoire","Create variation"):
      assert nav.get_by_role("link",name=label,exact=True).is_visible(),(path,label)
+    if path=="openings/studio.html":
+     p.wait_for_function("document.querySelectorAll('#board button').length===64")
+     assert p.locator("#course-assign").is_visible()
+     board=p.locator("#board").bounding_box()
+     assert board and abs(board["width"]-board["height"])<=1,(path,board)
+     if width>=1000:
+      assert board["y"]+board["height"]<=height+1,(path,board)
+      assert p.locator("#workspace-board").evaluate("(e)=>getComputedStyle(e).overflowY")=="visible"
+      assert p.locator("#workspace-variation").bounding_box()["x"]>board["x"]
+      e=p.locator(".studio-engine-empty").bounding_box();m=p.locator(".studio-masters-empty").bounding_box()
+      assert e and m and e["y"]+e["height"]<=m["y"]+1 and m["y"]+m["height"]<=height+1,(e,m)
+      assert p.locator("#workspace-tools").evaluate("(e)=>getComputedStyle(e).overflowY")=="visible"
+     print("STUDIO_WORKSPACE_NAV_PASS",BROWSER,width,flush=True)
     assert not errors,(path,errors)
     p.screenshot(path=str(out/(path.replace("/","_")+"-"+str(width)+".png")))
     print("NAV_PAGE_CHECKED_WITH_OVERFLOW" if wide else "NAV_PAGE_PASS",BROWSER,width,path,p.title(),flush=True)
