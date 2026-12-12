@@ -143,3 +143,28 @@ html.cl-monk .studio-fixed .variation-secondary,html.cl-monk .studio-fixed .vari
 
 .studio-fixed .suggestion-header .auto-analyse-control{grid-column:1/-1;white-space:nowrap;font-size:.78rem;min-height:22px}
 .studio-fixed .auto-analyse-control input{min-height:0;width:auto;accent-color:var(--accent)}
+
+/* A primary source must never paint over another source's move buttons.
+   Keep constant desktop slots, with an explicit one-line heading and three
+   40px move rows (including borders/padding). Long PVs and SAN are bounded
+   horizontally; the complete PV remains available in the title. */
+@media(min-width:761px) and (min-height:620px){
+ html:not(.cl-monk) .studio-fixed{--studio-engine-slot:172px;--studio-masters-slot:194px}
+ html:not(.cl-monk) .studio-fixed .suggestion-body{grid-template-rows:22px var(--studio-engine-slot) var(--studio-masters-slot) minmax(0,1fr)}
+ html:not(.cl-monk) .studio-fixed:has(.studio-extra-sources) .suggestion-body{grid-template-rows:22px var(--studio-engine-slot) var(--studio-masters-slot) minmax(65px,1fr)}
+ html:not(.cl-monk) .studio-fixed #recommendations>:is([data-source=engine],[data-source=masters]){display:flex;flex-direction:column;gap:0;box-sizing:border-box;min-width:0;padding:6px}
+ html:not(.cl-monk) .studio-fixed #recommendations>:is([data-source=engine],[data-source=masters]) .compact-source-heading{flex-wrap:nowrap;min-height:22px;line-height:1.2;align-items:center;flex:0 0 22px;white-space:nowrap}
+ html:not(.cl-monk) .studio-fixed #recommendations>:is([data-source=engine],[data-source=masters]) .compact-source-meta{min-width:0;text-overflow:ellipsis;overflow:hidden;text-align:right;white-space:nowrap}
+ html:not(.cl-monk) .studio-fixed #recommendations>:is([data-source=engine],[data-source=masters]) .compact-column-key{line-height:1.25;min-height:16px;flex:0 0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html:not(.cl-monk) .studio-fixed #recommendations>:is([data-source=engine],[data-source=masters]) .move-option{flex:0 0 40px;height:40px;min-height:40px;grid-template-columns:minmax(56px,.75fr) minmax(0,2.2fr) minmax(60px,.8fr);padding:3px 0;align-items:center}
+ html:not(.cl-monk) .studio-fixed #recommendations>:is([data-source=engine],[data-source=masters]) .move-select{min-width:0;min-height:32px;line-height:1.15;white-space:nowrap}
+ html:not(.cl-monk) .studio-fixed #recommendations>:is([data-source=engine],[data-source=masters]) .move-eval{line-height:1.15;white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:999px) and (min-height:620px){
+ html:not(.cl-monk) .studio-fixed .suggestion-body,html:not(.cl-monk) .studio-fixed:has(.studio-extra-sources) .suggestion-body{grid-template-rows:22px var(--studio-engine-slot) var(--studio-masters-slot) auto}
+}
+/* On smaller screens use natural flow so all three rows remain reachable. */
+@media(max-width:760px),(max-height:619px){
+ html:not(.cl-monk) .studio-fixed #recommendations>.database-group{height:auto;min-height:0}
+ html:not(.cl-monk) .studio-fixed #recommendations>:is([data-source=engine],[data-source=masters]) .move-option{height:auto}
+}
