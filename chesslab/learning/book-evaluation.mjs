@@ -14,14 +14,27 @@ export function compareBook(book,played,{tolerance=50}={}){
 const abortError=()=>new DOMException("Cancelled","AbortError");
 export class BookEvaluator{
  // Explicitly injected engines retain the existing one-engine test/API path.
- constructor(engine=null,{resources=engineResources(),factory=opts=>new PositionEngine(opts)}={}){
+ constructor(engine=null,{resources=engineResources(),factory=opts=>new PositionEngine({...opts,persistent:true}),adaptive=engine===null}={}){
   this.resources=engine?{workers:1,hashMb:null,totalHashMb:null}:resources;
   if(![1,2].includes(this.resources.workers)||(!engine&&![16,32].includes(this.resources.hashMb)))throw Error("Invalid resource budget");
-  this.factory=factory;this.engine=engine||factory({hashMb:this.resources.hashMb});this.secondary=null;this.active=null;
+  this.adaptive=adaptive;this.generation=0;this.lastDepth=null;this.factory=factory;this.engine=engine||factory({hashMb:this.resources.hashMb});this.secondary=null;this.active=null;
  }
  async compare(fen,expected,played,{signal,depth=14}={}){
+  if(signal?.aborted)throw abortError();if(expected===played)return "book";
+  const at=this.generation;let rows=await this.compareAtDepth(fen,expected,played,{signal,depth});
+  if(at!==this.generation||signal?.aborted)throw abortError();
+  let verdict=compareBook(...rows),actual=depth;
+  // Never lower the original depth. Escalate both lanes only for ambiguity
+  // or near-threshold CP loss. Do not publish a shallow verdict on failure.
+  if(this.adaptive&&depth===14&&(verdict==="unknown"||rows.every(x=>x.kind==="cp")&&Math.abs(rows[0].value-rows[1].value-50)<=15)){
+   rows=await this.compareAtDepth(fen,expected,played,{signal,depth:18});
+   if(at!==this.generation||signal?.aborted)throw abortError();verdict=compareBook(...rows);actual=18;
+  }
+  this.lastDepth=actual;return verdict;
+ }
+ async compareAtDepth(fen,expected,played,{signal,depth=14}={}){
   if(signal?.aborted)throw abortError();
-  if(expected===played)return "book";
+  if(expected===played)throw Error("Distinct moves required");
   // One comparison at a time. Abort both searches on skip/restart/navigation.
   if(this.active)throw Error("Another book comparison is active");
   const ctrl=new AbortController(),abort=()=>ctrl.abort(),opts={depth,signal:ctrl.signal};
@@ -48,13 +61,13 @@ export class BookEvaluator{
      const retry=new AbortController();this.active=retry;signal?.removeEventListener("abort",abort);
      const cancelRetry=()=>retry.abort();signal?.addEventListener("abort",cancelRetry,{once:true});
      this.resources={...this.resources,workers:1,totalHashMb:this.resources.hashMb};
-     try{if(signal?.aborted)throw abortError();const a=await this.engine.search(fen,{depth,signal:retry.signal,restrict:expected});const b=await this.engine.search(fen,{depth,signal:retry.signal,restrict:played});if(retry.signal.aborted)throw abortError();return compareBook(a,b)}
+     try{if(signal?.aborted)throw abortError();const a=await this.engine.search(fen,{depth,signal:retry.signal,restrict:expected});const b=await this.engine.search(fen,{depth,signal:retry.signal,restrict:played});if(retry.signal.aborted)throw abortError();return [a,b]}
      finally{signal?.removeEventListener("abort",cancelRetry);if(this.active===retry)this.active=null}
     }
    }else rows=await sequential();
    if(ctrl.signal.aborted)throw abortError();
-   return compareBook(...rows);
+   return rows;
   }finally{signal?.removeEventListener("abort",abort);if(this.active===ctrl)this.active=null}
  }
- dispose(){this.active?.abort();this.active=null;this.engine.dispose();this.secondary?.dispose();this.secondary=null}
+ dispose(){this.generation++;this.active?.abort();this.active=null;this.engine.dispose();this.secondary?.dispose();this.secondary=null}
 }
