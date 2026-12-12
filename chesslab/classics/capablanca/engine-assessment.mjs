@@ -31,13 +31,13 @@ export class PositionEngine{
   if(this.persistent){
    const stored=await Promise.race([readEngine(key),new Promise(resolve=>setTimeout(()=>resolve(null),75))]);
    if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
-   if(stored?.length===1){try{const x=stored[0];if(x.depth!==depth||x.rank!==1||!legal.has(x.uci)||restrict&&x.uci!==restrict||!["cp","mate"].includes(x.kind)||!Number.isInteger(x.value)||typeof x.version!=="string"||!/^Stockfish 19(?:\\b|$)/.test(x.version)||!Array.isArray(x.pv)||x.pv[0]!==x.uci)throw Error("Invalid cached analysis");return {...x,sanPV:validatePV(fen,x.pv)}}catch{/* invalid entry: search again */}}
+   if(stored?.length===1){try{const x=stored[0];if(x.depth!==depth||x.rank!==1||!legal.has(x.uci)||restrict&&x.uci!==restrict||!["cp","mate"].includes(x.kind)||!Number.isInteger(x.value)||typeof x.version!=="string"||!/^Stockfish 19(?:\b|$)/.test(x.version)||!Array.isArray(x.pv)||x.pv[0]!==x.uci)throw Error("Invalid cached analysis");return {...x,sanPV:validatePV(fen,x.pv)}}catch{/* invalid entry: search again */}}
   }
   if(this.cancel)return Promise.reject(Error("Another engine search is active"));
   return new Promise((resolve,reject)=>{
    let w;try{w=this.worker||this.factory();this.worker=w}catch(e){reject(e);return}
    let done=false,phase="uci",version="",row=null;
-   const end=(error,result)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",abort);this.cancel=null;w.onmessage=null;w.onerror=null;if(error){w.terminate();this.worker=null;reject(error)}else{if(this.memoryCache){cache.set(key,result);if(cache.size>LIMIT)cache.delete(cache.keys().next().value)}if(this.persistent&&/^Stockfish 19(?:\\b|$)/.test(result.version)){this.lastWrite=writeEngine(key,[result]);Promise.race([this.lastWrite,new Promise(r=>setTimeout(r,75))]).then(()=>resolve(result))}else resolve(result)}};
+   const end=(error,result)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",abort);this.cancel=null;w.onmessage=null;w.onerror=null;if(error){w.terminate();this.worker=null;reject(error)}else{if(this.memoryCache){cache.set(key,result);if(cache.size>LIMIT)cache.delete(cache.keys().next().value)}if(this.persistent&&/^Stockfish 19(?:\b|$)/.test(result.version)){this.lastWrite=writeEngine(key,[result]);Promise.race([this.lastWrite,new Promise(r=>setTimeout(r,75))]).then(()=>resolve(result))}else resolve(result)}};
    const abort=()=>end(new DOMException("Cancelled","AbortError"));this.cancel=abort;
    const timer=setTimeout(()=>end(Error("Engine search timed out")),this.timeout);signal?.addEventListener("abort",abort,{once:true});
    w.onerror=e=>end(Error(e.message||"Engine failed"));
