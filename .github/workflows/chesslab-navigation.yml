@@ -39,6 +39,14 @@ jobs:
           CHESSLAB_NAV_BROWSER: ${{ matrix.browser }}
           CHESSLAB_NAV_PUBLIC: https://sivaramambikasaran.com/chesslab/
         run: python chesslab/learning/test_dashboard.py
+      - env:
+          CHESSLAB_NAV_BROWSER: ${{ matrix.browser }}
+        run: python chesslab/openings/test_primary_panels.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_NAV_BROWSER: ${{ matrix.browser }}
+          CHESSLAB_NAV_PUBLIC: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/openings/test_primary_panels.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
