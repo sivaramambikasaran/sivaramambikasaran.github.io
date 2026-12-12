@@ -321,7 +321,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             assert len(samples)>10 and any(s["turn"].startswith("White to move") for s in samples) and any(s["options"]==0 for s in samples),samples
             drift={k:round(max(s[k] for s in samples)-min(s[k] for s in samples),3) for k in ("x","y","w","h","scroll","pane")+(("engineY","mastersY") if width>=1000 else ())}
             assert max(drift.values())<=1, (width,height,drift,samples[:3],samples[-3:])
-            assert geo.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            assert geo.evaluate("document.documentElement.scrollWidth<=innerWidth"), (width,height,geo.evaluate("""()=>({scrollWidth:document.documentElement.scrollWidth,innerWidth,overflow:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&e.getBoundingClientRect().width>0).slice(0,15).map(e=>({tag:e.tagName,cls:String(e.className),id:e.id,right:e.getBoundingClientRect().right}))})"""))
             print("BOARD_GEOMETRY_PASS",json.dumps({"width":width,"height":height,"frames":len(samples),"drift_css_px":drift}),flush=True)
             geo.close()
 
