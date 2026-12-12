@@ -69,7 +69,7 @@ function render({boardOnly=false}={}){
  const saved=$("saved");saved.replaceChildren();
  for(const e of graph[color()][identity(game)]||[]){const line=document.createElement("div");line.append(makeButton(e.san,()=>go([...path,e.uci])),makeButton("Remove "+e.san,()=>requestDelete([...path],e.uci,e.san)));saved.append(line)}
  $("stats").textContent=Object.keys(graph[color()]).length+" saved positions · "+Object.values(graph[color()]).flat().length+" continuations";
- $("analyze").disabled=end||over;$("opponent-play").disabled=end||ownerTurn()||over;$("add").disabled=end||over;$("eval-custom").disabled=end||over;$("horizon").textContent=path.length+" plies";
+ $("analyze").disabled=end||over;if($("analyze-position"))$("analyze-position").disabled=end||over;$("opponent-play").disabled=end||ownerTurn()||over;$("add").disabled=end||over;$("eval-custom").disabled=end||over;$("horizon").textContent=path.length+" plies";
  $("role").textContent=ownerTurn()?"Your turn — choose a repertoire move.":"Opponent's turn — ChessLab selects a reply, or you may override.";
  $("mark").textContent=marked(study,color(),path)?"Unmark prepared endpoint":"Mark variation prepared";
  $("another").disabled=!lastOpponent()||!withinHorizon(lastOpponent().parent);
@@ -438,7 +438,7 @@ $("opponent-play").onclick=()=>playOpponent();
 $("another").onclick=()=>{const prev=lastOpponent();if(!prev||!withinHorizon(prev.parent))return;go(prev.parent,{skip:[prev.move]});run(null,{autoPlay:true})};
 $("mark").onclick=()=>{clearUndo();invalidate();togglePrepared(study,color(),path);saveStudy();render();notice(marked(study,color(),path)?"Variation endpoint marked prepared.":"Prepared marker removed.")};
 $("next-gap").onclick=()=>{const gap=walkRepertoire(graph,study,color(),root).gaps[0];if(!gap)return;if(gap.kind==="reply"){go(gap.path.slice(0,-1));choose(gap.path.at(-1),{computer:true})}else go(gap.path,{follow:true})};
-$("analyze").onclick=()=>run();$("cancel").onclick=()=>{invalidate();renderRows();notice("Analysis cancelled.")};
+$("analyze").onclick=()=>run();if($("analyze-position"))$("analyze-position").onclick=()=>run();$("cancel").onclick=()=>{invalidate();renderRows();notice("Analysis cancelled.")};
 $("add").onclick=()=>{try{choose(readCustom())}catch(e){notice(e.message)}};
 $("eval-custom").onclick=()=>{try{run(readCustom())}catch(e){notice(e.message)}};
 $("promote-go").onclick=()=>{const u=pending.find(u=>u.endsWith($("piece").value));if(u)choose(u)};
