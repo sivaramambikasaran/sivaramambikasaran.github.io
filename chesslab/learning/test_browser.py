@@ -166,9 +166,17 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
    p.set_viewport_size({"width":1280,"height":900})
   # Seed all current chapter lines as learned/trained; chapter actions
   # become Relearn/Retrain, and adding/editing a line restores Learn/Train.
+  # Let every real chapter summary finish before reload/navigation. In WebKit,
+  # interrupting the sequential fetches can report a page error on navigation.
+  def wait_chapter_summaries():
+   p.wait_for_function(r"""()=>[1,2,3].every(n=>{const t=document.querySelector('#learning-'+n)?.textContent||'';return /^\d+ learned · \d+ not learned · \d+ trained · \d+ not trained$/.test(t)})""",timeout=30000)
+   p.wait_for_load_state("networkidle",timeout=30000)
+   assert not errors,errors
   p.goto(base+"classics/capablanca/course.html")
+  wait_chapter_summaries()
   p.evaluate("""async()=>{const {bookItems}=await import('../../learning/line-items.mjs');for(const x of await bookItems(1)){ChessLabLearning.record('capablanca:1',x.id,x.revision,'learn',{complete:true});ChessLabLearning.record('capablanca:1',x.id,x.revision,'train',{complete:true,clean:true})}}""")
-  p.reload();p.wait_for_function("document.querySelector('[data-chapter=\"1\"] .chapter-actions a').textContent==='Relearn'")
+  p.reload();wait_chapter_summaries()
+  p.wait_for_function("document.querySelector('[data-chapter=\"1\"] .chapter-actions a').textContent==='Relearn'")
   ch=p.locator('[data-chapter="1"]');assert ch.get_by_role("link",name="Retrain",exact=True).count()==1
   ch.get_by_role("link",name="Relearn",exact=True).click();p.wait_for_function("document.querySelector('.learning-arrow')!==null")
   assert p.locator("#board button").count()==64
