@@ -62,8 +62,8 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   # Persist a restricted result; after reload a deliberately unavailable Worker
   # proves the exact cache hit. Different depth/clock must not reuse this row.
   fen=chess.STARTING_FEN
-  row=page.evaluate("""async fen=>{const {PositionEngine}=await import('./classics/capablanca/engine-assessment.mjs?v=resources1');const e=new PositionEngine({hashMb:16,persistent:true});try{return await e.search(fen,{depth:14,restrict:'e2e4'})}finally{e.dispose()}}""",fen)
-  page.wait_for_function("""async fen=>{const {readEngine}=await import('./openings/analysis-cache.mjs?v=realtime6');return !!await readEngine(JSON.stringify(['position-v2','stockfish-19-lite-single-19.0.1',fen,14,'e2e4',16]))}""",arg=fen)
+  row=page.evaluate("""async fen=>{const {PositionEngine}=await import('./classics/capablanca/engine-assessment.mjs?v=resources1');const e=new PositionEngine({hashMb:16,persistent:true});try{const row=await e.search(fen,{depth:14,restrict:'e2e4'});if(!e.lastWrite||!await e.lastWrite)throw Error('Persistent cache transaction did not commit');return row}finally{e.dispose()}}""",fen)
+  assert page.evaluate("""async fen=>{const {readEngine}=await import('./openings/analysis-cache.mjs?v=realtime6');return !!await readEngine(JSON.stringify(['position-v2','stockfish-19-lite-single-19.0.1',fen,14,'e2e4',16]))}""",fen)
   page.reload()
   # Inspect actual cold IndexedDB availability and duration, separately from the
   # warm cache-hit benchmark. Do not pretend that a missing row is a hit.
