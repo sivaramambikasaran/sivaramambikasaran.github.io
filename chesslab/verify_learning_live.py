@@ -7,6 +7,8 @@ BASE = os.environ.get("CHESSLAB_PUBLIC_BASE", "https://sivaramambikasaran.com/ch
 ASSETS = [
     "index.html", "catalogue.js", "classics/capablanca/course.css",
     "classics/capablanca/course.html", "classics/capablanca/learning-progress.mjs",
+    "classics/capablanca/chapter1.json", "classics/capablanca/chapter2.json",
+    "classics/capablanca/chapter3.json",
     "kpkp/app.js", "kpkp/index.html", "v02/app.js", "v02/index.html",
     "learning/arrow.mjs", "learning/book-evaluation.mjs", "learning/line-items.mjs",
     "learning/line.css", "learning/line.html", "learning/line.mjs",
@@ -60,6 +62,9 @@ with sync_playwright() as pw:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(BASE+"classics/capablanca/course.html")
+    page.wait_for_function(r"""()=>[1,2,3].every(n=>{const t=document.querySelector('#learning-'+n)?.textContent||'';return /^\d+ learned · \d+ not learned · \d+ trained · \d+ not trained$/.test(t)})""",timeout=30000)
+    page.wait_for_load_state("networkidle",timeout=30000)
+    assert not errors,errors
     item = page.evaluate("""async()=>{const {bookItems}=await import('../../learning/line-items.mjs');
       const {Chess}=await import('../../openings/vendor/chess.mjs');
       for(const item of await bookItems(1)){
