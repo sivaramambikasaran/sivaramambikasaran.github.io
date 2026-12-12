@@ -62,7 +62,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.locator("#color").select_option("white")
         page.locator("#analyze-position").click()
         page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
-        assert page.locator("#recommendations").is_visible()
+        assert page.locator("#recommendations [data-source=engine] article").first.is_visible() and page.locator("#recommendations [data-source=masters] article").first.is_visible()
         assert page.locator("#recommendations [data-source=engine] article").count()==3
         assert page.locator("#recommendations [data-source=masters] article").count()==3
         assert page.locator("#recommendation-heading").inner_text()=="Choose opponent reply"
