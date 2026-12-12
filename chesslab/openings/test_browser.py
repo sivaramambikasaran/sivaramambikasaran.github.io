@@ -60,12 +60,20 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
         print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
         page.locator("#color").select_option("white")
-        page.locator("#analyze").click()
-        page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
+        page.locator("#analyze-position").click()
+        page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+        assert page.locator("#recommendations").is_visible()
+        assert page.locator("#recommendations [data-source=engine] article").count()==3
+        assert page.locator("#recommendations [data-source=masters] article").count()==3
+        assert page.locator("#recommendation-heading").inner_text()=="Choose opponent reply"
+        assert page.locator("#recommendations [data-uci=g8f6] .move-select").last.is_enabled()
+        page.locator("#recommendations [data-source=masters] [data-uci=g8f6] .move-select").click()
+        assert "White to move" in page.locator("#turn").inner_text()
+        assert page.locator("#history").inner_text().endswith("Nf6")
         assert page.locator("#recommendations article").count()==0
-        assert page.locator("#recommendations").is_hidden()
-        assert page.evaluate("window.opponentOptionInsertions")==0
-        print("OPPONENT_MANUAL_ANALYSIS_HIDDEN_PASS",flush=True)
+        page.locator("#back").click()
+        assert "Black to move" in page.locator("#turn").inner_text()
+        print("OPPONENT_MANUAL_ANALYSIS_VISIBLE_AND_PLAYABLE_PASS",flush=True)
         page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
         page.locator(".custom-controls").evaluate("(e)=>e.open=true")
         page.locator("#custom").fill("a8a1");page.locator("#add").click();assert "Illegal" in page.locator("#notice").inner_text() or "Invalid" in page.locator("#notice").inner_text()
