@@ -304,14 +304,14 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
                 geo.evaluate("window.scrollTo(0,80)")
             else:
                 geo.evaluate("document.querySelector('.recommendation-panel').scrollTop=120")
-            geo.evaluate("""async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.geometrySamples=[];window.geometryActive=true;const sample=()=>{const b=document.querySelector('#board').getBoundingClientRect();window.geometrySamples.push({x:b.x,y:b.y,w:b.width,h:b.height,scroll:scrollY,pane:document.querySelector('.board-panel').scrollTop,turn:document.querySelector('#turn').textContent,options:document.querySelectorAll('#recommendations .move-option').length});if(window.geometryActive)requestAnimationFrame(sample)};sample()}""")
+            geo.evaluate("""async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.geometrySamples=[];window.geometryActive=true;const sample=()=>{const b=document.querySelector('#board').getBoundingClientRect();const slot=(id,empty)=>{const e=document.querySelector(`#recommendations:not([hidden])>[data-source=${id}]`)||document.querySelector(empty);return e?.getBoundingClientRect().y||0};window.geometrySamples.push({x:b.x,y:b.y,w:b.width,h:b.height,scroll:scrollY,pane:document.querySelector('.board-panel').scrollTop,engineY:slot("engine",".studio-engine-empty"),mastersY:slot("masters",".studio-masters-empty"),turn:document.querySelector('#turn').textContent,options:document.querySelectorAll('#recommendations .move-option').length});if(window.geometryActive)requestAnimationFrame(sample)};sample()}""")
             geo.locator('#board [data-square=g8]').click()
             geo.locator('#board [data-square=f6]').click()
             geo.wait_for_function("document.querySelector('#horizon').textContent.startsWith('7 plies') && document.querySelector('#turn').textContent.startsWith('Black to move') && document.querySelectorAll('#recommendations .move-option').length===6",timeout=15000)
             geo.wait_for_timeout(350)
             samples=geo.evaluate("window.geometryActive=false;window.geometrySamples")
             assert len(samples)>10 and any(s["turn"].startswith("White to move") for s in samples) and any(s["options"]==0 for s in samples),samples
-            drift={k:round(max(s[k] for s in samples)-min(s[k] for s in samples),3) for k in ("x","y","w","h","scroll","pane")}
+            drift={k:round(max(s[k] for s in samples)-min(s[k] for s in samples),3) for k in ("x","y","w","h","scroll","pane")+(("engineY","mastersY") if width>=1000 else ())}
             assert max(drift.values())<=1, (width,height,drift,samples[:3],samples[-3:])
             assert geo.evaluate("document.documentElement.scrollWidth<=innerWidth")
             print("BOARD_GEOMETRY_PASS",json.dumps({"width":width,"height":height,"frames":len(samples),"drift_css_px":drift}),flush=True)
@@ -320,7 +320,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         # Direct assignment from the global Studio, without leaving the board
         # or first entering the course management page.
         assign=browser.new_page(viewport={"width":1440,"height":900})
-        assign.goto(url+"?draft=1&root=start&manual=1")
+        assign.goto(url+"studio.html?draft=1&root=start&manual=1")
         assign.wait_for_function("document.querySelectorAll('#board button').length===64")
         for sq in ("e2","e4"):assign.locator('#board [data-square="'+sq+'"]').click()
         assign.locator("#course-assign").click()
@@ -333,7 +333,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assign.wait_for_url("**/studio.html?course=white&variation=**")
         saved=assign.evaluate("""()=>JSON.parse(localStorage.getItem('chesslab-repertoire-courses-v1')).courses.find(c=>c.id==='white').chapters.find(ch=>ch.id==='white-main').sections.find(s=>s.id==='white-general').variations""")
         assert len(saved)==1 and saved[0]["name"]=="Direct course assignment" and saved[0]["path"]==["e2e4"],saved
-        assert assign.locator("#course-return").is_visible()
+        assign.locator("#course-return").wait_for(state="visible")
         assign.close()
         print("DIRECT_STUDIO_COURSE_ASSIGNMENT_PASS",flush=True)
         # Independent python-chess PGN replay and retired-route storage preservation.
