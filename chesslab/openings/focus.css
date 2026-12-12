@@ -140,3 +140,6 @@ html.cl-monk .studio-fixed .variation-secondary,html.cl-monk .studio-fixed .vari
 .studio-fixed .suggestion-header label{display:flex;align-items:center;gap:4px;min-width:0}
 .studio-fixed .suggestion-header select{min-width:0;width:100%;margin:0}
 .studio-fixed #analyze-position{font-size:.75rem;min-height:34px;padding:4px 7px;color:var(--action-ink);background:var(--accent);border-color:var(--accent);white-space:nowrap}
+
+.studio-fixed .suggestion-header .auto-analyse-control{grid-column:1/-1;white-space:nowrap;font-size:.78rem;min-height:22px}
+.studio-fixed .auto-analyse-control input{min-height:0;width:auto;accent-color:var(--accent)}
