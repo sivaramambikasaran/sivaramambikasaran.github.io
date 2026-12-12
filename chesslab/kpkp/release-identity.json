@@ -1,5 +1,5 @@
 {
-  "auditRun": "48804863336",
+  "auditRun": "48936778031",
   "course": "kpkp",
   "outputs": {
     "chesslab/kpkp/data/advanced.json": "d57a263b2cdfd0c7e1421d998c7f81f9d081dfbeb69613e312d038fab7fffe45",
@@ -32,6 +32,6 @@
     "chesslab/kpkp/training.pgn": "77e9558ded5f11684baff971cff13145eb908ae403189cc6eae689462c8fc3d8"
   },
   "schema": 1,
-  "sourceCommit": "647f618e7511a6fd31b412f1514748d30163a183",
-  "sourceFingerprint": "53d2c0dd13020cee12ee5d460fe46d7010a0a26ccff6df0665779b2a9ce04b48"
+  "sourceCommit": "499bf3df56d8f0230cb359be2573be478f0f9f45",
+  "sourceFingerprint": "6649b4c8e47aeef0adfe349c3ed6a444bc8bdf50fae7f757b048c8f1f3ebfde4"
 }
