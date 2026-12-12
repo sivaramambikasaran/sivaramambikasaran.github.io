@@ -235,7 +235,7 @@ function renderRows(){
     groupNodes.set(id,{node:previous.node,signature});return
    }
    previous.node.replaceWith(section)
-  }else{section.classList.add("suggestion-enter");target.append(section)}
+  }else{section.classList.add("suggestion-enter");if(document.querySelector(".studio-fixed")&&!["engine","masters"].includes(id)){let extra=target.querySelector(".studio-extra-sources");if(!extra){extra=document.createElement("div");extra.className="studio-extra-sources";extra.setAttribute("aria-label","Additional game databases");target.append(extra)}extra.append(section)}else target.append(section)}
   groupNodes.set(id,{node:section,signature})
  }
  if(prefs.mode==="hybrid"||prefs.mode==="engine")group("engine","Stockfish",engineRows.slice(0,3),null,engineRows.length?"":providerStatus.get("engine")||"Not analysed");
@@ -243,6 +243,7 @@ function renderRows(){
   const data=providerRows.get(d.id);group(d.id,d.name,data?.top||[],data,data?data.total+" games"+(data.top.length?"":" · no continuations"):providerStatus.get(d.id)||"Not queried");
  }
  for(const [id,entry] of groupNodes)if(!active.has(id)){entry.node.remove();groupNodes.delete(id)}
+ const extra=target.querySelector(".studio-extra-sources");if(extra&&!extra.childElementCount)extra.remove();
  // Reorder only if necessary; providers completing at different times should not duplicate rows.
  const order=["engine",...DATABASES.map(d=>d.id)].filter(id=>groupNodes.has(id));
  for(let i=0;i<order.length;i++){const node=groupNodes.get(order[i]).node;if(target.children[i]!==node)target.insertBefore(node,target.children[i]||null)}
@@ -536,16 +537,17 @@ Promise.all([restorePack(),restoreIndexes()]).then(([data])=>{clearReplyCache();
 
 
 function setupCourseSave(){
- const q=$("course-save"),dialog=$("save-dialog"),course=$("save-course"),chapter=$("save-chapter"),section=$("save-section"),name=$("save-name");
- q.hidden=false;
+ const q=$("course-save"),assign=$("course-assign"),dialog=$("save-dialog"),course=$("save-course"),chapter=$("save-chapter"),section=$("save-section"),name=$("save-name");
+ q.hidden=false;if(assign)assign.hidden=false;
  function returnLink(){if(courseContext){$("course-return").hidden=false;$("course-return").href="course.html?"+new URLSearchParams({course:courseContext.id})}else if(standalone){$("course-return").hidden=false;$("course-return").href="inbox.html"}}
  returnLink();
  if(courseContext||standalone){for(const id of ["reset-current","reset-both","import","import-pgn","export","export-pgn"])$(id).disabled=true;$("mark").hidden=true;$("reset-current").closest("details").hidden=true}
- $("course-note").textContent="Save the current variation independently or assign it to a course, chapter or section.";
+ $("course-note").textContent=courseContext?[courseContext.name,editing?.ch?.name,editing?.s?.name].filter(Boolean).join(" / "):"Save independently or assign to a course, chapter or section.";
  let data;
  function sections(want=""){const c=data.courses.find(x=>x.id===course.value),ch=c?.chapters.find(x=>x.id===chapter.value);section.replaceChildren(new Option("No section",""),...(ch?.sections||[]).map(s=>new Option(s.name,s.id)));section.value=[...section.options].some(o=>o.value===want)?want:"";section.disabled=!ch}
  function chapters(want="",sec=""){const c=data.courses.find(x=>x.id===course.value);chapter.replaceChildren(new Option("No chapter",""),...(c?.chapters||[]).map(ch=>new Option(ch.name,ch.id)));chapter.value=[...chapter.options].some(o=>o.value===want)?want:"";chapter.disabled=!c;sections(sec)}
- q.onclick=()=>{if(!path.length){notice("Play at least one move before saving.");return}try{data=readCourses();course.replaceChildren(new Option("Unassigned variation",""),...data.courses.map(c=>new Option(c.name+" ("+c.color+")",c.id)));const want=courseContext?.id||"";course.value=want;chapters(editing?.ch?.id||(!editing&&requested.get("chapter"))||"",editing?.s?.id||(!editing&&requested.get("section"))||"");name.value=editing?.v.name||notation(path).slice(0,100);$("save-as-new").checked=false;$("save-as-new-label").hidden=!editing;$("save-line-preview").textContent=notation(path);$("save-dialog-status").textContent="";dialog.showModal()}catch(e){notice(e.message)}};
+ function openSave(assignCourse=false){if(!path.length){notice("Play at least one move before saving.");return}try{data=readCourses();course.replaceChildren(new Option("Unassigned variation",""),...data.courses.map(c=>new Option(c.name+" ("+c.color+")",c.id)));const want=courseContext?.id||(assignCourse?data.courses.find(c=>c.color===color())?.id||"":"");course.value=want;chapters(editing?.ch?.id||(!editing&&requested.get("chapter"))||"",editing?.s?.id||(!editing&&requested.get("section"))||"");name.value=editing?.v.name||notation(path).slice(0,100);$("save-as-new").checked=false;$("save-as-new-label").hidden=!editing;$("save-line-preview").textContent=notation(path);$("save-dialog-status").textContent="";dialog.showModal()}catch(e){notice(e.message)}}
+ q.onclick=()=>openSave(false);if(assign)assign.onclick=()=>openSave(true);
  course.onchange=()=>chapters();chapter.onchange=()=>sections();$("save-cancel").onclick=()=>dialog.close();
  $("save-form").onsubmit=e=>{e.preventDefault();try{const target=data.courses.find(c=>c.id===course.value);if(target&&target.color!==color()&&!confirm("Save for the other learner colour?"))return;const v=changeCourses(d=>saveVariation(d,course.value,chapter.value,section.value,name.value,path,$("save-as-new").checked?null:editing?.v.id||null,color()));data=readCourses();courseContext=course.value?locate(data,course.value):null;editing=allVariations(data).find(x=>x.v.id===v.id);dialog.close();const url=courseContext?"studio.html?"+new URLSearchParams({course:courseContext.id,variation:v.id,manual:"1"}):"studio.html?"+new URLSearchParams({unassigned:v.id,manual:"1"});location.replace(url)}catch(e){$("save-dialog-status").textContent=e.message}};
 }
