@@ -39,6 +39,16 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         page.wait_for_function("document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !document.querySelector('#sources').textContent.includes('loading')",timeout=120000)
         page.wait_for_function("!document.querySelector('#sources').textContent.includes('cross-evaluating') && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('partial results')",timeout=120000)
         assert page.locator("#recommendations article").count()==6
+        # Fixed desktop workspace: board and both primary source slots are
+        # fully visible, separate from the scrollable variation/tools column.
+        geometry=page.evaluate("""()=>{const r=s=>{const e=document.querySelector(s),b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,bottom:b.bottom,scroll:e.scrollTop,overflow:getComputedStyle(e).overflowY}};return {board:r('#board'),panel:r('#workspace-board'),engine:r('#recommendations [data-source=engine]'),masters:r('#recommendations [data-source=masters]'),variation:r('#workspace-variation'),save:r('#course-save'),assign:r('#course-assign'),viewport:innerHeight}}""")
+        assert geometry["board"]["bottom"]<=geometry["viewport"]+1,geometry
+        assert abs(geometry["board"]["w"]-geometry["board"]["h"])<=1,geometry
+        assert geometry["panel"]["overflow"]=="visible" and geometry["panel"]["scroll"]==0,geometry
+        assert geometry["engine"]["bottom"]<=geometry["masters"]["y"]+1 and geometry["masters"]["bottom"]<=geometry["viewport"]+1,geometry
+        assert geometry["variation"]["x"]>geometry["board"]["x"] and geometry["assign"]["y"]<geometry["viewport"],geometry
+        print("FIXED_STUDIO_SLOTS_PASS",geometry,flush=True)
+
         assert page.locator("[data-source=engine] .move-eval span").all_inner_texts()==["d12"]*3
         assert page.locator("[data-source=masters] .compact-wdl").count()==3
         assert page.locator("[data-source=engine] .compact-pv").count()==3
@@ -306,6 +316,26 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             assert geo.evaluate("document.documentElement.scrollWidth<=innerWidth")
             print("BOARD_GEOMETRY_PASS",json.dumps({"width":width,"height":height,"frames":len(samples),"drift_css_px":drift}),flush=True)
             geo.close()
+
+        # Direct assignment from the global Studio, without leaving the board
+        # or first entering the course management page.
+        assign=browser.new_page(viewport={"width":1440,"height":900})
+        assign.goto(url+"?draft=1&root=start&manual=1")
+        assign.wait_for_function("document.querySelectorAll('#board button').length===64")
+        for sq in ("e2","e4"):assign.locator('#board [data-square="'+sq+'"]').click()
+        assign.locator("#course-assign").click()
+        assert assign.locator("#save-dialog").is_visible()
+        assert assign.locator("#save-course").input_value()=="white"
+        assign.locator("#save-chapter").select_option("white-main")
+        assign.locator("#save-section").select_option("white-general")
+        assign.locator("#save-name").fill("Direct course assignment")
+        assign.locator("#save-form button[type=submit]").click()
+        assign.wait_for_url("**/studio.html?course=white&variation=**")
+        saved=assign.evaluate("""()=>JSON.parse(localStorage.getItem('chesslab-repertoire-courses-v1')).courses.find(c=>c.id==='white').chapters.find(ch=>ch.id==='white-main').sections.find(s=>s.id==='white-general').variations""")
+        assert len(saved)==1 and saved[0]["name"]=="Direct course assignment" and saved[0]["path"]==["e2e4"],saved
+        assert assign.locator("#course-return").is_visible()
+        assign.close()
+        print("DIRECT_STUDIO_COURSE_ASSIGNMENT_PASS",flush=True)
         # Independent python-chess PGN replay and retired-route storage preservation.
         import io
         import chess.pgn
