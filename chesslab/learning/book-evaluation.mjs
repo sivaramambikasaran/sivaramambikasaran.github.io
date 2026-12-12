@@ -41,8 +41,9 @@ export class BookEvaluator{
      rows=await Promise.all(jobs.map(stopOnFailure));
     }catch(e){
      ctrl.abort();await Promise.allSettled(jobs);
+     if(this.active!==ctrl)throw abortError();
      this.secondary?.dispose();this.secondary=null;
-     if(signal?.aborted||this.active!==ctrl||(failed||e)?.name==="AbortError")throw abortError();
+     if(signal?.aborted||(failed||e)?.name==="AbortError")throw abortError();
      // Resource/load failure: same depth, same engine and hash. Never lower depth.
      const retry=new AbortController();this.active=retry;signal?.removeEventListener("abort",abort);
      const cancelRetry=()=>retry.abort();signal?.addEventListener("abort",cancelRetry,{once:true});
