@@ -20,13 +20,13 @@ export function assess(best,played,{tolerance=50}={}){
  return {accepted:loss<=tolerance,loss,reason:loss<=tolerance?"Within "+tolerance+" centipawns of the preferred evaluation":"Evaluation falls by "+loss+" centipawns"}
 }
 export class PositionEngine{
- constructor({factory=()=>new Worker(workerURL),timeout=60000,hashMb=null,persistent=false,memoryCache=true}={}){if(hashMb!==null&&![16,32].includes(hashMb))throw Error("Unsupported hash budget");this.factory=factory;this.timeout=timeout;this.hashMb=hashMb;this.persistent=persistent;this.memoryCache=memoryCache;this.worker=null;this.cancel=null}
+ constructor({factory=()=>new Worker(workerURL),timeout=60000,hashMb=null,persistent=false,memoryCache=true,engineId=ENGINE_ID,threads=1}={}){if(hashMb!==null&&![16,32].includes(hashMb))throw Error("Unsupported hash budget");if(![ENGINE_ID,"stockfish-19-lite-threaded-19.0.1","stockfish-19-full-single-19.0.1"].includes(engineId)||![1,2].includes(threads)||engineId!=="stockfish-19-lite-threaded-19.0.1"&&threads!==1||persistent&&engineId!==ENGINE_ID)throw Error("Unsupported engine configuration");this.engineId=engineId;this.threads=threads;this.factory=factory;this.timeout=timeout;this.hashMb=hashMb;this.persistent=persistent;this.memoryCache=memoryCache;this.worker=null;this.cancel=null}
  dispose(){this.cancel?.();this.worker?.terminate();this.worker=null}
  async search(fen,{depth=14,restrict="",signal}={}){
   const g=new Chess(fen),legal=new Set(g.moves({verbose:true}).map(uci));
   if(!Number.isInteger(depth)||depth<6||depth>20||!legal.size||restrict&&!legal.has(restrict))return Promise.reject(Error("Invalid position analysis request"));
   if(signal?.aborted)return Promise.reject(new DOMException("Cancelled","AbortError"));
-  const key=JSON.stringify(["position-v2",ENGINE_ID,fen,depth,restrict,this.hashMb]);
+  const key=JSON.stringify(["position-v2",this.engineId,fen,depth,restrict,this.hashMb,...(this.threads===1?[]:[this.threads])]);
   if(this.memoryCache&&cache.has(key))return cache.get(key);
   if(this.persistent){
    const stored=await Promise.race([readEngine(key),new Promise(resolve=>setTimeout(()=>resolve(null),75))]);
@@ -43,7 +43,7 @@ export class PositionEngine{
    w.onerror=e=>end(Error(e.message||"Engine failed"));
    w.onmessage=event=>{try{for(const line of String(event.data).split(/\r?\n/)){
     if(done)break;if(line.startsWith("id name "))version=line.slice(8);
-    if(phase==="uci"&&line==="uciok"){phase="ready";w.postMessage("setoption name MultiPV value 1");if(this.hashMb!==null)w.postMessage("setoption name Hash value "+this.hashMb);w.postMessage("ucinewgame");w.postMessage("isready");continue}
+    if(phase==="uci"&&line==="uciok"){phase="ready";w.postMessage("setoption name MultiPV value 1");if(this.hashMb!==null)w.postMessage("setoption name Hash value "+this.hashMb);if(this.threads>1)w.postMessage("setoption name Threads value "+this.threads);w.postMessage("ucinewgame");w.postMessage("isready");continue}
     if(phase==="ready"&&line==="readyok"){phase="search";w.postMessage("position fen "+fen);w.postMessage("go depth "+depth+(restrict?" searchmoves "+restrict:""));continue}
     if(phase!=="search")continue;
     const p=parseInfo(line);if(p&&p.rank===1&&p.depth===depth)row=p;
