@@ -115,3 +115,8 @@ html{scroll-padding-top:calc(var(--cl-header-height,0px) + 8px)}
 #board[data-cl-drag="ready"] button:not(:disabled):active{cursor:grabbing}
 body>.cl-drag-piece{position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;pointer-events:none!important;z-index:9999;will-change:transform;object-fit:contain;user-select:none;margin:0!important;max-width:none!important;max-height:none!important}
 #board img.cl-drag-source{opacity:0!important}
+
+/* Shared sticky header: breathing room without sacrificing board height. */
+.cl-global-inner{gap:22px;padding:8px 24px;max-width:1600px}
+.cl-global-nav{gap:12px}.cl-global-nav a{padding-inline:10px}
+@media(max-width:760px){.cl-global-inner{gap:5px 12px;padding:7px 12px}.cl-global-nav{gap:5px}.cl-global-nav a{padding-inline:5px}}
