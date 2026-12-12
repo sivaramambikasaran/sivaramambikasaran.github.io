@@ -43,12 +43,25 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert p.locator("#management").is_hidden()
   enter_management()
   assert p.locator("#delete-course").is_visible()
-  def save(name,u):
+  def settle_creator_analysis():
+   # This lifecycle fixture deliberately blocks external Masters requests.
+   # Wait for the actual default local Stockfish search to complete before
+   # leaving/reloading the creator; otherwise WebKit can report an aborted
+   # worker script load as a page error. Do not suppress any page errors.
    p.wait_for_function("document.querySelectorAll('#board button').length===64")
+   assert p.locator("#auto-analyse").is_checked() and not p.locator("#auto").is_checked()
+   assert p.locator("#analysis-mode").input_value()=="hybrid"
+   p.wait_for_function("""()=>document.querySelectorAll('#recommendations [data-source=engine] article').length===3 && document.querySelector('#sources').textContent.includes('Engine: 3 moves') && !/loading|cross-evaluating/.test(document.querySelector('#sources').textContent)""",timeout=120000)
+   assert p.locator("#recommendations [data-source=engine] article").first.is_visible()
+   assert not err,err
+  def save(name,u):
+   settle_creator_analysis()
    p.locator(f'#board [data-square="{u[:2]}"]').click();p.locator(f'#board [data-square="{u[2:]}"]').click()
+   settle_creator_analysis()
    p.locator("#course-save").click();p.locator("#save-name").fill(name)
    p.locator("#save-form button[type=submit]").click()
    p.wait_for_url("**/studio.html?**variation=**" if name!="Global" else "**/studio.html?unassigned=**")
+   settle_creator_analysis()
   p.locator("#add-course-variation").click();save("Course","e2e4")
   p.locator("#course-return").click();enter_management()
   ch=p.locator('[data-chapter="white-main"]')
@@ -58,7 +71,10 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   p.goto(base+"openings/studio.html?draft=1&root=start&manual=1");save("Global","c2c4")
   p.locator("#course-return").click();p.locator("[data-variation]").first.wait_for()
   card=p.locator("[data-variation]");vid=card.get_attribute("data-variation");card.get_by_role("link",name="Edit / assign").click()
+  settle_creator_analysis()
   p.locator("#course-save").click();p.locator("#save-course").select_option("white");p.locator("#save-chapter").select_option("white-main");p.locator("#save-section").select_option("white-general");p.locator("#save-form button[type=submit]").click();p.wait_for_url("**/studio.html?course=white&variation="+vid+"**")
+  settle_creator_analysis()
+  print("FLEXIBLE_CREATOR_AUTO_ENGINE_READY_PASS",flush=True)
   p.goto(base+"openings/course.html?course=white")
   expect(p.locator("#course-count")).to_contain_text("4 saved variations",timeout=30000)
   assert p.locator('[data-variation="'+vid+'"]').count()==1
