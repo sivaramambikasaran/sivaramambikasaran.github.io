@@ -344,6 +344,38 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         assign.locator("#course-return").wait_for(state="visible")
         assign.close()
         print("DIRECT_STUDIO_COURSE_ASSIGNMENT_PASS",flush=True)
+        # Fresh creator: actual Stockfish and deterministic, position-specific Masters,
+        # independent of automatic reply play. Verify both sides and Back navigation.
+        creator=browser.new_page(viewport={"width":1440,"height":900})
+        creator.route("https://explorer.lichess.ovh/**",fixture)
+        creator_errors=[];creator.on("pageerror",lambda e:creator_errors.append(str(e)))
+        creator.goto(url+"studio.html?draft=1&root=start&manual=1")
+        creator.wait_for_function("document.querySelectorAll('#board button').length===64")
+        assert creator.locator("#analysis-mode").input_value()=="hybrid"
+        assert creator.locator("#auto-analyse").is_checked()
+        assert not creator.locator("#auto").is_checked()
+        assert creator.locator("input[id^=db-]:checked").evaluate_all("(a)=>a.map(x=>x.id)")==["db-masters"]
+        def creator_ready(fen):
+            creator.wait_for_function("""()=>document.querySelectorAll('#recommendations [data-source=engine] article').length===3 && document.querySelectorAll('#recommendations [data-source=masters] article').length===3 && !/loading|cross-evaluating/.test(document.querySelector('#sources').textContent)""",timeout=120000)
+            assert creator.locator("#fen").text_content().split()[:4]==fen.split()[:4]
+            position=chess.Board(fen)
+            for u in creator.locator("#recommendations article").evaluate_all("(a)=>a.map(e=>e.dataset.uci)"):
+                assert chess.Move.from_uci(u) in position.legal_moves,u
+            assert not creator.locator("#auto").is_checked()
+        cb=chess.Board();creator_ready(cb.fen())
+        for u in ("e2e4","e7e5"):
+            for sq in (u[:2],u[2:]):creator.locator('#board [data-square="'+sq+'"]').click()
+            cb.push_uci(u);creator_ready(cb.fen())
+        creator.locator("#back").click();cb.pop();creator_ready(cb.fen())
+        creator.locator("#auto-analyse").uncheck()
+        creator.locator("#analysis-mode").select_option("masters")
+        creator.reload();creator.wait_for_function("document.querySelectorAll('#board button').length===64")
+        assert not creator.locator("#auto-analyse").is_checked()
+        assert creator.locator("#analysis-mode").input_value()=="masters"
+        assert creator.locator("#recommendations article").count()==0
+        assert not creator_errors,creator_errors
+        creator.close()
+        print("CREATOR_AUTO_ANALYSIS_BOTH_TURNS_AND_PREFERENCES_PASS",flush=True)
         # Independent python-chess PGN replay and retired-route storage preservation.
         import io
         import chess.pgn
