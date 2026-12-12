@@ -12,7 +12,7 @@ params={"openings/course.html":"?course=white","openings/studio.html":"?draft=1&
 # Assert all public HTML and shared appearance resources match the candidate.
 if PUBLIC:
  base=PUBLIC.rstrip("/")+"/"
- files=pages+["openings/drill.html","appearance/theme.js","appearance/theme.css","openings/course.mjs","catalogue.css","catalogue.js","openings/library.css","openings/library.mjs","openings/courses.css","classics/capablanca/course.css"]
+ files=pages+["openings/drill.html","appearance/theme.js","appearance/theme.css","openings/course.mjs","catalogue.css","catalogue.js","openings/library.css","openings/library.mjs","openings/courses.css","classics/capablanca/course.css","learning/dashboard.css","learning/dashboard.mjs","learning/progress.js","learning/line-items.mjs","learning/flashcard-items.mjs","course-index.json","kpk-curation.js"]
  deadline=time.monotonic()+600
  while True:
   try:
@@ -109,6 +109,16 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
      assert p.locator("#learning-actions a").count()==3
      assert p.locator("#management").is_hidden()
      print("PROFESSIONAL_REPERTOIRE_COURSE_PASS",BROWSER,width,flush=True)
+    if path=="learning/dashboard.html":
+     p.wait_for_function("document.querySelector('#dashboard-status').textContent.includes('Progress loaded')")
+     assert p.locator("#dashboard-books .dashboard-card").count()==3
+     assert p.locator("#dashboard-repertoires .dashboard-card").count()==2
+     assert p.locator("#dashboard-endgames .dashboard-card").count()==2
+     assert p.locator("#dashboard-overview .dashboard-metric strong").all_inner_texts()==["0","0","0","0"]
+     assert p.locator("#dashboard-endgames [data-scope=kpk]").inner_text().find("204 main training positions")>=0
+     assert p.locator("#dashboard-endgames [data-scope=kpkp]").inner_text().find("255 main training positions")>=0
+     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+     print("DASHBOARD_FRESH_LAYOUT_PASS",BROWSER,width,flush=True)
     if path=="openings/studio.html":
      p.wait_for_function("document.querySelectorAll('#board button').length===64")
      assert p.locator("#course-assign").is_visible()
