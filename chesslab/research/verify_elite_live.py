@@ -22,9 +22,26 @@ with sync_playwright() as pw:
  page.wait_for_function("document.querySelector('#database-status').textContent.includes('25,111 indexed positions')",timeout=120000)
  page.locator("#color").select_option("black");page.locator(".settings summary").click();page.locator("#analyze").click()
  page.wait_for_function("document.querySelectorAll('#recommendations article').length===3")
- texts=page.locator("#recommendations .move-stats").all_inner_texts()
- for m,t in zip(top,texts):
-  assert str(m["white"])+"/"+str(m["draws"])+"/"+str(m["black"]) in t,(m,t)
+ # Compact panels preserve exact W/D/B counts in the bar's accessible label
+ # and tooltip, with proportional segments and rounded visible percentages.
+ rows=page.locator("#recommendations [data-source=elite] article")
+ assert rows.count()==len(top)
+ assert rows.evaluate_all("(rows)=>rows.map(r=>r.dataset.uci)")==[m["uci"] for m in top]
+ for i,m in enumerate(top):
+  row=rows.nth(i);bar=row.locator(".compact-wdl")
+  w,d,bk=m["white"],m["draws"],m["black"];games=w+d+bk
+  assert row.locator(".move-ranks").inner_text()=="#"+str(i+1)
+  assert row.locator(".compact-count span").nth(1).get_attribute("title")==f"{games:,} games"
+  assert bar.get_attribute("aria-label")==f"White {w} wins, {d} draws, Black {bk} wins"
+  assert bar.get_attribute("title")==f"White / Draw / Black: {w} / {d} / {bk}"
+  for name,n in (("white",w),("draw",d),("black",bk)):
+   segment=bar.locator(".wdl-"+name)
+   assert segment.count()==int(n>0),(m,name)
+   if n:
+    assert float(segment.evaluate("(el)=>el.style.flexGrow"))==n,(m,name)
+    pct=100*n/games
+    assert segment.inner_text()==(str(int(pct+0.5))+"%" if pct>=19 else ""),(m,name)
+ print("ELITE_COMPACT_EXACT_COUNTS_PASS",flush=True)
  page.locator("#color").select_option("white")
  ms=page.evaluate("""()=>{const t=performance.now();document.querySelector('#opponent-play').click();if(!document.querySelector('#turn').textContent.startsWith('White to move'))throw Error('No synchronous local reply');return performance.now()-t}""")
  assert "Lichess Elite union" in page.locator("#last-reply").inner_text()
