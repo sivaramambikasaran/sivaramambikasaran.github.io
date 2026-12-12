@@ -3,6 +3,8 @@
  * Worker starts only upon explicit analysis. Scores use root side perspective. */
 import {Chess} from "../../openings/vendor/chess.mjs";
 import {parseInfo} from "../../openings/model.mjs?v=responsive28";
+import {readEngine,writeEngine} from "../../openings/analysis-cache.mjs?v=realtime6";
+const ENGINE_ID="stockfish-19-lite-single-19.0.1";
 const workerURL=new URL("../../openings/vendor/stockfish-19-lite-single.js",import.meta.url);
 const cache=new Map(),LIMIT=128;
 export const uci=m=>m.from+m.to+(m.promotion||"");
@@ -18,25 +20,30 @@ export function assess(best,played,{tolerance=50}={}){
  return {accepted:loss<=tolerance,loss,reason:loss<=tolerance?"Within "+tolerance+" centipawns of the preferred evaluation":"Evaluation falls by "+loss+" centipawns"}
 }
 export class PositionEngine{
- constructor({factory=()=>new Worker(workerURL),timeout=60000}={}){this.factory=factory;this.timeout=timeout;this.worker=null;this.cancel=null}
+ constructor({factory=()=>new Worker(workerURL),timeout=60000,hashMb=null,persistent=false,memoryCache=true}={}){if(hashMb!==null&&![16,32].includes(hashMb))throw Error("Unsupported hash budget");this.factory=factory;this.timeout=timeout;this.hashMb=hashMb;this.persistent=persistent;this.memoryCache=memoryCache;this.worker=null;this.cancel=null}
  dispose(){this.cancel?.();this.worker?.terminate();this.worker=null}
- search(fen,{depth=14,restrict="",signal}={}){
+ async search(fen,{depth=14,restrict="",signal}={}){
   const g=new Chess(fen),legal=new Set(g.moves({verbose:true}).map(uci));
   if(!Number.isInteger(depth)||depth<6||depth>20||!legal.size||restrict&&!legal.has(restrict))return Promise.reject(Error("Invalid position analysis request"));
   if(signal?.aborted)return Promise.reject(new DOMException("Cancelled","AbortError"));
-  const key=JSON.stringify([fen,depth,restrict,"stockfish-19-lite-single-19.0.1"]);
-  if(cache.has(key))return Promise.resolve(cache.get(key));
+  const key=JSON.stringify(["position-v2",ENGINE_ID,fen,depth,restrict,this.hashMb]);
+  if(this.memoryCache&&cache.has(key))return cache.get(key);
+  if(this.persistent){
+   const stored=await Promise.race([readEngine(key),new Promise(resolve=>setTimeout(()=>resolve(null),75))]);
+   if(signal?.aborted)throw new DOMException("Cancelled","AbortError");
+   if(stored?.length===1){try{const x=stored[0];if(x.depth!==depth||x.rank!==1||!legal.has(x.uci)||restrict&&x.uci!==restrict||!["cp","mate"].includes(x.kind)||!Number.isInteger(x.value)||typeof x.version!=="string"||!/^Stockfish 19(?:\b|$)/.test(x.version)||!Array.isArray(x.pv)||x.pv[0]!==x.uci)throw Error("Invalid cached analysis");return {...x,sanPV:validatePV(fen,x.pv)}}catch{/* invalid entry: search again */}}
+  }
   if(this.cancel)return Promise.reject(Error("Another engine search is active"));
   return new Promise((resolve,reject)=>{
    let w;try{w=this.worker||this.factory();this.worker=w}catch(e){reject(e);return}
    let done=false,phase="uci",version="",row=null;
-   const end=(error,result)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",abort);this.cancel=null;w.onmessage=null;w.onerror=null;if(error){w.terminate();this.worker=null;reject(error)}else{cache.set(key,result);if(cache.size>LIMIT)cache.delete(cache.keys().next().value);resolve(result)}};
+   const end=(error,result)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener("abort",abort);this.cancel=null;w.onmessage=null;w.onerror=null;if(error){w.terminate();this.worker=null;reject(error)}else{if(this.memoryCache){cache.set(key,result);if(cache.size>LIMIT)cache.delete(cache.keys().next().value)}if(this.persistent&&/^Stockfish 19(?:\b|$)/.test(result.version)){this.lastWrite=writeEngine(key,[result]);Promise.race([this.lastWrite,new Promise(r=>setTimeout(r,75))]).then(()=>resolve(result))}else resolve(result)}};
    const abort=()=>end(new DOMException("Cancelled","AbortError"));this.cancel=abort;
    const timer=setTimeout(()=>end(Error("Engine search timed out")),this.timeout);signal?.addEventListener("abort",abort,{once:true});
    w.onerror=e=>end(Error(e.message||"Engine failed"));
    w.onmessage=event=>{try{for(const line of String(event.data).split(/\r?\n/)){
     if(done)break;if(line.startsWith("id name "))version=line.slice(8);
-    if(phase==="uci"&&line==="uciok"){phase="ready";w.postMessage("setoption name MultiPV value 1");w.postMessage("ucinewgame");w.postMessage("isready");continue}
+    if(phase==="uci"&&line==="uciok"){phase="ready";w.postMessage("setoption name MultiPV value 1");if(this.hashMb!==null)w.postMessage("setoption name Hash value "+this.hashMb);w.postMessage("ucinewgame");w.postMessage("isready");continue}
     if(phase==="ready"&&line==="readyok"){phase="search";w.postMessage("position fen "+fen);w.postMessage("go depth "+depth+(restrict?" searchmoves "+restrict:""));continue}
     if(phase!=="search")continue;
     const p=parseInfo(line);if(p&&p.rank===1&&p.depth===depth)row=p;

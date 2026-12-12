@@ -122,6 +122,9 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   assert "Bad move" in p.locator("#status").inner_text(),p.locator("#status").inner_text()
   assert p.locator("#board").get_attribute("data-fen")==fen
   # Unavailable analysis must not grade the move or change the board.
+  # Force an actual cache miss: the earlier a7a6/e7e5 comparison can now
+  # legitimately be answered from persistent storage without a worker.
+  p.evaluate("""async()=>{const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('chesslab-opening-analysis-v1',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});try{await new Promise((resolve,reject)=>{const tx=db.transaction('engine','readwrite');tx.objectStore('engine').clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}}""")
   p.goto(base+"learning/line.html?course=badqa&phase=learn")
   p.route("**/stockfish-19-lite-single.js",lambda r:r.abort())
   p.wait_for_function("document.querySelector('#status')?.textContent==='Your move — Black.'")

@@ -1,0 +1,38 @@
+name: ChessLab engine correctness and performance
+on:
+  pull_request:
+    paths: ['chesslab/**','.github/workflows/chesslab-engine-resources.yml']
+  push:
+    branches: [master]
+    paths: ['chesslab/learning/**','chesslab/classics/capablanca/engine-assessment.mjs','chesslab/openings/analysis-cache.mjs','.github/workflows/chesslab-engine-resources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node chesslab/learning/test_engine_resources.mjs
+      - run: node chesslab/classics/capablanca/test_engine_assessment.mjs
+      - run: pip install playwright==1.51.0 python-chess==1.999
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - env:
+          CHESSLAB_ENGINE_BROWSER: ${{ matrix.browser }}
+        run: python chesslab/learning/test_engine_benchmark.py
+      - if: github.ref == 'refs/heads/master'
+        env:
+          CHESSLAB_ENGINE_BROWSER: ${{ matrix.browser }}
+          CHESSLAB_ENGINE_PUBLIC: https://sivaramambikasaran.com/chesslab/
+        run: python chesslab/learning/test_engine_benchmark.py

@@ -11,6 +11,7 @@ ASSETS = [
     "classics/capablanca/chapter3.json",
     "kpkp/app.js", "kpkp/index.html", "v02/app.js", "v02/index.html",
     "learning/arrow.mjs", "learning/book-evaluation.mjs", "learning/line-items.mjs",
+    "learning/engine-resources.mjs", "classics/capablanca/engine-assessment.mjs", "openings/analysis-cache.mjs",
     "learning/line.css", "learning/line.html", "learning/line.mjs",
     "learning/progress.js", "learning/puzzle.css", "learning/puzzle.js", "learning/puzzle-hint.js",
     "openings/course.html", "openings/course.mjs", "openings/courses.css",
