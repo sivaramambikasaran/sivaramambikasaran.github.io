@@ -56,6 +56,12 @@ with sync_playwright() as pw:
     assert page.locator("#recommendations .move-select").count()==page.locator("#recommendations article").count()
     print("COMPACT_MOVE_OPTIONS_PASS",flush=True)
     page.locator("#color").select_option("white")
+    page.locator("#analyze-position").click()
+    page.wait_for_function("document.querySelectorAll('#recommendations [data-source=engine] article').length===3 && document.querySelectorAll('#recommendations [data-source=masters] article').length>0 && !document.querySelector('#sources').textContent.includes('loading') && !document.querySelector('#sources').textContent.includes('cross-evaluating')",timeout=120000)
+    assert page.locator("#recommendation-heading").inner_text()=="Choose opponent reply"
+    assert page.locator("#recommendations [data-source=masters] .move-select").first.is_enabled()
+    assert page.locator("#recommendations").is_visible()
+    print("LIVE_OPPONENT_MANUAL_ANALYSIS_VISIBLE_PASS",flush=True)
     page.locator(".advanced-tools").evaluate("(e)=>e.open=true")
     page.locator(".custom-controls").evaluate("(e)=>e.open=true")
     page.locator("#custom").fill("Nf6");page.locator("#add").click()
