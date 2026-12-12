@@ -57,6 +57,12 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
      overflow.append((path,width,evidence))
      print("NAV_PAGE_OVERFLOW",BROWSER,width,path,evidence,flush=True)
     assert nav.evaluate("(n)=>getComputedStyle(n).position")== "sticky",path
+    assert nav.locator(".cl-global-inner").evaluate("(n)=>parseFloat(getComputedStyle(n).paddingTop)") >= (7 if width<760 else 8),path
+    assert nav.locator(".cl-global-nav").evaluate("(n)=>parseFloat(getComputedStyle(n).columnGap)") >= (5 if width<760 else 12),path
+    p.evaluate("window.scrollTo(0,120)")
+    p.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+    assert abs(nav.evaluate("(n)=>n.getBoundingClientRect().top"))<=1,path
+    p.evaluate("window.scrollTo(0,0)")
     assert nav.evaluate("(n)=>n.getBoundingClientRect().height")<=(84 if width<760 else 54),path
     for label in ("Courses","Opening repertoire","Create variation"):
      assert nav.get_by_role("link",name=label,exact=True).is_visible(),(path,label)
