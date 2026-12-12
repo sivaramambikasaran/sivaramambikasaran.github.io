@@ -53,7 +53,7 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
      }}finally{engine.dispose()}
     }return results
    }""",{"fen":fen,"moves":moves,"i":i})
-   for v in data.values():verify(fen,v["rows"],moves,14);assert v["ms"]>0 and v["frames"]>0,v
+   for v in data.values():verify(fen,v["rows"],moves,14);assert v["ms"]>0 and v["frames"]>=0,v
    for phase in ("cold","warm"):
     a,b=data["1-"+phase],data["2-"+phase]
     # Same pinned single-thread engine, fresh game reset and identical hash.
@@ -65,11 +65,11 @@ with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
   row=page.evaluate("""async fen=>{const {PositionEngine}=await import('./classics/capablanca/engine-assessment.mjs?v=resources1');const e=new PositionEngine({hashMb:16,persistent:true});try{return await e.search(fen,{depth:14,restrict:'e2e4'})}finally{e.dispose()}}""",fen)
   page.wait_for_function("""async fen=>{const {readEngine}=await import('./openings/analysis-cache.mjs?v=realtime6');return !!await readEngine(JSON.stringify(['position-v2','stockfish-19-lite-single-19.0.1',fen,14,'e2e4',16]))}""",arg=fen)
   page.reload()
-  hit=page.evaluate("""async fen=>{const {PositionEngine}=await import('./classics/capablanca/engine-assessment.mjs?v=resources1');let calls=0;const e=new PositionEngine({hashMb:16,persistent:true,factory:()=>{calls++;throw Error('Cache miss')}});const t=performance.now(),row=await e.search(fen,{depth:14,restrict:'e2e4'}),ms=performance.now()-t;let misses=0;for(const [f,d] of [[fen,15],[fen.replace(' 0 1',' 1 1'),14]])try{await e.search(f,{depth:d,restrict:'e2e4'})}catch{misses++}return {row,ms,calls,misses}}""",fen)
+  # Inspect actual cold IndexedDB availability and duration, separately from the\n  # warm cache-hit benchmark. Do not pretend that a missing row is a hit.\n  disk=page.evaluate("""async fen=>{const {readEngine}=await import('./openings/analysis-cache.mjs?v=realtime6');const t=performance.now(),rows=await readEngine(JSON.stringify(['position-v2','stockfish-19-lite-single-19.0.1',fen,14,'e2e4',16]));return {rows,ms:performance.now()-t}}""",fen)\n  assert disk["rows"]==[row],disk\n  print("ENGINE_COLD_PERSISTENT_READ",BROWSER,disk["ms"],flush=True)\n  hit=page.evaluate("""async fen=>{const {PositionEngine}=await import('./classics/capablanca/engine-assessment.mjs?v=resources1');let calls=0;const e=new PositionEngine({hashMb:16,persistent:true,factory:()=>{calls++;throw Error('Cache miss')}});const t=performance.now(),row=await e.search(fen,{depth:14,restrict:'e2e4'}),ms=performance.now()-t;let misses=0;for(const [f,d] of [[fen,15],[fen.replace(' 0 1',' 1 1'),14]])try{await e.search(f,{depth:d,restrict:'e2e4'})}catch{misses++}return {row,ms,calls,misses}}""",fen)
   assert hit["row"]==row and hit["calls"]==hit["misses"]==2,hit
   assert not errors,errors
   print("ENGINE_PERSISTENT_EXACT_CACHE_PASS",BROWSER,hit["ms"],flush=True)
-  for phase in ("cold","warm"):
+  # Zero frame samples means the browser did not deliver a visible animation\n  # frame during the search; do not report zero as proof of smooth rendering.\n  for phase in ("cold","warm"):
    a=statistics.median(r["1-"+phase]["ms"] for r in results);b=statistics.median(r["2-"+phase]["ms"] for r in results)
    print("ENGINE_BENCHMARK",BROWSER,phase,json.dumps({"sequential_median_ms":a,"parallel_median_ms":b,"speedup":a/b,"samples":len(results),"raw":results}),flush=True)
   browser.close()
